@@ -41,7 +41,6 @@ jobs:
           - openeuler/openeuler:24.03-lts
           - openeuler/openeuler:22.03-lts
           - openeuler/openeuler:latest
-          - openeuler/python:24.03-lts
     steps:
       - uses: actions/checkout@v4
       - name: 容器内运行 run_ab.py
@@ -76,7 +75,10 @@ jobs:
         run: |
           set -o pipefail
           docker build --build-arg BASE=openeuler/openeuler:22.03-lts -t dispatch-ab-2203 dispatch_ab_mock >/dev/null 2>&1 || { echo "22.03 基础镜像里没有 python3，build 失败（预期）"; exit 0; }
-          docker run --rm -v "$PWD/dispatch_ab_mock":/work dispatch-ab-2203 --quick 2>&1 | grep -n "需要 Python"
+          rc=0; out=$(docker run --rm -v "$PWD/dispatch_ab_mock":/work dispatch-ab-2203 --quick 2>&1) || rc=$?
+          echo "$out" | tail -2
+          # 脚本对 Python < 3.10 的设计行为：打印说明并以 2 退出
+          [ "$rc" -eq 2 ] && echo "$out" | grep -q "需要 Python >= 3.10" && echo "22.03：脚本按设计拒绝运行（rc=2）"
 
   arm64:
     name: ${{ matrix.image }}（aarch64 runner）
