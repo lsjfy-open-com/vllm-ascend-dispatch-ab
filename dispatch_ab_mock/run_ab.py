@@ -584,7 +584,7 @@ def render_markdown(report):
     lines = []
     lines.append(f"# 图下发主机侧 A/B 对比（NPU 调用 mock）— {report['created']}")
     lines.append("")
-    lines.append(f"**结论先行。** 下表是默认矩阵里 FIA 36 层 / 8 请求这一个夹具的数字（单位 µs，每轮均值的中位数）：")
+    lines.append(f"**结论先行。** 下表是 FIA 36 层 / 8 请求这一个夹具的数字（单位 µs，每轮均值的中位数）：")
     lines.append("")
     lines.append("| 变体 | resolve ④ | update ⑤ Python 侧 | 整步 host | 说明 |")
     lines.append("|---|---:|---:|---:|---|")
