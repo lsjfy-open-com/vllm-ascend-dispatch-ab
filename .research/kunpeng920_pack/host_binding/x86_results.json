@@ -1,0 +1,440 @@
+{
+  "revision": "94f44dbb923a64313a40710ef523dd1a234ba4cc",
+  "source_sha256": "4c8ddd3740b5819bcbcbe4f4b91cd4e9c1e1240276bedb7963837530908efa91",
+  "architecture": "x86_64",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "pinned_cpu": 0,
+  "random_seed": 920,
+  "randomized_rounds": 11,
+  "calls_per_variant_per_round": 200,
+  "correctness_payload_comparisons": 36,
+  "scope": "Synthetic CPU-only source/resolve/bind. Input-source generation and plan construction outside measured scope. No NPU, no replay, no operator execution, no device events, no real PA/FIA schema.",
+  "cases": [
+    {
+      "source": "context",
+      "providers": 1,
+      "steps_per_provider": 1,
+      "task_count": 1,
+      "captured_fields": 4,
+      "contains_unregistered_operation_or_schema": false,
+      "median_us": {
+        "A_original": 2.093,
+        "B1_slots_original_bind": 1.844,
+        "B2_slots_schema_bind": 0.996
+      },
+      "raw_block_us": {
+        "A_original": [
+          2.1457,
+          2.0927,
+          6.8056,
+          2.7106,
+          2.0514,
+          2.0701,
+          2.0728,
+          2.0652,
+          2.0752,
+          2.3069,
+          2.1232
+        ],
+        "B1_slots_original_bind": [
+          1.8985,
+          1.992,
+          2.6043,
+          1.8341,
+          1.8391,
+          1.8144,
+          1.8919,
+          1.8221,
+          2.1816,
+          1.8441,
+          1.841
+        ],
+        "B2_slots_schema_bind": [
+          1.8162,
+          0.9897,
+          0.9882,
+          0.9959,
+          1.2337,
+          1.1948,
+          0.9804,
+          1.0396,
+          1.4314,
+          0.987,
+          0.9814
+        ]
+      },
+      "operation_counts_sample0": {
+        "A_original": {
+          "returned_task_objects": 1,
+          "observed_dataclasses_replace_calls": 1,
+          "kwargs_dicts_in_result": 1
+        },
+        "B1_slots_original_bind": {
+          "returned_task_objects": 1,
+          "observed_dataclasses_replace_calls": 1,
+          "kwargs_dicts_in_result": 1
+        },
+        "B2_slots_schema_bind": {
+          "returned_task_objects": 1,
+          "observed_dataclasses_replace_calls": 0,
+          "kwargs_dicts_in_result": 1
+        }
+      }
+    },
+    {
+      "source": "context",
+      "providers": 8,
+      "steps_per_provider": 1,
+      "task_count": 8,
+      "captured_fields": 12,
+      "contains_unregistered_operation_or_schema": false,
+      "median_us": {
+        "A_original": 17.715,
+        "B1_slots_original_bind": 15.756,
+        "B2_slots_schema_bind": 5.034
+      },
+      "raw_block_us": {
+        "A_original": [
+          18.2408,
+          17.1976,
+          18.9258,
+          17.5913,
+          17.2652,
+          18.7062,
+          20.0319,
+          17.2522,
+          18.1001,
+          17.4699,
+          17.7151
+        ],
+        "B1_slots_original_bind": [
+          16.0129,
+          17.7773,
+          15.0578,
+          16.4442,
+          15.2176,
+          15.5625,
+          15.8277,
+          15.7558,
+          14.9367,
+          17.4537,
+          15.611
+        ],
+        "B2_slots_schema_bind": [
+          4.9917,
+          5.193,
+          5.354,
+          5.0939,
+          5.0304,
+          4.958,
+          5.9719,
+          4.9458,
+          4.8962,
+          5.0342,
+          5.2258
+        ]
+      },
+      "operation_counts_sample0": {
+        "A_original": {
+          "returned_task_objects": 8,
+          "observed_dataclasses_replace_calls": 8,
+          "kwargs_dicts_in_result": 8
+        },
+        "B1_slots_original_bind": {
+          "returned_task_objects": 8,
+          "observed_dataclasses_replace_calls": 8,
+          "kwargs_dicts_in_result": 8
+        },
+        "B2_slots_schema_bind": {
+          "returned_task_objects": 8,
+          "observed_dataclasses_replace_calls": 0,
+          "kwargs_dicts_in_result": 8
+        }
+      }
+    },
+    {
+      "source": "context",
+      "providers": 20,
+      "steps_per_provider": 1,
+      "task_count": 20,
+      "captured_fields": 16,
+      "contains_unregistered_operation_or_schema": false,
+      "median_us": {
+        "A_original": 47.205,
+        "B1_slots_original_bind": 42.061,
+        "B2_slots_schema_bind": 12.401
+      },
+      "raw_block_us": {
+        "A_original": [
+          47.291,
+          50.2969,
+          46.5393,
+          47.2049,
+          47.9645,
+          53.3652,
+          47.1909,
+          47.7715,
+          46.6876,
+          45.256,
+          44.3365
+        ],
+        "B1_slots_original_bind": [
+          42.8053,
+          44.7944,
+          39.9597,
+          60.351,
+          40.6266,
+          40.5276,
+          45.4416,
+          42.0612,
+          40.1902,
+          41.7545,
+          49.2575
+        ],
+        "B2_slots_schema_bind": [
+          14.78,
+          12.4007,
+          12.8836,
+          12.5654,
+          12.2278,
+          13.2079,
+          12.2334,
+          12.61,
+          12.2362,
+          11.9895,
+          11.9777
+        ]
+      },
+      "operation_counts_sample0": {
+        "A_original": {
+          "returned_task_objects": 20,
+          "observed_dataclasses_replace_calls": 20,
+          "kwargs_dicts_in_result": 20
+        },
+        "B1_slots_original_bind": {
+          "returned_task_objects": 20,
+          "observed_dataclasses_replace_calls": 20,
+          "kwargs_dicts_in_result": 20
+        },
+        "B2_slots_schema_bind": {
+          "returned_task_objects": 20,
+          "observed_dataclasses_replace_calls": 0,
+          "kwargs_dicts_in_result": 20
+        }
+      }
+    },
+    {
+      "source": "shared",
+      "providers": 8,
+      "steps_per_provider": 2,
+      "task_count": 16,
+      "captured_fields": 12,
+      "contains_unregistered_operation_or_schema": false,
+      "median_us": {
+        "A_original": 39.184,
+        "B1_slots_original_bind": 35.353,
+        "B2_slots_schema_bind": 15.453
+      },
+      "raw_block_us": {
+        "A_original": [
+          38.2866,
+          39.279,
+          41.4834,
+          38.6703,
+          39.1842,
+          39.6759,
+          39.2505,
+          40.2213,
+          38.48,
+          38.4932,
+          37.735
+        ],
+        "B1_slots_original_bind": [
+          39.591,
+          38.7885,
+          34.9029,
+          34.8436,
+          35.3217,
+          35.4352,
+          35.353,
+          36.7153,
+          35.2259,
+          34.9229,
+          37.3338
+        ],
+        "B2_slots_schema_bind": [
+          15.5895,
+          15.4533,
+          15.4167,
+          15.3868,
+          15.7898,
+          15.562,
+          15.8465,
+          17.3475,
+          15.4419,
+          15.4106,
+          15.3649
+        ]
+      },
+      "operation_counts_sample0": {
+        "A_original": {
+          "returned_task_objects": 16,
+          "observed_dataclasses_replace_calls": 16,
+          "kwargs_dicts_in_result": 16
+        },
+        "B1_slots_original_bind": {
+          "returned_task_objects": 16,
+          "observed_dataclasses_replace_calls": 16,
+          "kwargs_dicts_in_result": 16
+        },
+        "B2_slots_schema_bind": {
+          "returned_task_objects": 16,
+          "observed_dataclasses_replace_calls": 0,
+          "kwargs_dicts_in_result": 16
+        }
+      }
+    },
+    {
+      "source": "shared",
+      "providers": 16,
+      "steps_per_provider": 2,
+      "task_count": 32,
+      "captured_fields": 16,
+      "contains_unregistered_operation_or_schema": false,
+      "median_us": {
+        "A_original": 88.183,
+        "B1_slots_original_bind": 82.93,
+        "B2_slots_schema_bind": 37.764
+      },
+      "raw_block_us": {
+        "A_original": [
+          89.0263,
+          90.3582,
+          86.5603,
+          87.3388,
+          91.186,
+          89.9881,
+          87.5626,
+          88.1833,
+          87.3762,
+          89.9385,
+          87.6973
+        ],
+        "B1_slots_original_bind": [
+          81.6335,
+          84.5076,
+          88.0696,
+          82.3441,
+          83.013,
+          82.011,
+          82.9299,
+          83.2365,
+          82.3382,
+          80.7425,
+          83.6952
+        ],
+        "B2_slots_schema_bind": [
+          38.3665,
+          37.6777,
+          36.705,
+          38.9032,
+          37.2013,
+          38.6205,
+          37.2853,
+          38.3569,
+          39.4571,
+          36.8084,
+          37.7638
+        ]
+      },
+      "operation_counts_sample0": {
+        "A_original": {
+          "returned_task_objects": 32,
+          "observed_dataclasses_replace_calls": 32,
+          "kwargs_dicts_in_result": 32
+        },
+        "B1_slots_original_bind": {
+          "returned_task_objects": 32,
+          "observed_dataclasses_replace_calls": 32,
+          "kwargs_dicts_in_result": 32
+        },
+        "B2_slots_schema_bind": {
+          "returned_task_objects": 32,
+          "observed_dataclasses_replace_calls": 0,
+          "kwargs_dicts_in_result": 32
+        }
+      }
+    },
+    {
+      "source": "context",
+      "providers": 8,
+      "steps_per_provider": 1,
+      "task_count": 8,
+      "captured_fields": 12,
+      "contains_unregistered_operation_or_schema": true,
+      "median_us": {
+        "A_original": 17.524,
+        "B1_slots_original_bind": 15.468,
+        "B2_slots_schema_bind": 7.966
+      },
+      "raw_block_us": {
+        "A_original": [
+          16.899,
+          18.2109,
+          17.0413,
+          16.9277,
+          16.641,
+          18.0796,
+          18.0558,
+          17.7623,
+          17.5245,
+          17.1697,
+          18.9587
+        ],
+        "B1_slots_original_bind": [
+          14.9705,
+          15.088,
+          14.9624,
+          15.3793,
+          15.5046,
+          15.0469,
+          16.9598,
+          15.4684,
+          15.8691,
+          16.116,
+          15.6494
+        ],
+        "B2_slots_schema_bind": [
+          8.4747,
+          8.0004,
+          7.9423,
+          7.9657,
+          8.0418,
+          8.0977,
+          7.8977,
+          7.9494,
+          8.5576,
+          7.9473,
+          7.8311
+        ]
+      },
+      "operation_counts_sample0": {
+        "A_original": {
+          "returned_task_objects": 8,
+          "observed_dataclasses_replace_calls": 8,
+          "kwargs_dicts_in_result": 8
+        },
+        "B1_slots_original_bind": {
+          "returned_task_objects": 8,
+          "observed_dataclasses_replace_calls": 8,
+          "kwargs_dicts_in_result": 8
+        },
+        "B2_slots_schema_bind": {
+          "returned_task_objects": 8,
+          "observed_dataclasses_replace_calls": 2,
+          "kwargs_dicts_in_result": 8
+        }
+      }
+    }
+  ]
+}

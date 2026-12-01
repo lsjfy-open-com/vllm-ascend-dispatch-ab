@@ -1,0 +1,9 @@
+﻿记录,证据类型,环境或出处,可复查观察,解释边界,原始来源
+21840,社区作者报告,910B3、Qwen3-4B 36层、bs=1、v0.26.0rc、CANN9.0.0,FIA约7.13 ms/步，事务约2.70 ms/步；全层合组 E2E 0.78–0.84倍,累计host，含overlap。CPU型号未确认,https://github.com/vllm-project/vllm-ascend/issues/21840
+21840-reply,社区回复,维护者对该栈的说明,新设备元数据算子可能免主机更新；当时未确认 CANN 有 batched update,区分软件版本及FIA签名；不能推出以后所有版本能力,https://github.com/vllm-project/vllm-ascend/issues/21840#issuecomment-7094660044
+13058,社区作者报告,MiniCPM-o 4.5 Talker、20层、bs=1、910B3,rebind 3.68 ms，replay 1.21 ms,含底层接口；非纯Python，无法外推到920,https://github.com/vllm-project/vllm-ascend/issues/13058#issuecomment-5493939377
+150488,社区作者报告,PyTorch CUDA小图样例,Graph Trees段128 µs、cudaGraphLaunch 41 µs,与本候选重合的独占份额未知,https://github.com/pytorch/pytorch/issues/150488
+20268,社区拓扑报告,920、四NUMA案例,TP Worker核组放置错误可干扰测量,已有绑定机制；不是新补丁,https://github.com/vllm-project/vllm-ascend/issues/20268
+HOST-1,本地合成时间,x86_64，CPython 3.12.14，20任务/16字段,47.205→42.061→12.401 µs；全套36组公共输出比较通过,未执行设备后端，没有920收益,host_binding/x86_results.json
+FIA-1,固定源码字段计数,FIA v1 的17个显式字段、32任务×5步,160组结果相同，原型2720→800次get,未覆盖extra字段、NPU和真实吞吐,fia_fields/counts.json
+920-L1-L3,待采,以本机manifest为准,无结果,尚无目标机、NPU轨迹、完整服务E2E,templates/run_manifest.json

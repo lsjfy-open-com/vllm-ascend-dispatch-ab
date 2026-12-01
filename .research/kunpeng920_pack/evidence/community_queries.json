@@ -1,0 +1,374 @@
+{
+  "scope": "2026-11-26 公开 issue/PR 标题/正文的定向检索。error 是未成功查询，不能按零命中解释。",
+  "records": [
+    {
+      "kind": "issue",
+      "repository": "vllm-project/vllm-ascend",
+      "query_or_number": 13058,
+      "lookup_url": "https://api.github.com/repos/vllm-project/vllm-ascend/issues/13058",
+      "title": "[RFC]: Refactor Host-Side Parameter Updates for ACL Graph Replay",
+      "html_url": "https://github.com/vllm-project/vllm-ascend/issues/13058",
+      "state": "closed",
+      "merged_at": null,
+      "updated_at": "2026-11-02T01:22:56Z",
+      "base": null
+    },
+    {
+      "kind": "issue",
+      "repository": "vllm-project/vllm-ascend",
+      "query_or_number": 20268,
+      "lookup_url": "https://api.github.com/repos/vllm-project/vllm-ascend/issues/20268",
+      "title": "[Bug]: topo-affinity CPU binding binds TP workers to remote NUMA nodes and overlapping CPU sets",
+      "html_url": "https://github.com/vllm-project/vllm-ascend/issues/20268",
+      "state": "open",
+      "merged_at": null,
+      "updated_at": "2026-10-29T12:55:34Z",
+      "base": null
+    },
+    {
+      "kind": "issue",
+      "repository": "pytorch/pytorch",
+      "query_or_number": 150488,
+      "lookup_url": "https://api.github.com/repos/pytorch/pytorch/issues/150488",
+      "title": "Lightweight CUDAGraph backend",
+      "html_url": "https://github.com/pytorch/pytorch/issues/150488",
+      "state": "open",
+      "merged_at": null,
+      "updated_at": "2025-10-24T16:38:40Z",
+      "base": null
+    },
+    {
+      "kind": "pr",
+      "repository": "vllm-project/vllm-ascend",
+      "query_or_number": 15908,
+      "lookup_url": "https://api.github.com/repos/vllm-project/vllm-ascend/pulls/15908",
+      "title": "[Feature][MRV1][MRV2] Refactor Host-Side Parameter Updates for ACL Graph Replay.",
+      "html_url": "https://github.com/vllm-project/vllm-ascend/pull/15908",
+      "state": "closed",
+      "merged_at": "2026-09-11T09:51:55Z",
+      "updated_at": "2026-09-12T08:33:28Z",
+      "base": "main"
+    },
+    {
+      "kind": "pr",
+      "repository": "vllm-project/vllm-ascend",
+      "query_or_number": 16425,
+      "lookup_url": "https://api.github.com/repos/vllm-project/vllm-ascend/pulls/16425",
+      "title": "[Feature][MRV1][MRV2] Refactor Host-Side Parameter Updates for ACL Graph Replay.",
+      "html_url": "https://github.com/vllm-project/vllm-ascend/pull/16425",
+      "state": "closed",
+      "merged_at": "2026-09-16T03:26:47Z",
+      "updated_at": "2026-09-16T14:40:11Z",
+      "base": "main"
+    },
+    {
+      "kind": "pr",
+      "repository": "vllm-project/vllm-ascend",
+      "query_or_number": 15575,
+      "lookup_url": "https://api.github.com/repos/vllm-project/vllm-ascend/pulls/15575",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "kind": "pr",
+      "repository": "vllm-project/vllm-ascend",
+      "query_or_number": 16737,
+      "lookup_url": "https://api.github.com/repos/vllm-project/vllm-ascend/pulls/16737",
+      "title": "[BugFix][Spec Decode] Resolve draft ACL graph params per layer for Gemma4 MTP Problem",
+      "html_url": "https://github.com/vllm-project/vllm-ascend/pull/16737",
+      "state": "closed",
+      "merged_at": null,
+      "updated_at": "2026-09-17T02:03:48Z",
+      "base": "main"
+    },
+    {
+      "kind": "pr",
+      "repository": "vllm-project/vllm-ascend",
+      "query_or_number": 14670,
+      "lookup_url": "https://api.github.com/repos/vllm-project/vllm-ascend/pulls/14670",
+      "title": "[Feature][Attention][SpecDecode] Support 512-dim paged MTP verify and decode on Model Runner V2",
+      "html_url": "https://github.com/vllm-project/vllm-ascend/pull/14670",
+      "state": "open",
+      "merged_at": null,
+      "updated_at": "2026-11-24T03:51:49Z",
+      "base": "main"
+    },
+    {
+      "kind": "pr",
+      "repository": "vllm-project/vllm-ascend",
+      "query_or_number": 20297,
+      "lookup_url": "https://api.github.com/repos/vllm-project/vllm-ascend/pulls/20297",
+      "title": "[BugFix][Platform] Keep topo-affinity CPU pool split on each NPU's local NUMA node",
+      "html_url": "https://github.com/vllm-project/vllm-ascend/pull/20297",
+      "state": "open",
+      "merged_at": null,
+      "updated_at": "2026-11-25T08:08:51Z",
+      "base": "main"
+    },
+    {
+      "kind": "pr",
+      "repository": "pytorch/pytorch",
+      "query_or_number": 182524,
+      "lookup_url": "https://api.github.com/repos/pytorch/pytorch/pulls/182524",
+      "title": "[inductor] drop complex_memory_overlap cudagraph gate; storage-copy fallback for self-overlapping inputs",
+      "html_url": "https://github.com/pytorch/pytorch/pull/182524",
+      "state": "closed",
+      "merged_at": null,
+      "updated_at": "2026-06-11T02:30:18Z",
+      "base": "gh/eellison/1004/base"
+    },
+    {
+      "kind": "pr",
+      "repository": "pytorch/pytorch",
+      "query_or_number": 194598,
+      "lookup_url": "https://api.github.com/repos/pytorch/pytorch/pulls/194598",
+      "title": "[cudagraph_trees] Add out-of-tree accelerator backend interfaces for CUDA Graph Trees",
+      "html_url": "https://github.com/pytorch/pytorch/pull/194598",
+      "state": "closed",
+      "merged_at": null,
+      "updated_at": "2026-11-17T16:06:33Z",
+      "base": "main"
+    },
+    {
+      "kind": "pr",
+      "repository": "pytorch/pytorch",
+      "query_or_number": 176753,
+      "lookup_url": "https://api.github.com/repos/pytorch/pytorch/pulls/176753",
+      "title": "[CUDA Graph] Lazily register generator state and deprecate `register_generator_state`",
+      "html_url": "https://github.com/pytorch/pytorch/pull/176753",
+      "state": "closed",
+      "merged_at": null,
+      "updated_at": "2026-07-24T02:24:32Z",
+      "base": "gh/eee4017/5/base"
+    },
+    {
+      "kind": "pr",
+      "repository": "vllm-project/vllm",
+      "query_or_number": 53694,
+      "lookup_url": "https://api.github.com/repos/vllm-project/vllm/pulls/53694",
+      "title": "[Model Runner V2][Spec Decode] Skip DP sync before EAGLE/MTP draft prefill",
+      "html_url": "https://github.com/vllm-project/vllm/pull/53694",
+      "state": "closed",
+      "merged_at": "2026-08-27T03:59:36Z",
+      "updated_at": "2026-08-27T05:20:40Z",
+      "base": "main"
+    },
+    {
+      "kind": "pr",
+      "repository": "vllm-project/vllm",
+      "query_or_number": 63523,
+      "lookup_url": "https://api.github.com/repos/vllm-project/vllm/pulls/63523",
+      "title": "[Attention] Take per-step host metadata math off torch dispatches",
+      "html_url": "https://github.com/vllm-project/vllm/pull/63523",
+      "state": "closed",
+      "merged_at": null,
+      "updated_at": "2026-10-29T15:17:04Z",
+      "base": "main"
+    },
+    {
+      "kind": "search",
+      "repository": "vllm-project/vllm-ascend",
+      "query_or_number": "\"graph_task_update\" \"batch\"",
+      "lookup_url": "https://api.github.com/search/issues?q=repo%3Avllm-project%2Fvllm-ascend+%22graph_task_update%22+%22batch%22+in%3Atitle%2Cbody+created%3A%3C%3D2026-11-26&per_page=12",
+      "count": 2,
+      "incomplete": false,
+      "matches": [
+        [
+          20841,
+          "[RFC]: Prefill Context Parallel Piecewise Graph",
+          "https://github.com/vllm-project/vllm-ascend/issues/20841"
+        ],
+        [
+          1649,
+          "[RFC]: Support Full Graph with multiple attention kernels",
+          "https://github.com/vllm-project/vllm-ascend/issues/1649"
+        ]
+      ]
+    },
+    {
+      "kind": "search",
+      "repository": "vllm-project/vllm-ascend",
+      "query_or_number": "\"UpdatableGraph\" \"batch\"",
+      "lookup_url": "https://api.github.com/search/issues?q=repo%3Avllm-project%2Fvllm-ascend+%22UpdatableGraph%22+%22batch%22+in%3Atitle%2Cbody+created%3A%3C%3D2026-11-26&per_page=12",
+      "count": 11,
+      "incomplete": false,
+      "matches": [
+        [
+          22900,
+          "[Backport][Attention] Skip redundant attn mask in FIA decode paths (#17682)",
+          "https://github.com/vllm-project/vllm-ascend/pull/22900"
+        ],
+        [
+          17249,
+          "[Feat][MRV2] Adapt Qwen3.8 Flash Next to ModelRunnerV2 (graph  + MTP + async scheduling)",
+          "https://github.com/vllm-project/vllm-ascend/pull/17249"
+        ],
+        [
+          21840,
+          "[Performance] High Host-side overhead of per-layer FIA operator parameter updates during Decode on Ascend 910B3",
+          "https://github.com/vllm-project/vllm-ascend/issues/21840"
+        ],
+        [
+          21329,
+          "[Refactor][MRV2][Attention] Refactor MLA Decode with UpdatableGraph",
+          "https://github.com/vllm-project/vllm-ascend/pull/21329"
+        ],
+        [
+          21281,
+          "[Performance][SpecDecode] Enable FlashAttn for GLM DFlash2 ACL graphs",
+          "https://github.com/vllm-project/vllm-ascend/pull/21281"
+        ],
+        [
+          22758,
+          "[BugFix][Attention] Update encoder-only FIA boundaries during FULL replay",
+          "https://github.com/vllm-project/vllm-ascend/pull/22758"
+        ],
+        [
+          19886,
+          "[Feature][Attention] Gemma4 MTP k=3 FULL_DECODE_ONLY on v0.30.0 Support A2",
+          "https://github.com/vllm-project/vllm-ascend/pull/19886"
+        ],
+        [
+          23010,
+          "Daily test failure on 2026-11-24 12:00 - run 45323293673 - please check",
+          "https://github.com/vllm-project/vllm-ascend/issues/23010"
+        ],
+        [
+          17051,
+          "[BugFix][310P] fix performance degrade issue with MTP for Qwen3.5-2B on the 310P",
+          "https://github.com/vllm-project/vllm-ascend/pull/17051"
+        ],
+        [
+          20841,
+          "[RFC]: Prefill Context Parallel Piecewise Graph",
+          "https://github.com/vllm-project/vllm-ascend/issues/20841"
+        ],
+        [
+          17004,
+          "[Misc][Main2Main] Upgrade vLLM to v0.29.0 with matching Docker images",
+          "https://github.com/vllm-project/vllm-ascend/pull/17004"
+        ]
+      ]
+    },
+    {
+      "kind": "search",
+      "repository": "vllm-project/vllm-ascend",
+      "query_or_number": "\"graph_task_update\" \"fused\"",
+      "lookup_url": "https://api.github.com/search/issues?q=repo%3Avllm-project%2Fvllm-ascend+%22graph_task_update%22+%22fused%22+in%3Atitle%2Cbody+created%3A%3C%3D2026-11-26&per_page=12",
+      "count": 3,
+      "incomplete": false,
+      "matches": [
+        [
+          16057,
+          "[RFC]: Align MRV2 autoregressive speculative decoding with vLLM fused multi-step decode",
+          "https://github.com/vllm-project/vllm-ascend/issues/16057"
+        ],
+        [
+          9116,
+          "[RFC]: # RFC: ViT / MM Encoder ACL Graph on vLLM Ascend",
+          "https://github.com/vllm-project/vllm-ascend/issues/9116"
+        ],
+        [
+          20841,
+          "[RFC]: Prefill Context Parallel Piecewise Graph",
+          "https://github.com/vllm-project/vllm-ascend/issues/20841"
+        ]
+      ]
+    },
+    {
+      "kind": "search",
+      "repository": "vllm-project/vllm-ascend",
+      "query_or_number": "\"multi-task\" \"graph\" \"update\"",
+      "lookup_url": "https://api.github.com/search/issues?q=repo%3Avllm-project%2Fvllm-ascend+%22multi-task%22+%22graph%22+%22update%22+in%3Atitle%2Cbody+created%3A%3C%3D2026-11-26&per_page=12",
+      "count": 3,
+      "incomplete": false,
+      "matches": [
+        [
+          21849,
+          "[Feature][Kimi-K3.1] Replace paired KV cache with spec-driven packed rows",
+          "https://github.com/vllm-project/vllm-ascend/pull/21849"
+        ],
+        [
+          12234,
+          "[RFC] vllm-ascend KV Pool: Non-layerwise & Layerwise Implementation across Mooncake/Memcache Backends",
+          "https://github.com/vllm-project/vllm-ascend/issues/12234"
+        ],
+        [
+          11290,
+          "[Bug]: DeepSeek-V4-Flash-w8a8-mtp A2双机部署出现TimeoutError: RPC call to sample_tokens timed out, 服务崩溃",
+          "https://github.com/vllm-project/vllm-ascend/issues/11290"
+        ]
+      ]
+    },
+    {
+      "kind": "search",
+      "repository": "vllm-project/vllm-ascend",
+      "query_or_number": "\"resolve_tasks\" \"provider\"",
+      "lookup_url": "https://api.github.com/search/issues?q=repo%3Avllm-project%2Fvllm-ascend+%22resolve_tasks%22+%22provider%22+in%3Atitle%2Cbody+created%3A%3C%3D2026-11-26&per_page=12",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "search",
+      "repository": "Ascend/pytorch",
+      "query_or_number": "\"graph\" \"batch\" \"FIA\"",
+      "lookup_url": "https://api.github.com/search/issues?q=repo%3AAscend%2Fpytorch+%22graph%22+%22batch%22+%22FIA%22+in%3Atitle%2Cbody+created%3A%3C%3D2026-11-26&per_page=12",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "search",
+      "repository": "Ascend/pytorch",
+      "query_or_number": "\"graph\" \"multi-task\" \"update\"",
+      "lookup_url": "https://api.github.com/search/issues?q=repo%3AAscend%2Fpytorch+%22graph%22+%22multi-task%22+%22update%22+in%3Atitle%2Cbody+created%3A%3C%3D2026-11-26&per_page=12",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "search",
+      "repository": "Ascend/pytorch",
+      "query_or_number": "\"fused_infer_attention_score_out_graph\"",
+      "lookup_url": "https://api.github.com/search/issues?q=repo%3AAscend%2Fpytorch+%22fused_infer_attention_score_out_graph%22+in%3Atitle%2Cbody+created%3A%3C%3D2026-11-26&per_page=12",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "search",
+      "repository": "pytorch/pytorch",
+      "query_or_number": "\"cudagraph\" \"overlap\" \"precompute\"",
+      "lookup_url": "https://api.github.com/search/issues?q=repo%3Apytorch%2Fpytorch+%22cudagraph%22+%22overlap%22+%22precompute%22+in%3Atitle%2Cbody+created%3A%3C%3D2026-11-26&per_page=12",
+      "count": 0,
+      "incomplete": false,
+      "matches": []
+    },
+    {
+      "kind": "search",
+      "repository": "pytorch/pytorch",
+      "query_or_number": "\"cudagraph\" \"input_copy_idxs\"",
+      "lookup_url": "https://api.github.com/search/issues?q=repo%3Apytorch%2Fpytorch+%22cudagraph%22+%22input_copy_idxs%22+in%3Atitle%2Cbody+created%3A%3C%3D2026-11-26&per_page=12",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "kind": "search",
+      "repository": "vllm-project/vllm",
+      "query_or_number": "\"should_skip_dp_coordination\" \"fast path\"",
+      "lookup_url": "https://api.github.com/search/issues?q=repo%3Avllm-project%2Fvllm+%22should_skip_dp_coordination%22+%22fast+path%22+in%3Atitle%2Cbody+created%3A%3C%3D2026-11-26&per_page=12",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ],
+  "additional_direct_read": {
+    "issue": "https://github.com/vllm-project/vllm-ascend/issues/21840",
+    "title": "[Performance] High Host-side overhead of per-layer FIA operator parameter updates during Decode on Ascend 910B3",
+    "state": "open",
+    "updated_at": "2026-11-23T08:03:51Z",
+    "discussion": [
+      [
+        "https://github.com/vllm-project/vllm-ascend/issues/21840#issuecomment-7094660044",
+        "2026-11-23T07:44:55Z"
+      ]
+    ]
+  }
+}

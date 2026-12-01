@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+# 内网跑出来的结果不进仓库；GitHub Actions 的结果在 ci-results/
+dispatch_ab_mock/results/*
+!dispatch_ab_mock/results/.gitkeep
+ci-results/*/run.log

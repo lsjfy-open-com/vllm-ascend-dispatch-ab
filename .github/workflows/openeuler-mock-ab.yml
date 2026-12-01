@@ -1,0 +1,91 @@
+name: openEuler mock A/B
+
+# 在 GitHub 的 x86_64 runner 上用 docker 拉起 openEuler 镜像，跑 dispatch_ab_mock/run_ab.py。
+# 目的：验证"mock 掉 NPU 后，openEuler 容器里能跑通"，并留一份 x86_64 参考数字。
+# 结果提交回仓库 ci-results/<镜像名>/。鲲鹏 920 的数字仍以内网运行为准。
+
+on:
+  push:
+    branches: [main]
+    paths: ["dispatch_ab_mock/**", "ci/**", ".github/workflows/openeuler-mock-ab.yml"]
+  pull_request:
+    paths: ["dispatch_ab_mock/**", "ci/**", ".github/workflows/openeuler-mock-ab.yml"]
+  workflow_dispatch:
+    inputs:
+      image:
+        description: "额外要试的镜像（留空则只跑矩阵里的）"
+        required: false
+        default: ""
+      matrix:
+        description: "run_ab.py 的 --matrix"
+        type: choice
+        options: [full, default, quick-full]
+        default: full
+
+permissions:
+  contents: read
+
+jobs:
+  openeuler:
+    name: ${{ matrix.image }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 拉不到的镜像、Python < 3.10 的镜像都会被 ci/ci_run.sh 记成状态而不是让任务失败
+        image:
+          - openeuler/openeuler:24.03-lts
+          - openeuler/openeuler:22.03-lts
+          - openeuler/openeuler:latest
+          - openeuler/python:24.03-lts
+    steps:
+      - uses: actions/checkout@v4
+      - name: 容器内运行 run_ab.py
+        run: ci/ci_run.sh "${{ matrix.image }}" full
+      - name: 手动指定的镜像
+        if: github.event_name == 'workflow_dispatch' && inputs.image != ''
+        run: ci/ci_run.sh "${{ inputs.image }}" "${{ (inputs.matrix == 'quick-full' && 'full') || inputs.matrix }}" "${{ inputs.matrix == 'quick-full' && '--quick' || '' }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ci-results-${{ strategy.job-index }}
+          path: ci-results/
+          include-hidden-files: true
+
+  dockerfile:
+    name: Dockerfile + run_docker.sh
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: docker build
+        run: docker build --build-arg BASE=openeuler/openeuler:24.03-lts -t dispatch-ab .
+      - name: docker run（ENTRYPOINT）
+        run: |
+          docker run --rm -v "$PWD/dispatch_ab_mock":/work dispatch-ab --quick --output /work/results | grep -n "组通过"
+      - name: run_docker.sh
+        run: |
+          cd dispatch_ab_mock && IMAGE=openeuler/openeuler:24.03-lts CPUS=0-1 ./run_docker.sh --quick --cpu 0 | grep -n "组通过"
+
+  publish:
+    name: 结果提交回仓库
+    needs: [openeuler]
+    if: always() && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f ci-results/*/run.log
+          if [ -n "$(git status --porcelain ci-results)" ]; then
+            git add ci-results
+            git commit -m "ci: openEuler 容器内 mock A/B 结果 $(date +%F) [skip ci]"
+            git push
+          else
+            echo "没有新的结果"
+          fi

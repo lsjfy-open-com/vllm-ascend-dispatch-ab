@@ -1,0 +1,9 @@
+﻿架构样本,阶段与实际路径门控,同机同模型A/B或机制对照,正确性与负对照,关键指标,现场状态
+Qwen3-4B GQA,D，FULL，实际FIA v1，按rank和桶记录任务数,原逐任务／已有单任务融合／新方案；batch1加真实常态,逐层KV长度、块表、首层事件、tokens；eager单列,host ns/命中步、设备等待、TPOT,待920
+Qwen3-30B-A3B MoE,D，记录GQA后端、DP门控、EP/通信和TP/PP,同一checkpoint同一EP/DP下原/新；覆盖允许和不允许跳过协调的自然组,路由不变、相同图桶、输出token；需协商时原路径,免协调命中率、FIA任务、HCCL与最慢rank、TPOT,待920
+Qwen3.5-27B／Qwen3-Next,混合GDN/全注意力，按层族、缓存组、实际主机FIA记录,全注意力改动和GDN请求轴准备改动分别A/B；8请求×1与4请求×2单列,padding、投机拒绝及复用请求槽；同总token不同请求结构,每组准备时间、在途槽状态、实际FIA任务数、TPOT,待920
+DeepSeek-V3 MLA,D，目标／草稿、是否DCP、本地与全局KV域、FIA v2是否注册,v2基线／v2专用转换；严禁按v1签名计数,有无EAGLE、不同Q/KV长度与块表、重捕获；地址域差异,v2命中、长度转换、设备放行、TPOT,历史栈待920
+DeepSeek-V3.2 SFA与Mooncake,P/D分列，sparse selector和实际后端，是否完整图及connector路径,现场栈原/新；无v1注册时将v1作为零覆盖负例,索引/top-k、host块表版本、逐层通知、传输完成及首消费，禁止跨域滥用,主机长度/索引准备、传输等待、首个decode、TPOT,历史栈待920；Decode eager时无完整图replay
+GLM-5.2 SFA适用层,同一模型区分计算top-k与复用已有结果的层,只改实际可共享的本步准备；各层通知原样保留,索引层/复用层、所有写KV层的通知；按实际配置确认,两类层CPU准备、PD释放与等待，不把设备索引时间算CPU,待确认现场路径
+Gemma 4 MTP,target/draft，滑窗/全注意力，至少两组物理块映射不同,原有按层筛选／捕获计划，k=1和多步、跨滑窗边界,逐层块表、mask、显式None、输出及逐位置接受率；错误共享为负例,草稿准备、验证耗时、接受token后的每请求TPOT,待920；客户checkpoint独立核对
+Qwen3-VL（Qwen2.5-VL独立组）,encoder图启用、预算命中、实际接入manager，与文本prefill/decode分列,同图像/视频与文本轨迹，按帧数和分辨率，缓存命中与缺失独立,padding/窗口、视觉嵌入、mRoPE及tokens；fixed Qwen3-VL CPU offsets .cpu()无D2H,encoder命中、host准备与TTFT；纯文本Decode为负对照,待920

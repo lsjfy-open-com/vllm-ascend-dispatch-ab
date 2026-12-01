@@ -1,0 +1,82 @@
+{
+  "status": "template_unmeasured",
+  "run_id": null,
+  "block_id": null,
+  "ab_order": null,
+  "arm": null,
+  "fixture_hash": null,
+  "request_trace_hash": null,
+  "measurement_level": null,
+  "phase": null,
+  "hardware": {
+    "cpu_model_revision": null,
+    "numa_distance": null,
+    "cpuset_mems_allowed": null,
+    "rank_cpu_npu_topology": null,
+    "parameter_page_placement": null,
+    "npu_sku": null
+  },
+  "software": {
+    "image_digest": null,
+    "vllm_commit": null,
+    "vllm_ascend_commit": null,
+    "pytorch_commit": null,
+    "torch_npu_commit": null,
+    "cann_driver_firmware": null,
+    "kernel": null,
+    "python": null,
+    "compiler_flags": null,
+    "compile_target": null
+  },
+  "workload": {
+    "model_and_revision": null,
+    "runner": null,
+    "graph_mode": null,
+    "attention_backend": null,
+    "dp_tp_pp": null,
+    "speculation": null,
+    "capture_sizes": null,
+    "quantization": null,
+    "seed": null,
+    "open_loop_trace": null,
+    "output_lengths": null,
+    "warmup": null,
+    "concurrency": null,
+    "load_goal": null
+  },
+  "variant": {
+    "graph_update_path": null,
+    "single_task_native_helper_used": null,
+    "dynamic_device_metadata": null,
+    "numa_policy": null,
+    "native_segment_size": null,
+    "feature_flags": null
+  },
+  "outcome": {
+    "n_steps": null,
+    "n_hits": null,
+    "n_requests": null,
+    "error_count": null,
+    "slo_and_denominator": null,
+    "exclusions": null,
+    "trace_dir": null,
+    "raw_results": null,
+    "AA_noise": null,
+    "predeclared_min_effect": null,
+    "status_reason": null
+  },
+  "model_coverage": {
+    "checkpoint_config_sha256": null,
+    "draft_checkpoint_config_sha256": null,
+    "architecture_declared_or_derived": null,
+    "target_and_draft_role": null,
+    "attention_and_ffn_implementation": null,
+    "vision_encoder_graph": null,
+    "runner_and_fallback_reason": null,
+    "kv_group_logical_to_physical": null,
+    "capture_inventory_path": null,
+    "measured_replay_hit_count": null,
+    "layer_usage_and_tp_pp_rank_map": null,
+    "release_evidence": null
+  }
+}
