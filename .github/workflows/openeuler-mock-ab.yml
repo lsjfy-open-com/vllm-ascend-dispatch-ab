@@ -21,6 +21,10 @@ on:
         type: choice
         options: [full, default, quick-full]
         default: full
+      arm64:
+        description: "加跑一个 aarch64 runner（openEuler arm64 镜像）。公开仓库免费；私有仓库按 arm64 费率计分钟，确认后再勾"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -61,14 +65,43 @@ jobs:
         run: docker build --build-arg BASE=openeuler/openeuler:24.03-lts -t dispatch-ab .
       - name: docker run（ENTRYPOINT）
         run: |
+          set -o pipefail
           docker run --rm -v "$PWD/dispatch_ab_mock":/work dispatch-ab --quick --output /work/results | grep -n "组通过"
       - name: run_docker.sh
         run: |
-          cd dispatch_ab_mock && IMAGE=openeuler/openeuler:24.03-lts CPUS=0-1 ./run_docker.sh --quick --cpu 0 | grep -n "组通过"
+          set -o pipefail
+          cd dispatch_ab_mock
+          IMAGE=openeuler/openeuler:24.03-lts CPUS=0-1 ./run_docker.sh --quick --cpu 0 | grep -n "组通过"
+      - name: Dockerfile 在 22.03 上会怎样（预期：拒绝运行）
+        run: |
+          set -o pipefail
+          docker build --build-arg BASE=openeuler/openeuler:22.03-lts -t dispatch-ab-2203 . >/dev/null 2>&1 || { echo "22.03 基础镜像里没有 python3，build 失败（预期）"; exit 0; }
+          docker run --rm -v "$PWD/dispatch_ab_mock":/work dispatch-ab-2203 --quick 2>&1 | grep -n "需要 Python"
+
+  arm64:
+    name: ${{ matrix.image }}（aarch64 runner）
+    if: github.event_name == 'workflow_dispatch' && inputs.arm64
+    runs-on: ubuntu-24.04-arm
+    strategy:
+      fail-fast: false
+      matrix:
+        image:
+          - openeuler/openeuler:24.03-lts
+          - openeuler/openeuler:22.03-lts
+    steps:
+      - uses: actions/checkout@v4
+      - name: 容器内运行 run_ab.py
+        run: ci/ci_run.sh "${{ matrix.image }}" "${{ (inputs.matrix == 'quick-full' && 'full') || inputs.matrix }}" "${{ inputs.matrix == 'quick-full' && '--quick' || '' }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ci-results-arm64-${{ strategy.job-index }}
+          path: ci-results/
+          include-hidden-files: true
 
   publish:
     name: 结果提交回仓库
-    needs: [openeuler]
+    needs: [openeuler, dockerfile, arm64]
     if: always() && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:

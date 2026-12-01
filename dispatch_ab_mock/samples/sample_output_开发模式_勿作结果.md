@@ -23,7 +23,7 @@
 
 ## 环境
 
-- 主机：shijieluandeMacBook-Pro.local，macOS-13.7.8-arm64-arm-64bit，CPython 3.9.6，容器内：False
+- 主机：<dev-mac>，macOS-13.7.8-arm64-arm-64bit，CPython 3.9.6，容器内：False
 - 源码：vllm-ascend main `21cbba2bbc8f`（2026-12-01T06:39:04Z），5 个文件 sha256 校验通过
 - 参数：rounds=15 loops=200 变体=A,B,B+ 矩阵=default
 
