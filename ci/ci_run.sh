@@ -9,7 +9,7 @@ MATRIX=${2:-full}
 EXTRA=${3:-}
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 TAG=$(echo "$IMAGE" | tr '/:' '__')
-OUT="$ROOT/ci-results/$TAG"
+OUT="$ROOT/ci-results/$(uname -m)/$TAG"   # x86_64 与 aarch64 的结果分目录，互不覆盖
 RESULTS="$ROOT/dispatch_ab_mock/results"
 mkdir -p "$OUT" "$RESULTS"
 rm -f "$RESULTS"/ab_*
