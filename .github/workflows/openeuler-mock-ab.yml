@@ -62,7 +62,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: docker build
-        run: docker build --build-arg BASE=openeuler/openeuler:24.03-lts -t dispatch-ab .
+        run: docker build --build-arg BASE=openeuler/openeuler:24.03-lts -t dispatch-ab dispatch_ab_mock
       - name: docker run（ENTRYPOINT）
         run: |
           set -o pipefail
@@ -75,7 +75,7 @@ jobs:
       - name: Dockerfile 在 22.03 上会怎样（预期：拒绝运行）
         run: |
           set -o pipefail
-          docker build --build-arg BASE=openeuler/openeuler:22.03-lts -t dispatch-ab-2203 . >/dev/null 2>&1 || { echo "22.03 基础镜像里没有 python3，build 失败（预期）"; exit 0; }
+          docker build --build-arg BASE=openeuler/openeuler:22.03-lts -t dispatch-ab-2203 dispatch_ab_mock >/dev/null 2>&1 || { echo "22.03 基础镜像里没有 python3，build 失败（预期）"; exit 0; }
           docker run --rm -v "$PWD/dispatch_ab_mock":/work dispatch-ab-2203 --quick 2>&1 | grep -n "需要 Python"
 
   arm64:
