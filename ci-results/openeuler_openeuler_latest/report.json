@@ -1,0 +1,3894 @@
+{
+  "created": "2026-12-01T08:49:03",
+  "dev_mode": false,
+  "source": {
+    "repo": "https://github.com/vllm-project/vllm-ascend",
+    "ref": "main",
+    "head_commit": "21cbba2bbc8f4075195439fd8283ed7d9f7e72d6",
+    "head_commit_date": "2026-12-01T06:39:04Z",
+    "files": {
+      "vllm_ascend/compilation/updatable_graph.py": "4c8ddd3740b5819bcbcbe4f4b91cd4e9c1e1240276bedb7963837530908efa91",
+      "vllm_ascend/compilation/acl_graph.py": "b112cbeeb911f32e0e8316ad23b512a620d35f9bc6a95009e4a21e87b48bdf5e",
+      "vllm_ascend/attention/attention_v1.py": "46bd5a882c8504bc451031c91f7bf391f6a6feee2b87ede11999171978adcff8",
+      "vllm_ascend/attention/attention_utils.py": "bb3f09c30f23cee4f3e69f9245bdf2715d83743fdb667cff6fa61d9d867e379e",
+      "vllm_ascend/attention/attention_mask.py": "727d220386b0e8e3fe29d61ac4d4cc3d05b566845d16c7eb2843ae416a226625"
+    },
+    "fia_registered_fields": [
+      "query",
+      "key",
+      "value",
+      "atten_mask",
+      "block_table",
+      "input_layout",
+      "block_size",
+      "actual_seq_lengths",
+      "actual_seq_lengths_kv",
+      "num_key_value_heads",
+      "num_heads",
+      "pre_tokens",
+      "next_tokens",
+      "scale",
+      "sparse_mode",
+      "workspace",
+      "out"
+    ],
+    "pa_registered_fields": [
+      "query",
+      "key_cache",
+      "value_cache",
+      "num_kv_heads",
+      "num_heads",
+      "scale_value",
+      "block_table",
+      "context_lens",
+      "out",
+      "workspace"
+    ],
+    "dynamic_fields": {
+      "FIAParamProvider": [
+        "actual_seq_lengths",
+        "actual_seq_lengths_kv",
+        "atten_mask",
+        "block_table",
+        "sparse_mode"
+      ],
+      "FIAV2ParamProvider": [
+        "actual_seq_kvlen",
+        "actual_seq_qlen"
+      ],
+      "PAParamProvider": [
+        "block_table",
+        "context_lens"
+      ]
+    }
+  },
+  "env": {
+    "hostname": "839eaa850070",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.38",
+    "machine": "x86_64",
+    "python": "3.11.6",
+    "implementation": "CPython",
+    "in_docker": true,
+    "pinned_cpu": 0,
+    "affinity": [
+      0
+    ],
+    "cpuinfo_first": {
+      "model name": "AMD EPYC 7763 64-Core Processor",
+      "cache size": "512 KB",
+      "flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl tsc_reliable nonstop_tsc cpuid extd_apicid aperfmperf tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dno..."
+    },
+    "logical_cpus": 4,
+    "cpu_parts": [],
+    "lscpu": null,
+    "lscpu_e": null,
+    "numactl_H": null,
+    "cpuset_effective": "0-3\n",
+    "mems_effective": "0\n",
+    "scaling_governor": null,
+    "scaling_cur_freq": null,
+    "cpu_max_freq": null
+  },
+  "params": {
+    "rounds": 15,
+    "loops": 200,
+    "variants": [
+      "A",
+      "B",
+      "B+"
+    ],
+    "matrix": "full",
+    "seed": 920,
+    "op_costs": [
+      0.0,
+      2.0,
+      5.0,
+      10.0,
+      20.0,
+      50.0,
+      200.0
+    ],
+    "driver_cost_us": 0.0,
+    "ticks": 4
+  },
+  "correctness": {
+    "equivalence_checks": 170,
+    "trace_checks": 34,
+    "trace_len": 32,
+    "fallback_checks": 7
+  },
+  "cpus": [
+    {
+      "cpu": 0,
+      "fixtures": [
+        {
+          "op": "fia",
+          "layers": 8,
+          "batch": 1,
+          "spec": 0,
+          "tasks": 8,
+          "captured_fields": 17,
+          "equivalence_checks": 10,
+          "trace_len": 32,
+          "median_us": {
+            "build": 10.885,
+            "A/resolve": 34.179,
+            "A/update": 22.23,
+            "A/step": 75.583,
+            "B/resolve": 9.522,
+            "B/update": 21.714,
+            "B/step": 48.661,
+            "B+/resolve": 5.966,
+            "B+/update": 20.913,
+            "B+/step": 44.446
+          },
+          "stats": {
+            "build": {
+              "median_us": 10.885,
+              "min_us": 10.663,
+              "p25_us": 10.778,
+              "p75_us": 11.062,
+              "max_us": 12.799,
+              "rounds": 15
+            },
+            "A/resolve": {
+              "median_us": 34.179,
+              "min_us": 33.688,
+              "p25_us": 33.877,
+              "p75_us": 34.494,
+              "max_us": 40.706,
+              "rounds": 15
+            },
+            "A/update": {
+              "median_us": 22.23,
+              "min_us": 21.923,
+              "p25_us": 22.146,
+              "p75_us": 22.552,
+              "max_us": 23.085,
+              "rounds": 15
+            },
+            "A/step": {
+              "median_us": 75.583,
+              "min_us": 74.488,
+              "p25_us": 75.105,
+              "p75_us": 76.709,
+              "max_us": 103.416,
+              "rounds": 15
+            },
+            "B/resolve": {
+              "median_us": 9.522,
+              "min_us": 9.182,
+              "p25_us": 9.4,
+              "p75_us": 9.562,
+              "max_us": 10.011,
+              "rounds": 15
+            },
+            "B/update": {
+              "median_us": 21.714,
+              "min_us": 21.324,
+              "p25_us": 21.581,
+              "p75_us": 22.395,
+              "max_us": 36.52,
+              "rounds": 15
+            },
+            "B/step": {
+              "median_us": 48.661,
+              "min_us": 48.365,
+              "p25_us": 48.54,
+              "p75_us": 49.242,
+              "max_us": 49.863,
+              "rounds": 15
+            },
+            "B+/resolve": {
+              "median_us": 5.966,
+              "min_us": 5.899,
+              "p25_us": 5.929,
+              "p75_us": 6.046,
+              "max_us": 6.101,
+              "rounds": 15
+            },
+            "B+/update": {
+              "median_us": 20.913,
+              "min_us": 20.739,
+              "p25_us": 20.774,
+              "p75_us": 21.3,
+              "max_us": 21.898,
+              "rounds": 15
+            },
+            "B+/step": {
+              "median_us": 44.446,
+              "min_us": 43.724,
+              "p25_us": 44.075,
+              "p75_us": 44.965,
+              "max_us": 53.823,
+              "rounds": 15
+            }
+          },
+          "crossings": {
+            "A": {
+              "event_record": 8,
+              "op_fia": 8,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 8,
+              "update_end": 8
+            },
+            "B": {
+              "event_record": 8,
+              "op_fia": 8,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 8,
+              "update_end": 8
+            },
+            "B+": {
+              "event_record": 8,
+              "op_fia": 8,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 8,
+              "update_end": 8
+            }
+          },
+          "sensitivity": [
+            {
+              "op_cost_us": 0.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 75.6,
+              "B_step_us": 48.7,
+              "B+_step_us": 44.4,
+              "B_save_us": 26.9,
+              "B_save_pct": 35.62,
+              "B+_save_us": 31.1,
+              "B+_save_pct": 41.2
+            },
+            {
+              "op_cost_us": 2.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 91.6,
+              "B_step_us": 64.7,
+              "B+_step_us": 60.4,
+              "B_save_us": 26.9,
+              "B_save_pct": 29.4,
+              "B+_save_us": 31.1,
+              "B+_save_pct": 34.0
+            },
+            {
+              "op_cost_us": 5.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 115.6,
+              "B_step_us": 88.7,
+              "B+_step_us": 84.4,
+              "B_save_us": 26.9,
+              "B_save_pct": 23.29,
+              "B+_save_us": 31.1,
+              "B+_save_pct": 26.94
+            },
+            {
+              "op_cost_us": 10.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 155.6,
+              "B_step_us": 128.7,
+              "B+_step_us": 124.4,
+              "B_save_us": 26.9,
+              "B_save_pct": 17.3,
+              "B+_save_us": 31.1,
+              "B+_save_pct": 20.01
+            },
+            {
+              "op_cost_us": 20.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 235.6,
+              "B_step_us": 208.7,
+              "B+_step_us": 204.4,
+              "B_save_us": 26.9,
+              "B_save_pct": 11.43,
+              "B+_save_us": 31.1,
+              "B+_save_pct": 13.22
+            },
+            {
+              "op_cost_us": 50.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 475.6,
+              "B_step_us": 448.7,
+              "B+_step_us": 444.4,
+              "B_save_us": 26.9,
+              "B_save_pct": 5.66,
+              "B+_save_us": 31.1,
+              "B+_save_pct": 6.55
+            },
+            {
+              "op_cost_us": 200.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 1675.6,
+              "B_step_us": 1648.7,
+              "B+_step_us": 1644.4,
+              "B_save_us": 26.9,
+              "B_save_pct": 1.61,
+              "B+_save_us": 31.1,
+              "B+_save_pct": 1.86
+            }
+          ],
+          "s8_model": {
+            "per_layer_calls": 32,
+            "python_us": 64.698,
+            "build_us": 10.885,
+            "note": "模型折算，不是实测"
+          }
+        },
+        {
+          "op": "fia",
+          "layers": 8,
+          "batch": 8,
+          "spec": 0,
+          "tasks": 8,
+          "captured_fields": 17,
+          "equivalence_checks": 10,
+          "trace_len": 32,
+          "median_us": {
+            "build": 11.081,
+            "A/resolve": 34.069,
+            "A/update": 22.649,
+            "A/step": 76.997,
+            "B/resolve": 9.529,
+            "B/update": 22.027,
+            "B/step": 49.449,
+            "B+/resolve": 6.003,
+            "B+/update": 21.2,
+            "B+/step": 45.442
+          },
+          "stats": {
+            "build": {
+              "median_us": 11.081,
+              "min_us": 10.936,
+              "p25_us": 11.021,
+              "p75_us": 11.248,
+              "max_us": 11.788,
+              "rounds": 15
+            },
+            "A/resolve": {
+              "median_us": 34.069,
+              "min_us": 33.825,
+              "p25_us": 33.908,
+              "p75_us": 34.231,
+              "max_us": 34.802,
+              "rounds": 15
+            },
+            "A/update": {
+              "median_us": 22.649,
+              "min_us": 22.099,
+              "p25_us": 22.217,
+              "p75_us": 22.819,
+              "max_us": 23.641,
+              "rounds": 15
+            },
+            "A/step": {
+              "median_us": 76.997,
+              "min_us": 75.371,
+              "p25_us": 76.684,
+              "p75_us": 77.662,
+              "max_us": 77.682,
+              "rounds": 15
+            },
+            "B/resolve": {
+              "median_us": 9.529,
+              "min_us": 9.339,
+              "p25_us": 9.469,
+              "p75_us": 9.626,
+              "max_us": 10.66,
+              "rounds": 15
+            },
+            "B/update": {
+              "median_us": 22.027,
+              "min_us": 21.396,
+              "p25_us": 21.575,
+              "p75_us": 22.207,
+              "max_us": 22.45,
+              "rounds": 15
+            },
+            "B/step": {
+              "median_us": 49.449,
+              "min_us": 48.65,
+              "p25_us": 49.378,
+              "p75_us": 49.791,
+              "max_us": 50.444,
+              "rounds": 15
+            },
+            "B+/resolve": {
+              "median_us": 6.003,
+              "min_us": 5.924,
+              "p25_us": 5.986,
+              "p75_us": 6.112,
+              "max_us": 6.176,
+              "rounds": 15
+            },
+            "B+/update": {
+              "median_us": 21.2,
+              "min_us": 20.723,
+              "p25_us": 20.907,
+              "p75_us": 21.642,
+              "max_us": 24.471,
+              "rounds": 15
+            },
+            "B+/step": {
+              "median_us": 45.442,
+              "min_us": 44.571,
+              "p25_us": 45.272,
+              "p75_us": 45.735,
+              "max_us": 46.028,
+              "rounds": 15
+            }
+          },
+          "crossings": {
+            "A": {
+              "event_record": 8,
+              "op_fia": 8,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 8,
+              "update_end": 8
+            },
+            "B": {
+              "event_record": 8,
+              "op_fia": 8,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 8,
+              "update_end": 8
+            },
+            "B+": {
+              "event_record": 8,
+              "op_fia": 8,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 8,
+              "update_end": 8
+            }
+          },
+          "sensitivity": [
+            {
+              "op_cost_us": 0.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 77.0,
+              "B_step_us": 49.4,
+              "B+_step_us": 45.4,
+              "B_save_us": 27.5,
+              "B_save_pct": 35.78,
+              "B+_save_us": 31.6,
+              "B+_save_pct": 40.98
+            },
+            {
+              "op_cost_us": 2.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 93.0,
+              "B_step_us": 65.4,
+              "B+_step_us": 61.4,
+              "B_save_us": 27.5,
+              "B_save_pct": 29.62,
+              "B+_save_us": 31.6,
+              "B+_save_pct": 33.93
+            },
+            {
+              "op_cost_us": 5.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 117.0,
+              "B_step_us": 89.4,
+              "B+_step_us": 85.4,
+              "B_save_us": 27.5,
+              "B_save_pct": 23.55,
+              "B+_save_us": 31.6,
+              "B+_save_pct": 26.97
+            },
+            {
+              "op_cost_us": 10.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 157.0,
+              "B_step_us": 129.4,
+              "B+_step_us": 125.4,
+              "B_save_us": 27.5,
+              "B_save_pct": 17.55,
+              "B+_save_us": 31.6,
+              "B+_save_pct": 20.1
+            },
+            {
+              "op_cost_us": 20.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 237.0,
+              "B_step_us": 209.4,
+              "B+_step_us": 205.4,
+              "B_save_us": 27.5,
+              "B_save_pct": 11.62,
+              "B+_save_us": 31.6,
+              "B+_save_pct": 13.31
+            },
+            {
+              "op_cost_us": 50.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 477.0,
+              "B_step_us": 449.4,
+              "B+_step_us": 445.4,
+              "B_save_us": 27.5,
+              "B_save_pct": 5.78,
+              "B+_save_us": 31.6,
+              "B+_save_pct": 6.62
+            },
+            {
+              "op_cost_us": 200.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 1677.0,
+              "B_step_us": 1649.4,
+              "B+_step_us": 1645.4,
+              "B_save_us": 27.5,
+              "B_save_pct": 1.64,
+              "B+_save_us": 31.6,
+              "B+_save_pct": 1.88
+            }
+          ],
+          "s8_model": {
+            "per_layer_calls": 32,
+            "python_us": 65.916,
+            "build_us": 11.081,
+            "note": "模型折算，不是实测"
+          }
+        },
+        {
+          "op": "fia",
+          "layers": 8,
+          "batch": 32,
+          "spec": 0,
+          "tasks": 8,
+          "captured_fields": 17,
+          "equivalence_checks": 10,
+          "trace_len": 32,
+          "median_us": {
+            "build": 11.438,
+            "A/resolve": 33.761,
+            "A/update": 22.437,
+            "A/step": 76.153,
+            "B/resolve": 9.235,
+            "B/update": 21.813,
+            "B/step": 49.563,
+            "B+/resolve": 5.935,
+            "B+/update": 21.247,
+            "B+/step": 45.602
+          },
+          "stats": {
+            "build": {
+              "median_us": 11.438,
+              "min_us": 11.309,
+              "p25_us": 11.37,
+              "p75_us": 11.575,
+              "max_us": 11.737,
+              "rounds": 15
+            },
+            "A/resolve": {
+              "median_us": 33.761,
+              "min_us": 33.518,
+              "p25_us": 33.568,
+              "p75_us": 34.089,
+              "max_us": 34.319,
+              "rounds": 15
+            },
+            "A/update": {
+              "median_us": 22.437,
+              "min_us": 21.635,
+              "p25_us": 22.023,
+              "p75_us": 22.984,
+              "max_us": 26.445,
+              "rounds": 15
+            },
+            "A/step": {
+              "median_us": 76.153,
+              "min_us": 75.342,
+              "p25_us": 76.029,
+              "p75_us": 76.587,
+              "max_us": 77.294,
+              "rounds": 15
+            },
+            "B/resolve": {
+              "median_us": 9.235,
+              "min_us": 9.142,
+              "p25_us": 9.189,
+              "p75_us": 9.369,
+              "max_us": 13.653,
+              "rounds": 15
+            },
+            "B/update": {
+              "median_us": 21.813,
+              "min_us": 21.165,
+              "p25_us": 21.576,
+              "p75_us": 22.382,
+              "max_us": 25.573,
+              "rounds": 15
+            },
+            "B/step": {
+              "median_us": 49.563,
+              "min_us": 48.58,
+              "p25_us": 49.081,
+              "p75_us": 49.796,
+              "max_us": 50.032,
+              "rounds": 15
+            },
+            "B+/resolve": {
+              "median_us": 5.935,
+              "min_us": 5.875,
+              "p25_us": 5.89,
+              "p75_us": 5.977,
+              "max_us": 6.066,
+              "rounds": 15
+            },
+            "B+/update": {
+              "median_us": 21.247,
+              "min_us": 20.485,
+              "p25_us": 20.979,
+              "p75_us": 21.465,
+              "max_us": 21.666,
+              "rounds": 15
+            },
+            "B+/step": {
+              "median_us": 45.602,
+              "min_us": 44.735,
+              "p25_us": 45.435,
+              "p75_us": 46.001,
+              "max_us": 49.338,
+              "rounds": 15
+            }
+          },
+          "crossings": {
+            "A": {
+              "event_record": 8,
+              "op_fia": 8,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 8,
+              "update_end": 8
+            },
+            "B": {
+              "event_record": 8,
+              "op_fia": 8,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 8,
+              "update_end": 8
+            },
+            "B+": {
+              "event_record": 8,
+              "op_fia": 8,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 8,
+              "update_end": 8
+            }
+          },
+          "sensitivity": [
+            {
+              "op_cost_us": 0.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 76.2,
+              "B_step_us": 49.6,
+              "B+_step_us": 45.6,
+              "B_save_us": 26.6,
+              "B_save_pct": 34.92,
+              "B+_save_us": 30.6,
+              "B+_save_pct": 40.12
+            },
+            {
+              "op_cost_us": 2.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 92.2,
+              "B_step_us": 65.6,
+              "B+_step_us": 61.6,
+              "B_save_us": 26.6,
+              "B_save_pct": 28.85,
+              "B+_save_us": 30.6,
+              "B+_save_pct": 33.15
+            },
+            {
+              "op_cost_us": 5.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 116.2,
+              "B_step_us": 89.6,
+              "B+_step_us": 85.6,
+              "B_save_us": 26.6,
+              "B_save_pct": 22.89,
+              "B+_save_us": 30.6,
+              "B+_save_pct": 26.3
+            },
+            {
+              "op_cost_us": 10.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 156.2,
+              "B_step_us": 129.6,
+              "B+_step_us": 125.6,
+              "B_save_us": 26.6,
+              "B_save_pct": 17.03,
+              "B+_save_us": 30.6,
+              "B+_save_pct": 19.56
+            },
+            {
+              "op_cost_us": 20.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 236.2,
+              "B_step_us": 209.6,
+              "B+_step_us": 205.6,
+              "B_save_us": 26.6,
+              "B_save_pct": 11.26,
+              "B+_save_us": 30.6,
+              "B+_save_pct": 12.94
+            },
+            {
+              "op_cost_us": 50.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 476.2,
+              "B_step_us": 449.6,
+              "B+_step_us": 445.6,
+              "B_save_us": 26.6,
+              "B_save_pct": 5.58,
+              "B+_save_us": 30.6,
+              "B+_save_pct": 6.42
+            },
+            {
+              "op_cost_us": 200.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 1676.2,
+              "B_step_us": 1649.6,
+              "B+_step_us": 1645.6,
+              "B_save_us": 26.6,
+              "B_save_pct": 1.59,
+              "B+_save_us": 30.6,
+              "B+_save_pct": 1.82
+            }
+          ],
+          "s8_model": {
+            "per_layer_calls": 32,
+            "python_us": 64.715,
+            "build_us": 11.438,
+            "note": "模型折算，不是实测"
+          }
+        },
+        {
+          "op": "fia",
+          "layers": 8,
+          "batch": 64,
+          "spec": 0,
+          "tasks": 8,
+          "captured_fields": 17,
+          "equivalence_checks": 10,
+          "trace_len": 32,
+          "median_us": {
+            "build": 12.276,
+            "A/resolve": 34.192,
+            "A/update": 22.557,
+            "A/step": 77.976,
+            "B/resolve": 9.411,
+            "B/update": 22.16,
+            "B/step": 51.009,
+            "B+/resolve": 5.96,
+            "B+/update": 21.31,
+            "B+/step": 46.522
+          },
+          "stats": {
+            "build": {
+              "median_us": 12.276,
+              "min_us": 12.158,
+              "p25_us": 12.215,
+              "p75_us": 12.353,
+              "max_us": 13.522,
+              "rounds": 15
+            },
+            "A/resolve": {
+              "median_us": 34.192,
+              "min_us": 33.85,
+              "p25_us": 34.089,
+              "p75_us": 34.269,
+              "max_us": 34.442,
+              "rounds": 15
+            },
+            "A/update": {
+              "median_us": 22.557,
+              "min_us": 22.305,
+              "p25_us": 22.374,
+              "p75_us": 22.836,
+              "max_us": 23.287,
+              "rounds": 15
+            },
+            "A/step": {
+              "median_us": 77.976,
+              "min_us": 76.653,
+              "p25_us": 77.513,
+              "p75_us": 78.632,
+              "max_us": 84.142,
+              "rounds": 15
+            },
+            "B/resolve": {
+              "median_us": 9.411,
+              "min_us": 9.286,
+              "p25_us": 9.374,
+              "p75_us": 9.524,
+              "max_us": 9.6,
+              "rounds": 15
+            },
+            "B/update": {
+              "median_us": 22.16,
+              "min_us": 21.521,
+              "p25_us": 21.908,
+              "p75_us": 22.748,
+              "max_us": 22.932,
+              "rounds": 15
+            },
+            "B/step": {
+              "median_us": 51.009,
+              "min_us": 50.404,
+              "p25_us": 50.618,
+              "p75_us": 51.096,
+              "max_us": 51.955,
+              "rounds": 15
+            },
+            "B+/resolve": {
+              "median_us": 5.96,
+              "min_us": 5.849,
+              "p25_us": 5.93,
+              "p75_us": 6.004,
+              "max_us": 6.035,
+              "rounds": 15
+            },
+            "B+/update": {
+              "median_us": 21.31,
+              "min_us": 20.768,
+              "p25_us": 21.193,
+              "p75_us": 21.627,
+              "max_us": 22.214,
+              "rounds": 15
+            },
+            "B+/step": {
+              "median_us": 46.522,
+              "min_us": 45.804,
+              "p25_us": 46.351,
+              "p75_us": 47.166,
+              "max_us": 47.304,
+              "rounds": 15
+            }
+          },
+          "crossings": {
+            "A": {
+              "event_record": 8,
+              "op_fia": 8,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 8,
+              "update_end": 8
+            },
+            "B": {
+              "event_record": 8,
+              "op_fia": 8,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 8,
+              "update_end": 8
+            },
+            "B+": {
+              "event_record": 8,
+              "op_fia": 8,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 8,
+              "update_end": 8
+            }
+          },
+          "sensitivity": [
+            {
+              "op_cost_us": 0.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 78.0,
+              "B_step_us": 51.0,
+              "B+_step_us": 46.5,
+              "B_save_us": 27.0,
+              "B_save_pct": 34.58,
+              "B+_save_us": 31.5,
+              "B+_save_pct": 40.34
+            },
+            {
+              "op_cost_us": 2.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 94.0,
+              "B_step_us": 67.0,
+              "B+_step_us": 62.5,
+              "B_save_us": 27.0,
+              "B_save_pct": 28.7,
+              "B+_save_us": 31.5,
+              "B+_save_pct": 33.47
+            },
+            {
+              "op_cost_us": 5.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 118.0,
+              "B_step_us": 91.0,
+              "B+_step_us": 86.5,
+              "B_save_us": 27.0,
+              "B_save_pct": 22.86,
+              "B+_save_us": 31.5,
+              "B+_save_pct": 26.66
+            },
+            {
+              "op_cost_us": 10.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 158.0,
+              "B_step_us": 131.0,
+              "B+_step_us": 126.5,
+              "B_save_us": 27.0,
+              "B_save_pct": 17.07,
+              "B+_save_us": 31.5,
+              "B+_save_pct": 19.91
+            },
+            {
+              "op_cost_us": 20.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 238.0,
+              "B_step_us": 211.0,
+              "B+_step_us": 206.5,
+              "B_save_us": 27.0,
+              "B_save_pct": 11.33,
+              "B+_save_us": 31.5,
+              "B+_save_pct": 13.22
+            },
+            {
+              "op_cost_us": 50.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 478.0,
+              "B_step_us": 451.0,
+              "B+_step_us": 446.5,
+              "B_save_us": 27.0,
+              "B_save_pct": 5.64,
+              "B+_save_us": 31.5,
+              "B+_save_pct": 6.58
+            },
+            {
+              "op_cost_us": 200.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 1678.0,
+              "B_step_us": 1651.0,
+              "B+_step_us": 1646.5,
+              "B_save_us": 27.0,
+              "B_save_pct": 1.61,
+              "B+_save_us": 31.5,
+              "B+_save_pct": 1.87
+            }
+          ],
+          "s8_model": {
+            "per_layer_calls": 32,
+            "python_us": 65.7,
+            "build_us": 12.276,
+            "note": "模型折算，不是实测"
+          }
+        },
+        {
+          "op": "fia",
+          "layers": 36,
+          "batch": 1,
+          "spec": 0,
+          "tasks": 36,
+          "captured_fields": 17,
+          "equivalence_checks": 10,
+          "trace_len": 144,
+          "median_us": {
+            "build": 11.993,
+            "A/resolve": 146.973,
+            "A/update": 96.946,
+            "A/step": 270.803,
+            "B/resolve": 36.781,
+            "B/update": 93.745,
+            "B/step": 153.983,
+            "B+/resolve": 17.937,
+            "B+/update": 91.334,
+            "B+/step": 131.528
+          },
+          "stats": {
+            "build": {
+              "median_us": 11.993,
+              "min_us": 11.75,
+              "p25_us": 11.882,
+              "p75_us": 12.103,
+              "max_us": 12.243,
+              "rounds": 15
+            },
+            "A/resolve": {
+              "median_us": 146.973,
+              "min_us": 146.545,
+              "p25_us": 146.758,
+              "p75_us": 147.308,
+              "max_us": 154.603,
+              "rounds": 15
+            },
+            "A/update": {
+              "median_us": 96.946,
+              "min_us": 95.01,
+              "p25_us": 96.377,
+              "p75_us": 98.879,
+              "max_us": 100.028,
+              "rounds": 15
+            },
+            "A/step": {
+              "median_us": 270.803,
+              "min_us": 268.67,
+              "p25_us": 269.756,
+              "p75_us": 271.727,
+              "max_us": 280.432,
+              "rounds": 15
+            },
+            "B/resolve": {
+              "median_us": 36.781,
+              "min_us": 36.43,
+              "p25_us": 36.594,
+              "p75_us": 37.211,
+              "max_us": 40.878,
+              "rounds": 15
+            },
+            "B/update": {
+              "median_us": 93.745,
+              "min_us": 89.293,
+              "p25_us": 92.372,
+              "p75_us": 95.441,
+              "max_us": 96.936,
+              "rounds": 15
+            },
+            "B/step": {
+              "median_us": 153.983,
+              "min_us": 152.213,
+              "p25_us": 153.527,
+              "p75_us": 154.557,
+              "max_us": 156.864,
+              "rounds": 15
+            },
+            "B+/resolve": {
+              "median_us": 17.937,
+              "min_us": 17.725,
+              "p25_us": 17.845,
+              "p75_us": 18.058,
+              "max_us": 18.316,
+              "rounds": 15
+            },
+            "B+/update": {
+              "median_us": 91.334,
+              "min_us": 89.319,
+              "p25_us": 90.622,
+              "p75_us": 92.493,
+              "max_us": 95.04,
+              "rounds": 15
+            },
+            "B+/step": {
+              "median_us": 131.528,
+              "min_us": 127.442,
+              "p25_us": 130.965,
+              "p75_us": 132.916,
+              "max_us": 133.874,
+              "rounds": 15
+            }
+          },
+          "crossings": {
+            "A": {
+              "event_record": 36,
+              "op_fia": 36,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 36,
+              "update_end": 36
+            },
+            "B": {
+              "event_record": 36,
+              "op_fia": 36,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 36,
+              "update_end": 36
+            },
+            "B+": {
+              "event_record": 36,
+              "op_fia": 36,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 36,
+              "update_end": 36
+            }
+          },
+          "sensitivity": [
+            {
+              "op_cost_us": 0.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 270.8,
+              "B_step_us": 154.0,
+              "B+_step_us": 131.5,
+              "B_save_us": 116.8,
+              "B_save_pct": 43.14,
+              "B+_save_us": 139.3,
+              "B+_save_pct": 51.43
+            },
+            {
+              "op_cost_us": 2.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 342.8,
+              "B_step_us": 226.0,
+              "B+_step_us": 203.5,
+              "B_save_us": 116.8,
+              "B_save_pct": 34.08,
+              "B+_save_us": 139.3,
+              "B+_save_pct": 40.63
+            },
+            {
+              "op_cost_us": 5.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 450.8,
+              "B_step_us": 334.0,
+              "B+_step_us": 311.5,
+              "B_save_us": 116.8,
+              "B_save_pct": 25.91,
+              "B+_save_us": 139.3,
+              "B+_save_pct": 30.89
+            },
+            {
+              "op_cost_us": 10.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 630.8,
+              "B_step_us": 514.0,
+              "B+_step_us": 491.5,
+              "B_save_us": 116.8,
+              "B_save_pct": 18.52,
+              "B+_save_us": 139.3,
+              "B+_save_pct": 22.08
+            },
+            {
+              "op_cost_us": 20.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 990.8,
+              "B_step_us": 874.0,
+              "B+_step_us": 851.5,
+              "B_save_us": 116.8,
+              "B_save_pct": 11.79,
+              "B+_save_us": 139.3,
+              "B+_save_pct": 14.06
+            },
+            {
+              "op_cost_us": 50.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 2070.8,
+              "B_step_us": 1954.0,
+              "B+_step_us": 1931.5,
+              "B_save_us": 116.8,
+              "B_save_pct": 5.64,
+              "B+_save_us": 139.3,
+              "B+_save_pct": 6.73
+            },
+            {
+              "op_cost_us": 200.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 7470.8,
+              "B_step_us": 7354.0,
+              "B+_step_us": 7331.5,
+              "B_save_us": 116.8,
+              "B_save_pct": 1.56,
+              "B+_save_us": 139.3,
+              "B+_save_pct": 1.86
+            }
+          ],
+          "s8_model": {
+            "per_layer_calls": 144,
+            "python_us": 258.81,
+            "build_us": 11.993,
+            "note": "模型折算，不是实测"
+          }
+        },
+        {
+          "op": "fia",
+          "layers": 36,
+          "batch": 8,
+          "spec": 0,
+          "tasks": 36,
+          "captured_fields": 17,
+          "equivalence_checks": 10,
+          "trace_len": 144,
+          "median_us": {
+            "build": 11.909,
+            "A/resolve": 147.084,
+            "A/update": 95.375,
+            "A/step": 267.529,
+            "B/resolve": 36.635,
+            "B/update": 92.19,
+            "B/step": 152.594,
+            "B+/resolve": 17.995,
+            "B+/update": 91.254,
+            "B+/step": 130.229
+          },
+          "stats": {
+            "build": {
+              "median_us": 11.909,
+              "min_us": 11.821,
+              "p25_us": 11.874,
+              "p75_us": 12.11,
+              "max_us": 12.223,
+              "rounds": 15
+            },
+            "A/resolve": {
+              "median_us": 147.084,
+              "min_us": 146.111,
+              "p25_us": 146.815,
+              "p75_us": 147.938,
+              "max_us": 153.971,
+              "rounds": 15
+            },
+            "A/update": {
+              "median_us": 95.375,
+              "min_us": 93.446,
+              "p25_us": 94.715,
+              "p75_us": 97.681,
+              "max_us": 102.808,
+              "rounds": 15
+            },
+            "A/step": {
+              "median_us": 267.529,
+              "min_us": 265.669,
+              "p25_us": 266.885,
+              "p75_us": 269.065,
+              "max_us": 275.015,
+              "rounds": 15
+            },
+            "B/resolve": {
+              "median_us": 36.635,
+              "min_us": 36.287,
+              "p25_us": 36.529,
+              "p75_us": 36.726,
+              "max_us": 42.172,
+              "rounds": 15
+            },
+            "B/update": {
+              "median_us": 92.19,
+              "min_us": 89.791,
+              "p25_us": 91.55,
+              "p75_us": 93.85,
+              "max_us": 96.117,
+              "rounds": 15
+            },
+            "B/step": {
+              "median_us": 152.594,
+              "min_us": 150.559,
+              "p25_us": 151.756,
+              "p75_us": 153.344,
+              "max_us": 161.902,
+              "rounds": 15
+            },
+            "B+/resolve": {
+              "median_us": 17.995,
+              "min_us": 17.741,
+              "p25_us": 17.894,
+              "p75_us": 18.067,
+              "max_us": 18.312,
+              "rounds": 15
+            },
+            "B+/update": {
+              "median_us": 91.254,
+              "min_us": 87.129,
+              "p25_us": 88.762,
+              "p75_us": 91.99,
+              "max_us": 92.298,
+              "rounds": 15
+            },
+            "B+/step": {
+              "median_us": 130.229,
+              "min_us": 128.918,
+              "p25_us": 129.898,
+              "p75_us": 131.54,
+              "max_us": 132.437,
+              "rounds": 15
+            }
+          },
+          "crossings": {
+            "A": {
+              "event_record": 36,
+              "op_fia": 36,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 36,
+              "update_end": 36
+            },
+            "B": {
+              "event_record": 36,
+              "op_fia": 36,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 36,
+              "update_end": 36
+            },
+            "B+": {
+              "event_record": 36,
+              "op_fia": 36,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 36,
+              "update_end": 36
+            }
+          },
+          "sensitivity": [
+            {
+              "op_cost_us": 0.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 267.5,
+              "B_step_us": 152.6,
+              "B+_step_us": 130.2,
+              "B_save_us": 114.9,
+              "B_save_pct": 42.96,
+              "B+_save_us": 137.3,
+              "B+_save_pct": 51.32
+            },
+            {
+              "op_cost_us": 2.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 339.5,
+              "B_step_us": 224.6,
+              "B+_step_us": 202.2,
+              "B_save_us": 114.9,
+              "B_save_pct": 33.85,
+              "B+_save_us": 137.3,
+              "B+_save_pct": 40.44
+            },
+            {
+              "op_cost_us": 5.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 447.5,
+              "B_step_us": 332.6,
+              "B+_step_us": 310.2,
+              "B_save_us": 114.9,
+              "B_save_pct": 25.68,
+              "B+_save_us": 137.3,
+              "B+_save_pct": 30.68
+            },
+            {
+              "op_cost_us": 10.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 627.5,
+              "B_step_us": 512.6,
+              "B+_step_us": 490.2,
+              "B_save_us": 114.9,
+              "B_save_pct": 18.32,
+              "B+_save_us": 137.3,
+              "B+_save_pct": 21.88
+            },
+            {
+              "op_cost_us": 20.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 987.5,
+              "B_step_us": 872.6,
+              "B+_step_us": 850.2,
+              "B_save_us": 114.9,
+              "B_save_pct": 11.64,
+              "B+_save_us": 137.3,
+              "B+_save_pct": 13.9
+            },
+            {
+              "op_cost_us": 50.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 2067.5,
+              "B_step_us": 1952.6,
+              "B+_step_us": 1930.2,
+              "B_save_us": 114.9,
+              "B_save_pct": 5.56,
+              "B+_save_us": 137.3,
+              "B+_save_pct": 6.64
+            },
+            {
+              "op_cost_us": 200.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 7467.5,
+              "B_step_us": 7352.6,
+              "B+_step_us": 7330.2,
+              "B_save_us": 114.9,
+              "B_save_pct": 1.54,
+              "B+_save_us": 137.3,
+              "B+_save_pct": 1.84
+            }
+          ],
+          "s8_model": {
+            "per_layer_calls": 144,
+            "python_us": 255.62,
+            "build_us": 11.909,
+            "note": "模型折算，不是实测"
+          }
+        },
+        {
+          "op": "fia",
+          "layers": 36,
+          "batch": 32,
+          "spec": 0,
+          "tasks": 36,
+          "captured_fields": 17,
+          "equivalence_checks": 10,
+          "trace_len": 144,
+          "median_us": {
+            "build": 12.674,
+            "A/resolve": 147.931,
+            "A/update": 97.501,
+            "A/step": 272.139,
+            "B/resolve": 36.742,
+            "B/update": 93.372,
+            "B/step": 156.116,
+            "B+/resolve": 17.945,
+            "B+/update": 90.827,
+            "B+/step": 133.482
+          },
+          "stats": {
+            "build": {
+              "median_us": 12.674,
+              "min_us": 12.422,
+              "p25_us": 12.51,
+              "p75_us": 12.897,
+              "max_us": 13.159,
+              "rounds": 15
+            },
+            "A/resolve": {
+              "median_us": 147.931,
+              "min_us": 146.612,
+              "p25_us": 147.484,
+              "p75_us": 148.521,
+              "max_us": 149.245,
+              "rounds": 15
+            },
+            "A/update": {
+              "median_us": 97.501,
+              "min_us": 94.667,
+              "p25_us": 95.851,
+              "p75_us": 98.656,
+              "max_us": 100.852,
+              "rounds": 15
+            },
+            "A/step": {
+              "median_us": 272.139,
+              "min_us": 269.786,
+              "p25_us": 271.134,
+              "p75_us": 273.065,
+              "max_us": 275.67,
+              "rounds": 15
+            },
+            "B/resolve": {
+              "median_us": 36.742,
+              "min_us": 36.438,
+              "p25_us": 36.603,
+              "p75_us": 36.965,
+              "max_us": 37.612,
+              "rounds": 15
+            },
+            "B/update": {
+              "median_us": 93.372,
+              "min_us": 91.161,
+              "p25_us": 91.869,
+              "p75_us": 94.845,
+              "max_us": 95.857,
+              "rounds": 15
+            },
+            "B/step": {
+              "median_us": 156.116,
+              "min_us": 153.884,
+              "p25_us": 154.881,
+              "p75_us": 156.386,
+              "max_us": 157.13,
+              "rounds": 15
+            },
+            "B+/resolve": {
+              "median_us": 17.945,
+              "min_us": 17.771,
+              "p25_us": 17.898,
+              "p75_us": 18.197,
+              "max_us": 18.242,
+              "rounds": 15
+            },
+            "B+/update": {
+              "median_us": 90.827,
+              "min_us": 88.56,
+              "p25_us": 89.748,
+              "p75_us": 93.211,
+              "max_us": 96.17,
+              "rounds": 15
+            },
+            "B+/step": {
+              "median_us": 133.482,
+              "min_us": 131.699,
+              "p25_us": 133.129,
+              "p75_us": 134.858,
+              "max_us": 144.079,
+              "rounds": 15
+            }
+          },
+          "crossings": {
+            "A": {
+              "event_record": 36,
+              "op_fia": 36,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 36,
+              "update_end": 36
+            },
+            "B": {
+              "event_record": 36,
+              "op_fia": 36,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 36,
+              "update_end": 36
+            },
+            "B+": {
+              "event_record": 36,
+              "op_fia": 36,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 36,
+              "update_end": 36
+            }
+          },
+          "sensitivity": [
+            {
+              "op_cost_us": 0.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 272.1,
+              "B_step_us": 156.1,
+              "B+_step_us": 133.5,
+              "B_save_us": 116.0,
+              "B_save_pct": 42.63,
+              "B+_save_us": 138.7,
+              "B+_save_pct": 50.95
+            },
+            {
+              "op_cost_us": 2.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 344.1,
+              "B_step_us": 228.1,
+              "B+_step_us": 205.5,
+              "B_save_us": 116.0,
+              "B_save_pct": 33.71,
+              "B+_save_us": 138.7,
+              "B+_save_pct": 40.29
+            },
+            {
+              "op_cost_us": 5.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 452.1,
+              "B_step_us": 336.1,
+              "B+_step_us": 313.5,
+              "B_save_us": 116.0,
+              "B_save_pct": 25.66,
+              "B+_save_us": 138.7,
+              "B+_save_pct": 30.67
+            },
+            {
+              "op_cost_us": 10.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 632.1,
+              "B_step_us": 516.1,
+              "B+_step_us": 493.5,
+              "B_save_us": 116.0,
+              "B_save_pct": 18.35,
+              "B+_save_us": 138.7,
+              "B+_save_pct": 21.93
+            },
+            {
+              "op_cost_us": 20.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 992.1,
+              "B_step_us": 876.1,
+              "B+_step_us": 853.5,
+              "B_save_us": 116.0,
+              "B_save_pct": 11.69,
+              "B+_save_us": 138.7,
+              "B+_save_pct": 13.98
+            },
+            {
+              "op_cost_us": 50.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 2072.1,
+              "B_step_us": 1956.1,
+              "B+_step_us": 1933.5,
+              "B_save_us": 116.0,
+              "B_save_pct": 5.6,
+              "B+_save_us": 138.7,
+              "B+_save_pct": 6.69
+            },
+            {
+              "op_cost_us": 200.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 7472.1,
+              "B_step_us": 7356.1,
+              "B+_step_us": 7333.5,
+              "B_save_us": 116.0,
+              "B_save_pct": 1.55,
+              "B+_save_us": 138.7,
+              "B+_save_pct": 1.86
+            }
+          ],
+          "s8_model": {
+            "per_layer_calls": 144,
+            "python_us": 259.46500000000003,
+            "build_us": 12.674,
+            "note": "模型折算，不是实测"
+          }
+        },
+        {
+          "op": "fia",
+          "layers": 36,
+          "batch": 64,
+          "spec": 0,
+          "tasks": 36,
+          "captured_fields": 17,
+          "equivalence_checks": 10,
+          "trace_len": 144,
+          "median_us": {
+            "build": 13.411,
+            "A/resolve": 146.835,
+            "A/update": 98.839,
+            "A/step": 272.406,
+            "B/resolve": 36.73,
+            "B/update": 94.113,
+            "B/step": 156.136,
+            "B+/resolve": 18.235,
+            "B+/update": 91.499,
+            "B+/step": 133.304
+          },
+          "stats": {
+            "build": {
+              "median_us": 13.411,
+              "min_us": 13.144,
+              "p25_us": 13.28,
+              "p75_us": 13.536,
+              "max_us": 13.664,
+              "rounds": 15
+            },
+            "A/resolve": {
+              "median_us": 146.835,
+              "min_us": 145.749,
+              "p25_us": 146.237,
+              "p75_us": 147.658,
+              "max_us": 148.477,
+              "rounds": 15
+            },
+            "A/update": {
+              "median_us": 98.839,
+              "min_us": 95.431,
+              "p25_us": 96.121,
+              "p75_us": 99.504,
+              "max_us": 100.985,
+              "rounds": 15
+            },
+            "A/step": {
+              "median_us": 272.406,
+              "min_us": 269.517,
+              "p25_us": 271.159,
+              "p75_us": 273.421,
+              "max_us": 275.013,
+              "rounds": 15
+            },
+            "B/resolve": {
+              "median_us": 36.73,
+              "min_us": 36.475,
+              "p25_us": 36.541,
+              "p75_us": 36.845,
+              "max_us": 37.213,
+              "rounds": 15
+            },
+            "B/update": {
+              "median_us": 94.113,
+              "min_us": 91.461,
+              "p25_us": 92.567,
+              "p75_us": 95.893,
+              "max_us": 100.352,
+              "rounds": 15
+            },
+            "B/step": {
+              "median_us": 156.136,
+              "min_us": 154.74,
+              "p25_us": 155.972,
+              "p75_us": 156.952,
+              "max_us": 164.266,
+              "rounds": 15
+            },
+            "B+/resolve": {
+              "median_us": 18.235,
+              "min_us": 18.011,
+              "p25_us": 18.104,
+              "p75_us": 18.367,
+              "max_us": 18.423,
+              "rounds": 15
+            },
+            "B+/update": {
+              "median_us": 91.499,
+              "min_us": 88.725,
+              "p25_us": 90.521,
+              "p75_us": 92.622,
+              "max_us": 100.643,
+              "rounds": 15
+            },
+            "B+/step": {
+              "median_us": 133.304,
+              "min_us": 130.007,
+              "p25_us": 132.593,
+              "p75_us": 134.542,
+              "max_us": 136.03,
+              "rounds": 15
+            }
+          },
+          "crossings": {
+            "A": {
+              "event_record": 36,
+              "op_fia": 36,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 36,
+              "update_end": 36
+            },
+            "B": {
+              "event_record": 36,
+              "op_fia": 36,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 36,
+              "update_end": 36
+            },
+            "B+": {
+              "event_record": 36,
+              "op_fia": 36,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 36,
+              "update_end": 36
+            }
+          },
+          "sensitivity": [
+            {
+              "op_cost_us": 0.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 272.4,
+              "B_step_us": 156.1,
+              "B+_step_us": 133.3,
+              "B_save_us": 116.3,
+              "B_save_pct": 42.68,
+              "B+_save_us": 139.1,
+              "B+_save_pct": 51.06
+            },
+            {
+              "op_cost_us": 2.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 344.4,
+              "B_step_us": 228.1,
+              "B+_step_us": 205.3,
+              "B_save_us": 116.3,
+              "B_save_pct": 33.76,
+              "B+_save_us": 139.1,
+              "B+_save_pct": 40.39
+            },
+            {
+              "op_cost_us": 5.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 452.4,
+              "B_step_us": 336.1,
+              "B+_step_us": 313.3,
+              "B_save_us": 116.3,
+              "B_save_pct": 25.7,
+              "B+_save_us": 139.1,
+              "B+_save_pct": 30.75
+            },
+            {
+              "op_cost_us": 10.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 632.4,
+              "B_step_us": 516.1,
+              "B+_step_us": 493.3,
+              "B_save_us": 116.3,
+              "B_save_pct": 18.39,
+              "B+_save_us": 139.1,
+              "B+_save_pct": 22.0
+            },
+            {
+              "op_cost_us": 20.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 992.4,
+              "B_step_us": 876.1,
+              "B+_step_us": 853.3,
+              "B_save_us": 116.3,
+              "B_save_pct": 11.72,
+              "B+_save_us": 139.1,
+              "B+_save_pct": 14.02
+            },
+            {
+              "op_cost_us": 50.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 2072.4,
+              "B_step_us": 1956.1,
+              "B+_step_us": 1933.3,
+              "B_save_us": 116.3,
+              "B_save_pct": 5.61,
+              "B+_save_us": 139.1,
+              "B+_save_pct": 6.71
+            },
+            {
+              "op_cost_us": 200.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 7472.4,
+              "B_step_us": 7356.1,
+              "B+_step_us": 7333.3,
+              "B_save_us": 116.3,
+              "B_save_pct": 1.56,
+              "B+_save_us": 139.1,
+              "B+_save_pct": 1.86
+            }
+          ],
+          "s8_model": {
+            "per_layer_calls": 144,
+            "python_us": 258.995,
+            "build_us": 13.411,
+            "note": "模型折算，不是实测"
+          }
+        },
+        {
+          "op": "fia",
+          "layers": 64,
+          "batch": 1,
+          "spec": 0,
+          "tasks": 64,
+          "captured_fields": 17,
+          "equivalence_checks": 10,
+          "trace_len": 256,
+          "median_us": {
+            "build": 13.243,
+            "A/resolve": 264.036,
+            "A/update": 169.207,
+            "A/step": 464.056,
+            "B/resolve": 65.08,
+            "B/update": 161.867,
+            "B/step": 259.548,
+            "B+/resolve": 29.723,
+            "B+/update": 156.6,
+            "B+/step": 215.44
+          },
+          "stats": {
+            "build": {
+              "median_us": 13.243,
+              "min_us": 12.792,
+              "p25_us": 12.979,
+              "p75_us": 13.392,
+              "max_us": 13.643,
+              "rounds": 15
+            },
+            "A/resolve": {
+              "median_us": 264.036,
+              "min_us": 262.046,
+              "p25_us": 263.262,
+              "p75_us": 264.712,
+              "max_us": 265.519,
+              "rounds": 15
+            },
+            "A/update": {
+              "median_us": 169.207,
+              "min_us": 164.778,
+              "p25_us": 166.022,
+              "p75_us": 172.168,
+              "max_us": 176.399,
+              "rounds": 15
+            },
+            "A/step": {
+              "median_us": 464.056,
+              "min_us": 459.579,
+              "p25_us": 462.652,
+              "p75_us": 466.155,
+              "max_us": 467.257,
+              "rounds": 15
+            },
+            "B/resolve": {
+              "median_us": 65.08,
+              "min_us": 64.406,
+              "p25_us": 64.764,
+              "p75_us": 65.489,
+              "max_us": 91.397,
+              "rounds": 15
+            },
+            "B/update": {
+              "median_us": 161.867,
+              "min_us": 157.885,
+              "p25_us": 161.005,
+              "p75_us": 163.672,
+              "max_us": 170.816,
+              "rounds": 15
+            },
+            "B/step": {
+              "median_us": 259.548,
+              "min_us": 252.842,
+              "p25_us": 255.911,
+              "p75_us": 260.969,
+              "max_us": 261.439,
+              "rounds": 15
+            },
+            "B+/resolve": {
+              "median_us": 29.723,
+              "min_us": 29.468,
+              "p25_us": 29.61,
+              "p75_us": 30.0,
+              "max_us": 30.427,
+              "rounds": 15
+            },
+            "B+/update": {
+              "median_us": 156.6,
+              "min_us": 152.672,
+              "p25_us": 155.224,
+              "p75_us": 160.543,
+              "max_us": 164.93,
+              "rounds": 15
+            },
+            "B+/step": {
+              "median_us": 215.44,
+              "min_us": 211.176,
+              "p25_us": 211.577,
+              "p75_us": 217.918,
+              "max_us": 225.595,
+              "rounds": 15
+            }
+          },
+          "crossings": {
+            "A": {
+              "event_record": 64,
+              "op_fia": 64,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 64,
+              "update_end": 64
+            },
+            "B": {
+              "event_record": 64,
+              "op_fia": 64,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 64,
+              "update_end": 64
+            },
+            "B+": {
+              "event_record": 64,
+              "op_fia": 64,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 64,
+              "update_end": 64
+            }
+          },
+          "sensitivity": [
+            {
+              "op_cost_us": 0.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 464.1,
+              "B_step_us": 259.5,
+              "B+_step_us": 215.4,
+              "B_save_us": 204.5,
+              "B_save_pct": 44.07,
+              "B+_save_us": 248.6,
+              "B+_save_pct": 53.57
+            },
+            {
+              "op_cost_us": 2.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 592.1,
+              "B_step_us": 387.5,
+              "B+_step_us": 343.4,
+              "B_save_us": 204.5,
+              "B_save_pct": 34.54,
+              "B+_save_us": 248.6,
+              "B+_save_pct": 41.99
+            },
+            {
+              "op_cost_us": 5.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 784.1,
+              "B_step_us": 579.5,
+              "B+_step_us": 535.4,
+              "B_save_us": 204.5,
+              "B_save_pct": 26.08,
+              "B+_save_us": 248.6,
+              "B+_save_pct": 31.71
+            },
+            {
+              "op_cost_us": 10.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 1104.1,
+              "B_step_us": 899.5,
+              "B+_step_us": 855.4,
+              "B_save_us": 204.5,
+              "B_save_pct": 18.52,
+              "B+_save_us": 248.6,
+              "B+_save_pct": 22.52
+            },
+            {
+              "op_cost_us": 20.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 1744.1,
+              "B_step_us": 1539.5,
+              "B+_step_us": 1495.4,
+              "B_save_us": 204.5,
+              "B_save_pct": 11.73,
+              "B+_save_us": 248.6,
+              "B+_save_pct": 14.26
+            },
+            {
+              "op_cost_us": 50.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 3664.1,
+              "B_step_us": 3459.5,
+              "B+_step_us": 3415.4,
+              "B_save_us": 204.5,
+              "B_save_pct": 5.58,
+              "B+_save_us": 248.6,
+              "B+_save_pct": 6.79
+            },
+            {
+              "op_cost_us": 200.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 13264.1,
+              "B_step_us": 13059.5,
+              "B+_step_us": 13015.4,
+              "B_save_us": 204.5,
+              "B_save_pct": 1.54,
+              "B+_save_us": 248.6,
+              "B+_save_pct": 1.87
+            }
+          ],
+          "s8_model": {
+            "per_layer_calls": 256,
+            "python_us": 450.813,
+            "build_us": 13.243,
+            "note": "模型折算，不是实测"
+          }
+        },
+        {
+          "op": "fia",
+          "layers": 64,
+          "batch": 8,
+          "spec": 0,
+          "tasks": 64,
+          "captured_fields": 17,
+          "equivalence_checks": 10,
+          "trace_len": 256,
+          "median_us": {
+            "build": 13.176,
+            "A/resolve": 262.204,
+            "A/update": 170.645,
+            "A/step": 462.542,
+            "B/resolve": 64.516,
+            "B/update": 164.019,
+            "B/step": 259.581,
+            "B+/resolve": 29.815,
+            "B+/update": 157.967,
+            "B+/step": 216.397
+          },
+          "stats": {
+            "build": {
+              "median_us": 13.176,
+              "min_us": 12.883,
+              "p25_us": 13.09,
+              "p75_us": 13.302,
+              "max_us": 14.101,
+              "rounds": 15
+            },
+            "A/resolve": {
+              "median_us": 262.204,
+              "min_us": 260.253,
+              "p25_us": 261.119,
+              "p75_us": 262.978,
+              "max_us": 264.645,
+              "rounds": 15
+            },
+            "A/update": {
+              "median_us": 170.645,
+              "min_us": 167.501,
+              "p25_us": 169.059,
+              "p75_us": 173.814,
+              "max_us": 175.634,
+              "rounds": 15
+            },
+            "A/step": {
+              "median_us": 462.542,
+              "min_us": 459.542,
+              "p25_us": 460.841,
+              "p75_us": 464.849,
+              "max_us": 466.818,
+              "rounds": 15
+            },
+            "B/resolve": {
+              "median_us": 64.516,
+              "min_us": 63.839,
+              "p25_us": 64.381,
+              "p75_us": 65.191,
+              "max_us": 65.6,
+              "rounds": 15
+            },
+            "B/update": {
+              "median_us": 164.019,
+              "min_us": 162.009,
+              "p25_us": 163.155,
+              "p75_us": 166.487,
+              "max_us": 177.496,
+              "rounds": 15
+            },
+            "B/step": {
+              "median_us": 259.581,
+              "min_us": 254.182,
+              "p25_us": 256.886,
+              "p75_us": 260.734,
+              "max_us": 264.725,
+              "rounds": 15
+            },
+            "B+/resolve": {
+              "median_us": 29.815,
+              "min_us": 29.502,
+              "p25_us": 29.721,
+              "p75_us": 29.972,
+              "max_us": 30.191,
+              "rounds": 15
+            },
+            "B+/update": {
+              "median_us": 157.967,
+              "min_us": 154.53,
+              "p25_us": 156.297,
+              "p75_us": 163.18,
+              "max_us": 163.733,
+              "rounds": 15
+            },
+            "B+/step": {
+              "median_us": 216.397,
+              "min_us": 213.209,
+              "p25_us": 215.108,
+              "p75_us": 219.075,
+              "max_us": 223.786,
+              "rounds": 15
+            }
+          },
+          "crossings": {
+            "A": {
+              "event_record": 64,
+              "op_fia": 64,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 64,
+              "update_end": 64
+            },
+            "B": {
+              "event_record": 64,
+              "op_fia": 64,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 64,
+              "update_end": 64
+            },
+            "B+": {
+              "event_record": 64,
+              "op_fia": 64,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 64,
+              "update_end": 64
+            }
+          },
+          "sensitivity": [
+            {
+              "op_cost_us": 0.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 462.5,
+              "B_step_us": 259.6,
+              "B+_step_us": 216.4,
+              "B_save_us": 203.0,
+              "B_save_pct": 43.88,
+              "B+_save_us": 246.1,
+              "B+_save_pct": 53.22
+            },
+            {
+              "op_cost_us": 2.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 590.5,
+              "B_step_us": 387.6,
+              "B+_step_us": 344.4,
+              "B_save_us": 203.0,
+              "B_save_pct": 34.37,
+              "B+_save_us": 246.1,
+              "B+_save_pct": 41.68
+            },
+            {
+              "op_cost_us": 5.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 782.5,
+              "B_step_us": 579.6,
+              "B+_step_us": 536.4,
+              "B_save_us": 203.0,
+              "B_save_pct": 25.94,
+              "B+_save_us": 246.1,
+              "B+_save_pct": 31.45
+            },
+            {
+              "op_cost_us": 10.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 1102.5,
+              "B_step_us": 899.6,
+              "B+_step_us": 856.4,
+              "B_save_us": 203.0,
+              "B_save_pct": 18.41,
+              "B+_save_us": 246.1,
+              "B+_save_pct": 22.33
+            },
+            {
+              "op_cost_us": 20.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 1742.5,
+              "B_step_us": 1539.6,
+              "B+_step_us": 1496.4,
+              "B_save_us": 203.0,
+              "B_save_pct": 11.65,
+              "B+_save_us": 246.1,
+              "B+_save_pct": 14.13
+            },
+            {
+              "op_cost_us": 50.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 3662.5,
+              "B_step_us": 3459.6,
+              "B+_step_us": 3416.4,
+              "B_save_us": 203.0,
+              "B_save_pct": 5.54,
+              "B+_save_us": 246.1,
+              "B+_save_pct": 6.72
+            },
+            {
+              "op_cost_us": 200.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 13262.5,
+              "B_step_us": 13059.6,
+              "B+_step_us": 13016.4,
+              "B_save_us": 203.0,
+              "B_save_pct": 1.53,
+              "B+_save_us": 246.1,
+              "B+_save_pct": 1.86
+            }
+          ],
+          "s8_model": {
+            "per_layer_calls": 256,
+            "python_us": 449.366,
+            "build_us": 13.176,
+            "note": "模型折算，不是实测"
+          }
+        },
+        {
+          "op": "fia",
+          "layers": 64,
+          "batch": 32,
+          "spec": 0,
+          "tasks": 64,
+          "captured_fields": 17,
+          "equivalence_checks": 10,
+          "trace_len": 256,
+          "median_us": {
+            "build": 13.908,
+            "A/resolve": 262.892,
+            "A/update": 168.122,
+            "A/step": 463.153,
+            "B/resolve": 64.868,
+            "B/update": 161.644,
+            "B/step": 256.5,
+            "B+/resolve": 29.825,
+            "B+/update": 156.791,
+            "B+/step": 214.166
+          },
+          "stats": {
+            "build": {
+              "median_us": 13.908,
+              "min_us": 13.524,
+              "p25_us": 13.71,
+              "p75_us": 13.976,
+              "max_us": 14.289,
+              "rounds": 15
+            },
+            "A/resolve": {
+              "median_us": 262.892,
+              "min_us": 261.035,
+              "p25_us": 261.758,
+              "p75_us": 263.766,
+              "max_us": 269.281,
+              "rounds": 15
+            },
+            "A/update": {
+              "median_us": 168.122,
+              "min_us": 165.401,
+              "p25_us": 166.704,
+              "p75_us": 170.27,
+              "max_us": 171.253,
+              "rounds": 15
+            },
+            "A/step": {
+              "median_us": 463.153,
+              "min_us": 458.526,
+              "p25_us": 460.513,
+              "p75_us": 465.943,
+              "max_us": 474.712,
+              "rounds": 15
+            },
+            "B/resolve": {
+              "median_us": 64.868,
+              "min_us": 64.187,
+              "p25_us": 64.435,
+              "p75_us": 65.504,
+              "max_us": 66.792,
+              "rounds": 15
+            },
+            "B/update": {
+              "median_us": 161.644,
+              "min_us": 159.451,
+              "p25_us": 160.132,
+              "p75_us": 163.283,
+              "max_us": 164.885,
+              "rounds": 15
+            },
+            "B/step": {
+              "median_us": 256.5,
+              "min_us": 252.852,
+              "p25_us": 255.296,
+              "p75_us": 260.184,
+              "max_us": 263.591,
+              "rounds": 15
+            },
+            "B+/resolve": {
+              "median_us": 29.825,
+              "min_us": 29.419,
+              "p25_us": 29.738,
+              "p75_us": 30.208,
+              "max_us": 30.655,
+              "rounds": 15
+            },
+            "B+/update": {
+              "median_us": 156.791,
+              "min_us": 152.018,
+              "p25_us": 154.993,
+              "p75_us": 159.194,
+              "max_us": 179.541,
+              "rounds": 15
+            },
+            "B+/step": {
+              "median_us": 214.166,
+              "min_us": 209.959,
+              "p25_us": 211.989,
+              "p75_us": 217.779,
+              "max_us": 219.444,
+              "rounds": 15
+            }
+          },
+          "crossings": {
+            "A": {
+              "event_record": 64,
+              "op_fia": 64,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 64,
+              "update_end": 64
+            },
+            "B": {
+              "event_record": 64,
+              "op_fia": 64,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 64,
+              "update_end": 64
+            },
+            "B+": {
+              "event_record": 64,
+              "op_fia": 64,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 64,
+              "update_end": 64
+            }
+          },
+          "sensitivity": [
+            {
+              "op_cost_us": 0.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 463.2,
+              "B_step_us": 256.5,
+              "B+_step_us": 214.2,
+              "B_save_us": 206.7,
+              "B_save_pct": 44.62,
+              "B+_save_us": 249.0,
+              "B+_save_pct": 53.76
+            },
+            {
+              "op_cost_us": 2.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 591.2,
+              "B_step_us": 384.5,
+              "B+_step_us": 342.2,
+              "B_save_us": 206.7,
+              "B_save_pct": 34.96,
+              "B+_save_us": 249.0,
+              "B+_save_pct": 42.12
+            },
+            {
+              "op_cost_us": 5.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 783.2,
+              "B_step_us": 576.5,
+              "B+_step_us": 534.2,
+              "B_save_us": 206.7,
+              "B_save_pct": 26.39,
+              "B+_save_us": 249.0,
+              "B+_save_pct": 31.79
+            },
+            {
+              "op_cost_us": 10.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 1103.2,
+              "B_step_us": 896.5,
+              "B+_step_us": 854.2,
+              "B_save_us": 206.7,
+              "B_save_pct": 18.73,
+              "B+_save_us": 249.0,
+              "B+_save_pct": 22.57
+            },
+            {
+              "op_cost_us": 20.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 1743.2,
+              "B_step_us": 1536.5,
+              "B+_step_us": 1494.2,
+              "B_save_us": 206.7,
+              "B_save_pct": 11.86,
+              "B+_save_us": 249.0,
+              "B+_save_pct": 14.28
+            },
+            {
+              "op_cost_us": 50.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 3663.2,
+              "B_step_us": 3456.5,
+              "B+_step_us": 3414.2,
+              "B_save_us": 206.7,
+              "B_save_pct": 5.64,
+              "B+_save_us": 249.0,
+              "B+_save_pct": 6.8
+            },
+            {
+              "op_cost_us": 200.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 13263.2,
+              "B_step_us": 13056.5,
+              "B+_step_us": 13014.2,
+              "B_save_us": 206.7,
+              "B_save_pct": 1.56,
+              "B+_save_us": 249.0,
+              "B+_save_pct": 1.88
+            }
+          ],
+          "s8_model": {
+            "per_layer_calls": 256,
+            "python_us": 449.245,
+            "build_us": 13.908,
+            "note": "模型折算，不是实测"
+          }
+        },
+        {
+          "op": "fia",
+          "layers": 64,
+          "batch": 64,
+          "spec": 0,
+          "tasks": 64,
+          "captured_fields": 17,
+          "equivalence_checks": 10,
+          "trace_len": 256,
+          "median_us": {
+            "build": 14.686,
+            "A/resolve": 261.704,
+            "A/update": 168.526,
+            "A/step": 465.916,
+            "B/resolve": 64.077,
+            "B/update": 162.25,
+            "B/step": 259.425,
+            "B+/resolve": 29.974,
+            "B+/update": 156.743,
+            "B+/step": 217.829
+          },
+          "stats": {
+            "build": {
+              "median_us": 14.686,
+              "min_us": 14.253,
+              "p25_us": 14.571,
+              "p75_us": 14.74,
+              "max_us": 15.165,
+              "rounds": 15
+            },
+            "A/resolve": {
+              "median_us": 261.704,
+              "min_us": 260.307,
+              "p25_us": 260.763,
+              "p75_us": 262.805,
+              "max_us": 264.203,
+              "rounds": 15
+            },
+            "A/update": {
+              "median_us": 168.526,
+              "min_us": 166.423,
+              "p25_us": 167.08,
+              "p75_us": 171.792,
+              "max_us": 181.747,
+              "rounds": 15
+            },
+            "A/step": {
+              "median_us": 465.916,
+              "min_us": 458.759,
+              "p25_us": 462.334,
+              "p75_us": 469.612,
+              "max_us": 478.387,
+              "rounds": 15
+            },
+            "B/resolve": {
+              "median_us": 64.077,
+              "min_us": 63.626,
+              "p25_us": 63.836,
+              "p75_us": 64.292,
+              "max_us": 65.097,
+              "rounds": 15
+            },
+            "B/update": {
+              "median_us": 162.25,
+              "min_us": 157.893,
+              "p25_us": 160.139,
+              "p75_us": 165.966,
+              "max_us": 172.038,
+              "rounds": 15
+            },
+            "B/step": {
+              "median_us": 259.425,
+              "min_us": 255.755,
+              "p25_us": 258.395,
+              "p75_us": 261.224,
+              "max_us": 262.468,
+              "rounds": 15
+            },
+            "B+/resolve": {
+              "median_us": 29.974,
+              "min_us": 29.77,
+              "p25_us": 29.848,
+              "p75_us": 30.344,
+              "max_us": 31.154,
+              "rounds": 15
+            },
+            "B+/update": {
+              "median_us": 156.743,
+              "min_us": 152.041,
+              "p25_us": 155.395,
+              "p75_us": 158.442,
+              "max_us": 162.002,
+              "rounds": 15
+            },
+            "B+/step": {
+              "median_us": 217.829,
+              "min_us": 212.222,
+              "p25_us": 216.619,
+              "p75_us": 220.042,
+              "max_us": 228.462,
+              "rounds": 15
+            }
+          },
+          "crossings": {
+            "A": {
+              "event_record": 64,
+              "op_fia": 64,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 64,
+              "update_end": 64
+            },
+            "B": {
+              "event_record": 64,
+              "op_fia": 64,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 64,
+              "update_end": 64
+            },
+            "B+": {
+              "event_record": 64,
+              "op_fia": 64,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 64,
+              "update_end": 64
+            }
+          },
+          "sensitivity": [
+            {
+              "op_cost_us": 0.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 465.9,
+              "B_step_us": 259.4,
+              "B+_step_us": 217.8,
+              "B_save_us": 206.5,
+              "B_save_pct": 44.32,
+              "B+_save_us": 248.1,
+              "B+_save_pct": 53.25
+            },
+            {
+              "op_cost_us": 2.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 593.9,
+              "B_step_us": 387.4,
+              "B+_step_us": 345.8,
+              "B_save_us": 206.5,
+              "B_save_pct": 34.77,
+              "B+_save_us": 248.1,
+              "B+_save_pct": 41.77
+            },
+            {
+              "op_cost_us": 5.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 785.9,
+              "B_step_us": 579.4,
+              "B+_step_us": 537.8,
+              "B_save_us": 206.5,
+              "B_save_pct": 26.27,
+              "B+_save_us": 248.1,
+              "B+_save_pct": 31.57
+            },
+            {
+              "op_cost_us": 10.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 1105.9,
+              "B_step_us": 899.4,
+              "B+_step_us": 857.8,
+              "B_save_us": 206.5,
+              "B_save_pct": 18.67,
+              "B+_save_us": 248.1,
+              "B+_save_pct": 22.43
+            },
+            {
+              "op_cost_us": 20.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 1745.9,
+              "B_step_us": 1539.4,
+              "B+_step_us": 1497.8,
+              "B_save_us": 206.5,
+              "B_save_pct": 11.83,
+              "B+_save_us": 248.1,
+              "B+_save_pct": 14.21
+            },
+            {
+              "op_cost_us": 50.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 3665.9,
+              "B_step_us": 3459.4,
+              "B+_step_us": 3417.8,
+              "B_save_us": 206.5,
+              "B_save_pct": 5.63,
+              "B+_save_us": 248.1,
+              "B+_save_pct": 6.77
+            },
+            {
+              "op_cost_us": 200.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 13265.9,
+              "B_step_us": 13059.4,
+              "B+_step_us": 13017.8,
+              "B_save_us": 206.5,
+              "B_save_pct": 1.56,
+              "B+_save_us": 248.1,
+              "B+_save_pct": 1.87
+            }
+          ],
+          "s8_model": {
+            "per_layer_calls": 256,
+            "python_us": 451.23,
+            "build_us": 14.686,
+            "note": "模型折算，不是实测"
+          }
+        },
+        {
+          "op": "pa",
+          "layers": 36,
+          "batch": 1,
+          "spec": 0,
+          "tasks": 36,
+          "captured_fields": 10,
+          "equivalence_checks": 10,
+          "trace_len": 144,
+          "median_us": {
+            "build": 12.141,
+            "A/resolve": 117.16,
+            "A/update": 128.838,
+            "A/step": 275.776,
+            "B/resolve": 30.942,
+            "B/update": 69.788,
+            "B/step": 122.901,
+            "B+/resolve": 26.344,
+            "B+/update": 54.074,
+            "B+/step": 100.808
+          },
+          "stats": {
+            "build": {
+              "median_us": 12.141,
+              "min_us": 11.755,
+              "p25_us": 11.942,
+              "p75_us": 12.398,
+              "max_us": 12.511,
+              "rounds": 15
+            },
+            "A/resolve": {
+              "median_us": 117.16,
+              "min_us": 116.049,
+              "p25_us": 116.824,
+              "p75_us": 118.121,
+              "max_us": 127.829,
+              "rounds": 15
+            },
+            "A/update": {
+              "median_us": 128.838,
+              "min_us": 127.616,
+              "p25_us": 128.236,
+              "p75_us": 129.763,
+              "max_us": 130.622,
+              "rounds": 15
+            },
+            "A/step": {
+              "median_us": 275.776,
+              "min_us": 273.643,
+              "p25_us": 274.28,
+              "p75_us": 276.68,
+              "max_us": 278.45,
+              "rounds": 15
+            },
+            "B/resolve": {
+              "median_us": 30.942,
+              "min_us": 30.665,
+              "p25_us": 30.802,
+              "p75_us": 31.096,
+              "max_us": 31.62,
+              "rounds": 15
+            },
+            "B/update": {
+              "median_us": 69.788,
+              "min_us": 68.975,
+              "p25_us": 69.446,
+              "p75_us": 70.297,
+              "max_us": 80.319,
+              "rounds": 15
+            },
+            "B/step": {
+              "median_us": 122.901,
+              "min_us": 122.19,
+              "p25_us": 122.394,
+              "p75_us": 123.621,
+              "max_us": 124.53,
+              "rounds": 15
+            },
+            "B+/resolve": {
+              "median_us": 26.344,
+              "min_us": 25.954,
+              "p25_us": 26.247,
+              "p75_us": 26.49,
+              "max_us": 26.765,
+              "rounds": 15
+            },
+            "B+/update": {
+              "median_us": 54.074,
+              "min_us": 53.108,
+              "p25_us": 53.342,
+              "p75_us": 54.472,
+              "max_us": 54.917,
+              "rounds": 15
+            },
+            "B+/step": {
+              "median_us": 100.808,
+              "min_us": 98.967,
+              "p25_us": 100.025,
+              "p75_us": 101.527,
+              "max_us": 103.191,
+              "rounds": 15
+            }
+          },
+          "crossings": {
+            "A": {
+              "event_record": 36,
+              "op_pa": 36,
+              "pa_get_workspace": 1,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 36,
+              "update_end": 36
+            },
+            "B": {
+              "event_record": 36,
+              "op_pa": 36,
+              "pa_get_workspace": 1,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 36,
+              "update_end": 36
+            },
+            "B+": {
+              "event_record": 36,
+              "op_pa": 36,
+              "pa_get_workspace": 1,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 36,
+              "update_end": 36
+            }
+          },
+          "sensitivity": [
+            {
+              "op_cost_us": 0.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 275.8,
+              "B_step_us": 122.9,
+              "B+_step_us": 100.8,
+              "B_save_us": 152.9,
+              "B_save_pct": 55.43,
+              "B+_save_us": 175.0,
+              "B+_save_pct": 63.45
+            },
+            {
+              "op_cost_us": 2.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 347.8,
+              "B_step_us": 194.9,
+              "B+_step_us": 172.8,
+              "B_save_us": 152.9,
+              "B_save_pct": 43.96,
+              "B+_save_us": 175.0,
+              "B+_save_pct": 50.31
+            },
+            {
+              "op_cost_us": 5.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 455.8,
+              "B_step_us": 302.9,
+              "B+_step_us": 280.8,
+              "B_save_us": 152.9,
+              "B_save_pct": 33.54,
+              "B+_save_us": 175.0,
+              "B+_save_pct": 38.39
+            },
+            {
+              "op_cost_us": 10.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 635.8,
+              "B_step_us": 482.9,
+              "B+_step_us": 460.8,
+              "B_save_us": 152.9,
+              "B_save_pct": 24.05,
+              "B+_save_us": 175.0,
+              "B+_save_pct": 27.52
+            },
+            {
+              "op_cost_us": 20.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 995.8,
+              "B_step_us": 842.9,
+              "B+_step_us": 820.8,
+              "B_save_us": 152.9,
+              "B_save_pct": 15.35,
+              "B+_save_us": 175.0,
+              "B+_save_pct": 17.57
+            },
+            {
+              "op_cost_us": 50.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 2075.8,
+              "B_step_us": 1922.9,
+              "B+_step_us": 1900.8,
+              "B_save_us": 152.9,
+              "B_save_pct": 7.36,
+              "B+_save_us": 175.0,
+              "B+_save_pct": 8.43
+            },
+            {
+              "op_cost_us": 200.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 7475.8,
+              "B_step_us": 7322.9,
+              "B+_step_us": 7300.8,
+              "B_save_us": 152.9,
+              "B_save_pct": 2.04,
+              "B+_save_us": 175.0,
+              "B+_save_pct": 2.34
+            }
+          ],
+          "s8_model": {
+            "per_layer_calls": 144,
+            "python_us": 263.635,
+            "build_us": 12.141,
+            "note": "模型折算，不是实测"
+          }
+        },
+        {
+          "op": "pa",
+          "layers": 36,
+          "batch": 8,
+          "spec": 0,
+          "tasks": 36,
+          "captured_fields": 10,
+          "equivalence_checks": 10,
+          "trace_len": 144,
+          "median_us": {
+            "build": 12.281,
+            "A/resolve": 117.257,
+            "A/update": 128.593,
+            "A/step": 275.036,
+            "B/resolve": 30.743,
+            "B/update": 69.04,
+            "B/step": 122.927,
+            "B+/resolve": 26.313,
+            "B+/update": 53.682,
+            "B+/step": 100.872
+          },
+          "stats": {
+            "build": {
+              "median_us": 12.281,
+              "min_us": 12.03,
+              "p25_us": 12.205,
+              "p75_us": 12.435,
+              "max_us": 12.649,
+              "rounds": 15
+            },
+            "A/resolve": {
+              "median_us": 117.257,
+              "min_us": 116.167,
+              "p25_us": 116.915,
+              "p75_us": 117.448,
+              "max_us": 118.326,
+              "rounds": 15
+            },
+            "A/update": {
+              "median_us": 128.593,
+              "min_us": 127.158,
+              "p25_us": 128.193,
+              "p75_us": 129.016,
+              "max_us": 130.683,
+              "rounds": 15
+            },
+            "A/step": {
+              "median_us": 275.036,
+              "min_us": 273.182,
+              "p25_us": 274.412,
+              "p75_us": 275.815,
+              "max_us": 285.318,
+              "rounds": 15
+            },
+            "B/resolve": {
+              "median_us": 30.743,
+              "min_us": 30.433,
+              "p25_us": 30.6,
+              "p75_us": 30.936,
+              "max_us": 31.423,
+              "rounds": 15
+            },
+            "B/update": {
+              "median_us": 69.04,
+              "min_us": 68.231,
+              "p25_us": 68.831,
+              "p75_us": 69.751,
+              "max_us": 75.971,
+              "rounds": 15
+            },
+            "B/step": {
+              "median_us": 122.927,
+              "min_us": 121.767,
+              "p25_us": 122.428,
+              "p75_us": 123.187,
+              "max_us": 129.149,
+              "rounds": 15
+            },
+            "B+/resolve": {
+              "median_us": 26.313,
+              "min_us": 26.027,
+              "p25_us": 26.261,
+              "p75_us": 26.453,
+              "max_us": 31.528,
+              "rounds": 15
+            },
+            "B+/update": {
+              "median_us": 53.682,
+              "min_us": 52.556,
+              "p25_us": 53.592,
+              "p75_us": 54.04,
+              "max_us": 54.927,
+              "rounds": 15
+            },
+            "B+/step": {
+              "median_us": 100.872,
+              "min_us": 99.701,
+              "p25_us": 100.173,
+              "p75_us": 101.074,
+              "max_us": 101.861,
+              "rounds": 15
+            }
+          },
+          "crossings": {
+            "A": {
+              "event_record": 36,
+              "op_pa": 36,
+              "pa_get_workspace": 1,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 36,
+              "update_end": 36
+            },
+            "B": {
+              "event_record": 36,
+              "op_pa": 36,
+              "pa_get_workspace": 1,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 36,
+              "update_end": 36
+            },
+            "B+": {
+              "event_record": 36,
+              "op_pa": 36,
+              "pa_get_workspace": 1,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 36,
+              "update_end": 36
+            }
+          },
+          "sensitivity": [
+            {
+              "op_cost_us": 0.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 275.0,
+              "B_step_us": 122.9,
+              "B+_step_us": 100.9,
+              "B_save_us": 152.1,
+              "B_save_pct": 55.31,
+              "B+_save_us": 174.2,
+              "B+_save_pct": 63.32
+            },
+            {
+              "op_cost_us": 2.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 347.0,
+              "B_step_us": 194.9,
+              "B+_step_us": 172.9,
+              "B_save_us": 152.1,
+              "B_save_pct": 43.83,
+              "B+_save_us": 174.2,
+              "B+_save_pct": 50.19
+            },
+            {
+              "op_cost_us": 5.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 455.0,
+              "B_step_us": 302.9,
+              "B+_step_us": 280.9,
+              "B_save_us": 152.1,
+              "B_save_pct": 33.43,
+              "B+_save_us": 174.2,
+              "B+_save_pct": 38.27
+            },
+            {
+              "op_cost_us": 10.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 635.0,
+              "B_step_us": 482.9,
+              "B+_step_us": 460.9,
+              "B_save_us": 152.1,
+              "B_save_pct": 23.95,
+              "B+_save_us": 174.2,
+              "B+_save_pct": 27.43
+            },
+            {
+              "op_cost_us": 20.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 995.0,
+              "B_step_us": 842.9,
+              "B+_step_us": 820.9,
+              "B_save_us": 152.1,
+              "B_save_pct": 15.29,
+              "B+_save_us": 174.2,
+              "B+_save_pct": 17.5
+            },
+            {
+              "op_cost_us": 50.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 2075.0,
+              "B_step_us": 1922.9,
+              "B+_step_us": 1900.9,
+              "B_save_us": 152.1,
+              "B_save_pct": 7.33,
+              "B+_save_us": 174.2,
+              "B+_save_pct": 8.39
+            },
+            {
+              "op_cost_us": 200.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 7475.0,
+              "B_step_us": 7322.9,
+              "B+_step_us": 7300.9,
+              "B_save_us": 152.1,
+              "B_save_pct": 2.03,
+              "B+_save_us": 174.2,
+              "B+_save_pct": 2.33
+            }
+          ],
+          "s8_model": {
+            "per_layer_calls": 144,
+            "python_us": 262.755,
+            "build_us": 12.281,
+            "note": "模型折算，不是实测"
+          }
+        },
+        {
+          "op": "pa",
+          "layers": 36,
+          "batch": 64,
+          "spec": 0,
+          "tasks": 36,
+          "captured_fields": 10,
+          "equivalence_checks": 10,
+          "trace_len": 144,
+          "median_us": {
+            "build": 13.56,
+            "A/resolve": 116.474,
+            "A/update": 129.085,
+            "A/step": 277.834,
+            "B/resolve": 30.692,
+            "B/update": 70.306,
+            "B/step": 126.597,
+            "B+/resolve": 26.456,
+            "B+/update": 54.52,
+            "B+/step": 103.722
+          },
+          "stats": {
+            "build": {
+              "median_us": 13.56,
+              "min_us": 13.22,
+              "p25_us": 13.335,
+              "p75_us": 13.881,
+              "max_us": 16.139,
+              "rounds": 15
+            },
+            "A/resolve": {
+              "median_us": 116.474,
+              "min_us": 115.535,
+              "p25_us": 115.992,
+              "p75_us": 117.433,
+              "max_us": 120.456,
+              "rounds": 15
+            },
+            "A/update": {
+              "median_us": 129.085,
+              "min_us": 128.596,
+              "p25_us": 128.688,
+              "p75_us": 129.536,
+              "max_us": 130.368,
+              "rounds": 15
+            },
+            "A/step": {
+              "median_us": 277.834,
+              "min_us": 276.233,
+              "p25_us": 276.472,
+              "p75_us": 278.473,
+              "max_us": 294.695,
+              "rounds": 15
+            },
+            "B/resolve": {
+              "median_us": 30.692,
+              "min_us": 30.339,
+              "p25_us": 30.563,
+              "p75_us": 31.009,
+              "max_us": 31.368,
+              "rounds": 15
+            },
+            "B/update": {
+              "median_us": 70.306,
+              "min_us": 69.198,
+              "p25_us": 69.818,
+              "p75_us": 70.75,
+              "max_us": 71.912,
+              "rounds": 15
+            },
+            "B/step": {
+              "median_us": 126.597,
+              "min_us": 125.023,
+              "p25_us": 125.918,
+              "p75_us": 127.254,
+              "max_us": 129.174,
+              "rounds": 15
+            },
+            "B+/resolve": {
+              "median_us": 26.456,
+              "min_us": 25.967,
+              "p25_us": 26.337,
+              "p75_us": 26.535,
+              "max_us": 28.325,
+              "rounds": 15
+            },
+            "B+/update": {
+              "median_us": 54.52,
+              "min_us": 52.793,
+              "p25_us": 54.431,
+              "p75_us": 55.044,
+              "max_us": 55.563,
+              "rounds": 15
+            },
+            "B+/step": {
+              "median_us": 103.722,
+              "min_us": 103.128,
+              "p25_us": 103.418,
+              "p75_us": 104.91,
+              "max_us": 117.397,
+              "rounds": 15
+            }
+          },
+          "crossings": {
+            "A": {
+              "event_record": 36,
+              "op_pa": 36,
+              "pa_get_workspace": 1,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 36,
+              "update_end": 36
+            },
+            "B": {
+              "event_record": 36,
+              "op_pa": 36,
+              "pa_get_workspace": 1,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 36,
+              "update_end": 36
+            },
+            "B+": {
+              "event_record": 36,
+              "op_pa": 36,
+              "pa_get_workspace": 1,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 36,
+              "update_end": 36
+            }
+          },
+          "sensitivity": [
+            {
+              "op_cost_us": 0.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 277.8,
+              "B_step_us": 126.6,
+              "B+_step_us": 103.7,
+              "B_save_us": 151.2,
+              "B_save_pct": 54.43,
+              "B+_save_us": 174.1,
+              "B+_save_pct": 62.67
+            },
+            {
+              "op_cost_us": 2.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 349.8,
+              "B_step_us": 198.6,
+              "B+_step_us": 175.7,
+              "B_save_us": 151.2,
+              "B_save_pct": 43.23,
+              "B+_save_us": 174.1,
+              "B+_save_pct": 49.77
+            },
+            {
+              "op_cost_us": 5.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 457.8,
+              "B_step_us": 306.6,
+              "B+_step_us": 283.7,
+              "B_save_us": 151.2,
+              "B_save_pct": 33.03,
+              "B+_save_us": 174.1,
+              "B+_save_pct": 38.03
+            },
+            {
+              "op_cost_us": 10.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 637.8,
+              "B_step_us": 486.6,
+              "B+_step_us": 463.7,
+              "B_save_us": 151.2,
+              "B_save_pct": 23.71,
+              "B+_save_us": 174.1,
+              "B+_save_pct": 27.3
+            },
+            {
+              "op_cost_us": 20.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 997.8,
+              "B_step_us": 846.6,
+              "B+_step_us": 823.7,
+              "B_save_us": 151.2,
+              "B_save_pct": 15.16,
+              "B+_save_us": 174.1,
+              "B+_save_pct": 17.45
+            },
+            {
+              "op_cost_us": 50.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 2077.8,
+              "B_step_us": 1926.6,
+              "B+_step_us": 1903.7,
+              "B_save_us": 151.2,
+              "B_save_pct": 7.28,
+              "B+_save_us": 174.1,
+              "B+_save_pct": 8.38
+            },
+            {
+              "op_cost_us": 200.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 7477.8,
+              "B_step_us": 7326.6,
+              "B+_step_us": 7303.7,
+              "B_save_us": 151.2,
+              "B_save_pct": 2.02,
+              "B+_save_us": 174.1,
+              "B+_save_pct": 2.33
+            }
+          ],
+          "s8_model": {
+            "per_layer_calls": 144,
+            "python_us": 264.274,
+            "build_us": 13.56,
+            "note": "模型折算，不是实测"
+          }
+        },
+        {
+          "op": "fia",
+          "layers": 36,
+          "batch": 8,
+          "spec": 1,
+          "tasks": 36,
+          "captured_fields": 17,
+          "equivalence_checks": 10,
+          "trace_len": 144,
+          "median_us": {
+            "build": 12.341,
+            "A/resolve": 145.116,
+            "A/update": 97.976,
+            "A/step": 269.334,
+            "B/resolve": 34.196,
+            "B/update": 93.66,
+            "B/step": 151.804,
+            "B+/resolve": 18.004,
+            "B+/update": 92.109,
+            "B+/step": 131.815
+          },
+          "stats": {
+            "build": {
+              "median_us": 12.341,
+              "min_us": 12.204,
+              "p25_us": 12.273,
+              "p75_us": 12.54,
+              "max_us": 14.144,
+              "rounds": 15
+            },
+            "A/resolve": {
+              "median_us": 145.116,
+              "min_us": 144.388,
+              "p25_us": 144.791,
+              "p75_us": 145.5,
+              "max_us": 148.103,
+              "rounds": 15
+            },
+            "A/update": {
+              "median_us": 97.976,
+              "min_us": 95.894,
+              "p25_us": 96.235,
+              "p75_us": 99.454,
+              "max_us": 106.584,
+              "rounds": 15
+            },
+            "A/step": {
+              "median_us": 269.334,
+              "min_us": 267.712,
+              "p25_us": 268.731,
+              "p75_us": 270.295,
+              "max_us": 273.262,
+              "rounds": 15
+            },
+            "B/resolve": {
+              "median_us": 34.196,
+              "min_us": 33.901,
+              "p25_us": 34.113,
+              "p75_us": 34.483,
+              "max_us": 34.818,
+              "rounds": 15
+            },
+            "B/update": {
+              "median_us": 93.66,
+              "min_us": 92.005,
+              "p25_us": 93.154,
+              "p75_us": 95.457,
+              "max_us": 97.705,
+              "rounds": 15
+            },
+            "B/step": {
+              "median_us": 151.804,
+              "min_us": 150.626,
+              "p25_us": 150.806,
+              "p75_us": 152.507,
+              "max_us": 153.276,
+              "rounds": 15
+            },
+            "B+/resolve": {
+              "median_us": 18.004,
+              "min_us": 17.705,
+              "p25_us": 17.915,
+              "p75_us": 18.104,
+              "max_us": 18.252,
+              "rounds": 15
+            },
+            "B+/update": {
+              "median_us": 92.109,
+              "min_us": 89.194,
+              "p25_us": 90.61,
+              "p75_us": 92.728,
+              "max_us": 93.348,
+              "rounds": 15
+            },
+            "B+/step": {
+              "median_us": 131.815,
+              "min_us": 129.632,
+              "p25_us": 131.187,
+              "p75_us": 132.722,
+              "max_us": 137.442,
+              "rounds": 15
+            }
+          },
+          "crossings": {
+            "A": {
+              "event_record": 36,
+              "op_fia": 36,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 36,
+              "update_end": 36
+            },
+            "B": {
+              "event_record": 36,
+              "op_fia": 36,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 36,
+              "update_end": 36
+            },
+            "B+": {
+              "event_record": 36,
+              "op_fia": 36,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 36,
+              "update_end": 36
+            }
+          },
+          "sensitivity": [
+            {
+              "op_cost_us": 0.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 269.3,
+              "B_step_us": 151.8,
+              "B+_step_us": 131.8,
+              "B_save_us": 117.5,
+              "B_save_pct": 43.64,
+              "B+_save_us": 137.5,
+              "B+_save_pct": 51.06
+            },
+            {
+              "op_cost_us": 2.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 341.3,
+              "B_step_us": 223.8,
+              "B+_step_us": 203.8,
+              "B_save_us": 117.5,
+              "B_save_pct": 34.43,
+              "B+_save_us": 137.5,
+              "B+_save_pct": 40.29
+            },
+            {
+              "op_cost_us": 5.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 449.3,
+              "B_step_us": 331.8,
+              "B+_step_us": 311.8,
+              "B_save_us": 117.5,
+              "B_save_pct": 26.16,
+              "B+_save_us": 137.5,
+              "B+_save_pct": 30.61
+            },
+            {
+              "op_cost_us": 10.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 629.3,
+              "B_step_us": 511.8,
+              "B+_step_us": 491.8,
+              "B_save_us": 117.5,
+              "B_save_pct": 18.68,
+              "B+_save_us": 137.5,
+              "B+_save_pct": 21.85
+            },
+            {
+              "op_cost_us": 20.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 989.3,
+              "B_step_us": 871.8,
+              "B+_step_us": 851.8,
+              "B_save_us": 117.5,
+              "B_save_pct": 11.88,
+              "B+_save_us": 137.5,
+              "B+_save_pct": 13.9
+            },
+            {
+              "op_cost_us": 50.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 2069.3,
+              "B_step_us": 1951.8,
+              "B+_step_us": 1931.8,
+              "B_save_us": 117.5,
+              "B_save_pct": 5.68,
+              "B+_save_us": 137.5,
+              "B+_save_pct": 6.65
+            },
+            {
+              "op_cost_us": 200.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 7469.3,
+              "B_step_us": 7351.8,
+              "B+_step_us": 7331.8,
+              "B_save_us": 117.5,
+              "B_save_pct": 1.57,
+              "B+_save_us": 137.5,
+              "B+_save_pct": 1.84
+            }
+          ],
+          "s8_model": {
+            "per_layer_calls": 144,
+            "python_us": 256.993,
+            "build_us": 12.341,
+            "note": "模型折算，不是实测"
+          }
+        },
+        {
+          "op": "fia",
+          "layers": 36,
+          "batch": 8,
+          "spec": 3,
+          "tasks": 36,
+          "captured_fields": 17,
+          "equivalence_checks": 10,
+          "trace_len": 144,
+          "median_us": {
+            "build": 12.24,
+            "A/resolve": 144.37,
+            "A/update": 97.442,
+            "A/step": 267.832,
+            "B/resolve": 33.998,
+            "B/update": 92.395,
+            "B/step": 150.941,
+            "B+/resolve": 18.501,
+            "B+/update": 90.201,
+            "B+/step": 131.752
+          },
+          "stats": {
+            "build": {
+              "median_us": 12.24,
+              "min_us": 11.976,
+              "p25_us": 12.151,
+              "p75_us": 12.378,
+              "max_us": 12.656,
+              "rounds": 15
+            },
+            "A/resolve": {
+              "median_us": 144.37,
+              "min_us": 142.901,
+              "p25_us": 143.893,
+              "p75_us": 144.99,
+              "max_us": 146.928,
+              "rounds": 15
+            },
+            "A/update": {
+              "median_us": 97.442,
+              "min_us": 95.697,
+              "p25_us": 96.79,
+              "p75_us": 98.146,
+              "max_us": 100.828,
+              "rounds": 15
+            },
+            "A/step": {
+              "median_us": 267.832,
+              "min_us": 266.807,
+              "p25_us": 267.165,
+              "p75_us": 269.506,
+              "max_us": 276.383,
+              "rounds": 15
+            },
+            "B/resolve": {
+              "median_us": 33.998,
+              "min_us": 33.787,
+              "p25_us": 33.952,
+              "p75_us": 34.229,
+              "max_us": 37.799,
+              "rounds": 15
+            },
+            "B/update": {
+              "median_us": 92.395,
+              "min_us": 90.672,
+              "p25_us": 91.682,
+              "p75_us": 94.533,
+              "max_us": 97.093,
+              "rounds": 15
+            },
+            "B/step": {
+              "median_us": 150.941,
+              "min_us": 149.547,
+              "p25_us": 150.51,
+              "p75_us": 151.499,
+              "max_us": 152.225,
+              "rounds": 15
+            },
+            "B+/resolve": {
+              "median_us": 18.501,
+              "min_us": 18.084,
+              "p25_us": 18.314,
+              "p75_us": 18.585,
+              "max_us": 18.768,
+              "rounds": 15
+            },
+            "B+/update": {
+              "median_us": 90.201,
+              "min_us": 88.528,
+              "p25_us": 88.991,
+              "p75_us": 91.863,
+              "max_us": 92.606,
+              "rounds": 15
+            },
+            "B+/step": {
+              "median_us": 131.752,
+              "min_us": 129.276,
+              "p25_us": 130.747,
+              "p75_us": 132.203,
+              "max_us": 133.226,
+              "rounds": 15
+            }
+          },
+          "crossings": {
+            "A": {
+              "event_record": 36,
+              "op_fia": 36,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 36,
+              "update_end": 36
+            },
+            "B": {
+              "event_record": 36,
+              "op_fia": 36,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 36,
+              "update_end": 36
+            },
+            "B+": {
+              "event_record": 36,
+              "op_fia": 36,
+              "replay": 1,
+              "stream_scope_enter": 1,
+              "stream_scope_exit": 1,
+              "stream_sync": 1,
+              "update_begin": 36,
+              "update_end": 36
+            }
+          },
+          "sensitivity": [
+            {
+              "op_cost_us": 0.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 267.8,
+              "B_step_us": 150.9,
+              "B+_step_us": 131.8,
+              "B_save_us": 116.9,
+              "B_save_pct": 43.64,
+              "B+_save_us": 136.1,
+              "B+_save_pct": 50.81
+            },
+            {
+              "op_cost_us": 2.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 339.8,
+              "B_step_us": 222.9,
+              "B+_step_us": 203.8,
+              "B_save_us": 116.9,
+              "B_save_pct": 34.4,
+              "B+_save_us": 136.1,
+              "B+_save_pct": 40.04
+            },
+            {
+              "op_cost_us": 5.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 447.8,
+              "B_step_us": 330.9,
+              "B+_step_us": 311.8,
+              "B_save_us": 116.9,
+              "B_save_pct": 26.1,
+              "B+_save_us": 136.1,
+              "B+_save_pct": 30.39
+            },
+            {
+              "op_cost_us": 10.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 627.8,
+              "B_step_us": 510.9,
+              "B+_step_us": 491.8,
+              "B_save_us": 116.9,
+              "B_save_pct": 18.62,
+              "B+_save_us": 136.1,
+              "B+_save_pct": 21.67
+            },
+            {
+              "op_cost_us": 20.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 987.8,
+              "B_step_us": 870.9,
+              "B+_step_us": 851.8,
+              "B_save_us": 116.9,
+              "B_save_pct": 11.83,
+              "B+_save_us": 136.1,
+              "B+_save_pct": 13.78
+            },
+            {
+              "op_cost_us": 50.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 2067.8,
+              "B_step_us": 1950.9,
+              "B+_step_us": 1931.8,
+              "B_save_us": 116.9,
+              "B_save_pct": 5.65,
+              "B+_save_us": 136.1,
+              "B+_save_pct": 6.58
+            },
+            {
+              "op_cost_us": 200.0,
+              "driver_cost_per_layer_us": 0.0,
+              "A_step_us": 7467.8,
+              "B_step_us": 7350.9,
+              "B+_step_us": 7331.8,
+              "B_save_us": 116.9,
+              "B_save_pct": 1.57,
+              "B+_save_us": 136.1,
+              "B+_save_pct": 1.82
+            }
+          ],
+          "s8_model": {
+            "per_layer_calls": 144,
+            "python_us": 255.59199999999998,
+            "build_us": 12.24,
+            "note": "模型折算，不是实测"
+          }
+        }
+      ]
+    }
+  ],
+  "scope": "单 rank、FULL 图、decode 步的主机 Python 侧：build/resolve/update。NPU 调用只计数不耗时；torch_npu 内部与设备时间不在测量内。"
+}
