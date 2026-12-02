@@ -43,6 +43,7 @@ jobs:
           - openeuler/openeuler:latest
     steps:
       - uses: actions/checkout@v4
+      - run: rm -rf ci-results   # 只上传本次跑出的结果。仓库里已提交的结果若一起上传，发布任务合并时会用别的 job 里的旧副本覆盖新结果
       - name: 容器内运行 run_ab.py
         run: ci/ci_run.sh "${{ matrix.image }}" full
       - name: 手动指定的镜像
@@ -60,6 +61,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: rm -rf ci-results   # 只上传本次跑出的结果。仓库里已提交的结果若一起上传，发布任务合并时会用别的 job 里的旧副本覆盖新结果
       - name: docker build
         run: docker build --build-arg BASE=openeuler/openeuler:24.03-lts -t dispatch-ab dispatch_ab_mock
       - name: docker run（ENTRYPOINT）
@@ -104,6 +106,7 @@ jobs:
           - openeuler/openeuler:22.03-lts
     steps:
       - uses: actions/checkout@v4
+      - run: rm -rf ci-results   # 只上传本次跑出的结果。仓库里已提交的结果若一起上传，发布任务合并时会用别的 job 里的旧副本覆盖新结果
       - name: 容器内运行 run_ab.py
         run: ci/ci_run.sh "${{ matrix.image }}" "${{ (inputs.matrix == 'quick-full' && 'full') || inputs.matrix }}" "${{ inputs.matrix == 'quick-full' && '--quick' || '' }}"
       - uses: actions/upload-artifact@v4
