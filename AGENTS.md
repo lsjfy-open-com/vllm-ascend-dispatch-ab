@@ -53,13 +53,16 @@ acl/                      有卡（鲲鹏 920 + HDK + CANN）但不能跑模型�
   e2e_probe.py             E2E-H 可行性探测（只读）：环境 / 三种替身策略（各一个子进程，带超时）/ 算子静态扫描 / 模型配置与 CPU 加载权重 / ACL；写 e2e_probe.json + 文字汇报；无 torch 或无 vllm_ascend 退出码 2；--selftest 用假包
   patch_overlay.py         B 补丁覆盖层：拷贝 site-packages/vllm_ascend → /ab/patched/<版本>/，打 patches/<版本>/*.patch，写 A/B sha256 清单和 overlay.diff；build / verify；--selftest
   patch_b.sh               覆盖层的 bash 包装：build / verify / export / run（PYTHONPATH 前置运行一条命令）
+  run_023_ab.py            vllm-ascend 0.23.0 的 ⑤ 图参数更新老路径 A/B 夹具：③ build + ⑤ update_graph_params（PA / FIA 分支）+ 重放段；--variant A|B、--source vendored|installed|dir、--compare、--selftest；--acl-backend 可选
+  run_023.sh               一键：自检 → 空白对照（补丁目录为空）→ 每个夹具 A / B 交替 → --compare → 文字汇报；容器里 AB_SOURCE=installed（B 走 patch_b.sh run）
   0.23镜像_查看_起容器_补丁AB测试.md   在 vllm-ascend 0.23 镜像里：查看镜像、起不挂卡的容器、打补丁前后的 A/B 测试方案与判读规则
   inspect_image.sh         只读查看镜像里装了什么（一次性容器，不挂卡），并存下 vllm_ascend 全部 .py 的 sha256 清单（A 基线）
   run_container_023.sh     用镜像起测试容器：覆盖入口为 bash、挂仓库到 /ab、不联网、不挂卡；ASCEND=1 只读挂驱动库
   acl_probe.py             纯 ctypes 探测：加载库 → init → 建流/事件 → 锁页/设备内存 → KB 级 H2D → 事件 → 单价（中位数/P99）；写 acl_capabilities.json；无卡退出码 2；--selftest
   check_acl_env.sh         只读自检：Python、驱动 / CANN 版本、设备节点、库文件、脚本自检；不初始化设备
   run_acl.sh               一键：自检 → 探测 → acl-fake 基线 → acl-h2d 默认矩阵 → NUMA 放置（local / cross_socket）→ 文字汇报 → 打包
-patches/                   按版本的 B 补丁（patch -p1 格式，打到容器里 vllm_ascend 的拷贝上，不改安装文件）；现在只有 README.md（命名规则）
+patches/                   按版本的 B 补丁（patch -p1 格式，打到容器里 vllm_ascend 的拷贝上，不改安装文件）；README.md 是命名规则与各版本现状
+  v0.23.0/                 基于 tag v0.23.0：110-s2-reuse-query-start-loc（③ 复用设备上的 query_start_loc）、120-s2-cache-pa-workspace（⑤ PA workspace 每步只查一次）；130 未生成（问题不存在）；README.md + selftest.sh
 real/                     真机（有 NPU 的宿主机）阶段：硬件摸底、镜像准备指南、起容器、环境核对、基线 bench
   AGENT_TASK.md            真机任务书（分"外网操作员"和"内网 agent"两段）
   survey_npu_host.sh       宿主机只读摸底：NPU 型号、驱动/固件版本、docker、磁盘
@@ -77,8 +80,10 @@ dispatch_ab_mock/          测试包（可整体拷走）
   NUMA测试设计.md           为什么按 NUMA 设计、怎么控制、结果怎么读
   mock_npu.py              torch / torch_npu 替身，跨界计数
   main_src.py              vendored 源码校验与加载
+  src_v023.py              vllm-ascend v0.23.0 源码副本的校验与加载：按 0.23 的 import 写 vllm.* stub，复用 mock_npu；Python 3.9 开发模式下编译期补 `from __future__ import annotations`
   variant_b.py             B / B+
   source/                  main 的 5 个源文件 + SOURCES.json（sha256）
+  source_v0.23.0/          vllm-ascend v0.23.0 的 4 个源文件 + 2 个空 __init__ + SOURCES.json（git blob sha + sha256）；等同 A，不可手改
   results/                 输出（git 忽略）
 ci/  .github/workflows/    GitHub Actions：x86_64 / aarch64 runner 上用 docker 跑 openEuler 镜像
 ci-results/                CI 跑出的报告，按 架构/镜像 分目录
@@ -88,10 +93,11 @@ ci-results/                CI 跑出的报告，按 架构/镜像 分目录
 
 ## 改动规则
 
+- **`dispatch_ab_mock/source_v0.23.0/` 同样不可手改。** 它是按字节 vendored 的 vllm-ascend v0.23.0 源码（`SOURCES.json` 记 git blob sha 与 sha256，`src_v023.py` 加载前校验），0.23 的 A/B 以它为 A；B 的改动只能以 `patches/v0.23.0/*.patch` 的形式存在（`patch -p1`），本机用 `bash patches/v0.23.0/selftest.sh` 和 `python3 acl/run_023_ab.py --selftest` 验证。
 - **`dispatch_ab_mock/source/` 不可手改。** 它是按字节 vendored 的 main 源码，`SOURCES.json` 记录 sha256，`run_ab.py` 启动时校验，不符即拒绝运行。要跟进 main 用 `python3 tools/update_source.py <commit>`（需联网）整体替换并重写 `SOURCES.json`，然后重跑 `run_ab.py --quick` 确认三项正确性核对通过。
 - **只用标准库。** 不能引入 numpy、torch、yaml 等任何第三方依赖；内网机器不能 pip。
 - **A 必须是 main 的代码。** `mock_npu.py` 只替换 torch / torch_npu / 驱动这一层，且替换函数要与真实接口同名同关键字签名。不要为了让数字好看去改 mock 的成本。
 - **ACL 后端是可选开关，默认必须不改变任何行为**：`run_ab.py` 不带 `--acl-backend` / `AB_ACL_BACKEND` 时仍是 count-only，`python3 run_ab.py --quick --dev-py39` 的三项正确性核对必须保持 80 / 16 / 7 组通过。`acl/` 和 `acl_backend.py` 里的接口签名来自公开头文件（见 `acl/测试方案.md`），**未经真机验证**，改之前先看 `acl/acl_probe.py` 在真机上的输出。
 - **改了 `dispatch_ab_mock/**`、`intranet/**`、`acl/**` 要过 CI**：push 到 main 或提 PR 会自动在 x86_64 上跑 openEuler 容器（见 `.github/workflows/openeuler-mock-ab.yml`），结果提交到 `ci-results/`。手动触发可加跑 aarch64 runner。
-- 本机 Python 3.9 只能用 `python3 run_ab.py --dev-py39` 验证脚本；这种输出带"开发模式"标记，不能作为结果。
+- 本机 Python 3.9 只能用 `python3 run_ab.py --dev-py39` 验证脚本；这种输出带"开发模式"标记，不能作为结果。0.23 的脚本同理：`python3 acl/run_023_ab.py --selftest --dev-py39`、`DEV=1 bash acl/run_023.sh`。
 - 结果文件（`results/`）不进仓库；`ci-results/` 只由 CI 的发布任务写。

@@ -1,0 +1,43 @@
+--- a/vllm_ascend/attention/attention_v1.py
++++ b/vllm_ascend/attention/attention_v1.py
+@@ -471,6 +471,10 @@
+             else:
+                 graph_params = get_graph_params()
+             with torch.npu.stream(update_stream):
++                # [AB-120] workspace 查询提到层循环外：同一注意力组里各层的形状和 seq_lens 相同，每步用第一层的参数查一次即可
++                # （main #15579 的做法是按资源键缓存；这里保留"每步用当前 seq_lens 重新查"，不沿用捕获期的 workspace）。
++                # 依据与等价性说明见 patches/v0.23.0/README.md。
++                workspace = None
+                 for key, param, handle, event in zip(
+                     forward_context.attn_metadata,
+                     graph_params.attn_params[num_tokens],
+@@ -490,17 +494,18 @@
+                     ) = param
+                     seq_lens = forward_context.attn_metadata[key].seq_lens
+ 
+-                    workspace = torch_npu._npu_paged_attention_get_workspace(
+-                        query=query,
+-                        key_cache=key_cache,
+-                        value_cache=value_cache,
+-                        num_kv_heads=num_kv_heads,
+-                        num_heads=num_heads,
+-                        scale_value=scale,
+-                        block_table=block_table,
+-                        context_lens=seq_lens,
+-                        out=output,
+-                    )
++                    if workspace is None:  # [AB-120] 只在第一层查，其余层复用
++                        workspace = torch_npu._npu_paged_attention_get_workspace(
++                            query=query,
++                            key_cache=key_cache,
++                            value_cache=value_cache,
++                            num_kv_heads=num_kv_heads,
++                            num_heads=num_heads,
++                            scale_value=scale,
++                            block_table=block_table,
++                            context_lens=seq_lens,
++                            out=output,
++                        )
+                     torch.npu.graph_task_update_begin(update_stream, handle)
+                     torch_npu._npu_paged_attention(
+                         query=query,

@@ -20,6 +20,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+NA = "NA"
 CI = {"N2(aarch64 CI)": ROOT / "ci-results/aarch64/openeuler_openeuler_24.03-lts/report.json",
       "EPYC(x86_64 CI)": ROOT / "ci-results/x86_64/openeuler_openeuler_24.03-lts/report.json"}
 
@@ -30,12 +31,12 @@ def extract(text):
 
 
 def parse(text):
-    d = {"kv": {}, "r": [], "p": [], "nr": [], "nk": [], "perf": [], "aclp": []}
+    d = {"kv": {}, "r": [], "p": [], "nr": [], "nk": [], "perf": [], "aclp": [], "r023": []}
     for line in extract(text).splitlines():
         line = line.strip().lstrip("\ufeff")
         if not line or line.startswith("#") or line.startswith("<<<"):
             continue
-        if "|" in line and line.split("|", 1)[0] in ("r", "p", "nr", "nk", "perf", "aclp"):
+        if "|" in line and line.split("|", 1)[0] in ("r", "p", "nr", "nk", "perf", "aclp", "r023"):
             tag, rest = line.split("|", 1)
             parts = rest.split("|")
             item = {"label": parts[0]}
@@ -187,6 +188,16 @@ def analyze(d):
                 row["vs"][k] = {"A": ratio(A, c.get("A")), "B": ratio(B, c.get("B"))}
             rows.append(row)
         out["tables"][name] = rows
+    # 0.23 ⑤ 老路径（r023| 行）：可选；A / B / blank 三份 json 的中位数，只陈述数字，不与 main 的 CI 参照比
+    out["r023"] = d["r023"]
+    for x in d["r023"]:
+        A, B, Bl = num(x.get("A_step")), num(x.get("B_step")), num(x.get("blank_step"))
+        if A and Bl and abs(Bl / A - 1) >= 0.05:
+            W.append(f"0.23 {x['label']}（{x.get('op')} b{x.get('batch')}）：空白对照 blank 的整步 {Bl:.1f} µs 与 A {A:.1f} µs 相差 {100 * (Bl / A - 1):+.1f}%，"
+                     "拷贝 + 打补丁 + 加载的流程本身引入了差异，B 的数字先不要用。")
+        if A and B:
+            V.append(f"0.23 ⑤ 老路径（{x['label']}，{str(x.get('op')).upper()} b{x.get('batch')}）：⑤ update A {num(x.get('A_update')) or 0:.1f} / B {num(x.get('B_update')) or 0:.1f} µs"
+                     f"（B 省 {x.get('upd_save')}%）；整步 A {A:.1f} / B {B:.1f} µs（B 省 {x.get('step_save')}%）；一步跨界 A/B = {x.get('cross_a', 'NA')} / {x.get('cross_b', 'NA')}。")
     # ACL：有卡的鲲鹏 920 上跨界调用真实发到 ACL 运行时（mode=acl-h2d）。同一夹具下和 count-only 的 r| / p| 行对比，得到"真实占比"
     out["acl"] = analyze_acl(d, out["tables"])
     V.extend(out["acl"]["verdicts"])
@@ -257,6 +268,15 @@ def render(out):
             rel = f"{100 * (A / bl - 1):+.1f}%" if bl and A else "—"
             L.append(f"| {x['label']} | {x.get('ver', 'NA') if x.get('ver') not in (None, 'None') else 'NA'} | {A or '—'} | {B or '—'} | {x.get('BP', 'NA')} | {f'{100 * (1 - B / A):.0f}%' if A and B else '—'} | {rel} |")
         L.append("")
+    r023 = out.get("r023") or []
+    if r023:
+        L += ["## vllm-ascend 0.23.0 ⑤ 图参数更新老路径（µs；blank = 空白对照，应与 A 相同）", "",
+              "| 放置 | 算子 | 批 | ⑤ update A | ⑤ update B | B 省 | 整步 A | 整步 B | B 省 | 整步 blank | 抖动 p75/p25 |",
+              "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+        for x in r023:
+            L.append(f"| {x['label']} | {str(x.get('op')).upper()} | {x.get('batch')} | {x.get('A_update', NA)} | {x.get('B_update', NA)} | {x.get('upd_save', NA)}% | "
+                     f"{x.get('A_step', NA)} | {x.get('B_step', NA)} | {x.get('step_save', NA)}% | {x.get('blank_step', NA)} | {x.get('jitter', NA)} |")
+        L.append("")
     acl = out.get("acl") or {}
     if acl.get("rows"):
         p = acl.get("probe") or {}
@@ -297,6 +317,8 @@ aclp|probe|ok=1|failed=NA|dev=1|lib=/usr/local/Ascend/ascend-toolkit/latest/lib6
 aclp|c0@n0/只绑核|mode=acl-h2d|op=fia|A=520.0|B=408.0|BP=390.0|sav=21.5|jitter=1.1
 aclp|c0@n0/只绑核|mode=acl-fake|op=fia|A=450.0|B=280.0|BP=260.0|sav=37.8|jitter=1.0
 aclp|c0@n0/只绑核|mode=acl-h2d|op=pa|A=525.0|B=354.0|BP=320.0|sav=32.6|jitter=1.2
+r023|c0@n0/只绑核|op=fia|batch=8|layers=36|A_update=74.5|B_update=73.6|A_step=230.0|B_step=220.0|blank_step=231.0|upd_save=1.2|step_save=4.3|jitter=1.05
+r023|c0@n0/只绑核|op=pa|batch=8|layers=36|A_update=87.8|B_update=48.3|A_step=240.0|B_step=200.0|blank_step=255.0|upd_save=45.0|step_save=16.7|jitter=1.10
 perf|NA
 nr|auto|ver=NA|A=480.0|B=300.0|BP=260.0
 nr|c0@n0/m0 local|ver=100|A=420.0|B=250.0|BP=210.0
@@ -354,6 +376,17 @@ def _selftest_checks(text):
     check("没有「只有 1 个本地」的警告", "cpuset" not in w)
     md = render(out)
     check("渲染出的表含比值列", "| 鲲鹏/N2（A） |" in md and "c0@n0/m4 cross_socket | 60 |" in md)
+    # 0.23 ⑤ 老路径（r023| 行）：v1 向后兼容 —— 没有 r023| 行时一切照旧
+    check(f"解析出 2 行 r023（FIA / PA；实际 {len(out['r023'])}）", len(out["r023"]) == 2 and out["r023"][1]["B_update"] == "48.3")
+    v = " ".join(out["verdicts"])
+    check("0.23 结论：PA ⑤ update B 省 45.0%", "0.23 ⑤ 老路径（c0@n0/只绑核，PA b8）" in v and "B 省 45.0%" in v)
+    w = " ".join(out["warnings"])
+    check("PA 的 blank 整步 255 对 A 240 相差 +6.2% ≥ 5% → 警告；FIA 的 231 对 230 不警告",
+          "+6.2%" in w and "（pa b8）" in w and "（fia b8）" not in w)
+    check("渲染出 0.23 表", "## vllm-ascend 0.23.0 ⑤ 图参数更新老路径" in md and "| FIA | 8 | 74.5 | 73.6 | 1.2% | 230.0 | 220.0 | 4.3% | 231.0 | 1.05 |" in md)
+    out3 = analyze(parse(re.sub(r"^r023\|.*\n", "", text, flags=re.M)))  # 去掉 r023| 行 = 旧版 v1 文字
+    check("没有 r023| 行（v1 文字）：无 0.23 表、无 0.23 结论与警告，其余结论不变",
+          not out3["r023"] and "0.23" not in render(out3) and "+14.3%" in " ".join(out3["verdicts"]) and not [x for x in out3["warnings"] if "0.23" in x])
     # ACL（aclp| 行）：真实占比、驱动入口成本、与探测单价的交叉核对
     acl = out["acl"]
     check(f"解析出 1 行探测 + 2 行 acl-h2d（acl-fake 行只作基线，不进表；实际 {len(acl['rows'])} 行）", len(acl["rows"]) == 2 and (acl["probe"] or {}).get("h2d64") == "0.8")

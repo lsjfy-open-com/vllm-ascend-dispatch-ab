@@ -1,0 +1,59 @@
+{
+  "repo": "https://github.com/vllm-project/vllm-ascend",
+  "ref": "v0.23.0",
+  "head_commit": "5cb98caaadeff42b5b62b996e34bb2aaa29d20fd",
+  "head_commit_date": "2026-08-16T22:10:43Z",
+  "head_subject": "[v0.23.0][Doc][Misc] Prepare for v0.23.0 official release (#12356)",
+  "fetched": "2026-12-02",
+  "note": "0.23 的 ⑤ 老路径所需的 vllm-ascend v0.23.0 源码，按 GitHub raw 原样落盘、未改动；git_blob_sha 为本地 git hash-object 结果，已与 contents API ?ref=v0.23.0 的 sha 字段逐个核对一致。src_v023.py 加载前校验 sha256，不一致拒绝运行。此目录等同 A，不可手改；B 补丁见 patches/v0.23.0/。",
+  "files": [
+    {
+      "local": "vllm_ascend/attention/__init__.py",
+      "upstream": "vllm_ascend/attention/__init__.py",
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "role": "空文件（上游即空），只为让 import vllm_ascend.attention.attention_v1 能按包解析"
+    },
+    {
+      "local": "vllm_ascend/attention/attention_mask.py",
+      "upstream": "vllm_ascend/attention/attention_mask.py",
+      "git_blob_sha": "f2ba77b751289663549895654bf9fa3547ef6932",
+      "sha256": "fb138c36ce381fb6ad65a620f30c6d85bd4d771ae2dfff5da947a67b2c2ba2a5",
+      "bytes": 3783,
+      "role": "原样导入：AttentionMaskBuilder（build ③ 取 attn_mask）"
+    },
+    {
+      "local": "vllm_ascend/attention/attention_v1.py",
+      "upstream": "vllm_ascend/attention/attention_v1.py",
+      "git_blob_sha": "1f78d080a8161b72da835db2b3487a111c114eed",
+      "sha256": "80005aba42bcf61247cc0d91502a0f1338194a4b38dd82bc521f6d3c84958390",
+      "bytes": 88246,
+      "role": "A 组原样导入：AscendAttentionBackend / AscendAttentionMetadataBuilder.build（③）/ AscendMetadata / AscendAttentionState / AscendAttentionBackendImpl.update_graph_params（⑤，PA / FIA-v2 / FIA 三个分支）"
+    },
+    {
+      "local": "vllm_ascend/attention/utils.py",
+      "upstream": "vllm_ascend/attention/utils.py",
+      "git_blob_sha": "b8b0b1e414206d2a69acc360a31d3940a2ecc212",
+      "sha256": "6a8c083d632cb745fb57b4bda522c44a2b967f44170be22aa0bc478145ba6dee",
+      "bytes": 20823,
+      "role": "原样导入：AscendCommonAttentionMetadata / split_decodes_and_prefills / using_paged_attention / cache_graph_workspace / needs_layer_aware_fia_graph_replay"
+    },
+    {
+      "local": "vllm_ascend/compilation/__init__.py",
+      "upstream": "vllm_ascend/compilation/__init__.py",
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "role": "空文件（上游即空），只为让 import vllm_ascend.compilation.acl_graph 能按包解析"
+    },
+    {
+      "local": "vllm_ascend/compilation/acl_graph.py",
+      "upstream": "vllm_ascend/compilation/acl_graph.py",
+      "git_blob_sha": "82a511d3a7de867d340dd93aef33025ca13444cf",
+      "sha256": "27f3b838f223dec86113649625f65b158969a30ce0265271d6a3ce1403db2491",
+      "bytes": 15628,
+      "role": "原样导入：ACLGraphWrapper.__call__（重放段）/ update_full_graph_params / GraphParams / set_graph_params"
+    }
+  ]
+}

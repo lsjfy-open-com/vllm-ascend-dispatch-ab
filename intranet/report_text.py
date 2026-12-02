@@ -6,9 +6,9 @@
 
 为什么要它：内网的文件带不出来时，这块文字就是全部交付物。格式固定（v1），外网用
 `python3 tools/compare_text_report.py <文字>` 解析并和 CI 数字对比。一行一个字段，`key=value`；
-表格行以 `r|` `p|` `nr|` `nk|` `perf|` `aclp|` 开头。抄写时保持一行一项、不要改数字、不要删行；某项没有就写 NA。
+表格行以 `r|` `p|` `nr|` `nk|` `perf|` `aclp|` `r023|` 开头。抄写时保持一行一项、不要改数字、不要删行；某项没有就写 NA。
 
-读取：results/ab_*.json（run_all.sh，只绑核）、results/numa_runs/ab_*.json 与 numa_*.json（run_numa.sh）、
+读取：results/ab_*.json（run_all.sh，只绑核）、results/ab023_*.json（acl/run_023.sh：vllm-ascend 0.23.0 的 ⑤ 老路径 A/B，有结果才多出 r023| 行）、results/numa_runs/ab_*.json 与 numa_*.json（run_numa.sh）、
 results/acl_capabilities.json 与 results/acl_runs/ab_*.json（acl/run_acl.sh：有卡的鲲鹏 920 上跨界调用真实发到 ACL 运行时；没跑就写 aclp|NA）、
 check_env.txt / host_env.txt（CPU 型号、节点数）、perf_*.csv、agent_report.md（commit、异常）。
 `acl=` 字段：count-only（默认，NPU 调用只计数）或 acl-h2d（真实 ACL 调用）。
@@ -215,6 +215,46 @@ def other_lines():
     return [f"commit={commit}", f"anomaly={anomaly}"]
 
 
+def ab023_lines():
+    """0.23 ⑤ 老路径的 A/B（acl/run_023_ab.py → results/ab023_*.json）。没有结果时不输出任何行，v1 文字汇报保持原样。
+
+    r023|<放置>|op=fia|batch=8|A_update=…|B_update=…|A_step=…|B_step=…|blank_step=…|upd_save=…|step_save=…|jitter=…
+    A / B / blank 各来自一份 json（params.label），按 放置 + 算子 + 批大小 对齐；缺的那项写 NA。sav = B 相对 A 的节省 %。
+    """
+    reps = [r for r in (load_json(p) for p in sorted(glob.glob(str(RESULTS / "ab023_*.json")))) if r and r.get("cpus")]
+    if not reps:
+        return []
+    L = ["# 0.23 ⑤ 老路径（vllm-ascend 0.23.0，acl/run_023_ab.py）。µs：update=⑤ update_graph_params step=build+synchronize+replay+update；"
+         "A=原样 B=patches/v0.23.0 blank=空白对照（补丁目录为空）；sav=B 相对 A 的节省 %"]
+    # groups[(放置, 算子, 批, 层数)][变体] = [同一变体的多份结果（A/B 交替几轮就各有几份）]
+    groups = {}
+    for r in reps:
+        for sec in r["cpus"]:
+            for fx in sec.get("fixtures", []):
+                key = (sec.get("label") or sec.get("cpu"), fx["op"], fx["batch"], fx.get("layers", 36))
+                groups.setdefault(key, {}).setdefault(fx.get("variant") or "A", []).append(fx)
+
+    def med(fxs, v, seg):
+        """同一变体多份结果取中位数的中位数；没有返回 None。"""
+        vals = [((fx.get("median_us") or {}).get(f"{v}/{seg}")) for fx in fxs or []]
+        vals = [x for x in vals if isinstance(x, (int, float))]
+        return statistics.median(vals) if vals else None
+
+    def jitter_of(fxs):
+        st = ((fxs or [{}])[0].get("stats") or {}).get("A/step") or {}
+        p25, p75 = st.get("p25_us"), st.get("p75_us")
+        return f"{p75 / p25:.3f}" if p25 and p75 else NA
+
+    for (label, op, batch, layers), by_v in sorted(groups.items(), key=lambda kv: (kv[0][1], kv[0][2], str(kv[0][0]))):
+        def save(seg):
+            a, b = med(by_v.get("A"), "A", seg), med(by_v.get("B"), "B", seg)
+            return f"{100 * (1 - b / a):.1f}" if a and b else NA
+        L.append(f"r023|{label}|op={op}|batch={batch}|layers={layers}|A_update={f1(med(by_v.get('A'), 'A', 'update'))}|B_update={f1(med(by_v.get('B'), 'B', 'update'))}"
+                 f"|A_step={f1(med(by_v.get('A'), 'A', 'step'))}|B_step={f1(med(by_v.get('B'), 'B', 'step'))}|blank_step={f1(med(by_v.get('blank'), 'blank', 'step'))}"
+                 f"|upd_save={save('update')}|step_save={save('step')}|jitter={jitter_of(by_v.get('A'))}|n={len(by_v.get('A') or [])}")
+    return L
+
+
 def build():
     top = [load_json(p) for p in sorted(glob.glob(str(RESULTS / "ab_*.json")))]
     numa = [load_json(p) for p in sorted(glob.glob(str(RESULTS / "numa_runs" / "ab_*.json")))]
@@ -227,6 +267,7 @@ def build():
     L += perf_lines()
     nl, _ = numa_lines()
     L += nl
+    L += ab023_lines()  # 0.23 ⑤ 老路径的 A/B：没有 ab023_*.json 时不加任何行，v1 文字汇报保持原样
     al, _ = acl_lines()
     L += al
     L.append("# 其他")

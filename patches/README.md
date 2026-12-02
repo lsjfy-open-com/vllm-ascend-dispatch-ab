@@ -28,5 +28,16 @@ patches/
 三个容器版本（v0.23.0 / v0.25.1rc1 / v0.28.0.rc1）都**没有** `compilation/updatable_graph.py`，⑤ 走的是
 `vllm_ascend/attention/attention_v1.py` 的 `AscendAttentionBackendImpl.update_graph_params` 老路径（由
 `vllm_ascend/compilation/acl_graph.py` 的 `ACLGraphWrapper.__call__` → `update_full_graph_params` 调用）。
-所以 `dispatch_ab_mock/variant_b.py` 里基于 UpdatableGraph 的 B **不能**直接用，要在这里按版本重写；第一批最确定的是 S2 的三项回移
-（见 `acl/E2E主机侧全流程方案.md` 第 4 节）。在 E2E-H 可行性探测（`acl/e2e_probe.py`）出结果之前，这里先不放补丁。
+所以 `dispatch_ab_mock/variant_b.py` 里基于 UpdatableGraph 的 B **不能**直接用，要在这里按版本重写。
+v0.23.0 的第一批（S2 回移）已经落地，见 [v0.23.0/README.md](v0.23.0/README.md)；v0.25.1rc1 / v0.28.0.rc1 还没有补丁。
+
+## v0.23.0（已有）
+
+| 文件 | 改什么 | 对应 main 的提交 | 本机验证 |
+|---|---|---|---|
+| `110-s2-reuse-query-start-loc.patch` | ③ `build()` 不再每步 `pin_memory().to(device)`，直接复用输入批已在设备上的 `query_start_loc` | #21191 | 等价核对通过；③ 少 1 次 pin + 1 次 H2D |
+| `120-s2-cache-pa-workspace.patch` | ⑤ PA 分支把每层的 `_npu_paged_attention_get_workspace` 提到层循环外，每步只查 1 次 | #15579（做法不同，见 README） | 等价核对通过；⑤ update −45%（mock，开发模式） |
+| `130-fia-save-sliding-window.patch` | **未生成**：tag v0.23.0 的 FIA 分支已从捕获期参数里取 `sliding_window`，循环内没有逐层读模型配置，问题不存在 | — | — |
+
+本机一键：`DEV=1 bash patches/v0.23.0/selftest.sh`（拷贝 → `patch -p1 --dry-run` → 打上 → 用 `--source-dir` 加载 → 与 A 等价核对）；
+日常用 `DEV=1 bash acl/run_023.sh`（含空白对照与 A/B 交替）。
