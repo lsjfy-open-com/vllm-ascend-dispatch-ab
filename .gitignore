@@ -12,3 +12,6 @@ real/out/
 
 # ACL 探测 / 后端的产物（acl_probe.py 默认输出在 acl/ 下；真机结果在 dispatch_ab_mock/results/ 已被忽略）
 acl/acl_capabilities.json
+acl/e2e_probe.json
+# patch_overlay.py 的产物（sha256 清单、diff）默认写到这里
+acl/overlay_out/

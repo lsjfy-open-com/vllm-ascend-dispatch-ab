@@ -11,6 +11,9 @@
   ③    注意力元数据 build  AscendAttentionMetadataBuilder.build       → build（含在 prep 里）
   ④    同步 + 图重放      Stream.synchronize / UpdatableGraph.replay  → sync, replay（兜底：ACLGraphWrapper.__call__ → graph_call）
   ⑤    图参数更新         UpdatableGraph.resolve_tasks / .update      → resolve, update
+       （0.23–0.28 老路径兜底，按类名 / 函数名匹配）
+        AscendAttentionBackendImpl.update_graph_params   → update    （钩子名 update_v1）
+        acl_graph.update_full_graph_params                → graph_call_update
   ⑥    采样               Sampler.__call__                            → sampler
   另记  model.forward（含 ④⑤）→ forward；execute_model 全步 → step
 
@@ -25,8 +28,11 @@ vLLM 的引擎子进程是 spawn 起来的，会重新执行本文件的顶层�
   S0_WARMUP_STEPS=50          前 N 步标 warm=1，汇总默认剔除
 
 每行一步：step_idx, wall_start_ns, num_reqs, num_tokens, dummy_run, warm, prep_ns, prep_calls, build_ns, build_calls,
-sync_ns, sync_calls, replay_ns, resolve_ns, update_ns, graph_call_ns, sampler_ns, forward_ns, step_ns, hooks
+sync_ns, sync_calls, replay_ns, resolve_ns, update_ns, graph_call_ns, sampler_ns, forward_ns, step_ns, graph_call_update_ns, hooks
 时间单位 ns，perf_counter（单调钟）；wall_start_ns 是 time.time_ns()，用来和 bench 时间线对齐。hooks 列用 + 分隔（CSV 里逗号是分隔符）。
+老路径（vllm-ascend 0.23–0.28）没有 UpdatableGraph：replay_ns / resolve_ns 恒为 0，⑤ 的时间在 update_ns（来自
+AscendAttentionBackendImpl.update_graph_params）和 graph_call_update_ns（update_full_graph_params 全程）里；④ 的 replay 只能由
+graph_call_ns − sync_ns − graph_call_update_ns 近似。新加的列一律放在最后，旧 CSV（没有这一列）summarize 仍能读，缺的列按 0 处理。
 
 读数注意：FULL 图下每步顺序是 prep → [forward: sync(等上一步设备算完) → replay(异步下发) → update(主机侧 ⑤)] → sampler。
 所以 sync 反映的是**上一步**设备执行了多久，不是主机开销；主机侧"图下发"看 replay + resolve + update。
@@ -47,8 +53,14 @@ import traceback
 from pathlib import Path
 
 RUNNER_MODULE = "vllm_ascend.worker.model_runner"
-STAGES = ("prep", "build", "sync", "replay", "resolve", "update", "graph_call", "sampler", "forward", "step")
+STAGES = ("prep", "build", "sync", "replay", "resolve", "update", "graph_call", "sampler", "forward", "step", "graph_call_update")
 CALLS = ("prep", "build", "sync")
+# 新加的列放在 STAGES 末尾；旧 CSV 没有这些列，read_csv 按 0 补
+NEW_COLS = ("graph_call_update_ns",)
+# 老路径 ⑤ 的两个符号（按名字匹配，不依赖具体版本）
+OLD_PATH_IMPL_NAME = "AscendAttentionBackendImpl"
+OLD_PATH_IMPL_METHOD = "update_graph_params"
+OLD_PATH_MODULE_FN = "update_full_graph_params"
 CSV_COLS = (["step_idx", "wall_start_ns", "num_reqs", "num_tokens", "dummy_run", "warm"]
             + [f"{s}_ns" for s in STAGES] + [f"{c}_calls" for c in CALLS] + ["hooks"])
 LOG = print if not os.environ.get("S0_QUIET") else (lambda *a, **k: None)
@@ -254,13 +266,58 @@ def real_spec():
     try:
         from vllm_ascend.compilation import acl_graph
         spec["wrapper_cls"] = acl_graph.ACLGraphWrapper
+        spec["acl_graph_mod"] = acl_graph  # 老路径 ⑤：模块级函数 update_full_graph_params 在这里
     except Exception as e:  # noqa: BLE001
         spec["wrapper_cls"], spec["wrapper_err"] = None, repr(e)
+    try:
+        from vllm_ascend.attention import attention_v1
+        spec["impl_cls"] = attention_v1.AscendAttentionBackendImpl  # 老路径 ⑤：update_graph_params 在这个类上
+    except Exception:  # noqa: BLE001
+        spec["impl_cls"] = None  # 拿不到也不算错：挂 update_full_graph_params 时会借 args[0].get_impl_cls() 再试
     try:
         spec["stream_cls"] = type(torch.npu.current_stream())
     except Exception as e:  # noqa: BLE001
         spec["stream_cls"], spec["stream_err"] = None, repr(e)
     return spec
+
+
+def install_update_v1(tracer, cls):
+    """老路径 ⑤：给 AscendAttentionBackendImpl.update_graph_params 套计时，记到 update 列（钩子名 update_v1）。
+    cls 按名字匹配；拿不到类时记原因，之后（懒挂时）还会再试。"""
+    if "update_v1" in tracer.hooks:
+        return
+    if not (isinstance(cls, type) and OLD_PATH_IMPL_NAME in cls.__name__ and hasattr(cls, OLD_PATH_IMPL_METHOD)):
+        tracer.failed["update_v1"] = f"没拿到 {OLD_PATH_IMPL_NAME}（拿到的是 {cls!r}）"
+        return
+    tracer.failed.pop("update_v1", None)
+    install_class_hook(tracer, cls, OLD_PATH_IMPL_METHOD, "update", "update_v1", count=False, graph=True)
+
+
+def install_old_path_hooks(tracer, spec):
+    """UpdatableGraph 的 update 钩子没挂上（vllm-ascend 0.23–0.28 老路径）时的兜底，按类名 / 函数名匹配。
+    默认行为不变：主路径的 update 钩子在时这里什么都不做。"""
+    if "update" in tracer.hooks:
+        return
+    install_update_v1(tracer, spec.get("impl_cls"))
+    if "graph_call_update" in tracer.hooks or "graph_call_update" in tracer.failed:
+        return
+    mod, name = spec.get("acl_graph_mod"), OLD_PATH_MODULE_FN
+    try:
+        if mod is None or not hasattr(mod, name):
+            raise AttributeError(f"{getattr(mod, '__name__', mod)} 没有 {name}")
+        orig = getattr(mod, name)
+
+        def lazy(*args, **kwargs):
+            # 实际用的 impl 类可能和 attention_v1 里导入到的不是同一个：每步核对，没挂上就借 args[0].get_impl_cls() 再试
+            if "update_v1" not in tracer.hooks and args:
+                get_impl = getattr(args[0], "get_impl_cls", None)
+                if callable(get_impl):
+                    install_update_v1(tracer, get_impl())
+            return orig(*args, **kwargs)
+        setattr(mod, name, timed(tracer, "graph_call_update", functools.wraps(orig)(lazy), count=False, graph=True))
+        tracer.hooks.append("graph_call_update")
+    except Exception as e:  # noqa: BLE001
+        tracer.failed["graph_call_update"] = f"{type(e).__name__}: {e}"
 
 
 def install_class_hooks(tracer, spec):
@@ -270,6 +327,7 @@ def install_class_hooks(tracer, spec):
     install_class_hook(tracer, spec.get("graph_cls"), "update", "update", "update", count=False, graph=True)
     install_class_hook(tracer, spec.get("stream_cls"), "synchronize", "sync", "sync", skip_in_graph=True)
     install_class_hook(tracer, spec.get("wrapper_cls"), "__call__", "graph_call", "graph_call", count=False)
+    install_old_path_hooks(tracer, spec)
     for k, err in spec.items():
         if k.endswith("_err"):
             tracer.failed.setdefault(k[:-4], err)
@@ -442,6 +500,9 @@ def exclusive(summary):
              ("⑤ resolve_tasks", m("resolve")), ("⑤ update（逐层参数更新下发）", m("update")),
              ("forward 其余部分（forward − ④⑤，含非图层 eager 执行的主机时间）", m("forward") - m("sync") - m("replay") - m("resolve") - m("update")),
              ("⑥ sampler", m("sampler")), ("其余（step − prep − forward − sampler：调度、批处理、回写等）", m("step") - m("prep") - m("forward") - m("sampler"))]
+    if m("graph_call_update"):
+        # 老路径（vllm-ascend 0.23–0.28）：update_full_graph_params 全程，和 ⑤ update 基本重合，单列供核对
+        parts.append(("⑤ 老路径：update_full_graph_params 全程（含 update；仅钩子 update_v1 / graph_call_update 在时有值）", m("graph_call_update")))
     return [(n, round(v, 1)) for n, v in parts]
 
 
@@ -451,7 +512,8 @@ def render_summary(summary, title):
          f"- 挂上的钩子：{summary.get('hooks')}；没挂上的：{summary.get('failed_hooks') or '无'}", "",
          "| 环节 | 列 | 中位数 µs | P90 | P99 | 覆盖步数 |", "|---|---|---:|---:|---:|---:|"]
     names = {"prep": "①② 输入准备（含 ③）", "build": "③ build", "sync": "④ sync", "replay": "④ replay", "resolve": "⑤ resolve", "update": "⑤ update",
-             "graph_call": "④ 兜底：ACLGraphWrapper.__call__ 全程", "sampler": "⑥ sampler", "forward": "model.forward（含 ④⑤）", "step": "execute_model 全步"}
+             "graph_call": "④ 兜底：ACLGraphWrapper.__call__ 全程", "sampler": "⑥ sampler", "forward": "model.forward（含 ④⑤）", "step": "execute_model 全步",
+             "graph_call_update": "⑤ 老路径兜底：update_full_graph_params 全程（含 update）"}
     for s in STAGES:
         if s in st:
             d = st[s]
@@ -465,13 +527,17 @@ def render_summary(summary, title):
 
 
 def read_csv(path):
+    """读 CSV。旧文件没有后加的列（NEW_COLS）时按 0 补，hooks 缺时为空串；多余忽略。"""
     import csv
     with open(path, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     for r in rows:
         for c in CSV_COLS:
-            if c != "hooks":
-                r[c] = int(r[c])
+            v = r.get(c)
+            if c == "hooks":
+                r[c] = v or ""
+            else:
+                r[c] = int(v) if v not in (None, "") else 0
     return rows
 
 
@@ -630,6 +696,88 @@ def _selftest():
         # 汇总子命令
         md = render_summary(s, "t")
         check("summary.md 有互斥拆分表和按 token 表", "## 互斥拆分" in md and "## 按 token 数" in md)
+        check("主路径（有 UpdatableGraph）：兜底钩子没有被装上", "update_v1" not in tracer.hooks and "graph_call_update" not in tracer.hooks)
+    # 老路径 ⑤（vllm-ascend 0.23–0.28）：没有 UpdatableGraph，兜底钩子按类名 / 函数名匹配
+    import types
+
+    class AscendAttentionBackendImpl:
+        @staticmethod
+        def update_graph_params(stream, ctx, *a):
+            time.sleep(0.0009)
+            return "updated"
+
+    class OtherBackendImpl:  # 名字不符：不能被挂上
+        @staticmethod
+        def update_graph_params(*a):
+            return "other"
+    other_orig = OtherBackendImpl.__dict__["update_graph_params"]
+
+    class Backend:
+        def get_impl_cls(self):
+            return AscendAttentionBackendImpl
+
+    acl_graph = types.ModuleType("fake_acl_graph")
+
+    def update_full_graph_params(attn_backend, *a):
+        time.sleep(0.0001)
+        return attn_backend.get_impl_cls().update_graph_params(None, None)
+    acl_graph.update_full_graph_params = update_full_graph_params
+
+    class OldWrapper:
+        def __call__(self, *a, **k):
+            Stream().synchronize()
+            return acl_graph.update_full_graph_params(Backend())
+
+    class OldModel:
+        def __init__(self):
+            self.wrapped = OldWrapper()
+
+        def forward(self, *a, **k):
+            return self.wrapped(*a, **k)
+
+    class OldRunner:
+        def __init__(self):
+            self.model, self.sampler = OldModel(), Sampler()
+            self.prepare_inputs = lambda batch: batch
+
+        def execute_model(self, scheduler_output, intermediate_tensors=None, dummy_run=False):
+            self.prepare_inputs(scheduler_output)
+            out = self.model.forward(out=None)
+            return self.sampler(out, None)
+    with tempfile.TemporaryDirectory() as d:
+        tracer = Tracer(d, log_every=10, warmup_steps=0)
+        # impl_cls 故意不给：验证 update_full_graph_params 包装里借 args[0].get_impl_cls() 懒挂
+        spec = {"builder_cls": None, "graph_cls": None, "stream_cls": Stream, "wrapper_cls": OldWrapper, "impl_cls": None, "acl_graph_mod": acl_graph}
+        wrap_execute_model(tracer, OldRunner, spec)
+        r = OldRunner()
+        for _ in range(6):
+            r.execute_model(Sched(4, 4))
+        tracer.finish()
+        rows = read_csv(next(Path(d).glob("*.csv")))
+        hooks = set(rows[-1]["hooks"].split("+"))
+        last = rows[-1]
+        check("老路径：挂上了 update_v1 / graph_call_update，没有装 replay / resolve / update（没有 UpdatableGraph）",
+              {"update_v1", "graph_call_update", "graph_call", "sync"} <= hooks and not ({"replay", "resolve", "update"} & hooks)
+              and not ({"update_v1", "graph_call_update"} & set(tracer.failed)))
+        check("老路径：update_ns > 0，graph_call_update_ns ≥ update_ns，sync 仍计 1 次，replay_ns = 0",
+              last["update_ns"] > 0 and last["graph_call_update_ns"] >= last["update_ns"] > 0 and last["sync_calls"] == 1 and last["sync_ns"] > 0 and last["replay_ns"] == 0)
+        check("老路径：懒挂后 update_graph_params 的返回值原样透传", AscendAttentionBackendImpl.update_graph_params(None, None) == "updated")
+        check("名字不符的类没有被碰", OtherBackendImpl.__dict__["update_graph_params"] is other_orig)
+        s = summarize_rows(rows)
+        ex = dict(exclusive(s))
+        check("老路径汇总：互斥拆分里有 update_full_graph_params 一行，summary.md 有 graph_call_update 列",
+              ex.get("⑤ 老路径：update_full_graph_params 全程（含 update；仅钩子 update_v1 / graph_call_update 在时有值）", 0) > 0 and "graph_call_update_ns" in render_summary(s, "t"))
+        # 旧 CSV（没有 graph_call_update_ns 列）仍能读、能汇总
+        old_csv = Path(d) / "old.csv"
+        old_cols = [c for c in CSV_COLS if c not in NEW_COLS]
+        old_csv.write_text(",".join(old_cols) + "\n" + ",".join(str(last[c]) for c in old_cols) + "\n", encoding="utf-8")
+        old_rows = read_csv(old_csv)
+        check("旧 CSV（没有新列）可读：缺的列按 0 补，summarize 不报错", old_rows[0]["graph_call_update_ns"] == 0 and old_rows[0]["update_ns"] == last["update_ns"]
+              and summarize_rows(old_rows)["steps"] == 1)
+        # 名字都对不上：只记原因，不抛出
+        tracer2 = Tracer(Path(d) / "t3", log_every=10, warmup_steps=0)
+        install_class_hooks(tracer2, {"builder_cls": None, "graph_cls": None, "stream_cls": None, "wrapper_cls": None, "impl_cls": OtherBackendImpl, "acl_graph_mod": None})
+        check("类名 / 模块函数都对不上：update_v1、graph_call_update 记为失败，不抛出", "update_v1" in tracer2.failed and "graph_call_update" in tracer2.failed and not tracer2.hooks)
     # import 钩子：假包
     with tempfile.TemporaryDirectory() as d:
         pkg = Path(d) / "fakeva"; (pkg / "worker").mkdir(parents=True)

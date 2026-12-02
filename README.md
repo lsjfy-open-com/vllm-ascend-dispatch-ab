@@ -39,7 +39,11 @@ bash acl/check_acl_env.sh         # 只读自检：Python、驱动 / CANN 版本
 python3 acl/acl_probe.py          # 探测 ACL 运行时能力 + KB 级 H2D / 事件单价（约 1 分钟），写 acl_capabilities.json；无卡退出码 2
 bash acl/run_acl.sh               # 一键：自检 → 探测 → acl-fake 基线 → acl-h2d 默认矩阵 → NUMA 放置 → 文字汇报 → 打包
 python3 acl/acl_probe.py --selftest   # 没有卡也能跑：用假库验证探测脚本自己的控制流与清理
+python3 acl/e2e_probe.py --selftest   # E2E-H 可行性探测的自检：临时目录里放假的 torch / vllm_ascend 包，验证流程、json schema、退出码 2、子进程超时
+python3 acl/patch_overlay.py --selftest   # B 补丁覆盖层的自检：假包上验证拷贝、打补丁、sha256 校验、diff（需要 patch、diff 命令）
 ```
+
+装了 vllm-ascend 的容器里还可以做一次 **E2E-H 可行性探测**（只读、不跑模型）：`python3 acl/e2e_probe.py`，试出"真 vllm-ascend + CPU 张量 + 假 torch_npu"的主机侧全流程能不能起来、该用哪种替身策略；没有 torch / vllm_ascend 的机器上退出码 2。它值不值得做、测出的数字怎么读，见 `acl/E2E主机侧全流程方案.md`。
 
 它回答的问题是：把每次跨界调用真实的驱动入口成本（异步 H2D、record event、synchronize）加回去之后，B 的节省占比还剩多少（"真实占比"）。仍然不跑 kernel、不加载模型、不碰驱动版本。任务书见 `acl/AGENT_TASK.md`。
 
@@ -65,6 +69,10 @@ dispatch_ab_mock/      测试包（可整体拷进内网）
   samples/             报告样例（macOS 开发模式，数字不可引用）
 intranet/              内网执行（无卡的鲲鹏 950）：AGENT_TASK.md 任务书、check_env.sh、pick_cpus.py、perf_ab.py、run_all.sh、numa_plan.py、run_numa.sh、pack.sh
 acl/                   有卡但不能跑模型的鲲鹏 920：AGENT_TASK.md 任务书、测试方案.md、acl_probe.py 探测、check_acl_env.sh、run_acl.sh
+  E2E主机侧全流程方案.md  E2E-H：三层口径各能回答什么、三种替身策略、探测 → mock → B 补丁
+  e2e_probe.py          E2E-H 可行性探测（只读）：替身策略 / 算子扫描 / 模型配置 / ACL；写 e2e_probe.json；无 torch 退出码 2
+  patch_overlay.py, patch_b.sh  B 补丁覆盖层：拷贝 vllm_ascend、打 patches/<版本>/*.patch、校验 sha256、存 diff；不改安装文件
+patches/               按版本的 B 补丁（容器里的 vllm-ascend 0.23–0.28 没有 UpdatableGraph，B 要按版本重写；现只有 README）
 real/                  真机完整测试（暂停）：AGENT_TASK.md、survey_npu_host.sh、bench_serve.sh 等
 ci/ci_run.sh           GitHub Actions 用：docker 拉镜像 → 跑 → 结果落 ci-results/
 .github/workflows/     openEuler 容器内运行的工作流

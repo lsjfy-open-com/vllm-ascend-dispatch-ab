@@ -7,9 +7,9 @@ name: openEuler mock A/B
 on:
   push:
     branches: [main]
-    paths: ["dispatch_ab_mock/**", "ci/**", ".github/workflows/openeuler-mock-ab.yml"]
+    paths: ["dispatch_ab_mock/**", "ci/**", "acl/**", "patches/**", "real/**", "intranet/**", "tools/**", ".github/workflows/openeuler-mock-ab.yml"]
   pull_request:
-    paths: ["dispatch_ab_mock/**", "ci/**", ".github/workflows/openeuler-mock-ab.yml"]
+    paths: ["dispatch_ab_mock/**", "ci/**", "acl/**", "patches/**", "real/**", "intranet/**", "tools/**", ".github/workflows/openeuler-mock-ab.yml"]
   workflow_dispatch:
     inputs:
       image:
@@ -125,6 +125,13 @@ jobs:
           bash acl/check_acl_env.sh > /tmp/acl_env.txt 2>&1 || true   # 只读自检在无卡机器上也要能跑完
           grep -q "== ACL 自检未通过" /tmp/acl_env.txt && echo "check_acl_env.sh：无卡机器上给出未通过并继续，不崩溃"
           cd dispatch_ab_mock && python3 run_ab.py --quick --acl-backend fake --output /tmp/acl_fake 2>&1 | grep -E "组通过|mock=acl-fake" ; cd ..
+          # E2E-H 可行性探测 + B 补丁覆盖层。runner 上除了没有卡，也没有 torch / vllm_ascend：探测应以退出码 2 结束。
+          python3 acl/e2e_probe.py --selftest                  # 临时目录里放假的 torch / torch_npu / vllm / vllm_ascend / safetensors 包：全流程、json schema、退出码 2、策略子进程超时
+          python3 acl/patch_overlay.py --selftest             # 临时假包：拷贝、patch -p1、A/B sha256 清单校验、diff -ru 存档
+          rc=0; out=$(python3 acl/e2e_probe.py --output /tmp/e2e_probe.json 2>&1) || rc=$?   # 期望 2：没有 torch / vllm_ascend（同样不能写 out=$(…); rc=$?）
+          echo "$out" | head -1
+          [ "$rc" -eq 2 ] && python3 -c "import json; r=json.load(open('/tmp/e2e_probe.json')); assert r['schema']=='acl_e2e_probe/1' and r['exit_code']==2 and r['prerequisites']['env']['verdict']=='false' and 'torch' in r['prerequisites']['env']['reason']" \
+            && echo "e2e_probe.py：无 torch / vllm_ascend 的 runner 上按设计以退出码 2 结束，结果文件 schema 正确、env.verdict=false"
 
   arm64:
     name: ${{ matrix.image }}（aarch64 runner）

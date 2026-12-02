@@ -48,7 +48,26 @@ NPU 侧（torch、torch_npu、驱动）被替换成"只计数、不耗时"的同
 
 在仓库根目录执行。如果在容器里，先按 `dispatch_ab_mock/run_docker.sh` 的方式起一个 openEuler 24.03 容器并把仓库挂进去（`-v <仓库>:/work`），**同时**要把宿主机的 `/usr/local/Ascend` 和设备节点挂进来：`-v /usr/local/Ascend:/usr/local/Ascend:ro --device /dev/davinci0 --device /dev/davinci_manager --device /dev/devmm_svm --device /dev/hisi_hdc`。在宿主机上直接跑最省事。
 
-### 第 0 步：记录版本
+### 第 0 步：E2E-H 可行性探测（只读，最先做，约 5–10 分钟）
+
+目的：在"有卡、装了 vllm-ascend、但**不允许跑模型**"的容器里，把"主机侧全流程（E2E-H）"依赖的几个技术前提一次性试出来。设计和三种替身策略的说明见 `acl/E2E主机侧全流程方案.md`；这一步**不跑模型、不加载权重**（除非你加了 `--load-weights`）、不改任何安装文件。
+
+```bash
+python3 acl/e2e_probe.py 2>&1 | tee dispatch_ab_mock/results/e2e_probe.txt
+echo "退出码 $?"
+```
+
+它做什么：读版本 → 在子进程里各试一次三种"替身 torch_npu"的策略（每种只建一个 4 元素张量、做一次加法、调一次替身函数）→ 静态扫描源码里的 `torch_npu.*` 调用点 → 用 ctypes 做 `aclInit` / `aclrtGetDeviceCount` / `aclFinalize` → 子进程跑一次 `acl/acl_probe.py --no-timing`。结果写到 `acl/e2e_probe.json`，屏幕末尾打印一段 `e2e|` 开头的文字汇报。
+
+| 退出码 | 意思 | 你要做的 |
+|---|---|---|
+| **0** | 探测做完了（某项"不可行"是结论，不是故障） | 把 `e2e|` 开头的所有行和之后的"结论"几行**原样抄进执行报告**；继续第 1 步 |
+| **2** | 这个环境没有 torch 或没有 vllm_ascend（例如宿主机上直接跑、容器里没装） | 正常现象：把屏幕输出抄进执行报告，继续第 1 步。**不要**为了这一步去拉镜像、装包或起 vllm-ascend 容器 |
+| 1 | 脚本自身异常 | 抄下最后的 Traceback，继续第 1 步（这一步不影响后面的 ACL 后端测试） |
+
+如果手边有模型目录，可以加 `--model /models/Qwen3-4B`（只读 `config.json`）；`--load-weights` 会把约 8 GB 权重读进内存，**只在明确允许时才加**。`import vllm_ascend` 可能会在导入期加载 torch_npu 的动态库并做设备枚举，比第 2 步的 ctypes 探测"重"一档，所以这一步只在允许加载 torch_npu 的容器里做；探测会把实际加载的库记在 `acl/e2e_probe.json` 的 `env.torch_npu.acl_dependency.loaded` 里，回传后由我们判断。
+
+### 第 1 步：记录版本 + 环境自检（只读，不碰设备）
 
 ```bash
 git log -1 --format='%H %cd' && git status --short | head
@@ -60,13 +79,11 @@ npu-smi info 2>/dev/null | head -20
 
 把输出记下来，写进最后的执行报告。`git status` 应为空（或只有 `results/`、`acl/` 下的产物）；如果 `dispatch_ab_mock/source/` 下有改动，**停下来**，不要继续。
 
-### 第 1 步：环境自检（只读，不碰设备）
-
 ```bash
 bash acl/check_acl_env.sh
 ```
 
-它打印 Python 版本、CPU / NUMA、驱动和 CANN 版本、设备节点、环境变量、能否找到 ACL 运行时库，并跑三个脚本的 `--selftest`（都不碰设备）。最后一行应是 `== ACL 自检通过`。
+它打印 Python 版本、CPU / NUMA、驱动和 CANN 版本、设备节点、环境变量、能否找到 ACL 运行时库，并跑脚本的 `--selftest`（都不碰设备）。最后一行应是 `== ACL 自检通过`。
 有 `!!` 开头的行也不要停：继续做第 2 步，探测会给出最终结论；但把 `!!` 的内容记进执行报告。
 
 ### 第 2 步：ACL 能力探测 + 单价（约 1 分钟）
@@ -116,6 +133,7 @@ bash acl/run_acl.sh
 - 执行时间：<起止>；当时负载：<loadavg>
 - 命令：<实际执行的命令，按顺序>
 - 探测单价（µs，中位数 / P99）：<acl_probe.txt 里"单价"一段，四档大小都抄>
+- E2E-H 可行性探测（第 0 步）：<退出码；e2e| 开头的各行原样抄>
 - 验收表：<第 4 节每一项的实际值>
 - 异常：<没有就写"无"；有就写现象和你做了什么>
 ```
@@ -132,6 +150,26 @@ bash acl/run_acl.sh
 - 抄完在最后附上你自己的两三句话：机器当时是否空闲、有没有报错、你做了什么处置。
 
 能带出文件时，把 `bundle_<主机名>_<时间>.tar.gz` 和它的 `.sha256` 也一并带上。
+
+### 补充：B 补丁覆盖层怎么用（只在 E2E-H 第 3 步用到；本任务不要求做）
+
+容器里的 vllm-ascend 是 v0.23.0 / v0.25.1rc1 / v0.28.0.rc1，不是 main，仓库里 `dispatch_ab_mock/variant_b.py` 的 B 用不上；B 要按版本写成 patch 文件放到 `patches/<版本>/`（命名规则见 `patches/README.md`）。打补丁不改安装文件，而是拷一份、打在拷贝上、用 `PYTHONPATH` 指过去：
+
+```bash
+python3 acl/patch_overlay.py --selftest              # 先确认机制没坏（需要 patch、diff 两个命令）
+export AB_OVERLAY_ROOT=/tmp/patched                   # /ab 不可写时指到别处；能写就不用设
+bash acl/patch_b.sh build  v0.23.0                    # 拷贝 → 打 patches/v0.23.0/*.patch → 写 A / B 的 sha256 清单和 overlay.diff；最后打印 export PYTHONPATH=…
+bash acl/patch_b.sh verify v0.23.0                    # 每次启动测试前跑：清单和 build 时一致、diff 里的文件集合和现在的差异一致 → 退出码 0
+bash acl/patch_b.sh run    v0.23.0 python3 -c "import vllm_ascend; print(vllm_ascend.__file__)"   # 没有 B 就先 build，再 verify，再以 PYTHONPATH 前置运行
+```
+
+| 退出码 | 意思 |
+|---|---|
+| 0 | 成功：补丁全部打上（或这个版本没有补丁，B 与 A 相同），校验一致 |
+| 1 | 找不到原装的 `vllm_ascend`；有 patch 没打上（看屏幕上的 `.rej`，B 不可用，**不要**用它跑测试）；verify 发现 A 或 B 在 build 之后被改过 |
+| 2 | 用法错误（没给版本号、未知子命令） |
+
+要回传的东西：`acl/overlay_out/<版本>/` 下的 `patch_overlay.json`、`manifest_A.txt`、`manifest_B.txt`、`overlay.diff`（B 相对 A 的全部改动原文）。
 
 ---
 
@@ -170,6 +208,8 @@ bash acl/run_acl.sh
 | `report_text.txt` | 文字汇报的存档 |
 | `acl_capabilities.json`、`acl_probe.txt` | 探测的完整结果（每步是否可用、单价、尝试过的库路径、清理时的错误）与屏幕输出 |
 | `acl_env.txt` | 环境自检输出（版本、设备节点、环境变量） |
+| `acl/e2e_probe.json`、`results/e2e_probe.txt` | 第 0 步 E2E-H 可行性探测的完整结果与屏幕输出（有就带；退出码 2 时 json 里只有 `env` 一项） |
+| `acl/overlay_out/<版本>/` | 做了 B 补丁覆盖层时：A / B 的 sha256 清单、`overlay.diff`、`patch_overlay.json` |
 | `acl_runs/ab_*.md` / `.json` | acl-h2d 与 acl-fake 两份完整报告与数据（JSON 里有 `mock` 字段：模式、库路径、映射、发出的次数、单价） |
 | `acl_numa_runs/` | 各 NUMA 放置的 `ab_*.json` 与运行日志 |
 | `acl_numa_plan.txt` | 生成了哪些放置方案 |
@@ -200,12 +240,15 @@ bash acl/run_acl.sh
 | 正确性核对出现 AssertionError | 注入改变了行为（不该发生） | 停，回传完整日志。**不要**改 `mock_npu.py` 或 `acl_backend.py` |
 | p75/p25 抖动大 | 机器不空闲 | 注明 loadavg；不要自行结束别人的进程 |
 | `acl=` 是 `count-only` 或 `aclp|NA` | 没跑 `run_acl.sh`，或跑了但结果目录被清 | 重新执行第 3 步 |
+| 第 0 步 `e2e_probe.py` 退出码 2 | 这个环境没有 torch 或没有 vllm_ascend | 正常：抄下屏幕输出，继续。**不要**为此拉镜像、装包或起 vllm-ascend 容器 |
+| 第 0 步 `e2e_probe.py` 退出码 1 | 探测脚本自身异常 | 抄下 Traceback，继续第 1 步；不影响后面的 ACL 后端测试 |
+| 第 0 步某个策略显示"子进程超过 N 秒未结束" | 首次 `import vllm` 很慢或卡在设备初始化 | 可用 `--timeout 600` 再跑一次；仍超时就照抄，这是结论 |
 | 文字汇报的 `acl=` 是 `acl-fake` | 只跑了假后端基线，真实那一步失败 | 看 `results/acl_runs/acl_h2d_auto.log` 末尾 |
 
 ## 8. 禁止事项
 
 1. 不改 `dispatch_ab_mock/source/`、`mock_npu.py`、`variant_b.py`、`main_src.py`、`run_ab.py`、`acl_backend.py`、`acl/*.py`。有想法写进执行报告。
-2. 不跑模型、不加载算子库（aclnn / opp）、不起 vllm-ascend 容器、不跑任何 kernel。只有 `acl_probe.py` 和 `run_ab.py --acl-backend` 会碰设备，而且只是 KB 级拷贝和事件操作。
+2. 不跑模型、不加载算子库（aclnn / opp）、不起 vllm-ascend 容器、不跑任何 kernel。只有 `acl_probe.py`、`e2e_probe.py`（第 0 步，只做 `aclInit` / `aclrtGetDeviceCount` / `aclFinalize` 和导入检查）和 `run_ab.py --acl-backend` 会碰设备，而且只是 KB 级拷贝和事件操作。`e2e_probe.py` 不算模型前向，但 `import vllm_ascend` 会加载 torch_npu 的动态库：这台机器上如果没有装 vllm-ascend，脚本会以退出码 2 结束，不要为此去装。
 3. 不升级、不重装、不重启驱动 / 固件 / CANN；不改用户组、不 sudo；不改 CPU governor、irqbalance、`kernel.numa_balancing` 等系统配置。
 4. 不 `pip install`、不联网。
 5. 占用设备总时长控制在几十分钟内；结束后确认 `npu-smi info` 里没有残留的自己的进程。有就说明清理没做干净，抄进执行报告，**不要** kill 别人的进程。

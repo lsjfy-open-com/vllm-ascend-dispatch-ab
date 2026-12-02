@@ -79,13 +79,23 @@ PY
 [ "${PIPESTATUS[0]}" -eq 0 ] || FAIL=$((FAIL + 1))
 
 hdr "脚本自检（不碰设备）"
-for s in "$PKG/acl_backend.py" "$ROOT/acl/acl_probe.py" "$ROOT/tools/compare_text_report.py"; do
+for s in "$PKG/acl_backend.py" "$ROOT/acl/acl_probe.py" "$ROOT/acl/e2e_probe.py" "$ROOT/tools/compare_text_report.py"; do
   if python3 "$s" --selftest > "$PKG/results/.selftest.log" 2>&1; then
     note "$(tail -1 "$PKG/results/.selftest.log")  ← $s"
   else
     bad "$s --selftest 失败，末尾："; tail -5 "$PKG/results/.selftest.log" | sed 's/^/      /'
   fi
 done
+# B 补丁覆盖层的自检要打真的 patch 文件：没有 patch 命令时跳过（不是错误，E2E-H 第 3 步用不到这台机器也可以）
+if command -v patch >/dev/null 2>&1 && command -v diff >/dev/null 2>&1; then
+  if python3 "$ROOT/acl/patch_overlay.py" --selftest > "$PKG/results/.selftest.log" 2>&1; then
+    note "$(tail -1 "$PKG/results/.selftest.log")  ← acl/patch_overlay.py"
+  else
+    bad "acl/patch_overlay.py --selftest 失败，末尾："; tail -5 "$PKG/results/.selftest.log" | sed 's/^/      /'
+  fi
+else
+  note "acl/patch_overlay.py --selftest 跳过：没有 patch / diff 命令（做 B 补丁覆盖层前需要 yum install patch diffutils）"
+fi
 rm -f "$PKG/results/.selftest.log"
 
 hdr "结论"
