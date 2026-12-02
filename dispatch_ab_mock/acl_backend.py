@@ -444,6 +444,7 @@ class FakeAclLib:
     def __init__(self, fail_at=None, device_count=1, kind_layout="h2d=1,d2h=2"):
         self.path, self.fail_at, self.kind_layout = "<fake libascendcl.so>", fail_at, MEMCPY_KIND_LAYOUTS[kind_layout]
         self.log, self.missing = [], []
+        self._host = {}  # 地址 → 缓冲区对象（保活，见 malloc_host）
         self._next = self.FAKE_DEV_BASE
         self._dev = {}
         self._device_count = device_count
@@ -505,13 +506,18 @@ class FakeAclLib:
         if self.fail_at == "aclrtMallocHost":
             return self._ok("aclrtMallocHost"), None
         self._ok("aclrtMallocHost")
-        return ACL_SUCCESS, ctypes.addressof(ctypes.create_string_buffer(size))  # 真实的 ctypes 内存，泄漏无所谓（自检进程短命）
+        # 真实的 ctypes 内存。必须把缓冲区对象留在 self._host 里保活：只存地址的话，缓冲区一被回收，
+        # glibc 会把大块内存 munmap 掉，后面按地址读就是段错误（macOS 的分配器不立刻归还，所以本机发现不了）。
+        buf = ctypes.create_string_buffer(size)
+        self._host[ctypes.addressof(buf)] = buf
+        return ACL_SUCCESS, ctypes.addressof(buf)
 
     def free(self, ptr):
         self._dev.pop(ptr, None)
         return self._ok("aclrtFree")
 
     def free_host(self, ptr):
+        self._host.pop(ptr, None)
         return self._ok("aclrtFreeHost")
 
     def create_stream(self):
