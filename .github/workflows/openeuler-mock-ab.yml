@@ -117,8 +117,8 @@ jobs:
           python3 -m py_compile acl/*.py dispatch_ab_mock/acl_backend.py dispatch_ab_mock/mock_npu.py dispatch_ab_mock/run_ab.py
           python3 dispatch_ab_mock/acl_backend.py --selftest   # 映射、字节数、注入 / 还原、真实实现类对假库的控制流
           python3 acl/acl_probe.py --selftest                  # 探测脚本自己的控制流、清理顺序、退出码
-          ls /dev/davinci* >/dev/null 2>&1 && { echo "runner 上竟有 NPU 设备节点，停止：CI 不应在有卡的机器上初始化设备"; exit 1; }
-          out=$(python3 acl/acl_probe.py --output /tmp/acl_cap.json 2>&1); rc=$?
+          if compgen -G '/dev/davinci*' >/dev/null; then echo "runner 上竟有 NPU 设备节点，停止：CI 不应在有卡的机器上初始化设备"; exit 1; fi
+          rc=0; out=$(python3 acl/acl_probe.py --output /tmp/acl_cap.json 2>&1) || rc=$?   # 期望 2：bash -e 下不能写 out=$(…); rc=$?（赋值语句会带着 2 直接退出）
           echo "$out" | tail -4
           [ "$rc" -eq 2 ] && python3 -c "import json; c=json.load(open('/tmp/acl_cap.json')); assert c['schema']=='acl_capabilities/1' and c['failed_at']=='load_library' and not c['ok'] and not any(c['capabilities'].values())" \
             && echo "acl_probe.py：无卡 runner 上按设计以退出码 2 结束，结果文件 schema 正确、所有能力 false"
