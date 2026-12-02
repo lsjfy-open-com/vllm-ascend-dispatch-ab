@@ -200,6 +200,25 @@ anomaly=无
 <<<结束>>>
 这是一段聊天记录里的其他内容，应该被忽略。
 """
+    # CI 的 job 开头会 rm -rf ci-results，所以自检不能依赖仓库里的参照文件：用临时目录里的一份合成参照
+    import tempfile
+    global CI
+    saved = CI
+    tmp = tempfile.TemporaryDirectory()
+    def ref(a, b):
+        return {"cpus": [{"fixtures": [{"op": op, "layers": 36, "batch": 8, "spec": 0,
+                                         "median_us": {"A/step": a, "B/step": b, "B+/step": 1.0}} for op in ("fia", "pa")]}]}
+    Path(tmp.name, "n2.json").write_text(json.dumps(ref(268.4, 158.3)), encoding="utf-8")
+    Path(tmp.name, "epyc.json").write_text(json.dumps(ref(229.2, 136.9)), encoding="utf-8")
+    CI = {"N2(aarch64 CI)": Path(tmp.name) / "n2.json", "EPYC(x86_64 CI)": Path(tmp.name) / "epyc.json"}
+    try:
+        return _selftest_checks(text)
+    finally:
+        CI = saved
+        tmp.cleanup()
+
+
+def _selftest_checks(text):
     out = analyze(parse(text))
     ok = True
 
@@ -210,7 +229,9 @@ anomaly=无
     counts = (len(out["tables"]["FIA 36 层 / 8 请求"]), len(out["tables"]["PA 36 层 / 8 请求"]), len(out["numa"]["rows"]), len(out["numa"]["by_kind"]))
     check(f"解析出 1 行 FIA、1 行 PA、5 行 NUMA 方案、3 行类型（实际 {counts}）", counts == (1, 1, 5, 3))
     row = out["tables"]["FIA 36 层 / 8 请求"][0]
-    check(f"和 CI 的比值算出来了（鲲鹏/N2 A={row['vs']['N2(aarch64 CI)']['A']}）", row["vs"]["N2(aarch64 CI)"]["A"].endswith("×") and row["vs"]["EPYC(x86_64 CI)"]["A"].endswith("×"))
+    vs = row["vs"]
+    check(f"和 CI 的比值算出来了（鲲鹏/N2 A={vs['N2(aarch64 CI)']['A']}，鲲鹏/EPYC A={vs['EPYC(x86_64 CI)']['A']}）",
+          vs["N2(aarch64 CI)"]["A"] == "1.57×" and vs["EPYC(x86_64 CI)"]["A"] == "1.83×" and vs["N2(aarch64 CI)"]["B"] == "1.58×")
     v = " ".join(out["verdicts"])
     check("auto 惩罚 = 480/420 → +14.3%", "+14.3%" in v)
     check("跨路 10% 命中 ≥5% 规则（取最大者）", "跨节点 ≥ 5%" in v)
