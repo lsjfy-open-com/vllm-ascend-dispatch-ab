@@ -840,7 +840,8 @@ def main():
                                  "equivalence_checks": eq_checks, "trace_len": trace_len,
                                  "median_us": {k: v["median_us"] for k, v in med.items()},
                                  "stats": med, "raw_us": raw_us, "crossings": crossings, "sensitivity": sens, "s8_model": s8})
-        cpu_sections.append({"cpu": cpu, "label": placement_label(cpu, args.membind, args.placement_kind),
+        # 标签里只认显式传的 --cpu：没传就是 auto（没绑核），即使内部为了计时默认挑了一个核
+        cpu_sections.append({"cpu": cpu, "label": placement_label(cpu if args.cpu else None, args.membind, args.placement_kind),
                              "membind": args.membind, "placement_kind": args.placement_kind, "fixtures": fixtures})
     if env is None:
         env = collect_env(cpus[0], numa_policy.describe(cpus[0], args.membind))

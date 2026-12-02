@@ -60,7 +60,13 @@ mock 阶段量的是"主机 Python 这段代码在鲲鹏各节点上的本地 / 
 1. 如果跨节点代价可观：真机上必须同时绑核和绑内存，且绑到 **NPU 所在的节点**（`survey_npu_host.sh` 采到的 `numa_node`），不只是"绑一个空闲核"。
 2. 如果跨节点代价可忽略：S1 的重点转向别处（避免迁移、避开中断所在的核、锁页内存本地化），绑到哪个节点不那么关键。
 
-真机验证时用 `numactl --cpunodebind=N --membind=N vllm serve …`（或 `run_container.sh` 的 `CPUS=`/`MEMS=` 把容器限到一个节点）重跑 `real/bench_client.sh`，和 mock 的预测对。
+**真机上 S1 不用自己写绑核代码**：vLLM v0.34.0 自带 `--numa-bind-nodes N`（可选 `--numa-bind-cpus`），会给引擎进程和每个 worker 套 `numactl --cpunodebind=N --membind=N`（`vllm/utils/numa_utils.py`）。三个条件：
+
+1. **Ascend 上自动探测不生效**——代码里写明只支持 CUDA/ROCm 平台，所以必须显式给 `--numa-bind-nodes <NPU 所在节点>`（节点号来自 `real/survey_npu_host.sh` 采的每张卡 `numa_node`）。
+2. 容器里要有 `numactl`（没有就启动报错 `numactl is required for NUMA binding`），外网构建镜像时装上；Docker 里可能还要 `--cap-add SYS_NICE`。
+3. 它会自动把多进程启动方式改成 spawn（扫描命令行里的 `--numa-bind*`）。
+
+真机对照：`bash real/bench_serve.sh`（不绑，现状）对 `NUMA_NODE=N bash real/bench_serve.sh`，其余参数完全一样，重跑 `real/bench_client.sh`。这和 mock 里的 `auto` 对 `local` 是同一件事，只是真机上多了一维：NPU 挂在哪个节点、H2D 锁页内存落在哪。`run_container.sh` 的 `CPUS=`/`MEMS=` 把整个容器限到一个节点是更粗的替代，二选一，不要同时用。
 
 ## 6. 命令
 

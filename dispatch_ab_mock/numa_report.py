@@ -56,12 +56,15 @@ def verified_text(info):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("dir")
+    ap.add_argument("dir", nargs="?")
     ap.add_argument("--plan", help="numa_plan.py 写的方案文件（原文附在报告末尾）")
     ap.add_argument("--json", help="汇总另存 JSON")
     ap.add_argument("--op", default="fia")
     ap.add_argument("--batch", type=int, default=8)
+    ap.add_argument("--selftest", action="store_true", help="用合成的 ab_*.json 自检，不依赖机器")
     args = ap.parse_args()
+    if args.selftest:
+        return _selftest(args.batch)
     runs = load(args.dir)
     if not runs:
         sys.exit(f"{args.dir} 下没有 ab_*.json")
@@ -90,13 +93,14 @@ def main():
                      "Ares": med(fx, "A/resolve"), "Aupd": med(fx, "A/update"), "Bres": med(fx, "B/resolve"), "Bupd": med(fx, "B/update"), "build": med(fx, "build")})
     locals_ = [x for x in rows if x["kind"] == "local"] or []
     best_local = min((x["A"] for x in locals_), default=None)
+    best_local_B = min((x["B"] for x in locals_ if x["B"]), default=None)
     L += ["## 放置方案表", "",
           "| 类型 | 放置（核 / 内存） | 内存验证 | A 整步 | B 整步 | B+ 整步 | A 相对最优本地 | B 相对最优本地 | B 节省 | A resolve | A update |",
           "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for x in rows:
-        rel = (lambda v: f"+{100 * (v / best_local - 1):.1f}%" if best_local and v else "—")
+        rel = lambda v, base: f"{100 * (v / base - 1):+.1f}%" if base and v else "—"
         L.append(f"| {KINDS.get(x['kind'], x['kind'])} | {x['label']} | {verified_text(x['numa'])} | {x['A']:.1f} | {x['B']:.1f} | "
-                 f"{f1(x['BP'])} | {rel(x['A'])} | {rel(x['B'])} | {100 * (x['A'] - x['B']) / x['A']:.0f}% | {x['Ares']:.1f} | {x['Aupd']:.1f} |")
+                 f"{f1(x['BP'])} | {rel(x['A'], best_local)} | {rel(x['B'], best_local_B)} | {100 * (x['A'] - x['B']) / x['A']:.0f}% | {x['Ares']:.1f} | {x['Aupd']:.1f} |")
     L.append("")
 
     if len(locals_) > 1:
@@ -114,8 +118,8 @@ def main():
             continue
         a, b = statistics.mean(x["A"] for x in xs), statistics.mean(x["B"] for x in xs)
         bps = [x["BP"] for x in xs if x["BP"]]
-        pa = f"+{100 * (a / best_local - 1):.1f}%" if best_local else "—"
-        pb = f"+{100 * (b / best_local - 1):.1f}%" if best_local else "—"
+        pa = f"{100 * (a / best_local - 1):+.1f}%" if best_local else "—"
+        pb = f"{100 * (b / best_local_B - 1):+.1f}%" if best_local_B else "—"
         L.append(f"| {KINDS[kind]} | {len(xs)} | {a:.1f} | {b:.1f} | {f'{statistics.mean(bps):.1f}' if bps else '—'} | {pa} | {pb} |")
         summary[kind] = {"n": len(xs), "A_mean_us": round(a, 2), "B_mean_us": round(b, 2), "A_penalty_pct": round(100 * (a / best_local - 1), 2) if best_local else None}
     L.append("")
@@ -127,13 +131,13 @@ def main():
         L.append(f"- 最快的放置是 {best['label']}（{KINDS.get(best['kind'], best['kind'])}）：A {best['A']:.1f} µs/步。")
     auto = next((x for x in rows if x["kind"] == "auto"), None)
     if auto and best_local:
-        L.append(f"- 什么都不绑（现状）比最优本地慢 {auto['A'] - best_local:.1f} µs/步（+{100 * (auto['A'] / best_local - 1):.1f}%）。这就是 S1\"绑核 + 绑内存\"在这段主机代码上的上限。")
+        L.append(f"- 什么都不绑（现状）比最优本地慢 {auto['A'] - best_local:.1f} µs/步（{100 * (auto['A'] / best_local - 1):+.1f}%）。这就是 S1\"绑核 + 绑内存\"在这段主机代码的上限。")
     saves = [100 * (x["A"] - x["B"]) / x["A"] for x in rows]
     L.append(f"- B 的节省在 {len(saves)} 个方案里是 {min(saves):.0f}%–{max(saves):.0f}%："
              + ("与放置方案基本无关，B 的收益不依赖 NUMA。" if max(saves) - min(saves) < 3 else "随放置方案变化，值得看上表逐项对比。"))
     for kind in ("same_socket", "cross_socket"):
         if kind in summary and best_local:
-            L.append(f"- {KINDS[kind]}：A 平均比最优本地贵 +{summary[kind]['A_penalty_pct']:.1f}%（{summary[kind]['n']} 个方案）。")
+            L.append(f"- {KINDS[kind]}：A 平均比最优本地{ summary[kind]['A_penalty_pct']:+.1f}%（{summary[kind]['n']} 个方案）。")
     if topo and len(topo["nodes"]) == 1:
         L.append("- 这台机器只有 1 个 NUMA 节点：没有跨节点可测，表里的差别只是运行间抖动。")
     L.append("- 口径提醒：这里量的是主机 Python 这一段，工作集小、大部分在缓存里；跨节点差多少以实测为准，小（<2%）也是一个结论。真机上还有 H2D 锁页内存与 NPU 所在节点，不在此建模。")
@@ -144,6 +148,38 @@ def main():
     if args.json:
         Path(args.json).write_text(json.dumps({"op": args.op, "batch": args.batch, "rows": [{k: v for k, v in x.items() if k != "numa"} for x in rows],
                                                "by_kind": summary, "best_local_us": best_local, "topology": topo}, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def _selftest(batch):
+    """合成 6 个放置方案的 ab_*.json（A 整步 270 / 268 / 271 / 275 / 300 / 380；B = A − 110），检查报告里的相对值和符号。"""
+    import tempfile
+    cases = [("auto", 380), ("local", 270), ("local", 268), ("cpu_only", 275), ("same_socket", 300), ("cross_socket", 380)]
+    with tempfile.TemporaryDirectory() as d:
+        for kind, a in cases:
+            fx = {"op": "fia", "layers": 36, "batch": batch, "spec": 0, "median_us": {"A/step": a, "B/step": a - 110, "build": 12.0, "A/resolve": 147.0, "A/update": 104.0, "B/resolve": 40.0, "B/update": 102.0}}
+            numa = {"membind": 0 if kind != "auto" else None, "early_bind": {"requested": 0 if kind != "auto" else None},
+                    "verified": {"large_pages": {0: 8192}, "small_pages": {0: 1200}} if kind != "auto" else None, "topology": None}
+            rep = {"cpus": [{"cpu": 0, "label": f"c0/m0 {kind}", "membind": 0 if kind != "auto" else None, "placement_kind": kind, "fixtures": [fx]}],
+                   "env": {"numa": numa}, "source": {"head_commit": "0" * 40}}
+            Path(d, f"ab_x_{kind}_{a}.json").write_text(json.dumps(rep), encoding="utf-8")
+        text = subprocess_run([sys.executable, __file__, d, "--batch", str(batch)])
+    ok = True
+    check = lambda name, cond: (print(f"{'通过' if cond else '不通过'}  {name}"), cond)
+    r1 = check("最优本地 A=268，B 相对最优本地 B（158）而不是相对 A", "| 本地 | c0/m0 local | 大块 100% 在节点 0 | 270.0 | 160.0 | — | +0.7% | +1.3% |" in text)
+    r2 = check("auto 行：A +41.8%，B +70.9%", "| 不绑（现状） | c0/m0 auto | 未绑 | 380.0 | 270.0 | — | +41.8% | +70.9% |" in text)
+    r3 = check("同路跨节点 / 跨路 各一个方案", "| 同路跨节点 | 1 |" in text and "| 跨路 | 1 |" in text)
+    r4 = check("观察里写了 auto 与最优本地的差", "比最优本地慢 112.0 µs/步（+41.8%）" in text)
+    ok = all([r1, r2, r3, r4])
+    print("numa_report.py 自检：" + ("通过" if ok else "不通过"))
+    return 0 if ok else 1
+
+
+def subprocess_run(cmd):
+    import subprocess
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode != 0:
+        print(r.stderr[-2000:])
+    return r.stdout
 
 
 if __name__ == "__main__":

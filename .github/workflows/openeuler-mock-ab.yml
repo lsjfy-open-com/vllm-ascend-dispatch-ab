@@ -91,7 +91,9 @@ jobs:
       - name: NUMA 放置方案在 Linux 上自检（内存绑定 + 逐页验证 + run_numa.sh 冒烟）
         run: |
           set -o pipefail
-          python3 dispatch_ab_mock/numa_policy.py --selftest
+          python3 intranet/numa_plan.py --selftest                 # 合成的鲲鹏式 2 路 × 4 节点拓扑：方案数与类型
+          python3 dispatch_ab_mock/numa_report.py --selftest       # 合成的多方案结果：相对值与符号
+          python3 dispatch_ab_mock/numa_policy.py --selftest       # 真绑定 + 逐页验证（runner 只有 1 个节点）
           python3 intranet/numa_plan.py --plan-out /tmp/numa_plan.txt
           cat /tmp/numa_plan.txt
           MATRIX=default ROUNDS=2 LOOPS=20 bash intranet/run_numa.sh > /tmp/run_numa.log 2>&1 || { tail -40 /tmp/run_numa.log; exit 1; }
@@ -102,6 +104,7 @@ jobs:
         run: |
           bash -n real/*.sh intranet/*.sh
           python3 -m py_compile real/verify_env.py tools/update_source.py
+          python3 real/s0_tracer.py --selftest          # S0 打点：假对象上验证钩子、CSV、汇总和 import 钩子
           python3 real/verify_env.py --sources-only --sources-json dispatch_ab_mock/source/SOURCES.json --source-root dispatch_ab_mock/source/vllm_ascend
 
   arm64:
@@ -117,6 +120,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: rm -rf ci-results   # 只上传本次跑出的结果。仓库里已提交的结果若一起上传，发布任务合并时会用别的 job 里的旧副本覆盖新结果
+      - name: NUMA 内存绑定在 aarch64 上自检（系统调用号与 x86 不同）
+        run: python3 dispatch_ab_mock/numa_policy.py --selftest
       - name: 容器内运行 run_ab.py
         run: ci/ci_run.sh "${{ matrix.image }}" "${{ (inputs.matrix == 'quick-full' && 'full') || inputs.matrix }}" "${{ inputs.matrix == 'quick-full' && '--quick' || '' }}"
       - uses: actions/upload-artifact@v4

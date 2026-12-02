@@ -46,7 +46,8 @@ real/                     真机（有 NPU 的宿主机）阶段：硬件摸底�
   IMAGE_PREP.md            在外网构建 main 镜像并 docker save 的步骤（含版本栈）
   run_container.sh         按硬件类型起容器（官方 docker run 参数）
   verify_env.py            容器内核对：版本、源码与 harness 的 A 一致、UpdatableGraph 生效
-  bench_serve.sh/.client   基线：vllm serve + vllm bench serve（并发 8 / 16）
+  bench_serve.sh/.client   基线：vllm serve + vllm bench serve（并发 8 / 16）；S0=1 开打点，NUMA_NODE=N 用 vLLM 自带的 --numa-bind-nodes
+  s0_tracer.py             S0 分环节打点：不改被测代码，进程内挂钩子逐步记 CSV；launch / summarize / --selftest
 tools/update_source.py    跟进 main：整体替换 source/ 并重写 SOURCES.json（需联网）
 dispatch_ab_mock/          测试包（可整体拷走）
   run_ab.py                入口；--bench 是只跑循环、给 perf 用的模式；--cpu 绑核、--membind 绑内存节点

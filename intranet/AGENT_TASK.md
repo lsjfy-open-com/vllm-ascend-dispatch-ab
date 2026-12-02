@@ -204,3 +204,5 @@ bash real/survey_npu_host.sh > real/out/npu_host_survey_$(hostname -s).txt 2>&1 
 ```
 
 把生成的文件和其他结果一起交回。**不要**在真机上加载镜像、起容器、改 vllm-ascend、打补丁、动驱动。
+
+仓库里已经备好真机阶段要用的三样东西（`real/bench_serve.sh` 的 `S0=1` 分环节打点、`NUMA_NODE=` 绑到 NPU 所在节点、`real/s0_tracer.py`），现在**不要跑**；摸底文件里每张卡的 `numa_node` 就是将来 `NUMA_NODE=` 要填的值。

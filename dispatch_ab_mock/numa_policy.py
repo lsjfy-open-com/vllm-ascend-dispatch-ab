@@ -83,8 +83,9 @@ def topology():
         if not name.startswith("cpu") or not name[3:].isdigit():
             continue
         node, sock = _read(f"{base}/cpu/{name}/topology/numa_node_id"), _read(f"{base}/cpu/{name}/topology/physical_package_id")
-        if node.lstrip("-").isdigit() and sock.lstrip("-").isdigit() and int(node) >= 0:
-            cpus[int(name[3:])] = [int(node), int(sock)]
+        # 物理封装号（路号）读不到时记 None，不影响 CPU→节点的映射；numa_plan.py 会改用距离矩阵分"同路 / 跨路"
+        if node.lstrip("-").isdigit() and int(node) >= 0:
+            cpus[int(name[3:])] = [int(node), int(sock) if sock.lstrip("-").isdigit() and int(sock) >= 0 else None]
     return {"nodes": nodes, "cpus": {str(k): v for k, v in sorted(cpus.items())}, "allowed_mems": allowed_mems(),
             "numa_balancing": _read("/proc/sys/kernel/numa_balancing")}
 

@@ -118,6 +118,39 @@ MODEL=/models/Qwen3-4B VARIANT=A bash /ab/real/bench_client.sh
 
 客户端会先等服务就绪、预热，再跑并发 8 和 16 各 3 轮。最后打印汇总表。
 
+### 第 4b 步：S0 分环节打点（A，不改 vllm-ascend 任何文件）
+
+把服务停掉，用 `S0=1` 再起一次，其余参数不变，客户端也照跑：
+
+```bash
+# 容器内（服务端）
+HW=a2 … bash real/run_container.sh bash -c 'S0=1 bash /ab/real/bench_serve.sh'
+# 另一个 shell，容器内
+MODEL=/models/Qwen3-4B VARIANT=A bash /ab/real/bench_client.sh
+```
+
+它经 `real/s0_tracer.py` 启动 `vllm serve`：在进程里给 6 个环节套 `perf_counter_ns()`（①②输入准备 ③元数据 build ④sync+replay ⑤resolve+update ⑥sampler，外加 `model.forward` 和整步），**每一步一行**写到 `/ab/real/out/s0_A_<时间>/s0_*.csv`，服务日志里每 100 步有一行 `[s0-tracer] steps …`。停服务时自动写 `.summary.md`（中位数 / P90 / P99 + 互斥拆分 + 按 token 数）；如果服务被 `kill -9`，CSV 仍在（每 100 步落盘一次），用下面命令补汇总：
+
+```bash
+python3 /ab/real/s0_tracer.py summarize /ab/real/out/s0_A_*/s0_*.csv
+```
+
+几个必须知道的点：
+- **`summary.md` 开头的"挂上的钩子"**要列全 `prep, build, sync, replay, resolve, update, graph_call, sampler, forward, step`。"没挂上的"不为空就照抄进执行报告——对应的列是空的，其他列照常有效。
+- ④ 的 `sync` 是等**上一步**设备算完，反映设备时间；主机侧"图下发"看 `replay + resolve + update`。
+- 前 50 步标 `warm=1`，汇总默认剔除。
+- 看每列的"覆盖步数"：是 `N/N` 才算全程覆盖。
+
+### 第 4c 步：S1 绑节点（A，不改 vllm-ascend 任何文件）
+
+用 vLLM 自带的 `--numa-bind-nodes` 把引擎进程和 worker 绑到 **NPU 所在的 NUMA 节点**（节点号取自摸底文件里每张卡的 `numa_node`，比如 3）：
+
+```bash
+NUMA_NODE=3 bash /ab/real/bench_serve.sh          # 容器里没有 numactl 会直接提示退出：照实写进报告，不要装包
+```
+
+客户端照跑。可以和 4b 叠加：`S0=1 NUMA_NODE=3 bash /ab/real/bench_serve.sh`，这样 S0 的各环节就有了"绑 vs 不绑"的对照。serve 日志里找 `Launching EngineCore subprocess … with numactl` 和 `Launching worker … with numactl` 两行贴进报告；如果看到 `numactl args … rejected; falling back` 或 `starting without NUMA binding`，说明没绑上，照实写。
+
 ### 第 5 步：收集并回传
 
 容器内：
@@ -138,7 +171,8 @@ sha256sum real_out_*.tar.gz
 | 文件 | 内容 |
 |---|---|
 | `npu_host_survey_*.txt` | 摸底 |
-| `serve_A_*.log` | 服务端日志全文（含启动参数、图捕获信息、可能的告警） |
+| `serve_A_*.log` | 服务端日志全文（含启动参数、图捕获信息、可能的告警、`[s0-tracer]` 行、numactl 行） |
+| `s0_A_*/s0_*.csv`、`.summary.md`、`.summary.json` | S0 逐步打点与汇总（做了 4b 才有） |
 | `bench_A_c8_r*.json` / `bench_A_c16_r*.json` | 每轮原始结果（vllm bench serve 的 JSON） |
 | `bench_A_c*_r*.log` | 每轮客户端日志 |
 | `agent_report_real.md` | 你写的执行报告（模板见下） |
@@ -170,6 +204,9 @@ sha256sum real_out_*.tar.gz
 | 3 | 完成数 | 每轮 `completed` = 64 |
 | 4 | 重复性 | 同一并发下 3 轮的 TPOT 均值最大/最小之比 < 1.10；否则在报告里注明"机器可能不空闲"并附 `npu-smi info` |
 | 5 | 并发关系 | 并发 16 的 TPOT 高于并发 8（decode batch 更大）；如果反过来，照常报告，不用解释 |
+| 6 | S0 钩子（做了 4b） | `summary.md` 的"没挂上的"为空；`build_ns`、`sync_ns`、`replay_ns`、`update_ns` 的覆盖步数 = 全部步数 |
+| 7 | S0 合理性（做了 4b） | `summary.md` 互斥拆分表里没有明显为负的段（个别 −几 µs 是中位数相减的误差，正常）；`step` 中位数 × 每 token 数与 bench 的 TPOT 量级相符（decode 步 TPOT ≈ step ÷ 请求数，差 2 倍以内都算相符） |
+| 8 | 绑节点生效（做了 4c） | serve 日志有 `with numactl` 行；宿主机上 `cat /proc/<引擎进程 pid>/status | grep -E 'Cpus_allowed_list|Mems_allowed_list'` 是那个节点的核和内存 |
 
 任一项不过：**不要调参数重跑到好看为止**。记下现象，交回。
 
@@ -195,8 +232,9 @@ sha256sum real_out_*.tar.gz
 
 ## 这一阶段刻意没做的事
 
-- **B 的真机补丁**（我们的优化）：还没做成能打进 main 的补丁，仓库里没有。等 A 基线和环境核对通过后，下一阶段提供。
-- **S0 分环节打点**（①–⑥ 每环节每步 µs）：同样在下一阶段。
-- **绑核（S1）**：`run_container.sh` 支持 `CPUS=`/`MEMS=` 把容器绑到一路，但本阶段先不绑，保持默认，作为"未调优基线"。
+- **B 的真机补丁**（我们的优化）：还没做成能打进 main 的补丁，仓库里没有。等 A 基线、S0、S1 的数字出来后，下一阶段提供。
+- **S0 分环节打点**：已可用（第 4b 步，`real/s0_tracer.py`），不改被测代码。
+- **S1 绑节点**：用 vLLM 自带的 `--numa-bind-nodes`（第 4c 步），不改代码。它依赖容器里有 `numactl`；没有就不做，照实报告。`run_container.sh` 的 `CPUS=`/`MEMS=` 是把整个容器限到一个节点的粗粒度替代，不要和 `NUMA_NODE` 同时用。
+- **更细的绑核**（下发线程独占一核、避开中断核）：技术方案 §3 第 2 条，等 4c 的数字说明"绑到 NPU 节点"本身有没有收益再说。
 
 收到下一阶段指令之前，做到第 5 步为止。
