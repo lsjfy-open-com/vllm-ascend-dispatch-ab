@@ -6,7 +6,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 OUT="$HERE/results/host_env.txt"
 mkdir -p "$HERE/results"
 {
-  echo "# collected $(date -Is)"
+  echo "# collected $(date '+%Y-%m-%dT%H:%M:%S%z')"
   echo "## uname -a"; uname -a
   echo "## /etc/os-release"; cat /etc/os-release 2>/dev/null
   echo "## lscpu"; lscpu 2>/dev/null

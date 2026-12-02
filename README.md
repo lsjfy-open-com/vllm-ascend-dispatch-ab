@@ -6,6 +6,7 @@
 
 | 想知道 | 看 |
 |---|---|
+| **我是 coding agent，要在内网服务器上跑这个测试** | `AGENTS.md` → `intranet/AGENT_TASK.md` |
 | 怎么在内网跑 | `dispatch_ab_mock/README.md` |
 | 测什么、A/B 怎么定义、mock 边界在哪、怎么读结果 | `dispatch_ab_mock/对比测试方案.md` |
 | 为什么选这些优化项（总览） | `鲲鹏920_图下发_流程拆分与优化空间.md` |
@@ -17,12 +18,12 @@
 ## 内网三步
 
 ```bash
-git clone <本仓库> && cd <本仓库>/dispatch_ab_mock
-bash collect_env.sh                                                   # 宿主机拓扑，用来挑核
-IMAGE=<openEuler 镜像> CPUS=0-3 MEMS=0 ./run_docker.sh --cpu 0 --cpu 64 --matrix full
+git clone <本仓库> && cd <本仓库>
+bash intranet/check_env.sh        # 自检
+bash intranet/run_all.sh          # 一键：选核 → 全矩阵 → perf → 打包
 ```
 
-结果在 `dispatch_ab_mock/results/`：`*.json` + 中文 `*.md`。把 `.md` 发回来即可。
+按最后打印的回传清单把 `bundle_*.tar.gz` 拷出来即可。手动方式（指定镜像、指定核）见 `dispatch_ab_mock/README.md`。
 
 要求 Python ≥ 3.10（openEuler 24.03 自带 3.11；22.03 的 3.9 不行）。不联网、不装包。
 
@@ -45,6 +46,7 @@ dispatch_ab_mock/      测试包（可整体拷进内网）
   source/              vendored main 源码 + SOURCES.json
   Dockerfile / run_docker.sh / collect_env.sh
   samples/             报告样例（macOS 开发模式，数字不可引用）
+intranet/              内网执行：AGENT_TASK.md 任务书、check_env.sh、pick_cpus.py、perf_ab.py、run_all.sh、pack.sh
 ci/ci_run.sh           GitHub Actions 用：docker 拉镜像 → 跑 → 结果落 ci-results/
 .github/workflows/     openEuler 容器内运行的工作流
 .research/             研究过程档案（x86 探针、配对批测方法、PR 证据表等）

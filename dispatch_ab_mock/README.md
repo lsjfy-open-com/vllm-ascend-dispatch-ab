@@ -29,7 +29,8 @@ python3 run_ab.py --cpu 0 --cpu 64 --matrix full
 
 - `--cpu` 可重复；每个核跑一遍全部夹具，报告按核分段。建议同一路的两个 NUMA 节点各取一核，再取另一路一核。
 - 默认 15 轮 × 200 步；`--quick` 冒烟（5 × 50）。
-- 输出在 `results/`：`*.json`（逐轮原始数据）+ `*.md`（中文报告）。`samples/` 里是报告样例，来自 macOS + Python 3.9 开发模式，数字不能引用。
+- 输出在 `results/`：`*.json`（含逐轮原始值 `raw_us`）+ `*.md`（中文报告）+ `*.paired.csv`（逐轮 A/B 配对值，喂给 `.research/kunpeng920_pack/analysis/paired_blocks.py`）。
+- `--bench <阶段> --variant <A|B|B+>`：只跑循环、不出报告，给 `perf stat` 包在外面数硬件计数器；`intranet/perf_ab.py` 封装了这一步。`samples/` 里是报告样例，来自 macOS + Python 3.9 开发模式，数字不能引用。
 
 ## 文件
 

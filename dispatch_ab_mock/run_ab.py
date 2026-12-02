@@ -470,7 +470,7 @@ def measure_fixture(counts, fx, rounds, loops, rng):
         counts.reset()
         fx.step(v, 0)
         crossings[v] = counts.snapshot()
-    return {l: summarize(raw[l]) for l in labels}, crossings
+    return {l: summarize(raw[l]) for l in labels}, crossings, raw
 
 
 # --------------------------------------------------------------------------------------
@@ -695,6 +695,13 @@ def main():
     parser.add_argument("--quick", action="store_true", help="冒烟：rounds=5 loops=50")
     parser.add_argument("--dev-py39", action="store_true", help="允许在 Python 3.9 上运行（开发模式，结果不可汇报）")
     parser.add_argument("--output", type=Path, default=HERE / "results")
+    bench = parser.add_argument_group("bench", "只跑循环、不出报告，给 perf stat 包在外面数硬件计数器用")
+    bench.add_argument("--bench", choices=("build", "resolve", "update", "step"), help="要单独跑的阶段")
+    bench.add_argument("--variant", default="A", help="bench 模式下的变体（默认 A）")
+    bench.add_argument("--op", choices=("fia", "pa"), default="fia", help="bench 模式下的算子")
+    bench.add_argument("--layers", type=int, default=36, help="bench 模式下的层数")
+    bench.add_argument("--batch", type=int, default=8, help="bench 模式下的请求数")
+    bench.add_argument("--spec", type=int, default=0, help="bench 模式下每请求的投机 token 数")
     args = parser.parse_args()
 
     if main_src.DEV_PY39 and not args.dev_py39:
@@ -704,6 +711,13 @@ def main():
         parser.error("--variants 必须包含 A，且只能用 A,B,B+")
     rounds, loops = (5, 50) if args.quick else (args.rounds, args.loops)
     op_costs = [float(x) for x in args.op_costs.split(",") if x.strip()]
+    if hasattr(os, "sched_getaffinity"):
+        allowed = sorted(os.sched_getaffinity(0))
+        for c in args.cpu or []:
+            if c not in allowed:
+                parser.error(f"--cpu {c} 不在当前进程允许的 CPU 集合里（容器 cpuset 或 taskset 限制）。允许的是：{allowed}")
+    if args.bench and args.variant not in ("A", "B", "B+"):
+        parser.error("--variant 只能是 A / B / B+")
 
     counts = mock_npu.Counts()
     api, extra_ctx = load_api(counts)
@@ -713,9 +727,35 @@ def main():
     if hasattr(os, "sched_getaffinity"):
         cpus = args.cpu or [min(os.sched_getaffinity(0))]
     else:
-        cpus = args.cpu or [None]
+        cpus = [None]  # 没有 sched_setaffinity 的平台（macOS）无法绑核，忽略 --cpu
     rng = random.Random(args.seed)
     workloads = workload_matrix(args.matrix)
+
+    if args.bench:
+        # 只跑 loops 步指定阶段。预热后计时只用于自检（真实计数由外层 perf stat 取），不打任何东西。
+        v = args.variant
+        fx = Fixture(api, builder_cls, ops, registry, extra_ctx, args.op, args.layers, args.batch, args.spec, ("A", v), args.seed)
+        check_fixture(counts, fx)
+        counts.trace = None
+        ctx = pin(cpus[0]) if cpus[0] is not None else contextlib.nullcontext()
+        with ctx:
+            if args.bench == "build":
+                fn = lambda i: fx.build(i % TICKS)
+            elif args.bench == "step":
+                fn = lambda i: fx.step(v, i)
+            else:
+                g = fx.graphs[v]
+                if args.bench == "resolve":
+                    fn = lambda i: g.resolve_tasks(api.ContextSource(fx.md_dicts[i % TICKS]))
+                else:
+                    fn = lambda i: g.update(fx.stream, fx.resolved[v][i % TICKS])
+            for i in range(200):
+                fn(i)
+            gc.collect()
+            us = timed(fn, args.loops)
+        print(f"bench {args.bench} variant={v} {args.op} layers={args.layers} batch={args.batch} spec={args.spec} "
+              f"loops={args.loops} cpu={cpus[0]}: {us:.3f} us/step")
+        return
 
     fallback_checks = check_fallbacks(api, ops, registry, counts)
     cpu_sections = []
@@ -727,7 +767,7 @@ def main():
             for w in workloads:
                 fx = Fixture(api, builder_cls, ops, registry, extra_ctx, w.op, w.layers, w.batch, w.spec, variants, args.seed)
                 eq_checks, crossings_a, trace_len = check_fixture(counts, fx)
-                med, crossings = measure_fixture(counts, fx, rounds, loops, rng)
+                med, crossings, raw_us = measure_fixture(counts, fx, rounds, loops, rng)
                 op_key = "op_fia" if w.op == "fia" else "op_pa"
                 sens = sensitivity(med, crossings, w.layers, op_costs, args.driver_cost_us, op_key)
                 s8 = {"per_layer_calls": 4 * w.layers, "python_us": med["A/step"]["median_us"] - med["build"]["median_us"],
@@ -736,7 +776,7 @@ def main():
                                  "tasks": len(fx.graphs["A"].tasks), "captured_fields": len(fx.graphs["A"].tasks[0].kwargs),
                                  "equivalence_checks": eq_checks, "trace_len": trace_len,
                                  "median_us": {k: v["median_us"] for k, v in med.items()},
-                                 "stats": med, "crossings": crossings, "sensitivity": sens, "s8_model": s8})
+                                 "stats": med, "raw_us": raw_us, "crossings": crossings, "sensitivity": sens, "s8_model": s8})
         cpu_sections.append({"cpu": cpu, "fixtures": fixtures})
     if env is None:
         env = collect_env(cpus[0])
@@ -765,6 +805,21 @@ def main():
     base.with_suffix(".json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     md = render_markdown(report)
     base.with_suffix(".md").write_text(md, encoding="utf-8")
+    # 配对 CSV：交给 .research/kunpeng920_pack/analysis/paired_blocks.py（只认 A / B，所以不含 B+ 和无变体的 build）
+    lines = ["workload,metric,unit,block,variant,value"]
+    for cpu_sec in cpu_sections:
+        cpu_label = "auto" if cpu_sec["cpu"] is None else cpu_sec["cpu"]
+        for fx in cpu_sec["fixtures"]:
+            wl = f"{fx['op']}_L{fx['layers']}_B{fx['batch']}_S{fx['spec']}"
+            if fx["spec"] == 0:
+                wl = f"{fx['op']}_L{fx['layers']}_B{fx['batch']}"
+            for metric in ("resolve", "update", "step"):
+                if f"B/{metric}" not in fx["raw_us"]:
+                    continue
+                for r, _ in enumerate(fx["raw_us"][f"A/{metric}"]):
+                    for v in ("A", "B"):
+                        lines.append(f"{wl}_{cpu_label},{metric},us,{r},{v},{fx['raw_us'][f'{v}/{metric}'][r]:.4f}")
+    base.with_suffix(".paired.csv").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(md)
     print(f"已写出：{base}.json\n已写出：{base}.md")
 

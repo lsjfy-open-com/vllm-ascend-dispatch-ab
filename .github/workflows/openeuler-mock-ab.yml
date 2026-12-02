@@ -79,6 +79,13 @@ jobs:
           echo "$out" | tail -2
           # 脚本对 Python < 3.10 的设计行为：打印说明并以 2 退出
           [ "$rc" -eq 2 ] && echo "$out" | grep -q "需要 Python >= 3.10" && echo "22.03：脚本按设计拒绝运行（rc=2）"
+      - name: 内网对接脚本在 Linux 宿主机上自检（选核 / perf 解析）
+        run: |
+          bash intranet/check_env.sh
+          python3 intranet/pick_cpus.py --plan-out /tmp/cpu_plan.txt
+          cat /tmp/cpu_plan.txt
+          python3 intranet/perf_ab.py --cpus $(python3 intranet/pick_cpus.py) --loops 3000 --output /tmp/perf.csv || true
+          [ -f /tmp/perf.csv ] && { echo "perf 计数："; cat /tmp/perf.csv | head -5; } || echo "runner 上 perf 不可用（已跳过）"
 
   arm64:
     name: ${{ matrix.image }}（aarch64 runner）
