@@ -171,8 +171,12 @@ bash intranet/pack.sh
 
 ---
 
-## 9. 第二阶段：在真机（有 NPU 的宿主机）上跑完整的 vllm-ascend 测试——按 `real/AGENT_TASK.md`
+## 9. 真机阶段（暂停中，只做摸底）
 
-这台测试服务器**没有 NPU 卡**，所以真机阶段不在它上面做，而在内网里有 NPU 的宿主机上做。入口是 `real/AGENT_TASK.md`：先跑 `real/survey_npu_host.sh` 摸底（只读），把结果交回，等外网准备好镜像和模型后再继续。
+这台测试服务器**没有 NPU 卡**，真机阶段在内网里有 NPU 的鲲鹏宿主机上做，入口是 `real/AGENT_TASK.md`。它目前**暂停**（外网没有机器构建镜像），你现在只做一件事：
 
-真机阶段目前仓库里有的：摸底脚本、镜像准备指南、起容器脚本、容器内核对脚本、基线 bench 脚本。**还没有的**：B 的真机补丁、S0 分环节打点、真机调用计数壳。在收到明确指令之前，不要在真机上改 vllm-ascend，也不要自行打补丁。
+```bash
+bash real/survey_npu_host.sh > real/out/npu_host_survey_$(hostname -s).txt 2>&1      # 在 NPU 宿主机上，只读
+```
+
+把生成的文件和其他结果一起交回。**不要**在真机上加载镜像、起容器、改 vllm-ascend、打补丁、动驱动。

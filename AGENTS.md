@@ -2,6 +2,15 @@
 
 给打开这个仓库的 coding agent 的说明。
 
+## 当前阶段（2026-12-02 定）
+
+| 阶段 | 内容 | 状态 |
+|---|---|---|
+| **1. 第一版（现在做）** | 在鲲鹏测试机（无 NPU，openEuler 24.03 容器）上跑 CPU 侧 mock A/B：`intranet/AGENT_TASK.md` | **进行中，按它做** |
+| 2. 真机完整测试 | 有 NPU 的鲲鹏宿主机上跑真实 vllm-ascend main + Qwen3-4B：`real/AGENT_TASK.md` | **暂停**：外网暂无机器构建镜像。可以先做它的第 0 步摸底（只读），其余不做 |
+
+内网 agent 现在只做阶段 1。阶段 2 的文件留在仓库里备用，不要自行推进。
+
 ## 这是什么
 
 对 vllm-ascend **main**（`28e99314`）图下发路径做的**主机侧 A/B 性能测试**，目标机器是鲲鹏 920。核心是一套只依赖 Python 标准库、不需要 NPU / torch / 网络的测试包，可以在纯 CPU 机器上用 openEuler 容器跑。
@@ -13,7 +22,7 @@
 | 你要做什么 | 看 |
 |---|---|
 | **在内网服务器上把测试跑完并回传结果** | `intranet/AGENT_TASK.md`（完整任务书：步骤、验收表、故障对照、禁止事项） |
-| **在有 NPU 的真机上跑完整的 vllm-ascend 测试** | `real/AGENT_TASK.md`（先摸底、再备镜像、再基线；B 补丁与 S0 打点尚未入库） |
+| **（暂停）有 NPU 的真机上跑完整的 vllm-ascend 测试** | `real/AGENT_TASK.md`（现在只做第 0 步摸底；B 补丁与 S0 打点尚未入库） |
 | 了解测试设计 | `dispatch_ab_mock/对比测试方案.md` |
 | 手动跑一次 | `dispatch_ab_mock/README.md` |
 | 改测试本身 | 下面"改动规则" |

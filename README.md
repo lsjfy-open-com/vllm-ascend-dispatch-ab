@@ -7,7 +7,7 @@
 | 想知道 | 看 |
 |---|---|
 | **我是 coding agent，要在内网服务器上跑这个测试** | `AGENTS.md` → `intranet/AGENT_TASK.md` |
-| **要在有 NPU 的真机上跑完整的 vllm-ascend（main）测试** | `real/AGENT_TASK.md`；镜像怎么准备见 `real/IMAGE_PREP.md` |
+| **（暂停）有 NPU 的真机上跑完整的 vllm-ascend（main）测试** | `real/AGENT_TASK.md`；镜像怎么准备见 `real/IMAGE_PREP.md` |
 | 怎么在内网跑 | `dispatch_ab_mock/README.md` |
 | 测什么、A/B 怎么定义、mock 边界在哪、怎么读结果 | `dispatch_ab_mock/对比测试方案.md` |
 | 为什么选这些优化项（总览） | `鲲鹏920_图下发_流程拆分与优化空间.md` |
