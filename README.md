@@ -1,12 +1,13 @@
 # vllm-ascend 图下发主机侧测试（鲲鹏 920 / NPU mock）
 
-对 vllm-ascend **main**（`21cbba2b`，2026-12-01）图下发路径做的测试准备。核心是一套**不需要 NPU、不需要 torch、只依赖 Python 标准库**的 A/B 对比，可以在内网的鲲鹏服务器上用 openEuler 容器跑。
+对 vllm-ascend **main**（`28e99314`，2026-12-02）图下发路径做的测试准备。核心是一套**不需要 NPU、不需要 torch、只依赖 Python 标准库**的 A/B 对比，可以在内网的鲲鹏服务器上用 openEuler 容器跑。
 
 ## 先看哪个
 
 | 想知道 | 看 |
 |---|---|
 | **我是 coding agent，要在内网服务器上跑这个测试** | `AGENTS.md` → `intranet/AGENT_TASK.md` |
+| **要在有 NPU 的真机上跑完整的 vllm-ascend（main）测试** | `real/AGENT_TASK.md`；镜像怎么准备见 `real/IMAGE_PREP.md` |
 | 怎么在内网跑 | `dispatch_ab_mock/README.md` |
 | 测什么、A/B 怎么定义、mock 边界在哪、怎么读结果 | `dispatch_ab_mock/对比测试方案.md` |
 | 为什么选这些优化项（总览） | `鲲鹏920_图下发_流程拆分与优化空间.md` |

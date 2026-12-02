@@ -544,14 +544,15 @@ def workload_matrix(kind):
     W = types.SimpleNamespace
     if kind == "default":
         return [W(op="fia", layers=36, batch=1, spec=0), W(op="fia", layers=36, batch=8, spec=0),
-                W(op="fia", layers=36, batch=32, spec=0), W(op="fia", layers=36, batch=64, spec=0),
+                W(op="fia", layers=36, batch=16, spec=0), W(op="fia", layers=36, batch=32, spec=0),
+                W(op="fia", layers=36, batch=64, spec=0),
                 W(op="fia", layers=8, batch=8, spec=0), W(op="fia", layers=64, batch=8, spec=0),
                 W(op="pa", layers=36, batch=8, spec=0)]
     out = []
     for layers in (8, 36, 64):
-        for batch in (1, 8, 32, 64):
+        for batch in (1, 8, 16, 32, 64):
             out.append(W(op="fia", layers=layers, batch=batch, spec=0))
-    for batch in (1, 8, 64):
+    for batch in (1, 8, 16, 64):
         out.append(W(op="pa", layers=36, batch=batch, spec=0))
     out.append(W(op="fia", layers=36, batch=8, spec=1))
     out.append(W(op="fia", layers=36, batch=8, spec=3))

@@ -4,7 +4,7 @@
 
 ## 这是什么
 
-对 vllm-ascend **main**（`21cbba2b`）图下发路径做的**主机侧 A/B 性能测试**，目标机器是鲲鹏 920。核心是一套只依赖 Python 标准库、不需要 NPU / torch / 网络的测试包，可以在纯 CPU 机器上用 openEuler 容器跑。
+对 vllm-ascend **main**（`28e99314`）图下发路径做的**主机侧 A/B 性能测试**，目标机器是鲲鹏 920。核心是一套只依赖 Python 标准库、不需要 NPU / torch / 网络的测试包，可以在纯 CPU 机器上用 openEuler 容器跑。
 
 它量的是：一个 decode 步里主机 Python 为图下发做的事（元数据构建、参数解析与绑定、提交循环）。它**不**量 torch_npu/CANN 内部、设备时间，也**不是**功能或端到端测试。
 
@@ -13,6 +13,7 @@
 | 你要做什么 | 看 |
 |---|---|
 | **在内网服务器上把测试跑完并回传结果** | `intranet/AGENT_TASK.md`（完整任务书：步骤、验收表、故障对照、禁止事项） |
+| **在有 NPU 的真机上跑完整的 vllm-ascend 测试** | `real/AGENT_TASK.md`（先摸底、再备镜像、再基线；B 补丁与 S0 打点尚未入库） |
 | 了解测试设计 | `dispatch_ab_mock/对比测试方案.md` |
 | 手动跑一次 | `dispatch_ab_mock/README.md` |
 | 改测试本身 | 下面"改动规则" |
@@ -28,6 +29,14 @@ intranet/                  内网执行：任务书、环境自检、自动选�
   perf_ab.py               perf stat 包住 run_ab.py --bench，折算每步 cycles / instructions
   run_all.sh               一键：自检 → 拓扑 → 选核 → 全矩阵 → perf → 打包
   pack.sh                  打包 + sha256，打印回传清单
+real/                     真机（有 NPU 的宿主机）阶段：硬件摸底、镜像准备指南、起容器、环境核对、基线 bench
+  AGENT_TASK.md            真机任务书（分"外网操作员"和"内网 agent"两段）
+  survey_npu_host.sh       宿主机只读摸底：NPU 型号、驱动/固件版本、docker、磁盘
+  IMAGE_PREP.md            在外网构建 main 镜像并 docker save 的步骤（含版本栈）
+  run_container.sh         按硬件类型起容器（官方 docker run 参数）
+  verify_env.py            容器内核对：版本、源码与 harness 的 A 一致、UpdatableGraph 生效
+  bench_serve.sh/.client   基线：vllm serve + vllm bench serve（并发 8 / 16）
+tools/update_source.py    跟进 main：整体替换 source/ 并重写 SOURCES.json（需联网）
 dispatch_ab_mock/          测试包（可整体拷走）
   run_ab.py                入口；--bench 是只跑循环、给 perf 用的模式
   mock_npu.py              torch / torch_npu 替身，跨界计数
@@ -43,7 +52,7 @@ ci-results/                CI 跑出的报告，按 架构/镜像 分目录
 
 ## 改动规则
 
-- **`dispatch_ab_mock/source/` 不可改。** 它是按字节 vendored 的 main 源码，`SOURCES.json` 记录 sha256，`run_ab.py` 启动时校验，不符即拒绝运行。要跟进 main 就整体替换并更新 `SOURCES.json`。
+- **`dispatch_ab_mock/source/` 不可手改。** 它是按字节 vendored 的 main 源码，`SOURCES.json` 记录 sha256，`run_ab.py` 启动时校验，不符即拒绝运行。要跟进 main 用 `python3 tools/update_source.py <commit>`（需联网）整体替换并重写 `SOURCES.json`，然后重跑 `run_ab.py --quick` 确认三项正确性核对通过。
 - **只用标准库。** 不能引入 numpy、torch、yaml 等任何第三方依赖；内网机器不能 pip。
 - **A 必须是 main 的代码。** `mock_npu.py` 只替换 torch / torch_npu / 驱动这一层，且替换函数要与真实接口同名同关键字签名。不要为了让数字好看去改 mock 的成本。
 - **改了 `dispatch_ab_mock/**` 或 `intranet/**` 要过 CI**：push 到 main 或提 PR 会自动在 x86_64 上跑 openEuler 容器（见 `.github/workflows/openeuler-mock-ab.yml`），结果提交到 `ci-results/`。手动触发可加跑 aarch64 runner。

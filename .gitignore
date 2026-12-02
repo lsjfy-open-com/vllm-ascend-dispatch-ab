@@ -6,3 +6,6 @@ dispatch_ab_mock/results/*
 !dispatch_ab_mock/results/.gitkeep
 ci-results/*/run.log
 ci-results/openeuler_python_24.03-lts/
+
+# 真机阶段产物
+real/out/

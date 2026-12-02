@@ -40,7 +40,7 @@ python3 run_ab.py --cpu 0 --cpu 64 --matrix full
 | `mock_npu.py` | torch / torch_npu / vllm.logger 替身，跨界计数与轨迹 |
 | `main_src.py` | 源码校验与加载；按名字抽取 `build()` 链路、provider、mask builder、重放段 |
 | `variant_b.py` | B / B+ 实现 |
-| `source/` | main `21cbba2b` 的 5 个文件 + `SOURCES.json`（git blob sha、sha256、用途） |
+| `source/` | main `28e99314` 的 5 个文件 + `SOURCES.json`（git blob sha、sha256、用途） |
 | `对比测试方案.md` | 测什么、A/B 定义、mock 边界、怎么读、验收口径、效度威胁 |
 
 ## 更新 main 源码

@@ -86,6 +86,11 @@ jobs:
           cat /tmp/cpu_plan.txt
           python3 intranet/perf_ab.py --cpus $(python3 intranet/pick_cpus.py) --loops 3000 --output /tmp/perf.csv || true
           [ -f /tmp/perf.csv ] && { echo "perf 计数："; cat /tmp/perf.csv | head -5; } || echo "runner 上 perf 不可用（已跳过）"
+      - name: 真机阶段脚本自检（语法 + 源码比对）
+        run: |
+          bash -n real/*.sh intranet/*.sh
+          python3 -m py_compile real/verify_env.py tools/update_source.py
+          python3 real/verify_env.py --sources-only --sources-json dispatch_ab_mock/source/SOURCES.json --source-root dispatch_ab_mock/source/vllm_ascend
 
   arm64:
     name: ${{ matrix.image }}（aarch64 runner）

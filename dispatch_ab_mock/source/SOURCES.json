@@ -1,9 +1,9 @@
 {
   "repo": "https://github.com/vllm-project/vllm-ascend",
   "ref": "main",
-  "head_commit": "21cbba2bbc8f4075195439fd8283ed7d9f7e72d6",
-  "head_commit_date": "2026-12-01T06:39:04Z",
-  "fetched": "2026-12-01",
+  "head_commit": "28e99314da8b8854e6a915878910953abf8cc8dc",
+  "head_commit_date": "2026-12-02T02:15:38Z",
+  "fetched": "2026-12-02",
   "note": "文件按 GitHub contents API 原样落盘，未改动。git_blob_sha 为 git hash-object 结果，与 API 返回的 sha 一致。run_ab.py 启动时校验 sha256，不一致拒绝运行。",
   "files": [
     {
@@ -23,15 +23,15 @@
     {
       "local": "vllm_ascend/attention/attention_v1.py",
       "upstream": "vllm_ascend/attention/attention_v1.py",
-      "git_blob_sha": "fbf400308f03243ccd73cf9d4689a56da7da7623",
-      "sha256": "46bd5a882c8504bc451031c91f7bf391f6a6feee2b87ede11999171978adcff8",
+      "git_blob_sha": "fdfd2a2ff2eff59b43de072373c84cb07109a447",
+      "sha256": "68640a0e1b6a54b47a65be2c2b3845084709ead043d3cb05776fd9fc8deaa860",
       "role": "抽取 AscendAttentionMetadataBuilder.build / _split_decodes_and_prefills / AscendMetadata / AscendAttentionState / FIAParamProvider / PAParamProvider；并核对注册参数字段顺序"
     },
     {
       "local": "vllm_ascend/attention/attention_utils.py",
       "upstream": "vllm_ascend/attention/utils.py",
-      "git_blob_sha": "7aaedfa6cbe5e1eb2be01d67949a3e3fa62cef43",
-      "sha256": "bb3f09c30f23cee4f3e69f9245bdf2715d83743fdb667cff6fa61d9d867e379e",
+      "git_blob_sha": "afd60f4f10a90bba6b830c53dc8c4c8c130d1881",
+      "sha256": "6ff783f127cfe1843b307056ed4f38f87f5797b9819ea633ea0e08de880ef058",
       "role": "抽取 split_decodes_and_prefills / _select_seq_lens / uses_pcp_sharded_layout"
     },
     {
@@ -41,5 +41,6 @@
       "sha256": "727d220386b0e8e3fe29d61ac4d4cc3d05b566845d16c7eb2843ae416a226625",
       "role": "抽取 AttentionMaskBuilder.get_attention_mask"
     }
-  ]
+  ],
+  "head_subject": "[BugFix] Load GLM-5.3-Flash redundant expert weights for EPLB (#23459)"
 }

@@ -15,7 +15,7 @@ vllm-ascend 在 FULL 图的 decode 步里，主机要逐层更新图参数（"�
 
 | 组 | 是什么 |
 |---|---|
-| **A** | vllm-ascend main（`21cbba2b`）的真实源码，原样 import。源码在 `dispatch_ab_mock/source/`，启动时校验 sha256 |
+| **A** | vllm-ascend main（`28e99314`）的真实源码，原样 import。源码在 `dispatch_ab_mock/source/`，启动时校验 sha256 |
 | **B** | 我们对 main 的主机侧优化版（捕获期建计划、同一元数据只解析一次、只覆盖变化的字段、内联提交循环） |
 | **B+** | 优化版进阶（任务间共享 kwargs），需真机验证，只作参考 |
 
@@ -111,7 +111,7 @@ bash intranet/pack.sh
 
 | # | 看什么 | 在哪 | 通过标准 |
 |---|---|---|---|
-| 1 | 源码校验 | 报告"环境"节 | `5 个文件 sha256 校验通过`，commit `21cbba2bbc8f` |
+| 1 | 源码校验 | 报告"环境"节 | `5 个文件 sha256 校验通过`，commit `28e99314da8b` |
 | 2 | 不是开发模式 | 整份报告 | **不应出现**"开发模式"或 `--dev-py39` 字样；包名不应带 `DEVMODE_` |
 | 3 | 正确性核对 | 报告末尾 | 三行都是 `N 组通过`（N > 0），没有 AssertionError |
 | 4 | 跨界计数 | 报告"跨界计数"节 | FIA 夹具：`update_begin` = `update_end` = `op_fia` = `event_record` = 层数；三个变体相同 |
@@ -171,12 +171,8 @@ bash intranet/pack.sh
 
 ---
 
-## 9. 第二阶段：在真机（有 NPU）上给 vllm-ascend 打补丁并测试——**现在不要做**
+## 9. 第二阶段：在真机（有 NPU 的宿主机）上跑完整的 vllm-ascend 测试——按 `real/AGENT_TASK.md`
 
-这个仓库目前**只有 CPU 侧的代理测试**。真机那一步需要三样东西，仓库里都还没有：
+这台测试服务器**没有 NPU 卡**，所以真机阶段不在它上面做，而在内网里有 NPU 的宿主机上做。入口是 `real/AGENT_TASK.md`：先跑 `real/survey_npu_host.sh` 摸底（只读），把结果交回，等外网准备好镜像和模型后再继续。
 
-1. **B 的真机补丁**。`variant_b.py` 只是测试里的一个类，不是能装进 vllm-ascend 的补丁。
-2. **版本前提**。A 是 main（含 UpdatableGraph #16798、#21191、#15579）。如果真机装的是 v0.23，没有这些，B 无处可打——要么真机升到 main，要么先把这三项回移到 v0.23。这是一个待决定的事项。
-3. **真机采集脚本**：S0 打点（①–⑥ 环节起止时间戳）、真机进程里的调用计数壳、profiler 采集。schema 见 `.research/kunpeng920_pack/templates/step_trace.csv`。
-
-在收到明确的第二阶段指令之前，不要在真机上改 vllm-ascend，也不要自行打补丁。
+真机阶段目前仓库里有的：摸底脚本、镜像准备指南、起容器脚本、容器内核对脚本、基线 bench 脚本。**还没有的**：B 的真机补丁、S0 分环节打点、真机调用计数壳。在收到明确指令之前，不要在真机上改 vllm-ascend，也不要自行打补丁。
