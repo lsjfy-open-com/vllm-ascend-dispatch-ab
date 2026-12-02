@@ -25,6 +25,7 @@
 | **在内网服务器上把测试跑完并回传结果** | `intranet/AGENT_TASK.md`（完整任务书：步骤、验收表、故障对照、禁止事项） |
 | **在有卡、有 CANN、但不能跑模型的鲲鹏 920 上量驱动入口成本** | `acl/AGENT_TASK.md`（任务书）；设计看 `acl/测试方案.md` |
 | **想知道"起整模型但不碰设备"的主机侧全流程（E2E-H）值不值得做** | `acl/E2E主机侧全流程方案.md`；先跑 `python3 acl/e2e_probe.py`（只读探测，无 torch / vllm_ascend 时退出码 2） |
+| **在装了 vllm-ascend 0.23 的镜像里做"打补丁前后的 A/B"（卡被别人占用，全程不碰卡）** | `acl/0.23镜像_查看_起容器_补丁AB测试.md`：查看镜像、起不挂卡的容器、覆盖层打补丁、判读规则、第一批补丁清单 |
 | **（暂停）有 NPU 的真机上跑完整的 vllm-ascend 测试** | `real/AGENT_TASK.md`（现在只做第 0 步摸底；B 补丁与 S0 打点尚未入库） |
 | 了解测试设计 | `dispatch_ab_mock/对比测试方案.md`；NUMA 部分看 `dispatch_ab_mock/NUMA测试设计.md` |
 | 手动跑一次 | `dispatch_ab_mock/README.md` |
@@ -52,6 +53,9 @@ acl/                      有卡（鲲鹏 920 + HDK + CANN）但不能跑模型�
   e2e_probe.py             E2E-H 可行性探测（只读）：环境 / 三种替身策略（各一个子进程，带超时）/ 算子静态扫描 / 模型配置与 CPU 加载权重 / ACL；写 e2e_probe.json + 文字汇报；无 torch 或无 vllm_ascend 退出码 2；--selftest 用假包
   patch_overlay.py         B 补丁覆盖层：拷贝 site-packages/vllm_ascend → /ab/patched/<版本>/，打 patches/<版本>/*.patch，写 A/B sha256 清单和 overlay.diff；build / verify；--selftest
   patch_b.sh               覆盖层的 bash 包装：build / verify / export / run（PYTHONPATH 前置运行一条命令）
+  0.23镜像_查看_起容器_补丁AB测试.md   在 vllm-ascend 0.23 镜像里：查看镜像、起不挂卡的容器、打补丁前后的 A/B 测试方案与判读规则
+  inspect_image.sh         只读查看镜像里装了什么（一次性容器，不挂卡），并存下 vllm_ascend 全部 .py 的 sha256 清单（A 基线）
+  run_container_023.sh     用镜像起测试容器：覆盖入口为 bash、挂仓库到 /ab、不联网、不挂卡；ASCEND=1 只读挂驱动库
   acl_probe.py             纯 ctypes 探测：加载库 → init → 建流/事件 → 锁页/设备内存 → KB 级 H2D → 事件 → 单价（中位数/P99）；写 acl_capabilities.json；无卡退出码 2；--selftest
   check_acl_env.sh         只读自检：Python、驱动 / CANN 版本、设备节点、库文件、脚本自检；不初始化设备
   run_acl.sh               一键：自检 → 探测 → acl-fake 基线 → acl-h2d 默认矩阵 → NUMA 放置（local / cross_socket）→ 文字汇报 → 打包

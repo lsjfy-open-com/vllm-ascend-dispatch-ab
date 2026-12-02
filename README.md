@@ -37,7 +37,9 @@ python3 tools/compare_text_report.py 文字.txt   # 外网侧：解析文字并�
 ```bash
 bash acl/check_acl_env.sh         # 只读自检：Python、驱动 / CANN 版本、设备节点、库文件；不初始化设备
 python3 acl/acl_probe.py          # 探测 ACL 运行时能力 + KB 级 H2D / 事件单价（约 1 分钟），写 acl_capabilities.json；无卡退出码 2
-bash acl/run_acl.sh               # 一键：自检 → 探测 → acl-fake 基线 → acl-h2d 默认矩阵 → NUMA 放置 → 文字汇报 → 打包
+bash acl/run_acl.sh               # 一键（默认不碰卡）：自检 → 探测（只读设备数）→ acl-fake 基线 → 文字汇报 → 打包
+IMAGE=<镜像名:标签> bash acl/inspect_image.sh    # 只读查看 vllm-ascend 镜像里装了什么，存 A 基线的 sha256 清单
+IMAGE=<镜像名:标签> bash acl/run_container_023.sh   # 用镜像起测试容器（不挂卡、不联网），仓库挂在 /ab
 python3 acl/acl_probe.py --selftest   # 没有卡也能跑：用假库验证探测脚本自己的控制流与清理
 python3 acl/e2e_probe.py --selftest   # E2E-H 可行性探测的自检：临时目录里放假的 torch / vllm_ascend 包，验证流程、json schema、退出码 2、子进程超时
 python3 acl/patch_overlay.py --selftest   # B 补丁覆盖层的自检：假包上验证拷贝、打补丁、sha256 校验、diff（需要 patch、diff 命令）

@@ -15,3 +15,5 @@ acl/acl_capabilities.json
 acl/e2e_probe.json
 # patch_overlay.py 的产物（sha256 清单、diff）默认写到这里
 acl/overlay_out/
+# inspect_image.sh 的输出：镜像里的文件清单只在机器上有意义
+acl/inspect/

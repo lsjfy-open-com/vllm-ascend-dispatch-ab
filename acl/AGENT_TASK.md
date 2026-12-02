@@ -15,7 +15,7 @@
 | 软件 | HDK（驱动）+ CANN 工具包已安装；**`/usr/local/Ascend/` 下能找到 `libacl_rt.so` 或 `libascendcl.so`** |
 | 运行环境 | openEuler 24.03（宿主机或 Docker 容器均可），Python **≥ 3.10** |
 | 允许 | 只通过 ctypes 调 ACL 运行时最轻的一组接口：init、建流 / 事件、分配几 MB 内存、KB 级 H2D 拷贝、record / sync。占用设备只有几分钟 |
-| 不允许 | 加载任何算子库（aclnn / opp）、跑 kernel、加载或运行模型、起 vllm-ascend 容器、升级或重装驱动 / 固件、`pip install`、改系统配置 |
+| 不允许 | 加载任何算子库（aclnn / opp）、跑 kernel、加载或运行模型、起 vllm-ascend **服务**（会占用卡；在装好的镜像里起**不挂卡**的容器做测试是允许的，见 `acl/0.23镜像_查看_起容器_补丁AB测试.md`）、升级或重装驱动 / 固件、`pip install`、改系统配置 |
 
 仓库里另有两份任务书对应**另外两台机器**：`intranet/AGENT_TASK.md`（鲲鹏 950，无卡无驱动，纯 CPU mock）和 `real/AGENT_TASK.md`（能跑模型的完整真机测试，暂停）。
 你只按本文做。本文的脚本在没有卡的机器上会以**退出码 2** 优雅结束——如果第 2 步是这样结束的，说明这台机器其实没有卡或没有 CANN，**不要**改去跑别的任务书，把探测输出回传即可。
@@ -252,7 +252,7 @@ bash acl/patch_b.sh run    v0.23.0 python3 -c "import vllm_ascend; print(vllm_as
 ## 8. 禁止事项
 
 1. 不改 `dispatch_ab_mock/source/`、`mock_npu.py`、`variant_b.py`、`main_src.py`、`run_ab.py`、`acl_backend.py`、`acl/*.py`。有想法写进执行报告。
-2. 不跑模型、不加载算子库（aclnn / opp）、不起 vllm-ascend 容器、不跑任何 kernel。只有 `acl_probe.py`、`e2e_probe.py`（第 0 步，只做 `aclInit` / `aclrtGetDeviceCount` / `aclFinalize` 和导入检查）和 `run_ab.py --acl-backend` 会碰设备，而且只是 KB 级拷贝和事件操作。`e2e_probe.py` 不算模型前向，但 `import vllm_ascend` 会加载 torch_npu 的动态库：这台机器上如果没有装 vllm-ascend，脚本会以退出码 2 结束，不要为此去装。
+2. 不跑模型、不加载算子库（aclnn / opp）、不起 vllm-ascend 服务、不跑任何 kernel。只有 `acl_probe.py`、`e2e_probe.py`（第 0 步，只做 `aclInit` / `aclrtGetDeviceCount` / `aclFinalize` 和导入检查）和 `run_ab.py --acl-backend` 会碰设备，而且只是 KB 级拷贝和事件操作。`e2e_probe.py` 不算模型前向，但 `import vllm_ascend` 会加载 torch_npu 的动态库：这台机器上如果没有装 vllm-ascend，脚本会以退出码 2 结束，不要为此去装。
 3. 不升级、不重装、不重启驱动 / 固件 / CANN；不改用户组、不 sudo；不改 CPU governor、irqbalance、`kernel.numa_balancing` 等系统配置。
 4. 不 `pip install`、不联网。
 5. 占用设备总时长控制在几十分钟内；结束后确认 `npu-smi info` 里没有残留的自己的进程。有就说明清理没做干净，抄进执行报告，**不要** kill 别人的进程。
