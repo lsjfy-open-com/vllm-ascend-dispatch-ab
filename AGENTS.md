@@ -39,6 +39,8 @@ intranet/                  内网执行：任务书、环境自检、自动选�
   run_all.sh               一键：自检 → 拓扑 → 选核（只绑核）→ 全矩阵 → perf → 打包
   numa_plan.py             按 NUMA 拓扑生成放置方案：auto / local / cpu_only / same_socket / cross_socket
   run_numa.sh              一键 NUMA 版：自检 → 拓扑 → 放置方案 → 每个方案一个独立进程 → 合成报告 → 打包
+  report_text.sh/.py       把全部结果压成约 40 行纯文字汇报：内网文件带不出来时，这是交付物
+tools/compare_text_report.py  外网侧：解析文字汇报，和 CI 的 N2 / EPYC 数字对比，按预判规则给结论草稿
   pack.sh                  打包 + sha256，打印回传清单
 real/                     真机（有 NPU 的宿主机）阶段：硬件摸底、镜像准备指南、起容器、环境核对、基线 bench
   AGENT_TASK.md            真机任务书（分"外网操作员"和"内网 agent"两段）

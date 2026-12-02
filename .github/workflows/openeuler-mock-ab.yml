@@ -100,10 +100,13 @@ jobs:
           grep -E "组通过|失败 [0-9]+ 个|已写出" /tmp/run_numa.log
           sed -n '/^## 放置方案表/,/^## 按类型汇总/p' dispatch_ab_mock/results/numa_*.md
           rm -f dispatch_ab_mock/results/bundle_*.tar.gz*
+          bash intranet/report_text.sh | head -8              # 文字汇报能生成、能被解析
+          python3 tools/compare_text_report.py dispatch_ab_mock/results/report_text.txt | grep -q "结论草稿" && echo "文字汇报：生成并解析通过"
       - name: 真机阶段脚本自检（语法 + 源码比对）
         run: |
           bash -n real/*.sh intranet/*.sh
-          python3 -m py_compile real/verify_env.py tools/update_source.py
+          python3 -m py_compile real/verify_env.py tools/update_source.py intranet/report_text.py tools/compare_text_report.py
+          python3 tools/compare_text_report.py --selftest     # 文字汇报的解析与对比
           python3 real/s0_tracer.py --selftest          # S0 打点：假对象上验证钩子、CSV、汇总和 import 钩子
           python3 real/verify_env.py --sources-only --sources-json dispatch_ab_mock/source/SOURCES.json --source-root dispatch_ab_mock/source/vllm_ascend
 

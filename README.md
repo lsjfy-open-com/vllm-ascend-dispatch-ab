@@ -23,6 +23,8 @@ git clone <本仓库> && cd <本仓库>
 bash intranet/check_env.sh        # 自检
 bash intranet/run_all.sh          # 一键：选核 → 全矩阵 → perf → 打包
 bash intranet/run_numa.sh         # 一键 NUMA 版：14 个放置方案（核 × 内存节点），每个方案独立进程
+bash intranet/report_text.sh      # 把结果压成 40 行文字；文件带不出内网时抄这块文字
+python3 tools/compare_text_report.py 文字.txt   # 外网侧：解析文字并与 CI 数字对比
 ```
 
 按最后打印的回传清单把 `bundle_*.tar.gz` 拷出来即可。手动方式（指定镜像、指定核）见 `dispatch_ab_mock/README.md`。

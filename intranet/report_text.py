@@ -1,0 +1,186 @@
+#!/usr/bin/env python3
+"""把测试结果压成一块纯文字汇报（约 40 行，只有数字），内网 agent 打印出来、人工抄出内网。
+
+    bash intranet/report_text.sh            # = python3 intranet/report_text.py > dispatch_ab_mock/results/report_text.txt
+    python3 intranet/report_text.py          # 打印到 stdout
+
+为什么要它：内网的文件带不出来时，这块文字就是全部交付物。格式固定（v1），外网用
+`python3 tools/compare_text_report.py <文字>` 解析并和 CI 数字对比。一行一个字段，`key=value`；
+表格行以 `r|` `p|` `nr|` `nk|` `perf|` 开头。抄写时保持一行一项、不要改数字、不要删行；某项没有就写 NA。
+
+读取：results/ab_*.json（run_all.sh，只绑核）、results/numa_runs/ab_*.json 与 numa_*.json（run_numa.sh）、
+check_env.txt / host_env.txt（CPU 型号、节点数）、perf_*.csv、agent_report.md（commit、异常）。
+"""
+import glob
+import json
+import os
+import re
+import statistics
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+RESULTS = ROOT / "dispatch_ab_mock" / "results"
+NA = "NA"
+
+
+def _read(p):
+    try:
+        return Path(p).read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return ""
+
+
+def latest(pattern):
+    fs = sorted(glob.glob(str(RESULTS / pattern)))
+    return Path(fs[-1]) if fs else None
+
+
+def load_json(p):
+    try:
+        return json.loads(Path(p).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def fx_of(sec, op, batch=8):
+    return next((f for f in sec.get("fixtures", []) if f["op"] == op and f["layers"] == 36 and f["batch"] == batch and f["spec"] == 0), None)
+
+
+def f1(v):
+    return f"{v:.1f}" if isinstance(v, (int, float)) else NA
+
+
+def jitter(fx):
+    st = (fx or {}).get("stats") or {}
+    p25, p75 = st.get("A/step", {}).get("p25_us"), st.get("A/step", {}).get("p75_us")
+    return f"{p75 / p25:.3f}" if p25 and p75 else NA
+
+
+def lscpu_field(text, name):
+    m = re.search(rf"^{re.escape(name)}:\s*(.+)$", text or "", re.M)
+    return m.group(1).strip() if m else None
+
+
+def env_lines(reports):
+    env = next((r["env"] for r in reports if r and r.get("env")), {})
+    src = next((r["source"] for r in reports if r and r.get("source")), {})
+    params = next((r["params"] for r in reports if r and r.get("params")), {})
+    corr = next((r.get("correctness") for r in reports if r and r.get("correctness")), {})
+    dev = any(r.get("dev_mode") for r in reports if r)
+    host = _read(RESULTS / "host_env.txt")
+    lscpu = env.get("lscpu") or ""
+    text = host or lscpu
+    model = lscpu_field(text, "Model name") or lscpu_field(text, "BIOS Model name") or NA
+    bio = lscpu_field(text, "BIOS Model name")
+    if bio and bio != model:
+        model = f"{model} / {bio}"
+    affinity = env.get("affinity") or []
+    L = []
+    L.append(f"host={env.get('hostname', NA)} arch={env.get('machine', NA)} python={env.get('python', NA)} docker={1 if env.get('in_docker') else 0}")
+    L.append(f"cpu={model}")
+    L.append(f"sockets={lscpu_field(text, 'Socket(s)') or NA} numa_nodes={lscpu_field(text, 'NUMA node(s)') or NA} cpus_total={lscpu_field(text, 'CPU(s)') or NA} "
+             f"cpus_allowed={len(affinity) or NA} mems_allowed={_mems(env)}")
+    gov = env.get("scaling_governor")
+    gov = ",".join(sorted(set(gov))) if isinstance(gov, list) else (gov or NA)
+    load = NA
+    m = re.search(r"loadavg[: ]+([\d. ]+\d)", _read(RESULTS / "check_env.txt"))
+    if m:
+        load = m.group(1).strip()
+    L.append(f"governor={gov} loadavg={load}")
+    L.append(f"source={str(src.get('head_commit', NA))[:12]} sha_ok={1 if src.get('head_commit') else 0} devmode={1 if dev else 0}")
+    L.append(f"rounds={params.get('rounds', NA)} loops={params.get('loops', NA)} matrix={params.get('matrix', NA)} variants={'+'.join(params.get('variants', [])) or NA}")
+    L.append(f"correct={corr.get('equivalence_checks', NA)}/{corr.get('trace_checks', NA)}/{corr.get('fallback_checks', NA)}")
+    return L
+
+
+def _mems(env):
+    m = env.get("mems_effective") or ""
+    return m.strip() if isinstance(m, str) and m.strip() else NA
+
+
+def run_all_lines():
+    p = latest("ab_*.json")
+    r = load_json(p) if p else None
+    if not r or not r.get("cpus"):
+        return ["# run_all：没有结果（NA）"], None
+    L = ["# run_all（只绑核）。整步 µs：A=main B=优化 B+=进阶；jitter=A step 的 p75/p25。r=FIA p=PA，36 层/8 请求"]
+    for sec in r["cpus"]:
+        for tag, op in (("r", "fia"), ("p", "pa")):
+            fx = fx_of(sec, op)
+            m = (fx or {}).get("median_us", {})
+            L.append(f"{tag}|{sec.get('label') or sec.get('cpu')}|A={f1(m.get('A/step'))}|B={f1(m.get('B/step'))}|BP={f1(m.get('B+/step'))}|jitter={jitter(fx)}")
+    return L, r
+
+
+def perf_lines():
+    L = ["# perf：每步硬件计数器（perf 不可用则 NA）"]
+    ps = sorted(glob.glob(str(RESULTS / "perf_*.csv")))
+    if not ps:
+        L.append("perf|NA")
+        return L
+    import csv
+    for p in ps:
+        try:
+            for row in csv.DictReader(open(p, encoding="utf-8")):
+                cells = [f"{k}={v}" for k, v in row.items() if k and v]
+                L.append("perf|" + "|".join(cells)[:300])
+        except OSError:
+            pass
+    return L[:12]
+
+
+def numa_lines():
+    nj = latest("numa_*.json")
+    n = load_json(nj) if nj else None
+    if not n:
+        return ["# numa：没有结果（NA）", "nr|NA"], None
+    L = ["# numa 放置方案表。整步 µs；ver=新分配大块内存落在目标节点的百分比（local/same_socket/cross_socket 应为 100%）"]
+    for x in n.get("rows", []):
+        ver = x.get("ver")
+        ver = f"{ver:.0f}%" if isinstance(ver, (int, float)) else NA
+        L.append(f"nr|{x.get('label')}|ver={ver}|A={f1(x.get('A'))}|B={f1(x.get('B'))}|BP={f1(x.get('BP'))}")
+    L.append("# numa 按类型。n=方案数 A/B=平均整步 µs pen=A 相对最优本地的百分比")
+    for kind, d in n.get("by_kind", {}).items():
+        pen = d.get("A_penalty_pct")
+        L.append(f"nk|{kind}|n={d.get('n', NA)}|A={f1(d.get('A_mean_us'))}|B={f1(d.get('B_mean_us'))}|pen={f1(pen) if pen is not None else NA}")
+    return L, n
+
+
+def other_lines():
+    rep = _read(RESULTS / "agent_report.md")
+    commit = NA
+    m = re.search(r"仓库 commit[:：]\s*([0-9a-f]{7,40})", rep)
+    if m:
+        commit = m.group(1)[:12]
+    else:
+        for p in glob.glob(str(RESULTS / "check_env.txt")):
+            m = re.search(r"commit[:： ]+([0-9a-f]{7,40})", _read(p))
+            if m:
+                commit = m.group(1)[:12]
+    anomaly = NA
+    m = re.search(r"异常[:：]\s*(.+)", rep)
+    if m:
+        anomaly = re.sub(r"\s+", " ", m.group(1))[:200]
+    return [f"commit={commit}", f"anomaly={anomaly}"]
+
+
+def build():
+    top = [load_json(p) for p in sorted(glob.glob(str(RESULTS / "ab_*.json")))]
+    numa = [load_json(p) for p in sorted(glob.glob(str(RESULTS / "numa_runs" / "ab_*.json")))]
+    reports = [r for r in top + numa if r]
+    L = ["<<<鲲鹏图下发主机侧测试 文字汇报 v1>>>", "格式=一行一项 key=value；NA=没有；抄写时不要改数字、不要删行"]
+    L += env_lines(reports) if reports else ["host=NA（results/ 下没有 ab_*.json）"]
+    ra, _ = run_all_lines()
+    L += ra
+    L += perf_lines()
+    nl, _ = numa_lines()
+    L += nl
+    L.append("# 其他")
+    L += other_lines()
+    L.append("<<<结束>>>")
+    return "\n".join(L)
+
+
+if __name__ == "__main__":
+    print(build())

@@ -42,6 +42,16 @@ def med(fx, key):
     return m if m is not None else None
 
 
+def verified_pct(info):
+    """新分配大块内存落在目标节点的百分比（None = 没绑或验证失败）。"""
+    v = (info or {}).get("verified")
+    target = (info.get("early_bind") or {}).get("requested") if info else None
+    if not v or "error" in v or target is None:
+        return None
+    lp = v["large_pages"]
+    return round(100 * lp.get(int(target), lp.get(target, 0)) / max(1, sum(lp.values())))
+
+
 def verified_text(info):
     v = (info or {}).get("verified")
     if not v:
@@ -89,7 +99,7 @@ def main():
         fx = pick(r, args.op, args.batch)
         if fx is None:
             continue
-        rows.append({**{k: r[k] for k in ("kind", "label", "cpu", "mem", "numa")}, "A": med(fx, "A/step"), "B": med(fx, "B/step"), "BP": med(fx, "B+/step"),
+        rows.append({**{k: r[k] for k in ("kind", "label", "cpu", "mem", "numa")}, "ver": verified_pct(r["numa"]), "A": med(fx, "A/step"), "B": med(fx, "B/step"), "BP": med(fx, "B+/step"),
                      "Ares": med(fx, "A/resolve"), "Aupd": med(fx, "A/update"), "Bres": med(fx, "B/resolve"), "Bupd": med(fx, "B/update"), "build": med(fx, "build")})
     locals_ = [x for x in rows if x["kind"] == "local"] or []
     best_local = min((x["A"] for x in locals_), default=None)

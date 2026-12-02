@@ -10,7 +10,7 @@ HOSTTAG=$(hostname -s 2>/dev/null || hostname | cut -d. -f1)
 PREFIX=""
 { grep -q "开发模式" "$RESULTS"/ab_*.md 2>/dev/null || grep -rq "开发模式" "$RESULTS"/numa_runs/ab_*.md 2>/dev/null; } && PREFIX="DEVMODE_"
 BUNDLE="$RESULTS/bundle_${PREFIX}${HOSTTAG}_${STAMP}"
-FILES=$(cd "$RESULTS" && ls | grep -E "^(ab_.*\.(json|md|paired\.csv)|numa_.*\.(md|json)|numa_plan\.txt|numa_runs|host_env\.txt|check_env\.txt|cpu_plan\.txt|run_all\.log|perf_.*\.csv|perf\.log|agent_report\.md|npu_host_survey_.*\.txt)$" || true)
+FILES=$(cd "$RESULTS" && ls | grep -E "^(ab_.*\.(json|md|paired\.csv)|numa_.*\.(md|json)|numa_plan\.txt|numa_runs|host_env\.txt|check_env\.txt|cpu_plan\.txt|run_all\.log|perf_.*\.csv|perf\.log|agent_report\.md|report_text\.txt|npu_host_survey_.*\.txt)$" || true)
 [ -z "$FILES" ] && { echo "results/ 下没有可打包的产物"; exit 1; }
 echo "### 打包"
 tar czf "$BUNDLE.tar.gz" -C "$RESULTS" $FILES
