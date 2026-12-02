@@ -60,6 +60,10 @@ CAPABILITY_STEPS = ("load_library", "init", "device_count", "set_device", "creat
                     "record_event", "stream_wait_event", "synchronize_event", "synchronize_stream", "get_mem_info")
 
 
+NOT_TOUCHED_REASON = ("默认不碰卡：只做到 aclrtGetDeviceCount，没有 aclrtSetDevice、没有申请设备内存、没有拷贝。"
+                      "要继续请加 --touch-device（或 ACL_TOUCH_DEVICE=1），前提是确认这样不会影响卡上正在运行的服务")
+
+
 class ProbeFailure(Exception):
     """某一步失败。step 是步骤名，rc 是 ACL 错误码（None 表示不是 ACL 返回的错误）。"""
 
@@ -71,8 +75,9 @@ class ProbeFailure(Exception):
 class Probe:
     """对一个 ACL 库对象（AclLib 或 FakeAclLib）跑完整探测。资源全部登记在 self.res，cleanup() 逆序释放。"""
 
-    def __init__(self, lib, device_id=0, sizes=DEFAULT_SIZES, iters=200, warmup=20, timing=True, kind_layout=None, library_info=None):
+    def __init__(self, lib, device_id=0, sizes=DEFAULT_SIZES, iters=200, warmup=20, timing=True, kind_layout=None, library_info=None, touch_device=True):
         self.lib = lib
+        self.touch_device = bool(touch_device)  # False：到 device_count 为止，不 set_device（卡被别人的服务占用时的默认做法）
         self.device_id = int(device_id)
         self.sizes = tuple(int(s) for s in sizes)
         self.iters, self.warmup, self.timing = max(int(iters), 1), max(int(warmup), 0), timing
@@ -302,6 +307,10 @@ class Probe:
             self.caps["load_library"] = True  # 走到这里说明库已经加载、符号已绑定
             self._step("init", self.step_init)
             self._step("device_count", self.step_device_count)
+            if not self.touch_device:
+                # 卡上可能有别人的推理服务：aclrtSetDevice 会在卡上建上下文，后面还要申请设备内存。默认不做，到这里为止。
+                # aclInit + aclrtGetDeviceCount 只初始化本进程的运行时、只读设备数量，不在卡上建任何东西。
+                raise ProbeFailure("set_device", NOT_TOUCHED_REASON)
             self._step("set_device", self.step_set_device)
             self._step("create_stream", lambda: (self.step_stream_event(), None)[1])
             self._step("malloc_host", lambda: (self.step_memory(), None)[1])
@@ -313,7 +322,7 @@ class Probe:
                 self._step("timing", self.step_timing)
             failed_at, reason, code = None, None, EXIT_OK
         except ProbeFailure as e:
-            failed_at, reason, code = e.step, e.message, EXIT_NOT_CAPABLE
+            failed_at, reason, code = e.step, e.message, EXIT_OK if e.message == NOT_TOUCHED_REASON else EXIT_NOT_CAPABLE
         except Exception as e:  # 探测脚本自身的 bug 或运行时崩溃后的异常
             failed_at, reason, code = self.steps[-1]["name"] if self.steps else "unknown", f"{type(e).__name__}: {e}", EXIT_SELF_ERROR
         finally:
@@ -325,7 +334,7 @@ class Probe:
             "platform": platform.platform(),
             "machine": platform.machine(),
             "python": sys.version.split()[0],
-            "ok": code == EXIT_OK,
+            "ok": code == EXIT_OK and failed_at is None,   # "没碰卡"时退出码 0 但 ok=false：能力没探全，run_ab.py 的门禁不会放行
             "exit_code": code,
             "failed_at": failed_at,
             "reason": reason,
@@ -338,6 +347,7 @@ class Probe:
             "capabilities": dict(self.caps),
             "mem_info_bytes": self.info.get("mem_info_bytes"),
             "cleanup_errors": cleanup_errors,
+            "device_touched": "aclrtSetDevice" in [s["name"] for s in self.steps],
             "steps": self.steps,
             "timing_params": {"iters": self.iters, "warmup": self.warmup, "sizes": list(self.sizes), "enabled": self.timing},
             "prices_us": self.info.get("prices_us"),
@@ -442,6 +452,8 @@ def main(argv=None):
     ap.add_argument("--iters", type=int, default=200, help="每种调用的计时次数（≥ 200 才有稳定的 P99）")
     ap.add_argument("--warmup", type=int, default=20)
     ap.add_argument("--no-timing", action="store_true", help="只探测能力，不测单价")
+    ap.add_argument("--touch-device", action="store_true", default=os.environ.get("ACL_TOUCH_DEVICE") == "1",
+                    help="允许在卡上建上下文、申请 1 MB 设备内存、做 KB 级拷贝（不跑 kernel）。默认不允许：卡被别的服务占用时不要加；也可用 ACL_TOUCH_DEVICE=1")
     ap.add_argument("--memcpy-kind-layout", choices=tuple(acl_backend.MEMCPY_KIND_LAYOUTS), default=None, help="跳过排列探测，直接指定 aclrtMemcpyKind 的排列")
     ap.add_argument("--output", type=Path, default=HERE / "acl_capabilities.json")
     ap.add_argument("--selftest", action="store_true", help="用假库验证探测脚本自己的控制流、清理顺序与退出码（不需要卡）")
@@ -467,14 +479,16 @@ def main(argv=None):
         print(f"已写出：{a.output}", file=sys.stderr)
         return EXIT_NOT_CAPABLE
     atexit.register(_last_resort_finalize, lib)  # 兜底：cleanup() 没跑到时也保证 aclFinalize
-    probe = Probe(lib, a.device, sizes, a.iters, a.warmup, not a.no_timing, a.memcpy_kind_layout, info)
+    probe = Probe(lib, a.device, sizes, a.iters, a.warmup, not a.no_timing, a.memcpy_kind_layout, info, touch_device=a.touch_device)
     cap, code = probe.run()
     a.output.parent.mkdir(parents=True, exist_ok=True)
     a.output.write_text(json.dumps(cap, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(summary(cap))
     print(f"已写出：{a.output}")
-    if code == EXIT_OK:
+    if code == EXIT_OK and cap.get("ok"):
         print("下一步：python3 dispatch_ab_mock/run_ab.py --acl-backend " + str(a.output))
+    elif code == EXIT_OK:
+        print(f"没有碰卡，探测到此为止（{NOT_TOUCHED_REASON}）")
     return code
 
 
@@ -564,6 +578,12 @@ def selftest():
         code = main(["--output", str(out)])  # 默认搜索顺序：CI / macOS 上都找不到
         cap = json.loads(out.read_text(encoding="utf-8"))
         check("默认搜索顺序也找不到时：退出码 2，且尝试记录非空", code == 2 and cap["failed_at"] == "load_library" and len(cap["library"]["tried"]) >= 0)
+    # 5b. 默认不碰卡：到 device_count 为止，退出码 0，ok=false，没有 set_device
+    lib = acl_backend.FakeAclLib()
+    p, cap, code = run(lib, sizes=(4,), iters=1, warmup=0, touch_device=False)
+    check("默认不碰卡：退出码 0、ok=false、failed_at=set_device、没有 aclrtSetDevice、仍然 aclFinalize",
+          code == 0 and cap["ok"] is False and cap["failed_at"] == "set_device" and "aclrtSetDevice" not in lib.log
+          and "aclrtGetDeviceCount" in lib.log and lib.log[-1] == "aclFinalize" and cap["device_touched"] is False)
     # 6. --memcpy-kind-layout 跳过探测
     lib = acl_backend.FakeAclLib(kind_layout="h2d=2,d2h=1")
     p, cap, code = run(lib, sizes=(4,), iters=1, warmup=0, kind_layout="h2d=2,d2h=1")

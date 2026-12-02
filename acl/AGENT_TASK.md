@@ -93,21 +93,25 @@ python3 acl/acl_probe.py 2>&1 | tee dispatch_ab_mock/results/acl_probe.txt
 echo "退出码 $?"
 ```
 
-它依次做：找库并加载 → `aclInit` → 数设备 → `aclrtSetDevice` → 建一条流、两个事件 → 分配 1 MB 锁页主机内存和 1 MB 设备内存 → 4 KB 的 H2D 写过去、D2H 读回来比对（同步和异步各做一次，锁页和普通内存各做一次）→ record / wait / sync event → 对 4 B / 64 B / 1 KB / 64 KB 四档大小各计时 200 次 → 逆序释放全部资源 → `aclFinalize`。
+> **卡被别人的推理服务占用时（默认按这个处理）**：探测**不碰卡**，只做"找库并加载 → `aclInit` → 数设备 → `aclFinalize`"，然后以退出码 0 结束、`ok=false`。这是预期行为，不是故障；照实抄回摘要，**不要加 `--touch-device`**。只有确认卡空闲、可以占用时才加 `ACL_TOUCH_DEVICE=1`。
+
+完整探测（加了 `ACL_TOUCH_DEVICE=1`）依次做：找库并加载 → `aclInit` → 数设备 → `aclrtSetDevice` → 建一条流、两个事件 → 分配 1 MB 锁页主机内存和 1 MB 设备内存 → 4 KB 的 H2D 写过去、D2H 读回来比对（同步和异步各做一次，锁页和普通内存各做一次）→ record / wait / sync event → 对 4 B / 64 B / 1 KB / 64 KB 四档大小各计时 200 次 → 逆序释放全部资源 → `aclFinalize`。
 结果写到 `acl/acl_capabilities.json`，屏幕上有中文摘要。
 
 | 退出码 | 意思 | 你要做的 |
 |---|---|---|
-| **0** | 通过 | 把屏幕摘要（"单价"那一段）抄进执行报告，继续第 3 步 |
+| **0**，`ok=true` | 通过 | 把屏幕摘要（"单价"那一段）抄进执行报告，继续第 3 步 |
+| **0**，`ok=false`，`failed_at=set_device` | 没有碰卡（默认） | 抄回摘要里的设备数和库路径，继续第 3 步（它只出不碰卡的那部分结果）。不要为了拿到单价去加 `--touch-device`，除非明确允许占用卡 |
 | **2** | 这台机器不能跑 ACL 后端：没有库、没有可见的卡、某个调用失败、或拷贝校验不过 | **停**。打开 `acl/acl_capabilities.json` 看 `failed_at` 和 `reason`，对照第 7 节故障表；对不上的就原样回传。**不要**改脚本、不要绕过 |
 | 1 | 探测脚本自身异常 | 停，回传完整的 `acl_probe.txt` 和 `acl_capabilities.json` |
 
 想缩短占卡时间可以加 `--no-timing`（只探测能力、不测单价）；但那样汇报里就没有单价，**汇报用的那一次不要加**。
 
-### 第 3 步：一键跑 ACL 后端（约 30–50 分钟；探测通过才做）
+### 第 3 步：一键跑（不碰卡的部分约 15 分钟；探测 `ok=true` 时再加上 ACL 后端，共 30–50 分钟）
 
 ```bash
-bash acl/run_acl.sh
+bash acl/run_acl.sh                              # 默认：不碰卡，只出 count-only 与 acl-fake 的结果
+ACL_TOUCH_DEVICE=1 bash acl/run_acl.sh           # 仅当卡空闲、允许占用时
 ```
 
 它依次做：自检 → 探测（再做一次，保证结果文件和这次运行是同一台机器、同一时刻）→ **acl-fake 基线**（同机、同样的注入逻辑、但不碰驱动；用来扣除注入逻辑本身的 Python 开销）→ **acl-h2d 默认矩阵**（A / B / B+，15 轮 × 200 步）→ 两个 NUMA 放置（`local`、`cross_socket`，每个方案一个独立进程）→ 文字汇报 → 打包。

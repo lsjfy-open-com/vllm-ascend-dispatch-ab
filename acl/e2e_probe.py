@@ -857,7 +857,7 @@ def probe_acl(no_timing=True, acl_lib=None):
     script = HERE / "acl_probe.py"
     if not script.is_file():
         return verdict(False, f"找不到 {script}")
-    args = [sys.executable, str(script), "--no-timing"]
+    args = [sys.executable, str(script), "--no-timing"]  # 不加 --touch-device：卡可能被别人的服务占用，默认只做到读设备数
     if acl_lib:
         args += ["--lib", acl_lib]
     import tempfile

@@ -7,9 +7,12 @@
 #   ACL_PLACEMENTS="local same_socket cross_socket" bash acl/run_acl.sh   # 自己选放置类型（每类取拓扑里的第一个）
 #   ACL_NPU_NODE=2 bash acl/run_acl.sh                     # 再加一个 npu_local 放置：核与内存都在 NPU 所在的 NUMA 节点
 #   DEV=1 bash acl/run_acl.sh                              # 仅开发：允许 Python 3.9，结果不可汇报
+#   ACL_TOUCH_DEVICE=1 bash acl/run_acl.sh                 # 卡没有被别人的服务占用时才加：允许在卡上建上下文、做 KB 级拷贝
 #
-# 占用设备的时间：探测约 1 分钟（只是 KB 级 H2D 拷贝和事件操作），之后每个 run_ab 进程只持有一块 4 MB 设备内存、
-# 一条流、三个事件，不跑任何 kernel。整个过程不加载算子库、不碰模型、不改驱动。
+# 卡被别人的推理服务占用时（默认）：全程不 aclrtSetDevice、不申请设备内存。探测只做到"库能加载、aclInit、读到设备数"，
+# 第 4、5 步（真实 ACL 后端）跳过，只出 count-only 和 acl-fake 的结果。
+# 加了 ACL_TOUCH_DEVICE=1 时，在卡上做的事只有：一个上下文、1 MB 设备内存、一条流、三个事件、KB 级 H2D 拷贝和事件操作，
+# 不跑任何 kernel、不加载算子库、不碰模型、不改驱动。
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$HERE/.." && pwd)
@@ -19,6 +22,8 @@ MATRIX=${MATRIX:-default}
 ROUNDS=${ROUNDS:-15}
 LOOPS=${LOOPS:-200}
 NUMA=${NUMA:-1}
+TOUCH=${ACL_TOUCH_DEVICE:-0}
+TOUCH_ARG=()
 ACL_PLACEMENTS=${ACL_PLACEMENTS:-local cross_socket}
 DEV=${DEV:-0}
 EXTRA=()
@@ -32,9 +37,14 @@ echo "### 1/6 环境自检（只读）"
 bash "$HERE/check_acl_env.sh" || echo "!! 自检有未通过项，继续尝试探测；探测会给出最终结论"
 
 echo
-echo "### 2/6 ACL 能力探测 + 单价（约 1 分钟，KB 级拷贝）"
+if [ "$TOUCH" = "1" ]; then
+  echo "### 2/6 ACL 能力探测 + 单价（约 1 分钟；在卡上建一个上下文、1 MB 设备内存、KB 级拷贝）"
+  TOUCH_ARG=(--touch-device)
+else
+  echo "### 2/6 ACL 能力探测（不碰卡：库能加载、aclInit、读设备数；不做 aclrtSetDevice）"
+fi
 set +e
-python3 "$HERE/acl_probe.py" --output "$CAP" 2>&1 | tee "$RESULTS/acl_probe.txt"
+python3 "$HERE/acl_probe.py" "${TOUCH_ARG[@]+"${TOUCH_ARG[@]}"}" --output "$CAP" 2>&1 | tee "$RESULTS/acl_probe.txt"
 RC=${PIPESTATUS[0]}
 set -e
 if [ "$RC" -ne 0 ]; then
@@ -54,6 +64,10 @@ else
   echo "!! 假后端基线失败，日志末尾："; tail -8 "$LOG" | sed 's/^/      /'; exit 1
 fi
 
+if [ "$TOUCH" != "1" ]; then
+  echo
+  echo "### 4/6、5/6 真实 ACL 后端 + NUMA 放置：跳过（没有 ACL_TOUCH_DEVICE=1，不在卡上建上下文）"
+else
 echo
 echo "### 4/6 真实 ACL 后端（acl-h2d：矩阵 $MATRIX，$ROUNDS 轮 × $LOOPS 步，变体 A/B/B+）"
 LOG="$RUNS/acl_h2d_auto.log"
@@ -98,6 +112,7 @@ if [ "$NUMA" = "1" ] && [ -n "$ACL_PLACEMENTS" ]; then
   echo "共 $N 个放置方案，失败 $FAILED 个"
 else
   echo "跳过（NUMA=0 或 ACL_PLACEMENTS 为空）"
+fi
 fi
 
 echo
