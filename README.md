@@ -22,6 +22,7 @@
 git clone <本仓库> && cd <本仓库>
 bash intranet/check_env.sh        # 自检
 bash intranet/run_all.sh          # 一键：选核 → 全矩阵 → perf → 打包
+bash intranet/run_numa.sh         # 一键 NUMA 版：14 个放置方案（核 × 内存节点），每个方案独立进程
 ```
 
 按最后打印的回传清单把 `bundle_*.tar.gz` 拷出来即可。手动方式（指定镜像、指定核）见 `dispatch_ab_mock/README.md`。
@@ -47,7 +48,7 @@ dispatch_ab_mock/      测试包（可整体拷进内网）
   source/              vendored main 源码 + SOURCES.json
   Dockerfile / run_docker.sh / collect_env.sh
   samples/             报告样例（macOS 开发模式，数字不可引用）
-intranet/              内网执行：AGENT_TASK.md 任务书、check_env.sh、pick_cpus.py、perf_ab.py、run_all.sh、pack.sh
+intranet/              内网执行：AGENT_TASK.md 任务书、check_env.sh、pick_cpus.py、perf_ab.py、run_all.sh、numa_plan.py、run_numa.sh、pack.sh
 ci/ci_run.sh           GitHub Actions 用：docker 拉镜像 → 跑 → 结果落 ci-results/
 .github/workflows/     openEuler 容器内运行的工作流
 .research/             研究过程档案（x86 探针、配对批测方法、PR 证据表等）

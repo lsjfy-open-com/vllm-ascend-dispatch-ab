@@ -15,7 +15,8 @@ B+  = 优化版进阶：任务间共享 kwargs、不逐步构造任务对象 + �
 
 用法：
   python3 run_ab.py                         # 默认矩阵，绑到当前允许的最低编号 CPU
-  python3 run_ab.py --cpu 0 --cpu 64        # 依次绑到两个核（建议来自不同 NUMA 节点）
+  python3 run_ab.py --cpu 0 --cpu 64        # 依次绑到两个核（只绑核，内存不控）
+  python3 run_ab.py --cpu 0 --membind 3     # 核在节点 0、内存绑到节点 3（NUMA 放置方案；每个方案单独起一个进程）
   python3 run_ab.py --quick                # 冒烟
 """
 import sys
@@ -39,6 +40,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+
+import numa_policy  # noqa: E402
+
+numa_policy.early_bind()  # --membind / AB_MEMBIND：必须先于下面三个模块的导入，字节码才会落在目标节点
 
 import mock_npu  # noqa: E402
 import main_src  # noqa: E402
@@ -490,7 +495,7 @@ def _run(cmd):
         return None
 
 
-def collect_env(cpu):
+def collect_env(cpu, numa=None):
     env = {
         "hostname": socket.gethostname(),
         "platform": platform.platform(),
@@ -501,6 +506,8 @@ def collect_env(cpu):
         "pinned_cpu": cpu,
         "affinity": sorted(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else None,
     }
+    if numa is not None:
+        env["numa"] = numa
     cpuinfo = _read("/proc/cpuinfo")
     if cpuinfo:
         blocks = [b for b in cpuinfo.split("\n\n") if b.strip()]
@@ -540,6 +547,19 @@ def pin(cpu):
 # --------------------------------------------------------------------------------------
 # 矩阵、灵敏度、报告
 # --------------------------------------------------------------------------------------
+def placement_label(cpu, membind, kind):
+    """报告和配对 CSV 里的段落标签：auto / c0@n0/m3 同路跨节点 / c0@n0/只绑核。"""
+    if cpu is None and membind is None:
+        return "auto"
+    parts = []
+    if cpu is not None:
+        topo = numa_policy.topology()
+        node = topo["cpus"].get(str(cpu), [None])[0] if topo and topo.get("cpus") else None
+        parts.append(f"c{cpu}" + (f"@n{node}" if node is not None else ""))
+    parts.append(f"m{membind}" if membind is not None else "只绑核" if cpu is not None else "内存默认")
+    return "/".join(parts) + (f" {kind}" if kind else "")
+
+
 def workload_matrix(kind):
     W = types.SimpleNamespace
     if kind == "default":
@@ -579,6 +599,38 @@ def fmt(x):
     return f"{x:.1f}"
 
 
+def render_numa(info):
+    """环境里的 NUMA 小节：拓扑、这个进程的放置、内存绑定的实测验证。"""
+    if not info:
+        return []
+    out = ["", "### NUMA"]
+    topo = info.get("topology")
+    if not topo:
+        out.append("- 读不到 /sys/devices/system/node（非 Linux 或内核无 NUMA 支持）：--cpu / --membind 被忽略。")
+        return out
+    nodes = topo["nodes"]
+    out.append(f"- 节点 {len(nodes)} 个；当前进程允许的内存节点 {topo.get('allowed_mems')}；kernel.numa_balancing = {topo.get('numa_balancing') or '未知'}（只记录，不改）")
+    out.append("")
+    out.append("| 节点 | CPU | MemTotal MB | MemFree MB | 到各节点距离 |")
+    out.append("|---:|---|---:|---:|---|")
+    for n, d in sorted(nodes.items(), key=lambda kv: int(kv[0])):
+        cpus = d["cpus"]
+        rng = f"{cpus[0]}–{cpus[-1]}" if cpus and len(cpus) == cpus[-1] - cpus[0] + 1 else (f"{len(cpus)} 个" if cpus else "无")
+        out.append(f"| {n} | {rng} | {d['mem_total_mb']} | {d['mem_free_mb']} | {' '.join(str(x) for x in d['distance'])} |")
+    out.append("")
+    cpu, mem = info.get("cpu"), info.get("membind")
+    where = f"核 {cpu}（节点 {info.get('cpu_node')} / 路 {info.get('cpu_socket')}）" if cpu is not None else "不绑核"
+    out.append(f"- 本进程放置：{where}；内存：{'绑到节点 ' + str(mem) if mem is not None else '默认策略（首次访问落在当时运行的核所在节点）'}")
+    v = info.get("verified")
+    if v:
+        if "error" in v:
+            out.append(f"- 内存绑定实测验证失败：{v['error']}")
+        else:
+            pct = lambda d: {k: f"{100 * n / max(1, sum(d.values())):.0f}%" for k, n in sorted(d.items(), key=lambda kv: str(kv[0]))}
+            out.append(f"- 内存绑定实测验证（逐页查所在节点）：新分配大块 {pct(v['large_pages'])}，新分配小对象 {pct(v['small_pages'])}；目标节点 {info['early_bind'].get('requested')}")
+    return out
+
+
 def render_markdown(report):
     e = report["env"]
     src = report["source"]
@@ -598,7 +650,7 @@ def render_markdown(report):
             m = fx["median_us"]
             if f"{v}/resolve" not in m:
                 continue
-            lines.append(f"| {v} | {fmt(m[f'{v}/resolve'])} | {fmt(m[f'{v}/update'])} | {fmt(m[f'{v}/step'])} | {desc[v]}，CPU {cpu_sec['cpu']} |")
+            lines.append(f"| {v} | {fmt(m[f'{v}/resolve'])} | {fmt(m[f'{v}/update'])} | {fmt(m[f'{v}/step'])} | {desc[v]}，{cpu_sec['label']} |")
         b_save = fx["median_us"]["A/step"] - fx["median_us"]["B/step"]
         bp_save = fx["median_us"]["A/step"] - fx["median_us"].get("B+/step", fx["median_us"]["A/step"])
         lines.append("")
@@ -613,7 +665,7 @@ def render_markdown(report):
     lines.append("- **量的是**：一个 rank 的 FULL 图在 decode 步里，主机 Python 为图下发做的事：元数据构建、参数解析与绑定、提交循环的 Python 侧。")
     lines.append("- **没量的是**：torch_npu 内部（参数类型检查、长度列表转 C++ 数组、aclnn 调用、tiling）、驱动、设备执行、`synchronize()` 的真实等待。这些在 mock 里只计数、不耗时。")
     lines.append("- **折算**：把真机 profiling 得到的每次算子调用 / 驱动调用单价填进 `--op-costs` / `--driver-cost-us`，下面的灵敏度表给出整步占比。")
-    lines.append("- **口径**：每个夹具预生成 4 组不同的步输入循环使用；输入生成、捕获、计划构建都不在计时内；GC 开启；每轮随机打乱全部计时块；绑核到表里的 CPU。")
+    lines.append("- **口径**：每个夹具预生成 4 组不同的步输入循环使用；输入生成、捕获、计划构建都不在计时内；GC 开启；每轮随机打乱全部计时块；绑核到表里标注的 CPU；带 `mN` 的放置方案还用 `set_mempolicy(MPOL_BIND)` 把进程内存绑到了节点 N（见下面 NUMA 小节的实测验证）。")
     if report["dev_mode"]:
         lines.append("- ⚠️ **开发模式**：Python < 3.10，dataclass 的 `slots=True` 被替换为 False，数字不能用于汇报，只用于验证脚本。")
     lines.append("")
@@ -626,17 +678,18 @@ def render_markdown(report):
                      f"逻辑核 {e.get('logical_cpus')}；part 列表 {e.get('cpu_parts')}")
     lines.append(f"- 源码：vllm-ascend main `{src['head_commit'][:12]}`（{src['head_commit_date']}），5 个文件 sha256 校验通过")
     lines.append(f"- 参数：rounds={report['params']['rounds']} loops={report['params']['loops']} 变体={','.join(report['params']['variants'])} 矩阵={report['params']['matrix']}")
+    lines += render_numa(e.get("numa"))
     lines.append("")
     lines.append("## 全部夹具")
     lines.append("")
-    lines.append("| CPU | 算子 | 层数 | 请求 | spec | build ③ | A resolve | B resolve | B+ resolve | A update | B update | B+ update | A step | B step | B+ step | B 节省 | B+ 节省 |")
+    lines.append("| 放置 | 算子 | 层数 | 请求 | spec | build ③ | A resolve | B resolve | B+ resolve | A update | B update | B+ update | A step | B step | B+ step | B 节省 | B+ 节省 |")
     lines.append("|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
     for cpu_sec in report["cpus"]:
         for fx in cpu_sec["fixtures"]:
             m = fx["median_us"]
             g = lambda k: fmt(m[k]) if k in m else "—"
             a = m["A/step"]
-            lines.append(f"| {cpu_sec['cpu']} | {fx['op']} | {fx['layers']} | {fx['batch']} | {fx['spec']} | {g('build')} | {g('A/resolve')} | {g('B/resolve')} | {g('B+/resolve')} | "
+            lines.append(f"| {cpu_sec['label']} | {fx['op']} | {fx['layers']} | {fx['batch']} | {fx['spec']} | {g('build')} | {g('A/resolve')} | {g('B/resolve')} | {g('B+/resolve')} | "
                          f"{g('A/update')} | {g('B/update')} | {g('B+/update')} | {g('A/step')} | {g('B/step')} | {g('B+/step')} | "
                          f"{fmt(a - m['B/step'])} ({100*(a-m['B/step'])/a:.0f}%) | {fmt(a - m.get('B+/step', a))} ({100*(a-m.get('B+/step',a))/a:.0f}%) |")
     lines.append("")
@@ -656,7 +709,7 @@ def render_markdown(report):
         for fx in cpu_sec["fixtures"]:
             if not (fx["layers"] == 36 and fx["batch"] == 8):
                 continue
-            lines.append(f"**CPU {cpu_sec['cpu']}，{fx['op']} {fx['layers']} 层 / {fx['batch']} 请求**")
+            lines.append(f"**{cpu_sec['label']}，{fx['op']} {fx['layers']} 层 / {fx['batch']} 请求**")
             lines.append("")
             lines.append("| 算子单价 µs | A 整步 | B 整步 | B 节省 | B+ 整步 | B+ 节省 |")
             lines.append("|---:|---:|---:|---:|---:|---:|")
@@ -677,7 +730,7 @@ def render_markdown(report):
     lines.append("")
     lines.append("1. 算子替身是同签名的 Python 函数，包含 kwargs 按名绑定的成本，不含 torch_npu 内部解析；三个变体共用同一替身，差值可信、绝对值偏低。")
     lines.append("2. Tensor 替身比真实 torch 便宜，build ③ 只反映 Python 骨架成本；A/B 在这一段完全相同，不影响差值。")
-    lines.append("3. 单线程、单 rank。绑核（S1）的影响只能通过对比不同 `--cpu`（不同 NUMA 节点）的结果间接看。")
+    lines.append("3. 单线程、单 rank。NUMA 的影响用 `intranet/run_numa.sh` 的放置方案矩阵直接量（核 × 内存节点），但只覆盖主机 Python 这一段：真机上 H2D 的锁页内存落在哪、NPU 挂在哪个节点，这里没有建模。")
     lines.append("4. 鲲鹏 920 上的最终数字以服务器输出为准；本地 macOS / x86 的输出只用于验证脚本。")
     return "\n".join(lines) + "\n"
 
@@ -685,7 +738,9 @@ def render_markdown(report):
 # --------------------------------------------------------------------------------------
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--cpu", type=int, action="append", help="绑定的 CPU 编号，可重复；默认取当前允许集合的最小编号")
+    parser.add_argument("--cpu", type=int, action="append", help="绑定的 CPU 编号，可重复；默认取当前允许集合的最小编号（只绑核）")
+    parser.add_argument("--membind", type=int, default=None, help="内存绑到的 NUMA 节点（MPOL_BIND）。在导入被测源码之前生效；每个放置方案单独起一个进程")
+    parser.add_argument("--placement-kind", default="", help="放置方案的名字，只用于报告标注：local / same_socket / cross_socket / cpu_only / auto")
     parser.add_argument("--rounds", type=int, default=15)
     parser.add_argument("--loops", type=int, default=200, help="每轮每个计时块的调用次数（步）")
     parser.add_argument("--variants", default="A,B,B+")
@@ -719,6 +774,8 @@ def main():
                 parser.error(f"--cpu {c} 不在当前进程允许的 CPU 集合里（容器 cpuset 或 taskset 限制）。允许的是：{allowed}")
     if args.bench and args.variant not in ("A", "B", "B+"):
         parser.error("--variant 只能是 A / B / B+")
+    if args.membind is not None and numa_policy.STATE["requested"] != args.membind:
+        parser.error(f"--membind {args.membind} 没有生效（当前只支持 Linux；见启动时的报错）")
 
     counts = mock_npu.Counts()
     api, extra_ctx = load_api(counts)
@@ -764,7 +821,12 @@ def main():
         fixtures = []
         ctx = pin(cpu) if cpu is not None else contextlib.nullcontext()
         with ctx:
-            env = collect_env(cpu) if cpu == cpus[0] else None
+            if cpu == cpus[0]:
+                numa = numa_policy.describe(cpu, args.membind)
+                numa["placement_kind"] = args.placement_kind
+                env = collect_env(cpu, numa)
+            else:
+                env, numa = None, None
             for w in workloads:
                 fx = Fixture(api, builder_cls, ops, registry, extra_ctx, w.op, w.layers, w.batch, w.spec, variants, args.seed)
                 eq_checks, crossings_a, trace_len = check_fixture(counts, fx)
@@ -778,9 +840,10 @@ def main():
                                  "equivalence_checks": eq_checks, "trace_len": trace_len,
                                  "median_us": {k: v["median_us"] for k, v in med.items()},
                                  "stats": med, "raw_us": raw_us, "crossings": crossings, "sensitivity": sens, "s8_model": s8})
-        cpu_sections.append({"cpu": cpu, "fixtures": fixtures})
+        cpu_sections.append({"cpu": cpu, "label": placement_label(cpu, args.membind, args.placement_kind),
+                             "membind": args.membind, "placement_kind": args.placement_kind, "fixtures": fixtures})
     if env is None:
-        env = collect_env(cpus[0])
+        env = collect_env(cpus[0], numa_policy.describe(cpus[0], args.membind))
 
     report = {
         "created": datetime.datetime.now().isoformat(timespec="seconds"),
@@ -809,7 +872,7 @@ def main():
     # 配对 CSV：交给 .research/kunpeng920_pack/analysis/paired_blocks.py（只认 A / B，所以不含 B+ 和无变体的 build）
     lines = ["workload,metric,unit,block,variant,value"]
     for cpu_sec in cpu_sections:
-        cpu_label = "auto" if cpu_sec["cpu"] is None else cpu_sec["cpu"]
+        cpu_label = cpu_sec["label"].replace(" ", "_").replace("/", "-")
         for fx in cpu_sec["fixtures"]:
             wl = f"{fx['op']}_L{fx['layers']}_B{fx['batch']}_S{fx['spec']}"
             if fx["spec"] == 0:

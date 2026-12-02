@@ -41,6 +41,14 @@ echo "（下面两条在不同驱动版本上可能不支持，报错可忽略�
 run npu-smi info -t version -i 0
 run npu-smi info -t board -i 0
 
+echo
+echo "每张 NPU 挂在哪个 NUMA 节点（真机绑核要绑到这个节点；厂商号 0x19e5 = 华为）："
+for d in /sys/bus/pci/devices/*; do
+  v=$(cat "$d/vendor" 2>/dev/null); [ "$v" = "0x19e5" ] || continue
+  echo "  $(basename "$d")  class=$(cat "$d/class" 2>/dev/null)  numa_node=$(cat "$d/numa_node" 2>/dev/null)  $(cat "$d/vendor" "$d/device" 2>/dev/null | tr '\n' ' ')"
+done
+runsh "command -v lspci >/dev/null && lspci | grep -i -E 'huawei|19e5|accelerat|processing' | head -20"
+
 sec "Ascend 驱动 / 固件 / 宿主机上的 CANN"
 runsh "cat /usr/local/Ascend/driver/version.info 2>&1"
 runsh "cat /etc/ascend_install.info 2>&1"

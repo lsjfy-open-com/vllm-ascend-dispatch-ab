@@ -61,6 +61,8 @@ def count(events, cpu, stage, variant, loops, op, layers, batch):
            "--layers", str(layers), "--batch", str(batch)]
     if cpu is not None:
         cmd += ["--cpu", str(cpu)]
+    if args.membind is not None:
+        cmd += ["--membind", str(args.membind)]
     r = sh(cmd, cwd=str(PKG))
     if r.returncode != 0:
         raise RuntimeError(f"perf 失败（rc={r.returncode}）：{r.stderr.strip()[-300:]}")
@@ -79,6 +81,7 @@ def main():
     ap.add_argument("--batch", type=int, default=8)
     ap.add_argument("--loops", type=int, default=20000, help="L2；L1 取其 1/5")
     ap.add_argument("--output", type=Path, default=None)
+    ap.add_argument("--membind", type=int, default=None, help="透传给 run_ab.py --membind：指令数不会变，但 cache-misses 会")
     args = ap.parse_args()
 
     host = socket.gethostname().split(".")[0]

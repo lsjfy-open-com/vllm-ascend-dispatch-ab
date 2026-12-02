@@ -6,7 +6,7 @@
 
 | 阶段 | 内容 | 状态 |
 |---|---|---|
-| **1. 第一版（现在做）** | 在鲲鹏测试机（无 NPU，openEuler 24.03 容器）上跑 CPU 侧 mock A/B：`intranet/AGENT_TASK.md` | **进行中，按它做** |
+| **1. 第一版（现在做）** | 在鲲鹏测试机（无 NPU，openEuler 24.03 容器）上跑 CPU 侧 mock A/B，外加 **NUMA 放置方案矩阵**（鲲鹏每路 4 节点、两路 8 节点，其他机器没有这个维度）：`intranet/AGENT_TASK.md` | **进行中，按它做** |
 | 2. 真机完整测试 | 有 NPU 的鲲鹏宿主机上跑真实 vllm-ascend main + Qwen3-4B：`real/AGENT_TASK.md` | **暂停**：外网暂无机器构建镜像。可以先做它的第 0 步摸底（只读），其余不做 |
 
 内网 agent 现在只做阶段 1。阶段 2 的文件留在仓库里备用，不要自行推进。
@@ -23,7 +23,7 @@
 |---|---|
 | **在内网服务器上把测试跑完并回传结果** | `intranet/AGENT_TASK.md`（完整任务书：步骤、验收表、故障对照、禁止事项） |
 | **（暂停）有 NPU 的真机上跑完整的 vllm-ascend 测试** | `real/AGENT_TASK.md`（现在只做第 0 步摸底；B 补丁与 S0 打点尚未入库） |
-| 了解测试设计 | `dispatch_ab_mock/对比测试方案.md` |
+| 了解测试设计 | `dispatch_ab_mock/对比测试方案.md`；NUMA 部分看 `dispatch_ab_mock/NUMA测试设计.md` |
 | 手动跑一次 | `dispatch_ab_mock/README.md` |
 | 改测试本身 | 下面"改动规则" |
 
@@ -36,7 +36,9 @@ intranet/                  内网执行：任务书、环境自检、自动选�
   check_env.sh             只读自检；Python < 3.10 退出码 1
   pick_cpus.py             从允许的 CPU 里挑 本地节点 / 同路跨节点 / 跨路 三个核
   perf_ab.py               perf stat 包住 run_ab.py --bench，折算每步 cycles / instructions
-  run_all.sh               一键：自检 → 拓扑 → 选核 → 全矩阵 → perf → 打包
+  run_all.sh               一键：自检 → 拓扑 → 选核（只绑核）→ 全矩阵 → perf → 打包
+  numa_plan.py             按 NUMA 拓扑生成放置方案：auto / local / cpu_only / same_socket / cross_socket
+  run_numa.sh              一键 NUMA 版：自检 → 拓扑 → 放置方案 → 每个方案一个独立进程 → 合成报告 → 打包
   pack.sh                  打包 + sha256，打印回传清单
 real/                     真机（有 NPU 的宿主机）阶段：硬件摸底、镜像准备指南、起容器、环境核对、基线 bench
   AGENT_TASK.md            真机任务书（分"外网操作员"和"内网 agent"两段）
@@ -47,7 +49,10 @@ real/                     真机（有 NPU 的宿主机）阶段：硬件摸底�
   bench_serve.sh/.client   基线：vllm serve + vllm bench serve（并发 8 / 16）
 tools/update_source.py    跟进 main：整体替换 source/ 并重写 SOURCES.json（需联网）
 dispatch_ab_mock/          测试包（可整体拷走）
-  run_ab.py                入口；--bench 是只跑循环、给 perf 用的模式
+  run_ab.py                入口；--bench 是只跑循环、给 perf 用的模式；--cpu 绑核、--membind 绑内存节点
+  numa_policy.py           NUMA 内存策略（ctypes 调 set_mempolicy，不依赖 libnuma）+ 拓扑 + 逐页验证
+  numa_report.py           把多个放置方案的 ab_*.json 合成一份 NUMA 对比报告
+  NUMA测试设计.md           为什么按 NUMA 设计、怎么控制、结果怎么读
   mock_npu.py              torch / torch_npu 替身，跨界计数
   main_src.py              vendored 源码校验与加载
   variant_b.py             B / B+

@@ -88,6 +88,16 @@ jobs:
           cat /tmp/cpu_plan.txt
           python3 intranet/perf_ab.py --cpus $(python3 intranet/pick_cpus.py) --loops 3000 --output /tmp/perf.csv || true
           [ -f /tmp/perf.csv ] && { echo "perf 计数："; cat /tmp/perf.csv | head -5; } || echo "runner 上 perf 不可用（已跳过）"
+      - name: NUMA 放置方案在 Linux 上自检（内存绑定 + 逐页验证 + run_numa.sh 冒烟）
+        run: |
+          set -o pipefail
+          python3 dispatch_ab_mock/numa_policy.py --selftest
+          python3 intranet/numa_plan.py --plan-out /tmp/numa_plan.txt
+          cat /tmp/numa_plan.txt
+          MATRIX=default ROUNDS=2 LOOPS=20 bash intranet/run_numa.sh > /tmp/run_numa.log 2>&1 || { tail -40 /tmp/run_numa.log; exit 1; }
+          grep -E "组通过|失败 [0-9]+ 个|已写出" /tmp/run_numa.log
+          sed -n '/^## 放置方案表/,/^## 按类型汇总/p' dispatch_ab_mock/results/numa_*.md
+          rm -f dispatch_ab_mock/results/bundle_*.tar.gz*
       - name: 真机阶段脚本自检（语法 + 源码比对）
         run: |
           bash -n real/*.sh intranet/*.sh

@@ -5,7 +5,7 @@
 
 ## 0. 任务一句话
 
-在这台服务器上把仓库里的 **CPU 侧 A/B 对比测试** 跑完，核对结果有效，把结果包交回。**不修改任何被测代码。**
+在这台服务器上把仓库里的 **CPU 侧 A/B 对比测试** 跑完，再做一遍 **NUMA 放置方案矩阵**（鲲鹏每路 4 个 NUMA 节点、两路 8 个，这是鲲鹏区别于其他机器的核心特征），核对结果有效，把结果包交回。**不修改任何被测代码。**
 
 ---
 
@@ -77,9 +77,21 @@ bash intranet/run_all.sh
 它依次做：自检 → 采集宿主机拓扑 → 自动挑 3 个核（同一路两个 NUMA 节点各一个 + 另一路一个）→ 每个核跑全矩阵 → perf 计数（能用就跑）→ 打包。
 想要别的核：`CPUS="0 32 64" bash intranet/run_all.sh`。缩小规模：`MATRIX=default ROUNDS=10 bash intranet/run_all.sh`。
 
+### 第 3b 步：NUMA 放置方案矩阵（必做，一键，约 20–40 分钟）
+
+```bash
+bash intranet/run_numa.sh
+```
+
+它依次做：自检 → 读拓扑 → 自动生成放置方案（鲲鹏两路 8 节点上是 14 个：不绑 1 个、本地 8 个、只绑核 1 个、同路跨节点 2 个、跨路 2 个；容器 cpuset 受限时按允许范围少生成几个，属正常）→ **每个方案单独起一个进程**跑默认矩阵 → 合成 `numa_*.md` 对比报告 → 打包。
+
+为什么要单独一步：第 3 步只绑核不控内存，而 Linux 默认的内存策略是"第一次写到哪一页，就落在当时运行的核所在节点"，所以进程启动时分配的堆、后导入的字节码落在哪个节点是不可控的。这一步用 `set_mempolicy(MPOL_BIND)` 把进程内存严格绑到指定节点，并**逐页实测验证**页真的在那儿。设计和读法见 `dispatch_ab_mock/NUMA测试设计.md`。
+
+在**宿主机**上跑这一步最好（容器 cpuset 常常只给一部分核和内存节点，跨节点方案会被裁掉）。容器里也能跑，能生成几个方案是几个。
+
 ### 第 4 步：核对报告
 
-打开 `dispatch_ab_mock/results/ab_*.md`，逐项对照第 4 节的验收表。
+打开 `dispatch_ab_mock/results/ab_*.md` 和 `results/numa_*.md`，逐项对照第 4 节的验收表。
 
 ### 第 5 步：写执行报告
 
@@ -94,6 +106,7 @@ bash intranet/run_all.sh
 - 命令：<实际执行的命令，按顺序>
 - 验收表：<第 4 节每一项的实际值>
 - 选核：<cpu_plan.txt 的内容>
+- NUMA：<numa_plan.txt 的内容>；run_numa.sh 在宿主机还是容器里跑的
 - 异常：<没有就写"无"；有就写现象和你做了什么>
 ```
 
@@ -120,6 +133,9 @@ bash intranet/pack.sh
 | 7 | 数字合理 | "全部夹具"表 | 同一夹具 B step < A step；B+ step ≤ B step（允许个别夹具 B+ 略大，记下来即可）；层数翻倍时 A resolve 大致翻倍 |
 | 8 | 抖动 | JSON 的 `stats` | 任选一个夹具，`A/step` 的 p75 与 p25 之比 < 1.5；否则在报告里注明"机器可能不空闲" |
 | 9 | perf | `perf_*.csv` | 有则已；没有（perf.log 写明原因）也算通过 |
+| 10 | NUMA 方案数 | `numa_plan.txt` | 鲲鹏两路 8 节点、宿主机上跑 → 14 个；少于这个数就把 `numa_plan.txt` 里的"允许的 CPU / 内存节点"那行抄进执行报告 |
+| 11 | 内存绑定实测验证 | `numa_*.md` 的"内存验证"列 | 每个 `local` / `same_socket` / `cross_socket` 方案都是 `大块 100% 在节点 N`；**不是 100% 的行不要当数字用**，写进执行报告 |
+| 12 | NUMA 报告里正确性 | `results/numa_runs/*.log` | 每个方案的日志都有三行 `N 组通过`；`run_numa.sh` 末尾"失败 0 个" |
 
 任一项不过：**不要修代码，不要重跑到好看为止**。把现象写进执行报告，连同产物一起回传。
 
@@ -133,6 +149,9 @@ bash intranet/pack.sh
 | `ab_*.json` | 全部数据：每个夹具每阶段的逐轮原始值（`raw_us`）、分位数、跨界计数、灵敏度表、环境 |
 | `ab_*.paired.csv` | 逐轮配对值（`workload,metric,unit,block,variant,value`），供配对块分析 |
 | `perf_*.csv` | 每步的 cycles / instructions 等硬件计数器（perf 可用时） |
+| `numa_*.md` / `numa_*.json` | NUMA 放置方案对比报告（主表："按类型汇总"）和结构化版 |
+| `numa_plan.txt` | 生成了哪些放置方案、依据（拓扑、允许的 CPU / 内存节点） |
+| `numa_runs/` | 每个方案一份完整 `ab_*.json`（含逐轮原始值）和运行日志 |
 | `host_env.txt` | 宿主机 `lscpu`、`numactl -H`、cpuinfo、docker 镜像列表 |
 | `check_env.txt`、`cpu_plan.txt` | 自检输出、选核依据 |
 | `run_all.log`、`perf.log` | 完整运行日志 |
@@ -142,7 +161,8 @@ bash intranet/pack.sh
 
 ## 6. 可选加测（主测试通过后，时间允许才做）
 
-- **每个 NUMA 节点各一核**：`CPUS="0 32 64 96 128 160 192 224" bash intranet/run_all.sh`（编号按 `lscpu -e=CPU,NODE,SOCKET` 的实际输出改）。用来画"跨节点代价"。
+- **NUMA 全矩阵**：`MATRIX=full ROUNDS=10 bash intranet/run_numa.sh`（默认矩阵只有 8 个夹具）。
+- **只重跑某几类**：`ONLY="local cross_socket" bash intranet/run_numa.sh`。
 - **重复三次**（间隔半小时以上），看漂移。每次的包都回传，不要只回传一次。
 
 ---
@@ -158,14 +178,18 @@ bash intranet/pack.sh
 | 报告里 CPU 列只有一个值、`cpu_plan.txt` 写"拓扑未知" | 读不到 `/sys` 和 `lscpu` | 照常回传，在执行报告里手工写明 CPU 编号与 NUMA 节点的对应（`lscpu -e`） |
 | perf 跳过 | 容器无权限或没装 perf | 正常，不影响主测试；想要计数器就在宿主机上再跑一次 `run_all.sh` |
 | p75/p25 抖动大 | 机器不空闲或变频 | 在执行报告里注明 loadavg；不要自行结束别人的进程 |
+| `--membind N 不在当前进程允许的内存节点里` | 容器 `--cpuset-mems` 只给了部分节点 | `numa_plan.py` 本来就只在允许范围内生成；若仍出现，照常回传，在执行报告里写明 |
+| `内存绑定失败：set_mempolicy ...` | 内核 / 容器 seccomp 禁了该系统调用 | 照常回传；在宿主机上（不进容器）再跑一次 `run_numa.sh` |
+| NUMA 报告里某行"内存验证"不是 100% | 绑定没完全生效 | 这一行的数字不要用；写进执行报告，连同 `numa_runs/` 回传 |
+| `numa_plan.txt` 只有 1–2 个方案 | 容器 cpuset 限到了一个节点 / 这台机器确实只有 1 个节点 | 看 `lscpu` 的 `NUMA node(s)`：是 8 就在宿主机上重跑；是 1 就照常回传并在报告写明 |
 
 ---
 
 ## 8. 禁止事项
 
-1. 不改 `dispatch_ab_mock/source/`、`mock_npu.py`、`variant_b.py`、`main_src.py`、`run_ab.py`。有想法写进执行报告。
+1. 不改 `dispatch_ab_mock/source/`、`mock_npu.py`、`variant_b.py`、`main_src.py`、`run_ab.py`、`numa_policy.py`。有想法写进执行报告。
 2. 不用 `--dev-py39` / `DEV=1` 出汇报数字。
-3. 不 `pip install`、不联网、不改系统配置（governor、 irqbalance、防火墙等）。
+3. 不 `pip install`、不联网、不改系统配置（governor、irqbalance、`kernel.numa_balancing`、防火墙等）。`numa_policy.py` 只改**本进程**的内存策略，进程退出即消失，这是允许的。
 4. 测试期间不并行其他重负载。
 5. 不挑选、不修饰结果：跑几次就回传几次。
 
