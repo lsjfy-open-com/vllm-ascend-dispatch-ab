@@ -6,10 +6,12 @@
 
 为什么要它：内网的文件带不出来时，这块文字就是全部交付物。格式固定（v1），外网用
 `python3 tools/compare_text_report.py <文字>` 解析并和 CI 数字对比。一行一个字段，`key=value`；
-表格行以 `r|` `p|` `nr|` `nk|` `perf|` 开头。抄写时保持一行一项、不要改数字、不要删行；某项没有就写 NA。
+表格行以 `r|` `p|` `nr|` `nk|` `perf|` `aclp|` 开头。抄写时保持一行一项、不要改数字、不要删行；某项没有就写 NA。
 
 读取：results/ab_*.json（run_all.sh，只绑核）、results/numa_runs/ab_*.json 与 numa_*.json（run_numa.sh）、
+results/acl_capabilities.json 与 results/acl_runs/ab_*.json（acl/run_acl.sh：有卡的鲲鹏 920 上跨界调用真实发到 ACL 运行时；没跑就写 aclp|NA）、
 check_env.txt / host_env.txt（CPU 型号、节点数）、perf_*.csv、agent_report.md（commit、异常）。
+`acl=` 字段：count-only（默认，NPU 调用只计数）或 acl-h2d（真实 ACL 调用）。
 """
 import glob
 import json
@@ -91,7 +93,55 @@ def env_lines(reports):
     L.append(f"source={str(src.get('head_commit', NA))[:12]} sha_ok={1 if src.get('head_commit') else 0} devmode={1 if dev else 0}")
     L.append(f"rounds={params.get('rounds', NA)} loops={params.get('loops', NA)} matrix={params.get('matrix', NA)} variants={'+'.join(params.get('variants', [])) or NA}")
     L.append(f"correct={corr.get('equivalence_checks', NA)}/{corr.get('trace_checks', NA)}/{corr.get('fallback_checks', NA)}")
+    acl, acl_cap = acl_status(reports)
+    L.append(f"acl={acl} acl_dev={acl_cap.get('device_count', NA) if acl_cap else NA}")
     return L
+
+
+def acl_status(reports):
+    """acl= 字段：count-only（没跑 ACL 后端）或 acl-h2d / acl-fake（最近一份 ab_*.json 的 mock.mode）。
+    同时返回探测文件（results/acl_capabilities.json），没有就 None。"""
+    modes = [str((r.get("mock") or {}).get("mode") or "count-only") for r in reports if r]
+    for m in ("acl-h2d", "acl-fake"):  # 真实 ACL 优先于假后端
+        if m in modes:
+            return m, load_json(RESULTS / "acl_capabilities.json")
+    return "count-only", load_json(RESULTS / "acl_capabilities.json")
+
+
+def acl_lines():
+    """acl 段：有卡的鲲鹏 920 上，跨界调用真实发到 ACL 运行时（run_ab.py --acl-backend）。
+
+    aclp|probe|…      探测摘要与单价
+    aclp|<放置>|mode=acl-h2d|…  真实 ACL：整步 µs，与 r| / nr| 同一夹具口径（36 层 / 8 请求）
+    aclp|<放置>|mode=acl-fake|…  假后端（同机）：只多出注入逻辑本身的 Python 开销，是算"驱动入口成本"时的扣除基线
+    """
+    cap = load_json(RESULTS / "acl_capabilities.json")
+    runs = [load_json(p) for p in sorted(glob.glob(str(RESULTS / "acl_runs" / "ab_*.json")) + glob.glob(str(RESULTS / "acl_numa_runs" / "ab_*.json")))]
+    runs = [r for r in runs if r and str((r.get("mock") or {}).get("mode")) != "count-only"]
+    if not cap and not runs:
+        return ["# acl：没有结果（这台机器没有卡或没跑 --acl-backend；见 acl/AGENT_TASK.md）", "aclp|NA"], cap
+    L = ["# acl：mode=acl-h2d 跨界调用真实发到 ACL 运行时；mode=acl-fake 假后端（只有注入逻辑的开销）。单价 µs=h2d64（异步 H2D 64 B 入队）rec（record_event）"
+         "sync（空闲 synchronize_stream）rt64（64 B 异步 H2D+同步）；整步 µs；sav=B 相对 A 的节省 %"]
+    if cap:
+        pr = cap.get("prices_us") or {}
+
+        def pk(k):
+            v = pr.get(k)
+            return f"{v:.2f}" if isinstance(v, (int, float)) else NA
+        L.append(f"aclp|probe|ok={1 if cap.get('ok') else 0}|failed={cap.get('failed_at') or NA}|dev={cap.get('device_count', NA)}|lib={cap.get('library', {}).get('resolved_path') or cap.get('library', {}).get('path') or NA}"
+                 f"|layout={cap.get('memcpy_kind_layout') or NA}|h2d64={pk('h2d_async_pinned_64B')}|rec={pk('record_event')}|sync={pk('synchronize_stream_idle')}|rt64={pk('h2d_async_pinned_plus_sync_64B')}")
+    else:
+        L.append("aclp|probe|ok=0|failed=NA")
+    for r in runs:
+        mode = str((r.get("mock") or {}).get("mode") or "acl-h2d")
+        for sec in r.get("cpus", []):
+            for tag, op in (("r", "fia"), ("p", "pa")):
+                fx = fx_of(sec, op)
+                m = (fx or {}).get("median_us", {})
+                A, B = m.get("A/step"), m.get("B/step")
+                sav = f"{100 * (1 - B / A):.1f}" if A and B else NA
+                L.append(f"aclp|{sec.get('label') or sec.get('cpu')}|mode={mode}|op={op}|A={f1(A)}|B={f1(B)}|BP={f1(m.get('B+/step'))}|sav={sav}|jitter={jitter(fx)}")
+    return L, cap
 
 
 def _mems(env):
@@ -168,7 +218,8 @@ def other_lines():
 def build():
     top = [load_json(p) for p in sorted(glob.glob(str(RESULTS / "ab_*.json")))]
     numa = [load_json(p) for p in sorted(glob.glob(str(RESULTS / "numa_runs" / "ab_*.json")))]
-    reports = [r for r in top + numa if r]
+    acl = [load_json(p) for p in sorted(glob.glob(str(RESULTS / "acl_runs" / "ab_*.json")) + glob.glob(str(RESULTS / "acl_numa_runs" / "ab_*.json")))]
+    reports = [r for r in top + numa + acl if r]
     L = ["<<<鲲鹏图下发主机侧测试 文字汇报 v1>>>", "格式=一行一项 key=value；NA=没有；抄写时不要改数字、不要删行"]
     L += env_lines(reports) if reports else ["host=NA（results/ 下没有 ab_*.json）"]
     ra, _ = run_all_lines()
@@ -176,6 +227,8 @@ def build():
     L += perf_lines()
     nl, _ = numa_lines()
     L += nl
+    al, _ = acl_lines()
+    L += al
     L.append("# 其他")
     L += other_lines()
     L.append("<<<结束>>>")

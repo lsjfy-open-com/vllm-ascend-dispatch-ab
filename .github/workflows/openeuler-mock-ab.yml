@@ -104,11 +104,27 @@ jobs:
           python3 tools/compare_text_report.py dispatch_ab_mock/results/report_text.txt | grep -q "结论草稿" && echo "文字汇报：生成并解析通过"
       - name: 真机阶段脚本自检（语法 + 源码比对）
         run: |
-          bash -n real/*.sh intranet/*.sh
+          bash -n real/*.sh intranet/*.sh acl/*.sh
           python3 -m py_compile real/verify_env.py tools/update_source.py intranet/report_text.py tools/compare_text_report.py
           python3 tools/compare_text_report.py --selftest     # 文字汇报的解析与对比
           python3 real/s0_tracer.py --selftest          # S0 打点：假对象上验证钩子、CSV、汇总和 import 钩子
           python3 real/verify_env.py --sources-only --sources-json dispatch_ab_mock/source/SOURCES.json --source-root dispatch_ab_mock/source/vllm_ascend
+      # ACL 后端（有卡的鲲鹏 920 用）。runner 上没有卡：只验证脚本能编译、自检（假库）通过、探测在无卡机器上以 2 优雅结束。
+      # 这里绝不初始化设备：acl_probe.py 在没有 ACL 库的机器上 load_library 一步就失败退出。
+      - name: ACL 后端脚本自检（无卡 runner：编译 + 假库自检 + 无卡时退出码 2）
+        run: |
+          set -o pipefail
+          python3 -m py_compile acl/*.py dispatch_ab_mock/acl_backend.py dispatch_ab_mock/mock_npu.py dispatch_ab_mock/run_ab.py
+          python3 dispatch_ab_mock/acl_backend.py --selftest   # 映射、字节数、注入 / 还原、真实实现类对假库的控制流
+          python3 acl/acl_probe.py --selftest                  # 探测脚本自己的控制流、清理顺序、退出码
+          ls /dev/davinci* >/dev/null 2>&1 && { echo "runner 上竟有 NPU 设备节点，停止：CI 不应在有卡的机器上初始化设备"; exit 1; }
+          out=$(python3 acl/acl_probe.py --output /tmp/acl_cap.json 2>&1); rc=$?
+          echo "$out" | tail -4
+          [ "$rc" -eq 2 ] && python3 -c "import json; c=json.load(open('/tmp/acl_cap.json')); assert c['schema']=='acl_capabilities/1' and c['failed_at']=='load_library' and not c['ok'] and not any(c['capabilities'].values())" \
+            && echo "acl_probe.py：无卡 runner 上按设计以退出码 2 结束，结果文件 schema 正确、所有能力 false"
+          bash acl/check_acl_env.sh > /tmp/acl_env.txt 2>&1 || true   # 只读自检在无卡机器上也要能跑完
+          grep -q "== ACL 自检未通过" /tmp/acl_env.txt && echo "check_acl_env.sh：无卡机器上给出未通过并继续，不崩溃"
+          cd dispatch_ab_mock && python3 run_ab.py --quick --acl-backend fake --output /tmp/acl_fake 2>&1 | grep -E "组通过|mock=acl-fake" ; cd ..
 
   arm64:
     name: ${{ matrix.image }}（aarch64 runner）

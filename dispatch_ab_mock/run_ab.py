@@ -18,12 +18,15 @@ B+  = 优化版进阶：任务间共享 kwargs、不逐步构造任务对象 + �
   python3 run_ab.py --cpu 0 --cpu 64        # 依次绑到两个核（只绑核，内存不控）
   python3 run_ab.py --cpu 0 --membind 3     # 核在节点 0、内存绑到节点 3（NUMA 放置方案；每个方案单独起一个进程）
   python3 run_ab.py --quick                # 冒烟
+  python3 run_ab.py --acl-backend ../acl/acl_capabilities.json   # 可选：有卡的鲲鹏 920 上，让跨界调用真的发到 ACL 运行时（见 acl/测试方案.md）
+  AB_ACL_BACKEND=1 python3 run_ab.py       # 同上，探测文件用默认位置 ../acl/acl_capabilities.json；AB_ACL_BACKEND=<路径> 指定文件
 """
 import sys
 
 sys.dont_write_bytecode = True
 
 import argparse
+import atexit
 import contextlib
 import datetime
 import gc
@@ -52,6 +55,75 @@ import variant_b  # noqa: E402
 VARIANTS = ("A", "B", "B+")
 STAGES = ("build", "resolve", "update", "step")
 TICKS = 4  # 每个夹具预生成几组不同的步输入，循环使用
+ACL_CAPABILITY_FILE = HERE.parent / "acl" / "acl_capabilities.json"  # acl/acl_probe.py 的默认输出位置
+
+
+# --------------------------------------------------------------------------------------
+# 可选的真实 ACL 后端（默认关闭）。见 dispatch_ab_mock/acl_backend.py 与 acl/测试方案.md
+# --------------------------------------------------------------------------------------
+def make_acl_backend(args, parser):
+    """按 --acl-backend / AB_ACL_BACKEND 造后端；没有要求就返回 None（默认的 count-only 路径）。
+
+    必须在 load_api() 之前调用并 attach：被测源码在捕获期就把算子函数对象存进任务里（register_task），
+    之后 attach 换掉的是模块属性，任务里已经是原函数了。
+    """
+    spec = args.acl_backend
+    if spec is None:
+        env = (os.environ.get("AB_ACL_BACKEND") or "").strip()
+        if not env:
+            return None
+        spec = str(ACL_CAPABILITY_FILE) if env == "1" else env
+    import acl_backend  # 只有真的要用时才导入
+    try:
+        mapping = acl_backend.parse_mapping(args.acl_map)
+        backend = acl_backend.create(spec, mapping, args.acl_sync_every, device_id=args.acl_device, fixed_bytes=args.acl_bytes)
+    except (acl_backend.AclBackendUnavailable, acl_backend.AclBackendError, ValueError, OSError) as e:
+        parser.exit(2, f"ACL 后端不可用，不出报告：{e}\n")
+    backend.probe_file = spec
+    return backend
+
+
+def close_acl_backend(backend):
+    """进程退出前还原替身、逆序释放 ACL 资源（含 aclFinalize）。每一步单独 try，不掩盖主流程的结果。"""
+    try:
+        mock_npu.detach()
+    except Exception:
+        pass
+    try:
+        backend.close()
+    except Exception:
+        pass
+
+
+def mock_label(backend):
+    """报告里的 mock= 标注：count-only（默认）/ acl-h2d（真实 ACL）/ acl-fake（只验证注入逻辑）。"""
+    if backend is None:
+        return {"mode": "count-only", "note": "NPU 调用只计数、不耗时（默认）"}
+    d = backend.describe()
+    mode = d.pop("mode")
+    d["probe_file"] = getattr(backend, "probe_file", None)
+    return {"mode": mode, **d}
+
+
+def render_acl(mock):
+    """报告里的 ACL 小节。count-only 时只有一行，说清这份数字不含任何驱动成本。"""
+    if mock["mode"] == "count-only":
+        return ["- **mock=count-only**：NPU 调用只计数、不耗时，下面的数字不含任何驱动 / 设备成本。"]
+    if mock["mode"] == "acl-fake":
+        return [f"- **mock=acl-fake**：假后端，跨界调用照常计数并走一遍注入逻辑，但不碰任何驱动（{mock.get('note')}）。",
+                "  - 这个模式只用来验证「注入后计数不变、正确性核对照常通过」；数字与 count-only 的差别只是包装函数本身的开销，不能当真机数字。"]
+    L = [f"- **mock={mock['mode']}**：跨界调用在计数之外真的发到了 ACL 运行时。"]
+    L.append(f"  - 探测文件：`{mock.get('probe_file')}`；库：`{mock.get('library')}`；设备 {mock.get('device_id')}（探测时可见设备数 {mock.get('probe_device_count')}）")
+    L.append(f"  - memcpy_kind_layout={mock.get('memcpy_kind_layout')}；锁页缓冲 {mock.get('buffer_bytes', 0) >> 20} MB；每 {mock.get('sync_every')} 次入队做一次保护性同步")
+    L.append("  - 映射：" + "，".join(f"{k} → {v}" for k, v in (mock.get("mapping") or {}).items()))
+    L.append(f"  - 本次共发：H2D {mock.get('actions', {}).get('h2d', 0)} 次（{mock.get('h2d_bytes', 0) / 1e6:.2f} MB，截断 {mock.get('h2d_clamped', 0)} 次）、record {mock.get('actions', {}).get('record', 0)} 次、"
+             f"wait {mock.get('actions', {}).get('wait', 0)} 次；synchronize_stream {mock.get('syncs', 0)} 次（其中保护性 {mock.get('safety_syncs', 0)} 次）")
+    prices = mock.get("probe_prices_us") or {}
+    if prices:
+        L.append("  - 探测得到的单价（µs，中位数）：" + "；".join(f"{k} {v}" for k, v in prices.items()))
+    L.append("  - 口径：整步 host = Python 工作量 + 每次跨界调用真实的驱动入口成本（异步 H2D / record / sync）。A 和 B 发出的调用次数相同，所以 B 节省的绝对值应基本不变、占比变小。")
+    L.append("  - 仍然没量：torch_npu 内部解析、aclnn 调用、图回放、设备执行时间。灵敏度表的 --driver-cost-us 在这个模式下应保持 0，否则重复计入。")
+    return L
 
 
 # --------------------------------------------------------------------------------------
@@ -635,7 +707,9 @@ def render_markdown(report):
     e = report["env"]
     src = report["source"]
     lines = []
-    lines.append(f"# 图下发主机侧 A/B 对比（NPU 调用 mock）— {report['created']}")
+    mode = report["mock"]["mode"]
+    title_mode = {"count-only": "", "acl-h2d": "，跨界调用真实发到 ACL 运行时", "acl-fake": "，假 ACL 后端"}.get(mode, f"，mock={mode}")
+    lines.append(f"# 图下发主机侧 A/B 对比（NPU 调用 mock{title_mode}）— {report['created']}")
     lines.append("")
     lines.append(f"**结论先行。** 下表是 FIA 36 层 / 8 请求这一个夹具的数字（单位 µs，每轮均值的中位数）：")
     lines.append("")
@@ -663,6 +737,8 @@ def render_markdown(report):
     lines.append("## 这份结果能量什么、不能量什么")
     lines.append("")
     lines.append("- **量的是**：一个 rank 的 FULL 图在 decode 步里，主机 Python 为图下发做的事：元数据构建、参数解析与绑定、提交循环的 Python 侧。")
+    if mode != "count-only":
+        lines.append("- **mock 模式**：见下面「ACL 后端」小节；跨界调用不只是计数，还真的发到了 ACL 运行时。")
     lines.append("- **没量的是**：torch_npu 内部（参数类型检查、长度列表转 C++ 数组、aclnn 调用、tiling）、驱动、设备执行、`synchronize()` 的真实等待。这些在 mock 里只计数、不耗时。")
     lines.append("- **折算**：把真机 profiling 得到的每次算子调用 / 驱动调用单价填进 `--op-costs` / `--driver-cost-us`，下面的灵敏度表给出整步占比。")
     lines.append("- **口径**：每个夹具预生成 4 组不同的步输入循环使用；输入生成、捕获、计划构建都不在计时内；GC 开启；每轮随机打乱全部计时块；绑核到表里标注的 CPU；带 `mN` 的放置方案还用 `set_mempolicy(MPOL_BIND)` 把进程内存绑到了节点 N（见下面 NUMA 小节的实测验证）。")
@@ -679,6 +755,11 @@ def render_markdown(report):
     lines.append(f"- 源码：vllm-ascend main `{src['head_commit'][:12]}`（{src['head_commit_date']}），5 个文件 sha256 校验通过")
     lines.append(f"- 参数：rounds={report['params']['rounds']} loops={report['params']['loops']} 变体={','.join(report['params']['variants'])} 矩阵={report['params']['matrix']}")
     lines += render_numa(e.get("numa"))
+    if mode != "count-only":
+        lines.append("")
+        lines.append("## ACL 后端")
+        lines.append("")
+        lines += render_acl(report["mock"])
     lines.append("")
     lines.append("## 全部夹具")
     lines.append("")
@@ -758,6 +839,13 @@ def main():
     bench.add_argument("--layers", type=int, default=36, help="bench 模式下的层数")
     bench.add_argument("--batch", type=int, default=8, help="bench 模式下的请求数")
     bench.add_argument("--spec", type=int, default=0, help="bench 模式下每请求的投机 token 数")
+    acl = parser.add_argument_group("acl", "可选的真实 ACL 后端（有卡的鲲鹏 920；默认关闭，NPU 调用只计数）")
+    acl.add_argument("--acl-backend", metavar="SPEC", help="'fake'（只验证注入逻辑）或 acl/acl_probe.py 写出的 acl_capabilities.json 路径；"
+                    "不传时看环境变量 AB_ACL_BACKEND（=1 用默认位置 acl/acl_capabilities.json，=路径 用该文件）")
+    acl.add_argument("--acl-map", default=None, help="跨界计数名 → ACL 动作的映射，如 'op_*=h2d,update_begin=none'；默认见 acl_backend.py")
+    acl.add_argument("--acl-sync-every", type=int, default=512, help="每入队多少次调用做一次 synchronize_stream，防止队列无限增长（默认 512）")
+    acl.add_argument("--acl-device", type=int, default=None, help="设备号；默认用探测文件里的 device_id")
+    acl.add_argument("--acl-bytes", type=int, default=None, help="每次模拟 H2D 的字节数；默认按算子 kwargs 里张量的字节数（约 20 KB）。探测显示单价与大小无关时不必改")
     args = parser.parse_args()
 
     if main_src.DEV_PY39 and not args.dev_py39:
@@ -778,6 +866,11 @@ def main():
         parser.error(f"--membind {args.membind} 没有生效（当前只支持 Linux；见启动时的报错）")
 
     counts = mock_npu.Counts()
+    backend = make_acl_backend(args, parser)
+    if backend is not None:
+        mock_npu.install(counts)
+        mock_npu.attach(backend)
+        atexit.register(close_acl_backend, backend)
     api, extra_ctx = load_api(counts)
     ops, registry = build_registry(api)
     builder_cls = make_builder_class(api)
@@ -862,7 +955,11 @@ def main():
                         "trace_checks": sum(len(variants) - 1 for s in cpu_sections for f in s["fixtures"]),
                         "trace_len": cpu_sections[0]["fixtures"][0]["trace_len"], "fallback_checks": fallback_checks},
         "cpus": cpu_sections,
-        "scope": "单 rank、FULL 图、decode 步的主机 Python 侧：build/resolve/update。NPU 调用只计数不耗时；torch_npu 内部与设备时间不在测量内。",
+        "mock": mock_label(backend),
+        "scope": ("单 rank、FULL 图、decode 步的主机 Python 侧：build/resolve/update。NPU 调用只计数不耗时；torch_npu 内部与设备时间不在测量内。"
+                  if backend is None else
+                  "单 rank、FULL 图、decode 步的主机侧：build/resolve/update 的 Python 工作量 + 每次跨界调用真实的 ACL 驱动入口成本（异步 H2D / record / sync）。"
+                  "torch_npu 内部、aclnn 调用、图回放与设备执行时间不在测量内。"),
     }
     args.output.mkdir(parents=True, exist_ok=True)
     stamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")

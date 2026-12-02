@@ -9,3 +9,6 @@ ci-results/openeuler_python_24.03-lts/
 
 # 真机阶段产物
 real/out/
+
+# ACL 探测 / 后端的产物（acl_probe.py 默认输出在 acl/ 下；真机结果在 dispatch_ab_mock/results/ 已被忽略）
+acl/acl_capabilities.json

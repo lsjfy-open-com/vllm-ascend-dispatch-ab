@@ -4,12 +4,13 @@
 
 ## 当前阶段（2026-12-02 定）
 
-| 阶段 | 内容 | 状态 |
-|---|---|---|
-| **1. 第一版（现在做）** | 在鲲鹏测试机（无 NPU，openEuler 24.03 容器）上跑 CPU 侧 mock A/B，外加 **NUMA 放置方案矩阵**（鲲鹏每路 4 节点、两路 8 节点，其他机器没有这个维度）：`intranet/AGENT_TASK.md` | **进行中，按它做** |
-| 2. 真机完整测试 | 有 NPU 的鲲鹏宿主机上跑真实 vllm-ascend main + Qwen3-4B：`real/AGENT_TASK.md` | **暂停**：外网暂无机器构建镜像。可以先做它的第 0 步摸底（只读），其余不做 |
+| 阶段 | 在哪台机器上跑 | 内容 | 状态 |
+|---|---|---|---|
+| **1. 第一版** | 鲲鹏 950，**无卡、无驱动**，openEuler 24.03 容器 | CPU 侧 mock A/B（NPU 调用只计数），外加 **NUMA 放置方案矩阵**（鲲鹏每路 4 节点、两路 8 节点）：`intranet/AGENT_TASK.md` | **进行中，按它做** |
+| **1b. ACL 后端** | 鲲鹏 920 + HDK + CANN，**有卡但不能跑模型**（只允许极轻的 ctypes ACL 运行时调用） | 探测 ACL 运行时能力与单价，再让 mock 的跨界调用真的发到驱动入口（异步 H2D / record event / sync），得到驱动成本稀释后的"真实占比"：`acl/AGENT_TASK.md` | **脚本已备好，等真机验证**（本机 / CI 都没有卡，接口签名未经真机确认） |
+| 2. 真机完整测试 | 有 NPU 的鲲鹏宿主机，能起 vllm-ascend 容器 | 跑真实 vllm-ascend main + Qwen3-4B：`real/AGENT_TASK.md` | **暂停**：外网暂无机器构建镜像。可以先做它的第 0 步摸底（只读），其余不做 |
 
-内网 agent 现在只做阶段 1。阶段 2 的文件留在仓库里备用，不要自行推进。
+这是**三台不同的机器、三份互不依赖的任务书**：`intranet/` 假定没有卡；`acl/` 假定有卡和 CANN，但不装模型、不升级驱动、不跑 kernel；`real/` 才是完整真机测试。agent 打开哪份任务书就只按那一份的前提做，不要把某一份的前提套到另一台上。阶段 2 的文件留在仓库里备用，不要自行推进。
 
 ## 这是什么
 
@@ -22,6 +23,7 @@
 | 你要做什么 | 看 |
 |---|---|
 | **在内网服务器上把测试跑完并回传结果** | `intranet/AGENT_TASK.md`（完整任务书：步骤、验收表、故障对照、禁止事项） |
+| **在有卡、有 CANN、但不能跑模型的鲲鹏 920 上量驱动入口成本** | `acl/AGENT_TASK.md`（任务书）；设计看 `acl/测试方案.md` |
 | **（暂停）有 NPU 的真机上跑完整的 vllm-ascend 测试** | `real/AGENT_TASK.md`（现在只做第 0 步摸底；B 补丁与 S0 打点尚未入库） |
 | 了解测试设计 | `dispatch_ab_mock/对比测试方案.md`；NUMA 部分看 `dispatch_ab_mock/NUMA测试设计.md` |
 | 手动跑一次 | `dispatch_ab_mock/README.md` |
@@ -40,8 +42,14 @@ intranet/                  内网执行：任务书、环境自检、自动选�
   numa_plan.py             按 NUMA 拓扑生成放置方案：auto / local / cpu_only / same_socket / cross_socket
   run_numa.sh              一键 NUMA 版：自检 → 拓扑 → 放置方案 → 每个方案一个独立进程 → 合成报告 → 打包
   report_text.sh/.py       把全部结果压成约 40 行纯文字汇报：内网文件带不出来时，这是交付物
-tools/compare_text_report.py  外网侧：解析文字汇报，和 CI 的 N2 / EPYC 数字对比，按预判规则给结论草稿
+tools/compare_text_report.py  外网侧：解析文字汇报，和 CI 的 N2 / EPYC 数字对比，按预判规则给结论草稿；有 aclp| 行时再算"真实占比"
   pack.sh                  打包 + sha256，打印回传清单
+acl/                      有卡（鲲鹏 920 + HDK + CANN）但不能跑模型的那台机器：探测 + 真实 ACL 后端
+  AGENT_TASK.md            任务书（零上下文可读；和 intranet/ 、real/ 的前提互不依赖）
+  测试方案.md               设计：量什么、三种口径怎么相减、接口签名出处、哪些点必须靠探测确认
+  acl_probe.py             纯 ctypes 探测：加载库 → init → 建流/事件 → 锁页/设备内存 → KB 级 H2D → 事件 → 单价（中位数/P99）；写 acl_capabilities.json；无卡退出码 2；--selftest
+  check_acl_env.sh         只读自检：Python、驱动 / CANN 版本、设备节点、库文件、脚本自检；不初始化设备
+  run_acl.sh               一键：自检 → 探测 → acl-fake 基线 → acl-h2d 默认矩阵 → NUMA 放置（local / cross_socket）→ 文字汇报 → 打包
 real/                     真机（有 NPU 的宿主机）阶段：硬件摸底、镜像准备指南、起容器、环境核对、基线 bench
   AGENT_TASK.md            真机任务书（分"外网操作员"和"内网 agent"两段）
   survey_npu_host.sh       宿主机只读摸底：NPU 型号、驱动/固件版本、docker、磁盘
@@ -52,7 +60,8 @@ real/                     真机（有 NPU 的宿主机）阶段：硬件摸底�
   s0_tracer.py             S0 分环节打点：不改被测代码，进程内挂钩子逐步记 CSV；launch / summarize / --selftest
 tools/update_source.py    跟进 main：整体替换 source/ 并重写 SOURCES.json（需联网）
 dispatch_ab_mock/          测试包（可整体拷走）
-  run_ab.py                入口；--bench 是只跑循环、给 perf 用的模式；--cpu 绑核、--membind 绑内存节点
+  run_ab.py                入口；--bench 是只跑循环、给 perf 用的模式；--cpu 绑核、--membind 绑内存节点；--acl-backend 可选启用真实 ACL 后端
+  acl_backend.py           可选的真实 ACL 后端：ctypes 封装（AclLib / FakeAclLib）、库搜索、计数名→动作映射、能力门禁；--selftest 不需要卡
   numa_policy.py           NUMA 内存策略（ctypes 调 set_mempolicy，不依赖 libnuma）+ 拓扑 + 逐页验证
   numa_report.py           把多个放置方案的 ab_*.json 合成一份 NUMA 对比报告
   NUMA测试设计.md           为什么按 NUMA 设计、怎么控制、结果怎么读
@@ -72,6 +81,7 @@ ci-results/                CI 跑出的报告，按 架构/镜像 分目录
 - **`dispatch_ab_mock/source/` 不可手改。** 它是按字节 vendored 的 main 源码，`SOURCES.json` 记录 sha256，`run_ab.py` 启动时校验，不符即拒绝运行。要跟进 main 用 `python3 tools/update_source.py <commit>`（需联网）整体替换并重写 `SOURCES.json`，然后重跑 `run_ab.py --quick` 确认三项正确性核对通过。
 - **只用标准库。** 不能引入 numpy、torch、yaml 等任何第三方依赖；内网机器不能 pip。
 - **A 必须是 main 的代码。** `mock_npu.py` 只替换 torch / torch_npu / 驱动这一层，且替换函数要与真实接口同名同关键字签名。不要为了让数字好看去改 mock 的成本。
-- **改了 `dispatch_ab_mock/**` 或 `intranet/**` 要过 CI**：push 到 main 或提 PR 会自动在 x86_64 上跑 openEuler 容器（见 `.github/workflows/openeuler-mock-ab.yml`），结果提交到 `ci-results/`。手动触发可加跑 aarch64 runner。
+- **ACL 后端是可选开关，默认必须不改变任何行为**：`run_ab.py` 不带 `--acl-backend` / `AB_ACL_BACKEND` 时仍是 count-only，`python3 run_ab.py --quick --dev-py39` 的三项正确性核对必须保持 80 / 16 / 7 组通过。`acl/` 和 `acl_backend.py` 里的接口签名来自公开头文件（见 `acl/测试方案.md`），**未经真机验证**，改之前先看 `acl/acl_probe.py` 在真机上的输出。
+- **改了 `dispatch_ab_mock/**`、`intranet/**`、`acl/**` 要过 CI**：push 到 main 或提 PR 会自动在 x86_64 上跑 openEuler 容器（见 `.github/workflows/openeuler-mock-ab.yml`），结果提交到 `ci-results/`。手动触发可加跑 aarch64 runner。
 - 本机 Python 3.9 只能用 `python3 run_ab.py --dev-py39` 验证脚本；这种输出带"开发模式"标记，不能作为结果。
 - 结果文件（`results/`）不进仓库；`ci-results/` 只由 CI 的发布任务写。

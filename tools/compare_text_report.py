@@ -8,6 +8,9 @@
 只依赖标准库。参照数字取自仓库 ci-results/<arch>/openeuler_openeuler_24.03-lts/report.json（aarch64 = Neoverse-N2，
 x86_64 = EPYC），按同一个夹具（FIA / PA，36 层 / 8 请求）的 A / B / B+ 整步 µs 比值。
 结论部分只陈述数字和预判规则（dispatch_ab_mock/NUMA测试设计.md §4）命中的那一条，不替人下判断。
+
+`aclp|` 行（可选，来自有卡的鲲鹏 920 跑 acl/run_acl.sh）是 mock=acl-h2d 口径：跨界调用真实发到 ACL 运行时。
+把它和同机 count-only 的 r| / p| 行对比，给出 B 节省的"真实占比"和每次跨界调用的驱动入口成本；没有 aclp| 行时只说明口径。
 """
 import argparse
 import json
@@ -27,12 +30,12 @@ def extract(text):
 
 
 def parse(text):
-    d = {"kv": {}, "r": [], "p": [], "nr": [], "nk": [], "perf": []}
+    d = {"kv": {}, "r": [], "p": [], "nr": [], "nk": [], "perf": [], "aclp": []}
     for line in extract(text).splitlines():
         line = line.strip().lstrip("\ufeff")
         if not line or line.startswith("#") or line.startswith("<<<"):
             continue
-        if "|" in line and line.split("|", 1)[0] in ("r", "p", "nr", "nk", "perf"):
+        if "|" in line and line.split("|", 1)[0] in ("r", "p", "nr", "nk", "perf", "aclp"):
             tag, rest = line.split("|", 1)
             parts = rest.split("|")
             item = {"label": parts[0]}
@@ -74,6 +77,87 @@ def ratio(a, b):
     return f"{a / b:.2f}×" if a and b else "—"
 
 
+CROSSINGS_PER_STEP = 144  # 36 层 × 每层 4 次跨界调用（begin / 算子 / end / record），三者相同
+
+
+def analyze_acl(d, tables):
+    """aclp| 行：有卡的鲲鹏 920 上，跨界调用真实发到 ACL 运行时（mode=acl-h2d）。
+
+    三种口径逐步相减，每一差只含一种成本：
+      count-only（r| / p|，NPU 调用只计数）→ acl-fake（同机，只多注入逻辑的 Python 开销）→ acl-h2d（再加真实驱动入口）
+    所以 驱动入口成本 = A(acl-h2d) − A(acl-fake)；没有 acl-fake 行时退而用 A(acl-h2d) − A(count-only)（含注入开销，偏大）。
+    "真实占比" = acl-h2d 口径下 B 相对 A 的节省比例。
+    """
+    out = {"probe": None, "rows": [], "verdicts": [], "warnings": []}
+    rows = [x for x in d["aclp"] if x.get("label") not in (None, "NA", "probe")]
+    probe = next((x for x in d["aclp"] if x.get("label") == "probe"), None)
+    out["probe"] = probe
+    if not rows and not probe:
+        out["verdicts"].append("没有 ACL 结果（aclp|NA）：全部数字是 count-only 口径，不含任何驱动成本；真实占比要等有卡的鲲鹏 920 跑 acl/run_acl.sh。")
+        return out
+    W, V = out["warnings"], out["verdicts"]
+    if probe is not None and probe.get("ok") != "1":
+        if probe.get("failed") in (None, "NA"):
+            W.append("没有探测文件（results/acl_capabilities.json）：acl-fake 行只能验证注入逻辑；要真实占比请先跑 acl/run_acl.sh 的探测步骤。")
+        else:
+            W.append("ACL 探测没有通过（failed={}）：acl-h2d 的数字不应存在，核对是不是旧文件。".format(probe.get("failed")))
+    if probe is None:
+        W.append("缺少 aclp|probe 行：无法用探测单价交叉核对整步多出的驱动成本。")
+    mode = d["kv"].get("acl")
+    real = [x for x in rows if x.get("mode", "acl-h2d") == "acl-h2d"]
+    fake = [x for x in rows if x.get("mode") == "acl-fake"]
+    if real and mode in (None, "count-only"):
+        W.append("acl= 字段是 count-only 但有 acl-h2d 行：字段与表格不一致，抄写时可能抄错。")
+    if not real and mode == "acl-h2d":
+        W.append("acl=acl-h2d 但没有 acl-h2d 的整步行：ACL 后端的 run_ab 结果缺失。")
+    if real and not fake:
+        W.append("没有 acl-fake 行：驱动入口成本只能按 A(acl-h2d) − A(count-only) 估，里面含注入逻辑的开销，偏大。")
+    prices = {k: num((probe or {}).get(k)) for k in ("h2d64", "rec", "sync")}
+    for x in real:
+        op = str(x.get("op", "fia"))
+        name = "FIA" if op == "fia" else "PA"
+        A, B, BP = num(x.get("A")), num(x.get("B")), num(x.get("BP"))
+        sav = num(x.get("sav")) if x.get("sav") not in (None, "NA") else (100 * (1 - B / A) if A and B else None)
+        row = {"label": x["label"], "op": op, "A": A, "B": B, "BP": BP, "sav": sav, "jitter": num(x.get("jitter")),
+               "mock": None, "fake": None, "driver_us_per_step": None, "driver_us_per_crossing": None, "basis": None}
+        # 同机 count-only 行：优先同名放置，否则用该算子的第一行
+        table = tables.get(f"{name} 36 层 / 8 请求")
+        same = next((r for r in table if r["label"] == x["label"] and r["A"]), None) if table else None
+        if same is None and table:
+            same = table[0]
+            W.append(f"ACL 行 {x['label']}（{name}）在同机 count-only 表里没有同名放置，用 {table[0]['label']} 代替对比。")
+        if same:
+            row["mock"] = {"label": same["label"], "A": same["A"], "sav": 100 * (1 - same["B"] / same["A"]) if same["B"] else None}
+        fk = next((f for f in fake if f.get("op") == op and f.get("label") == x["label"] and num(f.get("A"))), None)
+        base, basis = (num(fk["A"]), "acl-fake") if fk else ((same or {}).get("A"), "count-only")
+        if fk:
+            row["fake"] = {"A": base, "sav": 100 * (1 - num(fk["B"]) / base) if num(fk.get("B")) else None,
+                           "inject_us_per_step": (base - same["A"]) if same and base > same["A"] else None}
+        if A and base and A > base:
+            row["driver_us_per_step"] = A - base
+            row["driver_us_per_crossing"] = (A - base) / CROSSINGS_PER_STEP
+            row["basis"] = basis
+            pct = f"{sav:.0f}%" if sav is not None else "NA"
+            V.append(f"真实占比（{x['label']}，{name}）：真实驱动入口下 A {A:.1f} / B {B:.1f} µs，B 节省 {pct}"
+                     + (f"（count-only 口径 {row['mock']['sav']:.0f}%）" if row["mock"] and row["mock"]["sav"] is not None else "（没有同机 count-only 行）")
+                     + f"；驱动入口让 A 每步多 {row['driver_us_per_step']:.1f} µs ≈ 每次跨界调用 {row['driver_us_per_crossing']:.2f} µs（相对 {basis}）。")
+        else:
+            V.append(f"真实占比（{x['label']}，{name}）：A {A or 0:.1f} / B {B or 0:.1f} µs，B 节省 {sav if sav is None else f'{sav:.0f}%'}（找不到可比的基线行）。")
+        if x.get("jitter") and num(x["jitter"]) >= 1.5:
+            W.append(f"ACL 行 {x['label']}（{name}）抖动 p75/p25={num(x['jitter']):.2f} ≥ 1.5：这一行降级参考。")
+        if row["driver_us_per_step"] is not None and all(prices.values()):
+            expect = 36 * (prices["h2d64"] + 3 * prices["rec"]) + prices["sync"]
+            row["driver_expected_us"] = expect
+            if not (0.5 * expect <= row["driver_us_per_step"] <= 2 * expect):
+                W.append(f"ACL 行 {x['label']}（{name}）：整步多出 {row['driver_us_per_step']:.1f} µs，与探测单价折算的 {expect:.1f} µs 相差超过 2 倍，先看探测单价和负载。")
+        if row["fake"] and row["fake"]["inject_us_per_step"] is not None:
+            row["inject_us_per_crossing"] = row["fake"]["inject_us_per_step"] / CROSSINGS_PER_STEP
+        out["rows"].append(row)
+    if fake and not real:
+        W.append("只有 acl-fake 行、没有 acl-h2d 行：假后端只验证注入逻辑，不能当真实占比。")
+    return out
+
+
 def analyze(d):
     out = {"env": d["kv"], "warnings": [], "verdicts": []}
     W, V = out["warnings"], out["verdicts"]
@@ -103,6 +187,10 @@ def analyze(d):
                 row["vs"][k] = {"A": ratio(A, c.get("A")), "B": ratio(B, c.get("B"))}
             rows.append(row)
         out["tables"][name] = rows
+    # ACL：有卡的鲲鹏 920 上跨界调用真实发到 ACL 运行时（mode=acl-h2d）。同一夹具下和 count-only 的 r| / p| 行对比，得到"真实占比"
+    out["acl"] = analyze_acl(d, out["tables"])
+    V.extend(out["acl"]["verdicts"])
+    W.extend(out["acl"]["warnings"])
     # NUMA
     nr, nk = d["nr"], d["nk"]
     locals_ = [x for x in nr if str(x.get("label", "")).endswith("local") and num(x.get("A"))]
@@ -169,6 +257,24 @@ def render(out):
             rel = f"{100 * (A / bl - 1):+.1f}%" if bl and A else "—"
             L.append(f"| {x['label']} | {x.get('ver', 'NA') if x.get('ver') not in (None, 'None') else 'NA'} | {A or '—'} | {B or '—'} | {x.get('BP', 'NA')} | {f'{100 * (1 - B / A):.0f}%' if A and B else '—'} | {rel} |")
         L.append("")
+    acl = out.get("acl") or {}
+    if acl.get("rows"):
+        p = acl.get("probe") or {}
+        L += [f"## ACL 后端（mode=acl-h2d：跨界调用真实发到 ACL 运行时；探测单价 µs：h2d64 {p.get('h2d64', 'NA')}，record {p.get('rec', 'NA')}，synchronize {p.get('sync', 'NA')}）", "",
+              "| 放置 | 算子 | A | B | B+ | B 省（真实占比） | B 省（count-only） | A（acl-fake） | 注入开销 µs/步 | 驱动入口 µs/步 | 每次跨界 µs | 抖动 p75/p25 |",
+              "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+        for r in acl["rows"]:
+            m, f = r["mock"] or {}, r["fake"] or {}
+            sav = f"{r['sav']:.0f}%" if r["sav"] is not None else "—"
+            sav_m = f"{m['sav']:.0f}%" if m.get("sav") is not None else "—"
+            af = f"{f['A']:.1f}" if f.get("A") else "—"
+            inj = f"{f['inject_us_per_step']:.1f}" if f.get("inject_us_per_step") is not None else "—"
+            dstep = f"{r['driver_us_per_step']:.1f}" if r["driver_us_per_step"] is not None else "—"
+            dx = f"{r['driver_us_per_crossing']:.2f}" if r["driver_us_per_crossing"] is not None else "—"
+            L.append(f"| {r['label']} | {'FIA' if r['op'] == 'fia' else 'PA'} | {r['A'] or '—'} | {r['B'] or '—'} | {r['BP'] or '—'} | {sav} | {sav_m} | {af} | {inj} | {dstep} | {dx} | {r['jitter'] or '—'} |")
+        L.append("")
+        L.append("真实占比 = 加上真实驱动入口成本后 B 的节省比例；count-only 列是同机不带 ACL 后端的同夹具比例。注入开销 = A(acl-fake) − A(count-only)，是包装函数本身的 Python 成本；驱动入口 = A(acl-h2d) − A(acl-fake)。")
+        L.append("")
     if out["warnings"]:
         L += ["## 先看这些", ""] + [f"- ⚠ {w}" for w in out["warnings"]] + [""]
     L += ["## 结论草稿（只陈述命中的规则）", ""] + [f"- {v}" for v in out["verdicts"]]
@@ -184,8 +290,13 @@ governor=performance loadavg=0.12 0.10 0.09
 source=28e99314da8b sha_ok=1 devmode=0
 rounds=15 loops=200 matrix=full variants=A+B+B+
 correct=210/42/7
+acl=acl-h2d acl_dev=1
 r|c0@n0/只绑核|A=420.1|B=250.2|BP=210.0|jitter=1.05
 p|c0@n0/只绑核|A=425.0|B=196.0|BP=160.0|jitter=1.2
+aclp|probe|ok=1|failed=NA|dev=1|lib=/usr/local/Ascend/ascend-toolkit/latest/lib64/libacl_rt.so|layout=h2d=1,d2h=2|h2d64=0.8|rec=0.5|sync=2.0|rt64=6.0
+aclp|c0@n0/只绑核|mode=acl-h2d|op=fia|A=520.0|B=408.0|BP=390.0|sav=21.5|jitter=1.1
+aclp|c0@n0/只绑核|mode=acl-fake|op=fia|A=450.0|B=280.0|BP=260.0|sav=37.8|jitter=1.0
+aclp|c0@n0/只绑核|mode=acl-h2d|op=pa|A=525.0|B=354.0|BP=320.0|sav=32.6|jitter=1.2
 perf|NA
 nr|auto|ver=NA|A=480.0|B=300.0|BP=260.0
 nr|c0@n0/m0 local|ver=100|A=420.0|B=250.0|BP=210.0
@@ -243,6 +354,25 @@ def _selftest_checks(text):
     check("没有「只有 1 个本地」的警告", "cpuset" not in w)
     md = render(out)
     check("渲染出的表含比值列", "| 鲲鹏/N2（A） |" in md and "c0@n0/m4 cross_socket | 60 |" in md)
+    # ACL（aclp| 行）：真实占比、驱动入口成本、与探测单价的交叉核对
+    acl = out["acl"]
+    check(f"解析出 1 行探测 + 2 行 acl-h2d（acl-fake 行只作基线，不进表；实际 {len(acl['rows'])} 行）", len(acl["rows"]) == 2 and (acl["probe"] or {}).get("h2d64") == "0.8")
+    v = " ".join(acl["verdicts"])
+    check("真实占比：FIA 加驱动入口后 B 节省 22%，count-only 口径 40%", "真实占比（c0@n0/只绑核，FIA）" in v and "B 节省 22%（count-only 口径 40%）" in v)
+    check("驱动入口成本按 acl-fake 基线：A 每步多 70.0 µs ≈ 每次跨界 0.49 µs（相对 acl-fake）", "每步多 70.0 µs" in v and "每次跨界调用 0.49 µs（相对 acl-fake）" in v)
+    check("注入开销 = A(acl-fake) − A(count-only) = 29.9 µs/步", acl["rows"][0]["fake"]["inject_us_per_step"] == 29.899999999999977 or abs(acl["rows"][0]["fake"]["inject_us_per_step"] - 29.9) < 1e-6)
+    check("PA 行（没有 acl-fake 基线）退回 count-only：33%，驱动入口 100.0 µs（相对 count-only）",
+          "PA）：真实驱动入口下 A 525.0 / B 354.0 µs，B 节省 33%（count-only 口径 54%）；驱动入口让 A 每步多 100.0 µs" in v and "（相对 count-only）" in v)
+    w = " ".join(acl["warnings"])
+    check("探测单价交叉核对在 2 倍以内，无警告；字段与表格一致", "相差超过 2 倍" not in w and "不一致" not in w and "不比" not in w)
+    check("渲染出 ACL 表，含真实占比、count-only、acl-fake 基线、注入开销、驱动入口各列",
+          "## ACL 后端" in md and "| c0@n0/只绑核 | FIA | 520.0 | 408.0 | 390.0 | 22% | 40% | 450.0 | 29.9 | 70.0 | 0.49 | 1.1 |" in md)
+    # 没有 ACL 结果的文字（950 无卡机）：只有一句说明，没有警告
+    out2 = analyze(parse(text.replace("acl=acl-h2d acl_dev=1\n", "").split("aclp|probe")[0] + "perf|NA\n" + text.split("perf|NA", 1)[1]))
+    check("没有 aclp| 行：结论里说明是 count-only 口径，且无 ACL 相关警告",
+          "没有 ACL 结果" in " ".join(out2["verdicts"]) and not out2["acl"]["warnings"] and not out2["acl"]["rows"])
+    check("原有结论（auto 惩罚、跨节点规则、B 节省范围）不受 ACL 段影响",
+          "+14.3%" in " ".join(out["verdicts"]) and "跨节点 ≥ 5%" in " ".join(out["verdicts"]) and "38%–43%" in " ".join(out["verdicts"]))
     print("compare_text_report.py 自检：" + ("通过" if ok else "不通过"))
     return 0 if ok else 1
 

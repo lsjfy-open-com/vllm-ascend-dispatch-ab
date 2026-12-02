@@ -7,6 +7,7 @@
 | 想知道 | 看 |
 |---|---|
 | **我是 coding agent，要在内网服务器上跑这个测试** | `AGENTS.md` → `intranet/AGENT_TASK.md` |
+| **在有卡、有 CANN、但不能跑模型的鲲鹏 920 上量驱动入口成本** | `acl/AGENT_TASK.md`（任务书）、`acl/测试方案.md`（设计） |
 | **（暂停）有 NPU 的真机上跑完整的 vllm-ascend（main）测试** | `real/AGENT_TASK.md`；镜像怎么准备见 `real/IMAGE_PREP.md` |
 | 怎么在内网跑 | `dispatch_ab_mock/README.md` |
 | 测什么、A/B 怎么定义、mock 边界在哪、怎么读结果 | `dispatch_ab_mock/对比测试方案.md` |
@@ -16,7 +17,7 @@
 | 公开基线、官方 benchmark 套件、profiler | `公开测试资源与baseline对比方案.md` |
 | GitHub Actions 在 openEuler 容器里跑出的 x86_64 / aarch64 结果 | `ci-results/` |
 
-## 内网三步
+## 内网三步（无卡、无驱动的鲲鹏 950）
 
 ```bash
 git clone <本仓库> && cd <本仓库>
@@ -30,6 +31,17 @@ python3 tools/compare_text_report.py 文字.txt   # 外网侧：解析文字并�
 按最后打印的回传清单把 `bundle_*.tar.gz` 拷出来即可。手动方式（指定镜像、指定核）见 `dispatch_ab_mock/README.md`。
 
 要求 Python ≥ 3.10（openEuler 24.03 自带 3.11；22.03 的 3.9 不行）。不联网、不装包。
+
+## 有卡、有 CANN、但不能跑模型的鲲鹏 920（另一台机器）
+
+```bash
+bash acl/check_acl_env.sh         # 只读自检：Python、驱动 / CANN 版本、设备节点、库文件；不初始化设备
+python3 acl/acl_probe.py          # 探测 ACL 运行时能力 + KB 级 H2D / 事件单价（约 1 分钟），写 acl_capabilities.json；无卡退出码 2
+bash acl/run_acl.sh               # 一键：自检 → 探测 → acl-fake 基线 → acl-h2d 默认矩阵 → NUMA 放置 → 文字汇报 → 打包
+python3 acl/acl_probe.py --selftest   # 没有卡也能跑：用假库验证探测脚本自己的控制流与清理
+```
+
+它回答的问题是：把每次跨界调用真实的驱动入口成本（异步 H2D、record event、synchronize）加回去之后，B 的节省占比还剩多少（"真实占比"）。仍然不跑 kernel、不加载模型、不碰驱动版本。任务书见 `acl/AGENT_TASK.md`。
 
 ## A / B 是什么
 
@@ -45,12 +57,15 @@ python3 tools/compare_text_report.py 文字.txt   # 外网侧：解析文字并�
 dispatch_ab_mock/      测试包（可整体拷进内网）
   run_ab.py            入口
   mock_npu.py          torch / torch_npu 替身
+  acl_backend.py       可选的真实 ACL 后端（默认关闭；--acl-backend 启用）
   main_src.py          main 源码校验与加载
   variant_b.py         B / B+
   source/              vendored main 源码 + SOURCES.json
   Dockerfile / run_docker.sh / collect_env.sh
   samples/             报告样例（macOS 开发模式，数字不可引用）
-intranet/              内网执行：AGENT_TASK.md 任务书、check_env.sh、pick_cpus.py、perf_ab.py、run_all.sh、numa_plan.py、run_numa.sh、pack.sh
+intranet/              内网执行（无卡的鲲鹏 950）：AGENT_TASK.md 任务书、check_env.sh、pick_cpus.py、perf_ab.py、run_all.sh、numa_plan.py、run_numa.sh、pack.sh
+acl/                   有卡但不能跑模型的鲲鹏 920：AGENT_TASK.md 任务书、测试方案.md、acl_probe.py 探测、check_acl_env.sh、run_acl.sh
+real/                  真机完整测试（暂停）：AGENT_TASK.md、survey_npu_host.sh、bench_serve.sh 等
 ci/ci_run.sh           GitHub Actions 用：docker 拉镜像 → 跑 → 结果落 ci-results/
 .github/workflows/     openEuler 容器内运行的工作流
 .research/             研究过程档案（x86 探针、配对批测方法、PR 证据表等）

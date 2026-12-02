@@ -8,6 +8,8 @@
    torch_npu 内部的类型检查、长度列表转 C++ 数组、aclnn 调用都不发生。
 3. Tensor 替身只支持图下发路径用到的操作：切片、tolist、shape、data_ptr、cat、new_ones/new_zeros。
    它比真实 torch 的同类操作便宜，所以 ③ 元数据构建这一段只反映 Python 骨架成本。
+4. 可选的真实 ACL 后端（文件末尾的 attach / detach，实现在 acl_backend.py）：在有卡的鲲鹏 920 上，让这些替身在计数之外
+   真的向设备发一次轻量调用。默认不 attach，上面三条原则不变。
 """
 import array
 import math
@@ -488,6 +490,8 @@ def install(counts):
         ("vllm_ascend.compilation", va_comp),
     ):
         sys.modules[name] = mod
+    if _BACKEND is not None:  # 装了真实 ACL 后端时，新模块对象要重新包一层（见文件末尾的 attach）
+        attach(_BACKEND)
     return types.SimpleNamespace(torch=torch, torch_npu=torch_npu, npu=npu)
 
 
@@ -506,3 +510,93 @@ CROSSING_LABELS = {
     "stream_scope_enter": "with torch.npu.stream(update_stream) 进入（每步 1 次）",
     "stream_scope_exit": "with torch.npu.stream(update_stream) 退出（每步 1 次）",
 }
+
+
+# --------------------------------------------------------------------------------------
+# 可选：真实 ACL 后端（dispatch_ab_mock/acl_backend.py）。默认 _BACKEND 为 None，上面的替身一个都不换，
+# 热路径上也没有任何额外判断。只有在鲲鹏 920 + HDK + CANN + 有卡的机器上，用 run_ab.py --acl-backend 才会 attach。
+# --------------------------------------------------------------------------------------
+_BACKEND = None
+_ATTACHED = []  # ((持有者, 属性名, 原值), ...)，detach 时原样换回
+
+
+def _wrapped(name, fn, handler, count_check=False, nbytes_from_self=False):
+    """包装一个替身：先原样调用替身（计数、轨迹、返回值都不变），再让后端按映射发一次真实调用。
+
+    handler 是后端 handler(name) 在 attach 时绑好的闭包（内部已含计数与动作），热路径上不再查映射。
+    count_check=True 时只在替身确实记了一次名为 name 的跨界计数后才发（Tensor.to 只在设备迁移时计数，改 dtype 不算）。
+    后端出错就让异常往上抛，不静默吞掉。
+    """
+    if count_check:
+        def wrapper(*args, **kwargs):
+            calls = _C.calls if _C is not None else {}
+            before = calls.get(name, 0)
+            ret = fn(*args, **kwargs)
+            if calls.get(name, 0) != before:
+                handler(kwargs, args[0].numel() * args[0].element_size() if args else None)
+            return ret
+    elif nbytes_from_self:
+        def wrapper(*args, **kwargs):
+            ret = fn(*args, **kwargs)
+            handler(kwargs, args[0].numel() * args[0].element_size() if args else None)
+            return ret
+    else:
+        def wrapper(*args, **kwargs):
+            ret = fn(*args, **kwargs)
+            handler(kwargs, None)
+            return ret
+    return wrapper
+
+
+def attach(backend):
+    """把"向设备发调用"的替身换成包装（见 _wrapped），并把 backend 记为当前后端。
+
+    只替换 sys.modules 里 torch.npu / torch_npu 的模块属性和几个类方法；被测源码是运行时按属性取函数的，
+    所以之后才 import 的源码也会走包装。必须在 install() 之后调用；install() 再次执行时会自动重新包装。
+    重复 attach 会先还原再重新包装，不会套两层。返回 backend。
+    """
+    global _BACKEND
+    detach()
+    npu, torch_npu = sys.modules.get("torch.npu"), sys.modules.get("torch_npu")
+    if npu is None or torch_npu is None:
+        raise RuntimeError("mock_npu.attach() 之前要先 mock_npu.install(counts)")
+    _BACKEND = backend
+    # 计数名, 持有者, 属性名, 方式：""=替身一定计数，直接发；"count"=只在替身计数时发；"self"=字节数取 self
+    targets = [
+        ("update_begin", npu, "graph_task_update_begin", ""),
+        ("update_end", npu, "graph_task_update_end", ""),
+        ("task_group_begin", npu, "graph_task_group_begin", ""),
+        ("task_group_end", npu, "graph_task_group_end", ""),
+        ("device_sync", npu, "synchronize", ""),
+        ("op_pa", torch_npu, "_npu_paged_attention", ""),
+        ("pa_get_workspace", torch_npu, "_npu_paged_attention_get_workspace", ""),
+        ("ws_query_fia", torch_npu, "_npu_fused_infer_attention_score_get_max_workspace", ""),
+        ("ws_query_fia_v2", torch_npu, "_npu_fused_infer_attention_score_v2_get_max_workspace", ""),
+        ("op_fia", torch_npu.npu_fused_infer_attention_score, "out", ""),
+        ("op_fia_v2", torch_npu.npu_fused_infer_attention_score_v2, "out", ""),
+        ("event_record", Event, "record", ""),
+        ("event_wait", Event, "wait", ""),
+        ("event_reset", Event, "reset", ""),
+        ("event_sync", Event, "synchronize", ""),
+        ("stream_sync", Stream, "synchronize", ""),
+        ("replay", NPUGraph, "replay", ""),
+        ("h2d_copy", Tensor, "to", "count"),
+        ("pin_memory", Tensor, "pin_memory", ""),
+    ]
+    for name, owner, attr, how in targets:
+        handler = backend.handler(name)  # 没有映射的计数名返回 None：不包装，和原来一样
+        if handler is None:
+            continue
+        original = getattr(owner, attr)
+        _ATTACHED.append((owner, attr, original))
+        setattr(owner, attr, _wrapped(name, original, handler, how == "count", how == "self"))
+    return backend
+
+
+def detach():
+    """还原 attach 换掉的全部函数 / 方法，并清掉当前后端。没 attach 过时什么都不做。"""
+    global _BACKEND
+    for owner, attr, original in reversed(_ATTACHED):
+        setattr(owner, attr, original)
+    _ATTACHED.clear()
+    _BACKEND = None
