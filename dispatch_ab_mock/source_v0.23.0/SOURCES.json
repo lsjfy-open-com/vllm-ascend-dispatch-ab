@@ -54,6 +54,25 @@
       "sha256": "27f3b838f223dec86113649625f65b158969a30ce0265271d6a3ce1403db2491",
       "bytes": 15628,
       "role": "原样导入：ACLGraphWrapper.__call__（重放段）/ update_full_graph_params / GraphParams / set_graph_params"
+    },
+    {
+      "local": "vllm_ascend/platform.py",
+      "upstream": "vllm_ascend/platform.py",
+      "repo": "https://github.com/vllm-project/vllm-ascend",
+      "git_blob_sha": "b3543206ac12ebecfb41077be4a868ebcbea58db",
+      "sha256": "30c75952f784c4d047d7202dd7f68c8fc7c22bb975853a5048fb51ffcbe1f2a8",
+      "bytes": 62514,
+      "role": "原样存档、不 import（它依赖 torch / vllm）：NPUPlatform._get_default_max_cudagraph_capture_size（Ascend 把默认捕获上限定为 min(max_num_seqs × decode_query_len, 512)，去掉了 vLLM 默认的 × 2）；acl/check_capture_ladder.py 用 AST 取出这个函数原样执行"
+    },
+    {
+      "local": "vllm/config/vllm.py",
+      "upstream": "vllm/config/vllm.py",
+      "repo": "https://github.com/vllm-project/vllm",
+      "git_blob_sha": "fee1d203502546e018378023ad5d836f6e782e22",
+      "sha256": "ba062ec38d075937b73d953059cf1d0e1b96f1474990bc6d45ed45e20ba6a336",
+      "bytes": 99611,
+      "role": "原样存档、不 import：vLLM v0.23.0（vllm-ascend v0.23.0 的 Dockerfile 用 VLLM_TAG=v0.23.0）的 VllmConfig._set_cudagraph_sizes —— 捕获批大小阶梯 [1, 2, 4] + 8 的倍数（< 256）+ 16 的倍数（≥ 256）就是在这里生成的；acl/check_capture_ladder.py 用 AST 取出这个函数原样执行"
     }
-  ]
+  ],
+  "fetched_2026_12_03": "platform.py 与 vllm/config/vllm.py 于 2026-12-03 补入：git_blob_sha 为本地 git hash-object 结果，已与 contents API ?ref=v0.23.0 的 sha 字段核对一致。其余条目的 repo 是 https://github.com/vllm-project/vllm-ascend；每条可带自己的 repo 字段（vllm/config/vllm.py 来自 vLLM 仓库）。src_v023.py --verify 对全部条目逐字节核对 sha256。"
 }

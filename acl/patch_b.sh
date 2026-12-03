@@ -24,6 +24,8 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 CMD=${1:-}
 VER=${2:-}
 usage() { sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
+# 开头打印一行仓库版本（tools/repo_version.py 读根目录 VERSION）；找不到时打印"仓库版本：未知"并继续
+if [ -f "$HERE/../tools/repo_version.py" ] && v=$(python3 "$HERE/../tools/repo_version.py" 2>/dev/null) && [ -n "$v" ]; then echo "$v" >&2; else echo "仓库版本：未知" >&2; fi
 [ -z "$CMD" ] || [ -z "$VER" ] && usage
 shift 2
 ARGS=()

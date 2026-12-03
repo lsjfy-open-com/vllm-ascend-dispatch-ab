@@ -1,17 +1,19 @@
 --- a/vllm_ascend/attention/attention_v1.py
 +++ b/vllm_ascend/attention/attention_v1.py
-@@ -471,6 +471,10 @@
+@@ -471,6 +471,12 @@
              else:
                  graph_params = get_graph_params()
              with torch.npu.stream(update_stream):
-+                # [AB-120] workspace 查询提到层循环外：同一注意力组里各层的形状和 seq_lens 相同，每步用第一层的参数查一次即可
-+                # 思路来自 main #15579（回移）。#15579 每步按一组键判断、键变了才重新查；这里简化为只用第一层的结果，没有键判断。
-+                # 依据与等价性说明见 patches/v0.23.0/README.md。
++                # [AB-120] 回移 main #15579，做法与它一致：workspace 的大小只取决于各张量的形状和 seq_lens，同一个注意力组里
++                # 各层通常相同，所以每层算一组键，键和上一次相同就复用 workspace，变了才重新查。
++                # 0.23 原版对每一层都查一次（36 层 = 36 次，每次查询对应一块几十 MB 的缓冲区）。
++                # 这是回移，不是新贡献；依据与等价性说明见 patches/v0.23.0/README.md。
++                step_ws_key = None
 +                workspace = None
                  for key, param, handle, event in zip(
                      forward_context.attn_metadata,
                      graph_params.attn_params[num_tokens],
-@@ -490,17 +494,18 @@
+@@ -490,17 +496,37 @@
                      ) = param
                      seq_lens = forward_context.attn_metadata[key].seq_lens
  
@@ -25,8 +27,25 @@
 -                        block_table=block_table,
 -                        context_lens=seq_lens,
 -                        out=output,
--                    )
-+                    if workspace is None:  # [AB-120] 只在第一层查，其余层复用
++                    # [AB-120] 键覆盖所有决定 workspace 大小的输入：层配置不同的模型会在这里触发重新查询，不会复用大小不对的 workspace
++                    ws_key = (
++                        seq_lens.data_ptr(),
++                        tuple(seq_lens.shape),
++                        query.shape,
++                        query.dtype,
++                        key_cache.shape,
++                        key_cache.dtype,
++                        value_cache.shape,
++                        value_cache.dtype,
++                        block_table.shape if block_table is not None else None,
++                        block_table.dtype if block_table is not None else None,
++                        output.shape,
++                        output.dtype,
++                        num_kv_heads,
++                        num_heads,
++                        scale,
+                     )
++                    if step_ws_key != ws_key:
 +                        workspace = torch_npu._npu_paged_attention_get_workspace(
 +                            query=query,
 +                            key_cache=key_cache,
@@ -38,6 +57,7 @@
 +                            context_lens=seq_lens,
 +                            out=output,
 +                        )
++                        step_ws_key = ws_key
                      torch.npu.graph_task_update_begin(update_stream, handle)
                      torch_npu._npu_paged_attention(
                          query=query,

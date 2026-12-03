@@ -21,6 +21,29 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 NA = "NA"
+
+
+def repo_release():
+    """仓库当前版本（根目录 VERSION，经 tools/repo_version.py）。没有时返回 None。"""
+    try:
+        import repo_version
+        return repo_version.get().get("release")
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def version_note(d):
+    """ver| 行（r3 起有）和仓库当前 VERSION 的对照。返回 (给 render 的版本说明, 警告或 None)。
+    旧的 v1 文字没有 ver| 行：只说明"未标版本"，不提醒。"""
+    v = (d.get("ver") or [None])[0]
+    cur = repo_release()
+    if v is None:
+        return "汇报未标版本（r3 之前的文字汇报没有 ver| 行）", None
+    rel = v.get("label") or NA
+    shown = f"汇报版本 {rel}（{v.get('date', NA)}）" + (f"，仓库当前 {cur}" if cur else "")
+    if cur and rel != cur:
+        return shown, f"这份汇报来自其他版本（{rel}），仓库当前是 {cur}：结论草稿按当前版本的规则解析，数字只代表 {rel} 那一版的脚本和补丁。"
+    return shown, None
 CI = {"N2(aarch64 CI)": ROOT / "ci-results/aarch64/openeuler_openeuler_24.03-lts/report.json",
       "EPYC(x86_64 CI)": ROOT / "ci-results/x86_64/openeuler_openeuler_24.03-lts/report.json"}
 
@@ -31,12 +54,12 @@ def extract(text):
 
 
 def parse(text):
-    d = {"kv": {}, "r": [], "p": [], "nr": [], "nk": [], "perf": [], "aclp": [], "r023": []}
+    d = {"kv": {}, "r": [], "p": [], "nr": [], "nk": [], "perf": [], "aclp": [], "r023": [], "ver": []}
     for line in extract(text).splitlines():
         line = line.strip().lstrip("\ufeff")
         if not line or line.startswith("#") or line.startswith("<<<"):
             continue
-        if "|" in line and line.split("|", 1)[0] in ("r", "p", "nr", "nk", "perf", "aclp", "r023"):
+        if "|" in line and line.split("|", 1)[0] in ("r", "p", "nr", "nk", "perf", "aclp", "r023", "ver"):
             tag, rest = line.split("|", 1)
             parts = rest.split("|")
             item = {"label": parts[0]}
@@ -44,6 +67,8 @@ def parse(text):
                 if "=" in kv:
                     k, v = kv.split("=", 1)
                     item[k.strip()] = v.strip()
+            if tag == "ver":  # ver|<版本>|<日期>：没有 key=value，日期在第 3 段
+                item["date"] = parts[1] if len(parts) > 1 else NA
             d[tag].append(item)
         elif "=" in line:
             # 一行里可能有多个 key=value（空格分开）；不带 = 的词属于前一个值（例如 cpu=Kunpeng 920）
@@ -162,6 +187,10 @@ def analyze_acl(d, tables):
 def analyze(d):
     out = {"env": d["kv"], "warnings": [], "verdicts": []}
     W, V = out["warnings"], out["verdicts"]
+    out["version"], ver_warn = version_note(d)
+    out["ver"] = d.get("ver") or []
+    if ver_warn:
+        W.append(ver_warn)
     kv = d["kv"]
     if kv.get("devmode") == "1":
         W.append("开发模式（devmode=1）：数字不可汇报，只能看趋势。")
@@ -245,7 +274,7 @@ def analyze(d):
 
 def render(out):
     kv = out["env"]
-    L = ["# 鲲鹏测试机结果 vs CI 参照", "", f"机器：{kv.get('cpu', 'NA')}；{kv.get('sockets', 'NA')} 路 / {kv.get('numa_nodes', 'NA')} 个 NUMA 节点 / {kv.get('cpus_total', 'NA')} 核；"
+    L = ["# 鲲鹏测试机结果 vs CI 参照", "", f"{out.get('version') or '汇报未标版本'}；机器：{kv.get('cpu', 'NA')}；{kv.get('sockets', 'NA')} 路 / {kv.get('numa_nodes', 'NA')} 个 NUMA 节点 / {kv.get('cpus_total', 'NA')} 核；"
          f"Python {kv.get('python', 'NA')}；源码 {kv.get('source', 'NA')}；rounds={kv.get('rounds', 'NA')} loops={kv.get('loops', 'NA')} matrix={kv.get('matrix', 'NA')}", ""]
     for name, rows in out["tables"].items():
         if not rows:
@@ -384,6 +413,15 @@ def _selftest_checks(text):
     check("PA 的 blank 整步 255 对 A 240 相差 +6.2% ≥ 5% → 警告；FIA 的 231 对 230 不警告",
           "+6.2%" in w and "（pa b8）" in w and "（fia b8）" not in w)
     check("渲染出 0.23 表", "## vllm-ascend 0.23.0 ⑤ 图参数更新老路径" in md and "| FIA | 8 | 74.5 | 73.6 | 1.2% | 230.0 | 220.0 | 4.3% | 231.0 | 1.05 |" in md)
+    # ver| 行（r3 起）：没有这一行的旧 v1 文字仍能解析；有而和仓库当前版本不同时提醒
+    cur = repo_release()
+    check("旧文字（没有 ver| 行）：不提醒、头部写明未标版本", not out["ver"] and not [x for x in out["warnings"] if "其他版本" in x] and "汇报未标版本" in md)
+    out_v = analyze(parse(text.replace("<<<鲲鹏图下发主机侧测试 文字汇报 v1>>>\n", "<<<鲲鹏图下发主机侧测试 文字汇报 v1>>>\nver|r0|2026-01-01\n", 1)))
+    wv = [x for x in out_v["warnings"] if "其他版本" in x]
+    check("ver|r0|2026-01-01 和仓库当前版本不同：提醒「这份汇报来自其他版本」", len(out_v["ver"]) == 1 and len(wv) == 1 and f"仓库当前是 {cur}" in wv[0] and "汇报版本 r0（2026-01-01）" in render(out_v))
+    if cur:
+        out_s = analyze(parse(text.replace("<<<鲲鹏图下发主机侧测试 文字汇报 v1>>>\n", f"<<<鲲鹏图下发主机侧测试 文字汇报 v1>>>\nver|{cur}|2026-12-03\n", 1)))
+        check(f"ver|{cur}|… 和仓库当前版本相同：不提醒", not [x for x in out_s["warnings"] if "其他版本" in x])
     out3 = analyze(parse(re.sub(r"^r023\|.*\n", "", text, flags=re.M)))  # 去掉 r023| 行 = 旧版 v1 文字
     check("没有 r023| 行（v1 文字）：无 0.23 表、无 0.23 结论与警告，其余结论不变",
           not out3["r023"] and "0.23" not in render(out3) and "+14.3%" in " ".join(out3["verdicts"]) and not [x for x in out3["warnings"] if "0.23" in x])

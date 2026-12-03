@@ -26,8 +26,9 @@ git clone <本仓库> && cd <本仓库>
 bash intranet/check_env.sh        # 自检
 bash intranet/run_all.sh          # 一键：选核 → 全矩阵 → perf → 打包
 bash intranet/run_numa.sh         # 一键 NUMA 版：14 个放置方案（核 × 内存节点），每个方案独立进程
-bash intranet/report_text.sh      # 把结果压成 40 行文字；文件带不出内网时抄这块文字
-python3 tools/compare_text_report.py 文字.txt   # 外网侧：解析文字并与 CI 数字对比
+bash intranet/report_text.sh      # 把结果压成 40 行文字（开头一行 ver|r3|… 标明仓库版本）；文件带不出内网时抄这块文字
+python3 tools/compare_text_report.py 文字.txt   # 外网侧：解析文字并与 CI 数字对比（汇报来自别的版本时提醒）
+python3 tools/repo_version.py       # 打印「仓库版本：r3（2026-12-03）」（读根目录 VERSION）；本版改了什么见 内网增量说明.md
 ```
 
 按最后打印的回传清单把 `bundle_*.tar.gz` 拷出来即可。手动方式（指定镜像、指定核）见 `dispatch_ab_mock/README.md`。
@@ -46,9 +47,12 @@ python3 acl/acl_probe.py --selftest   # 没有卡也能跑：用假库验证探�
 python3 acl/e2e_probe.py --selftest   # E2E-H 可行性探测的自检：临时目录里放假的 torch / vllm_ascend 包，验证流程、json schema、退出码 2、子进程超时
 python3 acl/patch_overlay.py --selftest   # B 补丁覆盖层的自检：假包上验证拷贝、打补丁、sha256 校验、diff（需要 patch、diff 命令）
 python3 dispatch_ab_mock/src_v023.py --selftest   # vllm-ascend 0.23.0 源码副本的校验与加载（FIA 一步 36 × begin/end/算子）
-python3 acl/run_023_ab.py --selftest        # 0.23 ⑤ 图参数更新老路径的 A/B 夹具：A / B / 空白对照等价核对、计数、计时、json、r023| 行
-bash patches/v0.23.0/selftest.sh            # 0.23 的两个补丁：拷贝 → dry-run → 打上 → --source-dir 加载 → 与 A 等价核对（需要 patch 命令）
-DEV=1 bash acl/run_023.sh                   # 一键：自检 → 空白对照 → A / B 交替 → 文字汇报（本机 Python 3.9 要加 DEV=1；容器里 AB_SOURCE=installed）
+python3 acl/run_023_ab.py --selftest        # 0.23 ⑤ 图参数更新老路径的 A/B 夹具：A / B / 空白对照等价核对、计数、计时、json（带 repo_release）、r023| 行
+bash patches/v0.23.0/selftest.sh            # 0.23 的两个补丁：拷贝 → dry-run → 打上 → --source-dir 加载 → 与 A 等价核对 → 补丁 120 专项核对（需要 patch 命令）
+DEV=1 bash acl/run_023.sh                   # 一键：打印仓库版本 → 自检 → 空白对照 → A / B 交替 → 文字汇报（本机 Python 3.9 要加 DEV=1；源码来源自动判断，不用设 AB_SOURCE）
+python3 acl/check_capture_ladder.py --selftest          # 掉图自检的自检：按 0.23.0 源码算捕获阶梯，核对 issue #16049 的表格
+python3 acl/check_capture_ladder.py --max-num-seqs 32   # 用现场启动参数算：哪些批大小有计算图、哪些会掉图（退出码 1 = 有掉图）
+python3 real/s0_tracer.py --selftest           # S0 打点脚本的自检（假类）：分环节计时 + 掉图记录（graph_* 列）
 ```
 
 装了 vllm-ascend 的容器里还可以做一次 **E2E-H 可行性探测**（只读、不跑模型）：`python3 acl/e2e_probe.py`，试出"真 vllm-ascend + CPU 张量 + 假 torch_npu"的主机侧全流程能不能起来、该用哪种替身策略；没有 torch / vllm_ascend 的机器上退出码 2。它值不值得做、测出的数字怎么读，见 `acl/E2E主机侧全流程方案.md`。
@@ -83,8 +87,9 @@ acl/                   有卡但不能跑模型的鲲鹏 920：AGENT_TASK.md 任
   e2e_probe.py          E2E-H 可行性探测（只读）：替身策略 / 算子扫描 / 模型配置 / ACL；写 e2e_probe.json；无 torch 退出码 2
   patch_overlay.py, patch_b.sh  B 补丁覆盖层：拷贝 vllm_ascend、打 patches/<版本>/*.patch、校验 sha256、存 diff；不改安装文件
   run_023_ab.py, run_023.sh      vllm-ascend 0.23.0 的 ⑤ 图参数更新老路径 A/B：--variant A|B、--source vendored|installed、--compare、--selftest；一键含空白对照与 A/B 交替
+  check_capture_ladder.py  掉图自检：给启动参数，按 0.23.0 源码算哪些批大小会掉出计算图（vllm-ascend #16049）
 patches/               按版本的 B 补丁（容器里的 vllm-ascend 0.23–0.28 没有 UpdatableGraph，B 要按版本重写）
-  v0.23.0/              110 复用设备上的 query_start_loc、120 PA workspace 每步只查一次（130 未生成）；README.md 说明与 selftest.sh
+  v0.23.0/              110 复用设备上的 query_start_loc、120 PA workspace 按键复用（回移 main #15579）（130 未生成）；README.md 说明与 selftest.sh
 real/                  真机完整测试（暂停）：AGENT_TASK.md、survey_npu_host.sh、bench_serve.sh 等
 ci/ci_run.sh           GitHub Actions 用：docker 拉镜像 → 跑 → 结果落 ci-results/
 .github/workflows/     openEuler 容器内运行的工作流

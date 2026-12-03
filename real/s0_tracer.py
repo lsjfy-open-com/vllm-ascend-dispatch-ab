@@ -55,14 +55,18 @@ from pathlib import Path
 RUNNER_MODULE = "vllm_ascend.worker.model_runner"
 STAGES = ("prep", "build", "sync", "replay", "resolve", "update", "graph_call", "sampler", "forward", "step", "graph_call_update")
 CALLS = ("prep", "build", "sync")
-# 新加的列放在 STAGES 末尾；旧 CSV 没有这些列，read_csv 按 0 补
-NEW_COLS = ("graph_call_update_ns",)
+# 新加的列放在末尾；旧 CSV 没有这些列，read_csv 按 0 / 空串补
+# 掉图记录（r3）：graph_mode = 这一步 vLLM 分到的图模式（FULL / PIECEWISE / NONE…；"没挂上" = 两个掉图钩子都没挂上）；
+# graph_padded_tokens = 这一步重放 / 捕获的图对应的补齐后 token 数（没有图时 0）；三个 calls = 这一步里 ACLGraphWrapper 走重放 / 捕获 / 不用图的次数
+GRAPH_COLS = ("graph_mode", "graph_padded_tokens", "graph_replay_calls", "graph_capture_calls", "graph_nograph_calls")
+NEW_COLS = ("graph_call_update_ns",) + GRAPH_COLS
+STR_COLS = ("hooks", "graph_mode")
 # 老路径 ⑤ 的两个符号（按名字匹配，不依赖具体版本）
 OLD_PATH_IMPL_NAME = "AscendAttentionBackendImpl"
 OLD_PATH_IMPL_METHOD = "update_graph_params"
 OLD_PATH_MODULE_FN = "update_full_graph_params"
 CSV_COLS = (["step_idx", "wall_start_ns", "num_reqs", "num_tokens", "dummy_run", "warm"]
-            + [f"{s}_ns" for s in STAGES] + [f"{c}_calls" for c in CALLS] + ["hooks"])
+            + [f"{s}_ns" for s in STAGES] + [f"{c}_calls" for c in CALLS] + ["hooks"] + list(GRAPH_COLS))
 LOG = print if not os.environ.get("S0_QUIET") else (lambda *a, **k: None)
 
 
@@ -107,9 +111,29 @@ class Tracer:
         cur.update({f"{c}_calls": 0 for c in CALLS})
         cur.update(step_idx=self.step_idx, wall_start_ns=time.time_ns(), num_reqs=num_reqs, num_tokens=num_tokens,
                    dummy_run=0, warm=1 if self.step_idx < self.warmup_steps else 0, hooks="+".join(self.hooks))
+        # 掉图记录：graph_mode 先写"没挂上"，钩子挂上后每步会被 dispatch / wrapper 钩子改写
+        cur.update(graph_mode="没挂上" if self.graph_hit_unavailable() else "", graph_padded_tokens=0,
+                   graph_replay_calls=0, graph_capture_calls=0, graph_nograph_calls=0)
         self.step_idx += 1
         self.local.cur = cur
         self.local.t0 = time.perf_counter_ns()
+
+    def graph_hit_unavailable(self):
+        """两个掉图钩子（vLLM 的 dispatch、ACLGraphWrapper.__call__）都确定挂不上时为 True。"""
+        return all(f"graph_hit_{k}" in self.failed for k in ("dispatch", "wrapper")) and not any(
+            h in self.hooks for h in ("graph_hit_dispatch", "graph_hit_wrapper"))
+
+    def record_graph(self, kind, padded_tokens=0, mode=None):
+        """记一次 ACLGraphWrapper 的调用去向：kind ∈ replay / capture / nograph；mode 是 vLLM dispatch 分到的图模式名。"""
+        cur = getattr(self.local, "cur", None)
+        if cur is None:
+            return
+        if mode:
+            cur["graph_mode"] = mode
+        if kind:
+            cur[f"graph_{kind}_calls"] += 1
+            if kind in ("replay", "capture") and padded_tokens:
+                cur["graph_padded_tokens"] = max(cur["graph_padded_tokens"], int(padded_tokens))
 
     def end_step(self):
         cur = self.local.cur
@@ -249,6 +273,84 @@ def install_class_hook(tracer, cls, name, stage, hook_name, count=True, graph=Fa
         tracer.failed[hook_name] = f"{type(e).__name__}: {e}"
 
 
+# ---- 掉图记录（r3）：两个钩子都只读状态、不改调用；任何一个挂不上都只记原因 ----
+GRAPH_HIT_WRAPPER, GRAPH_HIT_DISPATCH = "graph_hit_wrapper", "graph_hit_dispatch"
+
+
+def _mode_name(mode):
+    return getattr(mode, "name", None) or str(mode)
+
+
+def classify_wrapper_call(w, get_forward_context):
+    """按 vllm-ascend 0.23.0 ACLGraphWrapper.__call__ 的分支，判断这次调用会走哪条路（调用前判断，不改它的行为）：
+    forward_context.cudagraph_runtime_mode 是 NONE 或和这个 wrapper 的 runtime_mode 不同 → 不用图；
+    否则 batch_descriptor 在 concrete_aclgraph_entries 里且图已捕获 → 重放；还没有 → 捕获。返回 (kind, 补齐后的 token 数)。"""
+    ctx = get_forward_context()
+    if ctx is None:
+        return None, 0
+    mode = ctx.cudagraph_runtime_mode
+    if mode is None or _mode_name(mode) == "NONE" or mode != w.runtime_mode:
+        return "nograph", 0
+    desc = ctx.batch_descriptor
+    entry = w.concrete_aclgraph_entries.get(desc) if desc is not None else None
+    padded = int(getattr(desc, "num_tokens", 0) or 0)
+    return ("replay" if entry is not None and getattr(entry, "aclgraph", None) is not None else "capture"), padded
+
+
+def install_graph_hit_hooks(tracer, spec):
+    """掉图记录的两个钩子（按类名 / 方法名挂，挂不上记"没挂上"，不抛出）：
+    1. graph_hit_dispatch：vLLM 的 CudagraphDispatcher.dispatch —— vLLM 决定这一步用哪种图模式、补齐到多大的图的地方；
+       记下返回的 (cudagraph_mode, BatchDescriptor.num_tokens)。
+    2. graph_hit_wrapper：vllm-ascend 的 ACLGraphWrapper.__call__（0.23–0.28）—— 记下每次调用是重放 / 捕获 / 不用图。
+    只挂上其中一个也能出掉图结论：wrapper 钩子能直接数重放次数；dispatch 钩子能看模式是否为 NONE。"""
+    get_ctx = spec.get("forward_context_fn")
+    if get_ctx is None:
+        def get_ctx():
+            from vllm.forward_context import get_forward_context
+            return get_forward_context()
+    # 1. dispatch
+    if GRAPH_HIT_DISPATCH not in tracer.hooks and GRAPH_HIT_DISPATCH not in tracer.failed:
+        try:
+            cls = spec.get("dispatcher_cls")
+            if not (isinstance(cls, type) and hasattr(cls, "dispatch")):
+                raise AttributeError(f"没拿到 vllm.v1.cudagraph_dispatcher.CudagraphDispatcher（拿到的是 {cls!r}）")
+            orig = cls.dispatch
+
+            @functools.wraps(orig)
+            def dispatch(self, *args, **kwargs):
+                out = orig(self, *args, **kwargs)
+                try:
+                    mode, desc = out
+                    tracer.record_graph(None, int(getattr(desc, "num_tokens", 0) or 0), _mode_name(mode))
+                except Exception as e:  # noqa: BLE001  只记录，不影响 vLLM
+                    tracer.failed.setdefault(GRAPH_HIT_DISPATCH + "_record", repr(e))
+                return out
+            cls.dispatch = dispatch
+            tracer.hooks.append(GRAPH_HIT_DISPATCH)
+        except Exception as e:  # noqa: BLE001
+            tracer.failed[GRAPH_HIT_DISPATCH] = f"没挂上：{type(e).__name__}: {e}"
+    # 2. wrapper.__call__
+    if GRAPH_HIT_WRAPPER not in tracer.hooks and GRAPH_HIT_WRAPPER not in tracer.failed:
+        try:
+            cls = spec.get("wrapper_cls")
+            if not (isinstance(cls, type) and hasattr(cls, "__call__")):
+                raise AttributeError(f"没拿到 ACLGraphWrapper（拿到的是 {cls!r}）")
+            fn = cls.__call__
+
+            @functools.wraps(fn)
+            def call(self, *args, **kwargs):
+                try:
+                    kind, padded = classify_wrapper_call(self, get_ctx)
+                    tracer.record_graph(kind, padded)
+                except Exception as e:  # noqa: BLE001  判断不了就不记，调用照常
+                    tracer.failed.setdefault(GRAPH_HIT_WRAPPER + "_record", repr(e))
+                return fn(self, *args, **kwargs)
+            cls.__call__ = call
+            tracer.hooks.append(GRAPH_HIT_WRAPPER)
+        except Exception as e:  # noqa: BLE001
+            tracer.failed[GRAPH_HIT_WRAPPER] = f"没挂上：{type(e).__name__}: {e}"
+
+
 # spec：把"从哪拿类"和"怎么挂"分开，selftest 用假对象替掉
 def real_spec():
     import torch  # noqa: F401
@@ -274,6 +376,11 @@ def real_spec():
         spec["impl_cls"] = attention_v1.AscendAttentionBackendImpl  # 老路径 ⑤：update_graph_params 在这个类上
     except Exception:  # noqa: BLE001
         spec["impl_cls"] = None  # 拿不到也不算错：挂 update_full_graph_params 时会借 args[0].get_impl_cls() 再试
+    try:
+        from vllm.v1.cudagraph_dispatcher import CudagraphDispatcher
+        spec["dispatcher_cls"] = CudagraphDispatcher  # 掉图记录：vLLM 决定图模式和补齐大小的点（dispatch）
+    except Exception as e:  # noqa: BLE001
+        spec["dispatcher_cls"], spec["dispatcher_err"] = None, repr(e)
     try:
         spec["stream_cls"] = type(torch.npu.current_stream())
     except Exception as e:  # noqa: BLE001
@@ -326,6 +433,8 @@ def install_class_hooks(tracer, spec):
     install_class_hook(tracer, spec.get("graph_cls"), "resolve_tasks", "resolve", "resolve", count=False)
     install_class_hook(tracer, spec.get("graph_cls"), "update", "update", "update", count=False, graph=True)
     install_class_hook(tracer, spec.get("stream_cls"), "synchronize", "sync", "sync", skip_in_graph=True)
+    # 掉图记录先挂（内层），graph_call 的计时包装在外面：graph_call_ns 仍覆盖 __call__ 全程
+    install_graph_hit_hooks(tracer, spec)
     install_class_hook(tracer, spec.get("wrapper_cls"), "__call__", "graph_call", "graph_call", count=False)
     install_old_path_hooks(tracer, spec)
     for k, err in spec.items():
@@ -489,7 +598,47 @@ def summarize_rows(rows, all_rows=None):
         by_tok.setdefault(r["num_tokens"], []).append(r)
     out["by_num_tokens"] = {str(k): {"steps": len(v), **{s: round(statistics.median(x[f"{s}_ns"] / 1000 for x in v), 1) for s in STAGES if any(x[f"{s}_ns"] for x in v)}}
                             for k, v in sorted(by_tok.items())}
+    out["graph"] = summarize_graph(rows)
     return out
+
+
+def summarize_graph(rows):
+    """掉图汇总（r3 起的 CSV 才有 graph_* 列；旧 CSV 读进来全是 0 / 空串，这里返回 hooked=False）。
+    "掉图" = 这一步没有任何一次图重放或捕获（graph_replay_calls == graph_capture_calls == 0）。整步 decode 的步（num_tokens == num_reqs，即每个请求 1 个 token）
+    在 FULL_DECODE_ONLY 下本该走整图，所以另外单列它们的掉图数；混有 prefill 的步本来就不走整图，不算掉图。"""
+    g = {"hooked": any(r.get("graph_mode") and r["graph_mode"] != "没挂上" for r in rows), "steps": len(rows)}
+    if not g["hooked"]:
+        return g
+    hit = [r for r in rows if r.get("graph_replay_calls", 0) > 0 or r.get("graph_capture_calls", 0) > 0]
+    dec = [r for r in rows if r["num_reqs"] > 0 and r["num_tokens"] == r["num_reqs"]]
+    g.update(hit_steps=len(hit), drop_steps=len(rows) - len(hit), decode_steps=len(dec),
+             decode_drop_steps=sum(1 for r in dec if not r.get("graph_replay_calls", 0)),
+             modes=sorted({r["graph_mode"] for r in rows}), unhooked_steps=sum(1 for r in rows if r.get("graph_mode") == "没挂上"))
+    by_reqs = {}
+    for r in rows:
+        d = by_reqs.setdefault(str(r["num_reqs"]), {"steps": 0, "drop_steps": 0, "padded_tokens": []})
+        d["steps"] += 1
+        d["drop_steps"] += 0 if (r.get("graph_replay_calls", 0) or r.get("graph_capture_calls", 0)) else 1
+        if r.get("graph_padded_tokens"):
+            d["padded_tokens"].append(r["graph_padded_tokens"])
+        
+    for d in by_reqs.values():
+        d["padded_tokens"] = sorted(set(d["padded_tokens"]))
+    g["by_num_reqs"] = by_reqs
+    return g
+
+
+def graph_line(g):
+    """summary 里的一行：掉图步数 / 总步数。"""
+    if not g or not g.get("hooked"):
+        return "- 掉图记录：没有（这份 CSV 没有 graph_* 列，或掉图钩子没挂上）"
+    L = [f"- 掉图步数 / 总步数：{g['drop_steps']} / {g['steps']}（既没有重放也没有捕获的步）"
+         f"；其中整步 decode 的步：{g['decode_drop_steps']} / {g['decode_steps']}"]
+    if g["unhooked_steps"]:
+        L.append(f"；有 {g['unhooked_steps']} 步钩子还没挂上，没记录")
+    if "NONE" in g["modes"]:
+        L.append("；有步被 vLLM 分到 NONE 模式（不用图）")
+    return "".join(L)
 
 
 def exclusive(summary):
@@ -509,7 +658,8 @@ def exclusive(summary):
 def render_summary(summary, title):
     st = summary["stages"]
     L = [f"# {title}", "", f"- 有效步数 {summary['steps']}（含 warmup 共 {summary['steps_including_warmup']}，默认剔除前 N 步）；每步 token 数：{summary['num_tokens_seen']}", 
-         f"- 挂上的钩子：{summary.get('hooks')}；没挂上的：{summary.get('failed_hooks') or '无'}", "",
+         f"- 挂上的钩子：{summary.get('hooks')}；没挂上的：{summary.get('failed_hooks') or '无'}",
+         graph_line(summary.get("graph")), "",
          "| 环节 | 列 | 中位数 µs | P90 | P99 | 覆盖步数 |", "|---|---|---:|---:|---:|---:|"]
     names = {"prep": "①② 输入准备（含 ③）", "build": "③ build", "sync": "④ sync", "replay": "④ replay", "resolve": "⑤ resolve", "update": "⑤ update",
              "graph_call": "④ 兜底：ACLGraphWrapper.__call__ 全程", "sampler": "⑥ sampler", "forward": "model.forward（含 ④⑤）", "step": "execute_model 全步",
@@ -523,18 +673,23 @@ def render_summary(summary, title):
     L += ["", "## 按 token 数", "", "| num_tokens | 步数 | " + " | ".join(STAGES) + " |", "|---:|---:|" + "---:|" * len(STAGES)]
     for k, d in summary["by_num_tokens"].items():
         L.append(f"| {k} | {d['steps']} | " + " | ".join(str(d.get(s, "—")) for s in STAGES) + " |")
+    g = summary.get("graph")
+    if g and g.get("hooked") and g.get("by_num_reqs"):
+        L += ["", "## 按请求数的掉图情况（graph_* 列）", "", "| num_reqs | 步数 | 掉图步数 | 重放时补齐到的 token 数 |", "|---:|---:|---:|---|"]
+        for k, d in sorted(g["by_num_reqs"].items(), key=lambda kv: int(kv[0])):
+            L.append(f"| {k} | {d['steps']} | {d['drop_steps']} | {', '.join(map(str, d['padded_tokens'])) or '—'} |")
     return "\n".join(L) + "\n"
 
 
 def read_csv(path):
-    """读 CSV。旧文件没有后加的列（NEW_COLS）时按 0 补，hooks 缺时为空串；多余忽略。"""
+    """读 CSV。旧文件没有后加的列（NEW_COLS）时按 0 补（字符串列 hooks / graph_mode 补空串）；多余忽略。"""
     import csv
     with open(path, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     for r in rows:
         for c in CSV_COLS:
             v = r.get(c)
-            if c == "hooks":
+            if c in STR_COLS:
                 r[c] = v or ""
             else:
                 r[c] = int(v) if v not in (None, "") else 0
@@ -566,6 +721,9 @@ def cmd_summarize(args):
     ex = {l: dict(exclusive(r)) for l, r in out}
     for name in ex[out[0][0]]:
         L.append(f"| {name} | " + " | ".join(str(ex[l].get(name, "—")) for l, _ in out) + " |")
+    L += ["", "| 掉图步数 / 总步数（整步 decode 的步） | " + " | ".join(
+        f"{r['graph']['drop_steps']} / {r['graph']['steps']}（{r['graph'].get('decode_drop_steps', '—')} / {r['graph'].get('decode_steps', '—')}）"
+        if r["graph"].get("hooked") else "没有记录" for _, r in out) + " |"]
     print("\n".join(L))
     return 0
 
@@ -593,6 +751,46 @@ def _selftest():
         nonlocal ok
         print(f"{'通过' if cond else '不通过'}  {name}")
         ok = ok and bool(cond)
+    # 掉图记录用的假对象：vLLM 的 CudagraphDispatcher / BatchDescriptor / CUDAGraphMode，forward_context
+    import enum
+
+    class Mode(enum.Enum):
+        NONE = 0
+        PIECEWISE = 1
+        FULL = 2
+        FULL_DECODE_ONLY = 3
+
+    class Desc:
+        def __init__(self, num_tokens, num_reqs=None):
+            self.num_tokens, self.num_reqs = num_tokens, num_reqs
+
+        def __hash__(self):
+            return hash((self.num_tokens, self.num_reqs))
+
+        def __eq__(self, o):
+            return isinstance(o, Desc) and (self.num_tokens, self.num_reqs) == (o.num_tokens, o.num_reqs)
+
+    class Entry:
+        aclgraph = None
+
+    class Ctx:
+        def __init__(self, mode, desc):
+            self.cudagraph_runtime_mode, self.batch_descriptor = mode, desc
+
+    STATE = {"ctx": None}   # 当前步的 forward_context（假 runner 每步写、假 wrapper 每步读）
+
+    def fake_get_ctx():
+        return STATE["ctx"]
+
+    class FakeDispatcher:
+        """照 vLLM v0.23.0 CudagraphDispatcher.dispatch：超过最大捕获大小 → (NONE, 不补齐)；否则补齐到最近的捕获大小。"""
+        sizes = (1, 2, 4, 8, 16)
+
+        def dispatch(self, num_tokens, **kwargs):
+            if num_tokens > max(self.sizes):
+                return Mode.NONE, Desc(num_tokens)
+            return Mode.FULL, Desc(next(s for s in self.sizes if s >= num_tokens), num_tokens)
+
     # 假的 vllm_ascend 对象
     class Builder:
         calls = 0
@@ -618,11 +816,22 @@ def _selftest():
             time.sleep(0.0011)
 
     class Wrapper:
+        """照 vllm-ascend 0.23.0 ACLGraphWrapper.__call__ 的三条路写的假 wrapper：不用图 / 捕获 / 重放。"""
+        runtime_mode = Mode.FULL   # FULL_DECODE_ONLY 配置下，forward_context 里的运行时模式和整图 wrapper 都是 FULL
+
         def __init__(self, fn):
             self.fn = fn
+            self.concrete_aclgraph_entries = {}
 
         def __call__(self, *a, **k):
-            Stream().synchronize()
+            ctx = fake_get_ctx()
+            if ctx is None or ctx.cudagraph_runtime_mode == Mode.NONE or ctx.cudagraph_runtime_mode != self.runtime_mode:
+                return self.fn(*a, **k)          # 不用图
+            entry = self.concrete_aclgraph_entries.get(ctx.batch_descriptor)
+            if entry is None or entry.aclgraph is None:
+                self.concrete_aclgraph_entries.setdefault(ctx.batch_descriptor, Entry()).aclgraph = object()
+                return self.fn(*a, **k)          # 捕获
+            Stream().synchronize()               # 重放
             g = Graph()
             g.replay()
             g.resolve_tasks(None)
@@ -645,6 +854,7 @@ def _selftest():
         def __init__(self):
             self.model, self.sampler = Model(), Sampler()
             self.prepare_inputs = self._prep
+            self.cudagraph_dispatcher = FakeDispatcher()   # 同 vLLM：model_runner 持有一个 dispatcher
 
         def _prep(self, batch):
             Builder().build()
@@ -653,6 +863,8 @@ def _selftest():
 
         def execute_model(self, scheduler_output, intermediate_tensors=None, dummy_run=False):
             self.prepare_inputs(scheduler_output)
+            # 同 vLLM：先问 dispatcher 这一步用哪种图模式、补齐到多大，再带着 forward_context 调 model.forward
+            STATE["ctx"] = Ctx(*self.cudagraph_dispatcher.dispatch(scheduler_output.total_num_scheduled_tokens))
             out = self.model.forward(out=None)
             return self.sampler(out, None)
 
@@ -664,18 +876,20 @@ def _selftest():
     with tempfile.TemporaryDirectory() as d:
         os.environ["S0_TRACE_DIR"] = d
         tracer = Tracer(d, log_every=10, warmup_steps=5)
-        spec = {"builder_cls": Builder, "graph_cls": Graph, "stream_cls": Stream, "wrapper_cls": Wrapper}
+        spec = {"builder_cls": Builder, "graph_cls": Graph, "stream_cls": Stream, "wrapper_cls": Wrapper,
+                "dispatcher_cls": FakeDispatcher, "forward_context_fn": fake_get_ctx}
         wrap_execute_model(tracer, Runner, spec)
         r = Runner()
         r.execute_model(Sched(8, 8), dummy_run=True)       # 预热类调用：不计
-        for i in range(25):
-            r.execute_model(Sched(8, 8 + i % 3))
+        toks = [8 + i % 3 + (16 if i % 5 == 4 and i != 24 else 0) for i in range(25)]   # 每 5 步有 1 步超过最大捕获大小 → 掉图（最后一步保留为命中）
+        for t in toks:
+            r.execute_model(Sched(8, t))
         tracer.finish()
         csvs = list(Path(d).glob("*.csv"))
         check("写出了 CSV / summary.json / summary.md", len(csvs) == 1 and len(list(Path(d).glob("*.summary.json"))) == 1 and len(list(Path(d).glob("*.summary.md"))) == 1)
         rows = read_csv(csvs[0])
         check("25 步全记、dummy_run 那步没记", len(rows) == 25 and rows[0]["step_idx"] == 0)
-        all_hooks = {"prep", "build", "sync", "replay", "resolve", "update", "graph_call", "sampler", "forward", "step"}
+        all_hooks = {"prep", "build", "sync", "replay", "resolve", "update", "graph_call", "sampler", "forward", "step", "graph_hit_wrapper", "graph_hit_dispatch"}
         check(f"钩子全挂上（{sorted(all_hooks)}）", set(rows[-1]["hooks"].split("+")) == all_hooks and not tracer.failed)
         last = rows[-1]
         check("每步 build 1 次、sync 1 次", last["build_calls"] == 1 and last["sync_calls"] == 1 and last["prep_calls"] == 1)
@@ -683,6 +897,19 @@ def _selftest():
               last["build_ns"] < last["prep_ns"] and last["sync_ns"] + last["replay_ns"] + last["resolve_ns"] + last["update_ns"] <= last["graph_call_ns"] <= last["forward_ns"] <= last["step_ns"])
         check("prep 之外还有时间（step > prep + forward + sampler）", last["step_ns"] > last["prep_ns"] + last["forward_ns"] + last["sampler_ns"])
         check("warm 标记：前 5 步 warm=1", [x["warm"] for x in rows[:6]] == [1, 1, 1, 1, 1, 0])
+        # 掉图记录：dispatch 钩子记模式，wrapper 钩子记 重放 / 捕获 / 不用图
+        exp_drop = [i for i, t in enumerate(toks) if t > 16]
+        got_drop = [x["step_idx"] for x in rows if x["graph_replay_calls"] == 0 and x["graph_capture_calls"] == 0]
+        def kind(x):
+            return "replay" if x["graph_replay_calls"] else "capture" if x["graph_capture_calls"] else "nograph"
+        check(f"掉图记录：超过最大捕获大小（16）的 {len(exp_drop)} 步 graph_mode=NONE、graph_nograph_calls=1；其余 {25 - len(exp_drop)} 步 mode=FULL、重放或捕获",
+              got_drop == exp_drop and all(kind(x) == "nograph" and x["graph_mode"] == "NONE" and x["graph_nograph_calls"] == 1 for x in rows if x["step_idx"] in exp_drop)
+              and all(kind(x) in ("replay", "capture") and x["graph_mode"] == "FULL" and x["graph_nograph_calls"] == 0 for x in rows if x["step_idx"] not in exp_drop))
+        first16 = [x["step_idx"] for x in rows if toks[x["step_idx"]] in (9, 10)]
+        check("掉图记录：8 个 token 的图在 dummy_run 预热时已捕获 → 第 0 步直接重放（补齐 8）；补齐到 16 的图在第一次遇到时捕获（第 1、2 步），之后重放",
+              kind(rows[0]) == "replay" and rows[0]["graph_padded_tokens"] == 8 and [x["step_idx"] for x in rows if kind(x) == "capture"] == first16[:2]
+              and all(x["graph_padded_tokens"] == 16 for x in rows if x["step_idx"] in first16) and kind(rows[first16[2]]) == "replay")
+        check("掉图记录：wrapper 走不用图那条路时返回值照常（掉图的步也有 sampler 输出）", last["sampler_ns"] > 0)
         # 汇总
         s = summarize_rows([x for x in rows if not x["warm"]])
         med = lambda k: s["stages"][k]["median"]
@@ -692,7 +919,17 @@ def _selftest():
               med("sampler") < med("build") < med("replay") < med("update") < med("sync") and med("sampler") > 150)
         ex = dict(exclusive(s))
         check("互斥拆分里 ①② = prep − build > 0，forward 其余 ≥ 0", ex["①② 输入准备（不含 ③）"] > 0 and ex["forward 其余部分（forward − ④⑤，含非图层 eager 执行的主机时间）"] >= 0)
-        check("by_num_tokens 有 3 组", len(s["by_num_tokens"]) == 3)
+        check("by_num_tokens 有 6 组（8, 9, 10 和各 +16）", len(s["by_num_tokens"]) == 6)
+        # 掉图汇总（只算去掉 warmup 的 20 步）
+        g = s["graph"]
+        exp_drop_warm = [i for i, t in enumerate(toks) if t > 16 and i >= 5]
+        check(f"掉图汇总：掉图步数 / 总步数 = {len(exp_drop_warm)} / 20；整步 decode（num_tokens == num_reqs=8）的步里掉图 "
+              f"{sum(1 for i in exp_drop_warm if toks[i] == 8)} / {sum(1 for i, t in enumerate(toks) if t == 8 and i >= 5)} 个",
+              g["hooked"] and g["steps"] == 20 and g["drop_steps"] == len(exp_drop_warm)
+              and g["decode_drop_steps"] == sum(1 for i in exp_drop_warm if toks[i] == 8) and g["decode_steps"] == sum(1 for i, t in enumerate(toks) if t == 8 and i >= 5))
+        check("summary.md 里有「掉图步数 / 总步数」一行和按请求数的掉图表", f"掉图步数 / 总步数：{len(exp_drop_warm)} / 20" in render_summary(s, "t") and "## 按请求数的掉图情况" in render_summary(s, "t"))
+        sj = json.loads(json.dumps(s))  # 可序列化
+        check("汇总 json 里有 graph 段、modes 含 NONE 和 FULL", sj["graph"]["modes"] == ["FULL", "NONE"] and "8" in sj["graph"]["by_num_reqs"])
         # 汇总子命令
         md = render_summary(s, "t")
         check("summary.md 有互斥拆分表和按 token 表", "## 互斥拆分" in md and "## 按 token 数" in md)
@@ -724,9 +961,20 @@ def _selftest():
     acl_graph.update_full_graph_params = update_full_graph_params
 
     class OldWrapper:
+        runtime_mode = Mode.FULL   # FULL_DECODE_ONLY 配置下，forward_context 里的运行时模式和整图 wrapper 都是 FULL
+
+        def __init__(self):
+            self.concrete_aclgraph_entries = {}
+
         def __call__(self, *a, **k):
+            ctx = fake_get_ctx()
+            if ctx is None or ctx.cudagraph_runtime_mode != self.runtime_mode:
+                return None                       # 不用图（0.23：runtime_mode 是 NONE 或不匹配 → 直接调 runnable）
+            if ctx.batch_descriptor not in self.concrete_aclgraph_entries:
+                self.concrete_aclgraph_entries[ctx.batch_descriptor] = Entry()   # 捕获
+            self.concrete_aclgraph_entries[ctx.batch_descriptor].aclgraph = object()
             Stream().synchronize()
-            return acl_graph.update_full_graph_params(Backend())
+            return acl_graph.update_full_graph_params(Backend())   # 重放前后的老路径 ⑤
 
     class OldModel:
         def __init__(self):
@@ -739,15 +987,18 @@ def _selftest():
         def __init__(self):
             self.model, self.sampler = OldModel(), Sampler()
             self.prepare_inputs = lambda batch: batch
+            self.cudagraph_dispatcher = FakeDispatcher()
 
         def execute_model(self, scheduler_output, intermediate_tensors=None, dummy_run=False):
             self.prepare_inputs(scheduler_output)
+            STATE["ctx"] = Ctx(*self.cudagraph_dispatcher.dispatch(scheduler_output.total_num_scheduled_tokens))
             out = self.model.forward(out=None)
             return self.sampler(out, None)
     with tempfile.TemporaryDirectory() as d:
         tracer = Tracer(d, log_every=10, warmup_steps=0)
         # impl_cls 故意不给：验证 update_full_graph_params 包装里借 args[0].get_impl_cls() 懒挂
-        spec = {"builder_cls": None, "graph_cls": None, "stream_cls": Stream, "wrapper_cls": OldWrapper, "impl_cls": None, "acl_graph_mod": acl_graph}
+        spec = {"builder_cls": None, "graph_cls": None, "stream_cls": Stream, "wrapper_cls": OldWrapper, "impl_cls": None, "acl_graph_mod": acl_graph,
+                "dispatcher_cls": FakeDispatcher, "forward_context_fn": fake_get_ctx}
         wrap_execute_model(tracer, OldRunner, spec)
         r = OldRunner()
         for _ in range(6):
@@ -774,10 +1025,30 @@ def _selftest():
         old_rows = read_csv(old_csv)
         check("旧 CSV（没有新列）可读：缺的列按 0 补，summarize 不报错", old_rows[0]["graph_call_update_ns"] == 0 and old_rows[0]["update_ns"] == last["update_ns"]
               and summarize_rows(old_rows)["steps"] == 1)
+        check("旧 CSV 没有掉图列：graph_mode 为空串、graph 汇总标记为未记录、summary.md 写明「没有」",
+              old_rows[0]["graph_mode"] == "" and not summarize_rows(old_rows)["graph"]["hooked"] and "掉图记录：没有" in render_summary(summarize_rows(old_rows), "t"))
+        check("老路径（0.23）的掉图记录：6 步都挂上了 graph_hit_wrapper / graph_hit_dispatch；第 1 步捕获、后 5 步重放，补齐到 4",
+              {"graph_hit_wrapper", "graph_hit_dispatch"} <= hooks and rows[0]["graph_capture_calls"] == 1 and all(x["graph_replay_calls"] == 1 and x["graph_padded_tokens"] == 4 for x in rows[1:])
+              and summarize_graph(rows)["drop_steps"] == 0)
         # 名字都对不上：只记原因，不抛出
         tracer2 = Tracer(Path(d) / "t3", log_every=10, warmup_steps=0)
         install_class_hooks(tracer2, {"builder_cls": None, "graph_cls": None, "stream_cls": None, "wrapper_cls": None, "impl_cls": OtherBackendImpl, "acl_graph_mod": None})
         check("类名 / 模块函数都对不上：update_v1、graph_call_update 记为失败，不抛出", "update_v1" in tracer2.failed and "graph_call_update" in tracer2.failed and not tracer2.hooks)
+        check("掉图钩子都拿不到类：graph_hit_dispatch / graph_hit_wrapper 记为「没挂上」，不抛出",
+              all(tracer2.failed.get(k, "").startswith("没挂上") for k in (GRAPH_HIT_DISPATCH, GRAPH_HIT_WRAPPER)) and tracer2.graph_hit_unavailable())
+        tracer2.begin_step(1, 1, False); tracer2.end_step()
+        check("没挂上时这一步的 graph_mode 写「没挂上」，汇总里写明「没有记录」", tracer2.rows[0]["graph_mode"] == "没挂上" and "掉图记录：没有" in graph_line(summarize_graph(tracer2.rows)))
+        tracer2.finish()
+        # wrapper 拿到了但不是 0.23 的样子（没有 runtime_mode）：调用照常、只记原因
+        class OddWrapper:
+            def __call__(self, x):
+                return x + 1
+        tracer3 = Tracer(Path(d) / "t4", log_every=10, warmup_steps=0)
+        install_graph_hit_hooks(tracer3, {"wrapper_cls": OddWrapper, "dispatcher_cls": None, "forward_context_fn": lambda: Ctx(Mode.FULL, Desc(1))})
+        tracer3.begin_step(1, 1, False)
+        check("wrapper 不是 0.23 的样子：钩子挂上了、调用照常返回，判断不了的那次记原因不抛出",
+              GRAPH_HIT_WRAPPER in tracer3.hooks and OddWrapper()(1) == 2 and tracer3.failed.get(GRAPH_HIT_WRAPPER + "_record") and not tracer3.rows)
+        tracer3.local.cur = None
     # import 钩子：假包
     with tempfile.TemporaryDirectory() as d:
         pkg = Path(d) / "fakeva"; (pkg / "worker").mkdir(parents=True)

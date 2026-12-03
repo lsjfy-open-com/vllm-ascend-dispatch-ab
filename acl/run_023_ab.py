@@ -46,10 +46,16 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "dispatch_ab_mock"))
+sys.path.insert(0, str(ROOT / "tools"))  # 仓库版本号（VERSION）；tools/ 不在 sys.path 上时从这里找
 
 import mock_npu  # noqa: E402
 import run_ab  # noqa: E402  复用计时 / 环境 / 绑核 / ACL 后端的同一套实现
 import src_v023  # noqa: E402
+try:
+    import repo_version  # noqa: E402
+    REPO_RELEASE = repo_version.get()
+except Exception:  # noqa: BLE001  没有 VERSION 文件 / tools 目录时结果照常写出，只是不带 repo_release
+    REPO_RELEASE = {}
 
 VARIANTS = ("A", "B")
 TICKS = 4  # 每个夹具预生成几组不同的步输入，循环使用
@@ -57,7 +63,8 @@ DEFAULT_PATCHES = ROOT / "patches" / "v0.23.0"
 DEFAULT_OUTPUT = ROOT / "dispatch_ab_mock" / "results"
 # 夹具的模型形状（36 层 / 32 头 / 8 KV 头 / head 128 / 块 128，只是给捕获期参数一个合理的形状，不影响计数）
 NUM_HEADS, NUM_KV_HEADS, HEAD, BLOCK_SIZE, NUM_BLOCKS = 32, 8, 128, 128, 1024
-# 这些跨界计数是补丁要改变的对象，等价核对只要求算子 / begin / end / record 的轨迹相同，不比这几个计数
+# 这些跨界计数是补丁要改变的对象（120 让 pa_get_workspace 按键复用：36 → 1；110 让 FIA 的 build 不再 pin_memory / H2D），
+# 等价核对只要求算子 / begin / end / record 的轨迹相同，不比这几个计数
 PATCH_SENSITIVE = ("pa_get_workspace", "pin_memory", "h2d_copy", "task_group_end")
 
 
@@ -146,8 +153,13 @@ def load_variant(variant, source, source_dir, patches_dir, counts):
 # 夹具：layers 层模型、batch 个请求的 decode 步
 # --------------------------------------------------------------------------------------
 class Fixture:
-    def __init__(self, api, op, batch, layers, seed):
+    def __init__(self, api, op, batch, layers, seed, odd_layer=None):
+        """odd_layer=(层号, num_heads)：让某一层的头数和其他层不同（默认 None = 各层相同）。
+
+        用来验证补丁 120（回移 main #15579）的键判断：每层算一组键，键相同的层复用 workspace，键变了的层重新查询。
+        其他层仍是 NUM_HEADS（32）头。"""
         self.api, self.op, self.batch, self.layers = api, op, batch, layers
+        self.odd_layer = odd_layer
         rng = random.Random(seed)
         self.cfg = src_v023.make_vllm_config(op, batch, layers)
         self.builder = src_v023.make_builder(api, op, batch, layers)
@@ -172,16 +184,18 @@ class Fixture:
         api.graph.set_graph_params([self.batch])
         gp = api.graph.get_graph_params()
         gp.workspaces[self.batch] = T([0], device="npu")
-        q = self._tensor((self.batch, NUM_HEADS * HEAD))
         k = self._tensor((NUM_BLOCKS, BLOCK_SIZE, NUM_KV_HEADS, HEAD))
-        o = self._tensor((self.batch, NUM_HEADS * HEAD))
-        for _ in range(self.layers):
+        for i in range(self.layers):
+            # odd_layer 指定的那一层头数不同：query / output 的形状随之不同（其余层都是 NUM_HEADS 头）
+            nh = self.odd_layer[1] if self.odd_layer and i == self.odd_layer[0] else NUM_HEADS
+            q = self._tensor((self.batch, nh * HEAD))
+            o = self._tensor((self.batch, nh * HEAD))
             if self.op == "fia":  # 顺序同 full_graph_fia 的 attn_params 元组（22 项）
                 gp.attn_params[self.batch].append((q, k, k, md.block_tables, md.attn_mask, BLOCK_SIZE, md.seq_lens_list, md.actual_seq_lengths_q,
-                                                   NUM_KV_HEADS, NUM_HEADS, 0.125, o, self._tensor((self.batch, NUM_HEADS), "float32"),
+                                                   NUM_KV_HEADS, nh, 0.125, o, self._tensor((self.batch, nh), "float32"),
                                                    3, api.SWA_INT_MAX, 0, None, None, None, None, None, None))
             else:  # 顺序同 full_graph_pa 的 attn_params 元组（9 项）
-                gp.attn_params[self.batch].append((q, k, k, NUM_KV_HEADS, NUM_HEADS, 0.125, md.block_tables, md.seq_lens, o))
+                gp.attn_params[self.batch].append((q, k, k, NUM_KV_HEADS, nh, 0.125, md.block_tables, md.seq_lens, o))
             gp.handles[self.batch].append(api.npu.graph_task_group_end(self.stream))
             gp.events[self.batch].append(api.npu.ExternalEvent())
 
@@ -220,7 +234,8 @@ def build_digest(md):
 
 
 def normalize_trace(trace):
-    """句柄 / 事件 / 图对象的 id 换成首次出现序号；pa_ws 只是 workspace 查询的返回值占位，不进算子轨迹。"""
+    """句柄 / 事件 / 图对象的 id 换成首次出现序号；pa_ws 只是 workspace 查询的返回值占位，不进算子轨迹
+    （补丁 120 让查询次数 36 → 1，但每次 _npu_paged_attention 收到的 workspace 形状 / 类型 / 设备相同，所以只比算子轨迹）。"""
     ordinals, out = {}, []
     for entry in trace:
         if entry[0] == "pa_ws":
@@ -290,7 +305,7 @@ def measure(counts, fx, variant, rounds, loops, rng):
 
 
 def check_step(counts, fx):
-    """一步的跨界计数：36 次 begin / end / 算子 / record（补丁 120 下 PA 的 workspace 查询降为 1 次）。"""
+    """一步的跨界计数：36 次 begin / end / 算子 / record（补丁 120 下 PA 的 workspace 查询按键复用，各层键相同时降为 1 次）。"""
     _, calls = run_traced(counts, lambda: fx.step(0))
     op_key = "op_fia" if fx.op == "fia" else "op_pa"
     # 重放段只在 runtime_mode == FULL 时 synchronize（0.23 ACLGraphWrapper.__call__）；PA 夹具是 FULL_DECODE_ONLY，不同步
@@ -298,6 +313,32 @@ def check_step(counts, fx):
     expect = {"update_begin": fx.layers, "update_end": fx.layers, op_key: fx.layers, "event_record": fx.layers, "replay": 1, "stream_sync": sync}
     bad = {k: (calls.get(k, 0), v) for k, v in expect.items() if calls.get(k, 0) != v}
     return calls, bad
+
+
+def workspace_check(counts, api_a, api_b, odd_layer=None, layers=36):
+    """补丁 120（回移 main #15579）的专项核对：A（原样）与 B（打过 120）各跑同一步 ⑤ PA 分支，返回
+    (A 的 workspace 查询次数, B 的 workspace 查询次数, 36 次 _npu_paged_attention 的 kwargs 是否逐项相同, 首个不同的层号)。
+
+    odd_layer=(层号, num_heads)：某一层头数不同。#15579 的做法是"每层算一组键，和上一次的键相同就复用，变了才重新查"，
+    它只记住上一次的键：特殊层是最后一层时查询 2 次（第 0 层 + 特殊层）；特殊层在中间时查询 3 次（特殊层之后的那层还要再查回来）。
+    """
+    saved = (api_a.graph._graph_params, api_b.graph._graph_params)
+    for api in (api_a, api_b):  # 同一份已加载的源码只能 set_graph_params 一次：临时换上一套新的捕获期参数，核对完换回
+        api.graph._graph_params = None
+    try:
+        fx_a = Fixture(api_a, "pa", 8, layers, 920, odd_layer)
+        fx_b = Fixture(api_b, "pa", 8, layers, 920, odd_layer)
+        tr_a, c_a = run_traced(counts, lambda: fx_a.update(fx_a.mds[0]))
+        tr_b, c_b = run_traced(counts, lambda: fx_b.update(fx_b.mds[0]))
+    finally:
+        api_a.graph._graph_params, api_b.graph._graph_params = saved
+
+    def op_kwargs(trace):
+        return [entry[2] for entry in trace if entry[0] == "op" and entry[1] == "pa"]
+
+    ka, kb = op_kwargs(tr_a), op_kwargs(tr_b)
+    first_diff = next((i for i, (x, y) in enumerate(zip(ka, kb)) if x != y), None) if len(ka) == len(kb) else 0
+    return c_a.get("pa_get_workspace", 0), c_b.get("pa_get_workspace", 0), first_diff is None and len(ka) == len(kb) == layers, first_diff
 
 
 # --------------------------------------------------------------------------------------
@@ -330,6 +371,7 @@ def render_markdown(rep):
          f"| 整步 | {m[f'{v}/step']['median_us']:.1f} | {m[f'{v}/step']['p25_us']:.1f} | {m[f'{v}/step']['p75_us']:.1f} | {m[f'{v}/step']['min_us']:.1f} | build + synchronize + replay + update |",
          "",
          f"- 一步的跨界计数：" + "，".join(f"{k} {n}" for k, n in fx["crossings"].items()),
+         f"- 仓库版本：{rep.get('repo_release') or '未知'}" + (f"（{rep['repo_version_date']}）" if rep.get("repo_version_date") else "") + "；这份结果由该版的脚本写出",
          f"- 补丁：" + ("，".join(f"{x['name']}（{x['status']}）" for x in rep["vllm_ascend"]["overlay"]["patches"]) or "无（原样）"),
          f"- 等价核对（本进程内 {v} 与自身的 {TICKS} 个步输入）：{rep['correctness']['self_checks']}/{rep['correctness']['self_checks']} 组通过；"
          f"跨变体的核对用 `--compare <A.json> <B.json>`。",
@@ -343,6 +385,10 @@ def write_report(args, api, manifest, overlay, env, fx_sec, checks, backend):
         "schema": "ab023/1",
         "created": datetime.datetime.now().isoformat(timespec="seconds"),
         "dev_mode": src_v023.DEV_PY39,
+        # 仓库版本（根目录 VERSION）：这份结果来自哪一版脚本 + 补丁。旧 json 没有这个字段，读它的脚本按"未知"处理
+        "repo_release": REPO_RELEASE.get("release"),
+        "repo_version_date": REPO_RELEASE.get("date"),
+        "repo_version_note": REPO_RELEASE.get("note"),
         "vllm_ascend": {"version": src_v023.VERSION, "source": args.source, "overlay": overlay},
         "source": {"repo": manifest.get("repo"), "ref": manifest.get("ref"), "head_commit": manifest.get("head_commit"),
                    "files": {k: v for k, v in (manifest.get("files") or {}).items() if isinstance(v, str)},
@@ -382,6 +428,9 @@ def compare(path_a, path_b):
     pa, pb = ra["params"], rb["params"]
     la, lb = pa["label"], pb["label"]
     print(f"A = {path_a}（{la}，{pa['source']}）\nB = {path_b}（{lb}，{pb['source']}）")
+    ra_rel, rb_rel = ra.get("repo_release"), rb.get("repo_release")
+    if ra_rel or rb_rel:  # 旧 json 没有 repo_release：不比
+        print(f"仓库版本：A {ra_rel or '未知'}，B {rb_rel or '未知'}" + ("" if ra_rel == rb_rel else "  ← 两份结果不是同一版脚本写出的"))
     eq_checks, total, ok = 0, 0, True
     for op in ("fia", "pa"):
         for batch in (8, 16):
@@ -440,7 +489,14 @@ def selftest(args):
             calls, bad = check_step(counts, fx)
             check(f"[{v}/{op}] 一步：36 × begin / end / 算子 / record，replay 1、synchronize {fx.mode == fx.api.CUDAGraphMode.FULL and 1 or 0}", not bad, bad or calls)
             if v == "B" and op == "pa":
-                check("[B/pa] 补丁 120：workspace 查询 36 → 1", calls.get("pa_get_workspace") == 1, calls)
+                check("[B/pa] 补丁 120（回移 #15579）：36 层键相同 → workspace 查询 36 → 1", calls.get("pa_get_workspace") == 1, calls)
+                # 键判断：某一层 num_heads 与其他层不同时，那一层必须重新查询（不能复用大小不对的 workspace）
+                n_a, n_b, same, d = workspace_check(counts, apis["A"][0], api, (35, 16))
+                check("[B/pa] 补丁 120 键判断：第 35 层 num_heads=16（其余 32）→ B 查询 2 次（第 0、35 层），A 36 次；36 次算子 kwargs 逐项相同",
+                      n_a == 36 and n_b == 2 and same, {"A": n_a, "B": n_b, "kwargs_same": same, "first_diff_layer": d})
+                n_a, n_b, same, d = workspace_check(counts, apis["A"][0], api, (5, 16))
+                check("[B/pa] 补丁 120 键判断：特殊层在中间（第 5 层）→ B 查询 3 次（第 0、5、6 层：#15579 只记住上一次的键），A 36 次；kwargs 逐项相同",
+                      n_a == 36 and n_b == 3 and same, {"A": n_a, "B": n_b, "kwargs_same": same, "first_diff_layer": d})
             if v == "B" and op == "fia":
                 check("[B/fia] 补丁 110：③ build 不再 pin_memory / H2D（一步 0 次）", calls.get("pin_memory", 0) == 0 and calls.get("h2d_copy", 0) == 0, calls)
             if v == "A" and op == "fia":
@@ -496,6 +552,8 @@ def main():
     ap.add_argument("--op", choices=("fia", "pa"), default="fia")
     ap.add_argument("--batch", type=int, choices=(8, 16), default=8)
     ap.add_argument("--layers", type=int, default=36)
+    ap.add_argument("--odd-layer-heads", metavar="层号:头数", default=None,
+                    help="让某一层的 num_heads 与其他层不同（例如 35:16），用来验证补丁 120 的键判断；默认各层相同")
     ap.add_argument("--rounds", type=int, default=15)
     ap.add_argument("--loops", type=int, default=200)
     ap.add_argument("--seed", type=int, default=920)
@@ -540,7 +598,15 @@ def main():
         cpu = args.cpu[0]
     ctx = run_ab.pin(cpu) if cpu is not None else contextlib.nullcontext()
     with ctx:
-        fx = Fixture(api, args.op, args.batch, args.layers, args.seed)
+        odd = None
+        if args.odd_layer_heads:
+            try:
+                i, h = (int(x) for x in args.odd_layer_heads.split(":"))
+                odd = (i, h)
+                assert 0 <= i < args.layers and h > 0
+            except (ValueError, AssertionError):
+                ap.error(f"--odd-layer-heads 要写成 层号:头数，层号在 0..{args.layers - 1} 之间（当前 {args.odd_layer_heads!r}）")
+        fx = Fixture(api, args.op, args.batch, args.layers, args.seed, odd)
         calls, bad = check_step(counts, fx)
         if bad:
             sys.exit(f"一步的跨界计数和预期不符：{bad}（实际 {calls}）")

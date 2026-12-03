@@ -36,7 +36,7 @@ v0.23.0 的第一批（S2 回移）已经落地，见 [v0.23.0/README.md](v0.23.
 | 文件 | 改什么 | 对应 main 的提交 | 本机验证 |
 |---|---|---|---|
 | `110-s2-reuse-query-start-loc.patch` | ③ `build()` 不再每步 `pin_memory().to(device)`，直接复用输入批已在设备上的 `query_start_loc` | #21191 | 等价核对通过；③ 少 1 次 pin + 1 次 H2D |
-| `120-s2-cache-pa-workspace.patch` | ⑤ PA 分支把每层的 `_npu_paged_attention_get_workspace` 提到层循环外，每步只查 1 次 | #15579（做法不同，见 README） | 等价核对通过；⑤ update −45%（mock，开发模式） |
+| `120-s2-cache-pa-workspace.patch` | ⑤ PA 分支每层算一组键，键和上一次相同就复用 workspace，变了才重新查（各层键相同时每步只查 1 次）；特殊层会重新查询 | #15579（回移，做法与它一致） | 等价核对通过；36 次 `_npu_paged_attention` 的 kwargs 逐项相同；特殊层重新查询的用例通过 |
 | `130-fia-save-sliding-window.patch` | **未生成**：tag v0.23.0 的 FIA 分支已从捕获期参数里取 `sliding_window`，循环内没有逐层读模型配置，问题不存在 | — | — |
 
 本机一键：`DEV=1 bash patches/v0.23.0/selftest.sh`（拷贝 → `patch -p1 --dry-run` → 打上 → 用 `--source-dir` 加载 → 与 A 等价核对）；

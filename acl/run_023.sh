@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # vllm-ascend v0.23.0 的 ⑤ 图参数更新老路径一键 A/B（NPU 调用全部 mock；不碰卡、不改容器里的安装文件）。
 #
-#   bash acl/run_023.sh                         # 本机 / CI：源码用仓库里的 source_v0.23.0（= A），B = 它的副本 + patches/v0.23.0/*.patch
+#   bash acl/run_023.sh                         # 本机 / CI：源码自动选 vendored（仓库里的 source_v0.23.0 = A），B = 它的副本 + patches/v0.23.0/*.patch
 #   AB_SOURCE=installed bash acl/run_023.sh     # 容器：A = 装好的 vllm_ascend，B = acl/patch_b.sh 的覆盖层（build → verify → PYTHONPATH 前置）
+#                                               #   AB_SOURCE 不设时自动判断：python3 能 import vllm_ascend → installed，否则 vendored（开头会打印用了哪一种）
 #   DEV=1 bash acl/run_023.sh                   # 仅开发：允许 Python 3.9（结果不可汇报）
 #   ROUNDS=15 LOOPS=200 bash acl/run_023.sh     # 每个进程的轮数 × 每轮步数（默认 15 × 200）
 #   AB_REPEATS=3 bash acl/run_023.sh            # A / B 交替几轮（默认 2）：每一轮 A 一个进程、B 一个进程，各跑 ROUNDS 轮；每轮结束做一次等价核对
@@ -40,7 +41,25 @@ say() { printf '\n== %s\n' "$*"; }
 note() { echo "  $*"; }
 fail() { echo "  !! $*"; FAIL=1; }
 
+# ---- 版本号 -------------------------------------------------------------------------------------
+# 开头打印一行仓库版本（tools/repo_version.py 读根目录 VERSION）；找不到文件或脚本出错时打印"仓库版本：未知"并继续，不影响测试
+if [ -f "$ROOT/tools/repo_version.py" ] && v=$("$PY" "$ROOT/tools/repo_version.py" 2>/dev/null) && [ -n "$v" ]; then echo "$v"; else echo "仓库版本：未知"; fi
+
 # ---- 0. 环境 ------------------------------------------------------------------------------------
+
+# 源码来源：AB_SOURCE 设了就用它；没设时自动判断 —— python3 能 import vllm_ascend 就用 installed（容器里），否则 vendored（本机 / CI）。
+# 这一步只做 import，不碰卡；和下面的 Python 版本检查相互独立，先后顺序不影响结果。
+if [ -z "${AB_SOURCE:-}" ]; then
+  if "$PY" -c "import vllm_ascend" >/dev/null 2>&1; then
+    SRC=installed; why="python3 能 import vllm_ascend（容器里：A = 装好的 vllm_ascend，B = 覆盖层）"
+  else
+    SRC=vendored; why="python3 不能 import vllm_ascend（本机 / CI：A = 仓库里的 source_v0.23.0）"
+  fi
+  note "源码来源：$SRC（没有设 AB_SOURCE，自动判断：$why）"
+else
+  note "源码来源：$SRC（AB_SOURCE 指定）"
+fi
+
 case "$SRC" in
   vendored|installed) ;;
   *) echo "AB_SOURCE 只能是 vendored / installed（当前 $SRC）"; exit 2 ;;

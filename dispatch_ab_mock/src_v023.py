@@ -20,7 +20,7 @@ Python 3.9（开发模式，结果不可汇报）：0.23 的源文件没有 `fro
 输出里会带 dev_mode 标记。
 
 用法：
-    python3 dispatch_ab_mock/src_v023.py --verify          # 只校验 source_v0.23.0/ 的 sha256（逐字节）
+    python3 dispatch_ab_mock/src_v023.py --verify          # 只校验 source_v0.23.0/ 的 sha256（逐字节；含 platform.py 和 vllm/config/vllm.py）
     python3 dispatch_ab_mock/src_v023.py --selftest        # 本机：vendored 加载 + 关键符号 + 结构断言
 """
 import argparse
@@ -57,8 +57,10 @@ REQUIRED = (
     "ACLGraphWrapper", "ACLGraphEntry", "update_full_graph_params", "get_graph_params", "set_graph_params",
     "GraphParams",
 )
+# --source installed / --source-dir 时记录 sha256 的文件：⑤ 路径的 4 个 + platform.py（捕获规格；acl/check_capture_ladder.py 的依据，
+# 容器里记下它的 sha256 就能看出镜像里的 platform.py 是不是 tag v0.23.0 的原文）
 VENDORED = ("vllm_ascend/attention/attention_v1.py", "vllm_ascend/attention/utils.py",
-            "vllm_ascend/attention/attention_mask.py", "vllm_ascend/compilation/acl_graph.py")
+            "vllm_ascend/attention/attention_mask.py", "vllm_ascend/compilation/acl_graph.py", "vllm_ascend/platform.py")
 
 
 # --------------------------------------------------------------------------------------

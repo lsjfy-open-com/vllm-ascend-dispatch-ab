@@ -6,7 +6,7 @@
 
 为什么要它：内网的文件带不出来时，这块文字就是全部交付物。格式固定（v1），外网用
 `python3 tools/compare_text_report.py <文字>` 解析并和 CI 数字对比。一行一个字段，`key=value`；
-表格行以 `r|` `p|` `nr|` `nk|` `perf|` `aclp|` `r023|` 开头。抄写时保持一行一项、不要改数字、不要删行；某项没有就写 NA。
+表格行以 `r|` `p|` `nr|` `nk|` `perf|` `aclp|` `r023|` 开头，r3 起另有一行 `ver|<版本>|<日期>`（来自仓库根目录 VERSION）。抄写时保持一行一项、不要改数字、不要删行；某项没有就写 NA。
 
 读取：results/ab_*.json（run_all.sh，只绑核）、results/ab023_*.json（acl/run_023.sh：vllm-ascend 0.23.0 的 ⑤ 老路径 A/B，有结果才多出 r023| 行）、results/numa_runs/ab_*.json 与 numa_*.json（run_numa.sh）、
 results/acl_capabilities.json 与 results/acl_runs/ab_*.json（acl/run_acl.sh：有卡的鲲鹏 920 上跨界调用真实发到 ACL 运行时；没跑就写 aclp|NA）、
@@ -24,6 +24,42 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "dispatch_ab_mock" / "results"
 NA = "NA"
+sys.path.insert(0, str(ROOT / "tools"))  # 仓库版本号（VERSION）在 tools/repo_version.py
+
+
+def repo_version_info():
+    """读根目录 VERSION（tools/repo_version.py）。文件或脚本不在时返回空字典：汇报照常生成，ver| 行写 NA。"""
+    try:
+        import repo_version
+        return repo_version.get()
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def version_lines():
+    """ver|<release>|<date>：这份汇报来自哪一版仓库（r3 起有；旧的 v1 文字没有这一行，外网仍能解析）。
+
+    同时检查结果目录里 ab023_*.json / ab_*.json 的 repo_release 是否一致：混进了别的版本写出的结果时，多一行警告列出各版本的文件数。
+    没有 repo_release 的旧 json 只计数、不算一个版本（它们和任何版本都不冲突）。
+    """
+    info = repo_version_info()
+    L = [f"ver|{info.get('release') or NA}|{info.get('date') or NA}"]
+    tally, unmarked = {}, 0
+    for pattern in ("ab023_*.json", "ab_*.json"):
+        for p in sorted(glob.glob(str(RESULTS / pattern))):
+            r = load_json(p)
+            if not r or not r.get("cpus"):
+                continue
+            rel = r.get("repo_release")
+            if rel:
+                tally[rel] = tally.get(rel, 0) + 1
+            else:
+                unmarked += 1
+    if len(tally) > 1:
+        detail = "，".join(f"{k} × {v} 份" for k, v in sorted(tally.items()))
+        L.append(f"# 警告：结果目录里 json 的 repo_release 不一致（{detail}" + (f"；另有 {unmarked} 份没有 repo_release" if unmarked else "")
+                 + "）。混进了别的版本写出的结果：把旧的 ab023_*.json / ab_*.json 移走再重新生成汇报")
+    return L
 
 
 def _read(p):
@@ -261,6 +297,7 @@ def build():
     acl = [load_json(p) for p in sorted(glob.glob(str(RESULTS / "acl_runs" / "ab_*.json")) + glob.glob(str(RESULTS / "acl_numa_runs" / "ab_*.json")))]
     reports = [r for r in top + numa + acl if r]
     L = ["<<<鲲鹏图下发主机侧测试 文字汇报 v1>>>", "格式=一行一项 key=value；NA=没有；抄写时不要改数字、不要删行"]
+    L += version_lines()  # ver|r3|2026-12-03：这份汇报来自哪一版仓库（r3 起；repo_release 不一致时后面多一行 # 警告）
     L += env_lines(reports) if reports else ["host=NA（results/ 下没有 ab_*.json）"]
     ra, _ = run_all_lines()
     L += ra

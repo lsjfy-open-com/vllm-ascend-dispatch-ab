@@ -36,6 +36,9 @@
 
 ```
 AGENTS.md                  本文件
+内网增量说明.md             当前版本（r3）相对上一版新增了什么、内网要补跑什么（只读；版本号见 VERSION）
+VERSION                     仓库版本（键=值：release / date / since / note）；各脚本开头打印的「仓库版本」、json 的 repo_release、文字汇报的 ver| 行都来自它；只读，升版时由维护者改
+tools/repo_version.py        读 VERSION 的一行入口：line() 给脚本打印用，get() 给 json 用，--selftest
 intranet/                  内网执行：任务书、环境自检、自动选核、perf 计数、一键脚本、打包
   AGENT_TASK.md            任务书（零上下文可读）
   check_env.sh             只读自检；Python < 3.10 退出码 1
@@ -45,7 +48,7 @@ intranet/                  内网执行：任务书、环境自检、自动选�
   numa_plan.py             按 NUMA 拓扑生成放置方案：auto / local / cpu_only / same_socket / cross_socket
   run_numa.sh              一键 NUMA 版：自检 → 拓扑 → 放置方案 → 每个方案一个独立进程 → 合成报告 → 打包
   report_text.sh/.py       把全部结果压成约 40 行纯文字汇报：内网文件带不出来时，这是交付物
-tools/compare_text_report.py  外网侧：解析文字汇报，和 CI 的 N2 / EPYC 数字对比，按预判规则给结论草稿；有 aclp| 行时再算"真实占比"
+tools/compare_text_report.py  外网侧：解析文字汇报，和 CI 的 N2 / EPYC 数字对比，按预判规则给结论草稿；有 aclp| 行时再算"真实占比"；r3 起解析 ver| 行，和仓库 VERSION 不同时提醒「这份汇报来自其他版本」
   pack.sh                  打包 + sha256，打印回传清单
 acl/                      有卡（鲲鹏 920 + HDK + CANN）但不能跑模型的那台机器：探测 + 真实 ACL 后端
   AGENT_TASK.md            任务书（零上下文可读；和 intranet/ 、real/ 的前提互不依赖）
@@ -55,7 +58,8 @@ acl/                      有卡（鲲鹏 920 + HDK + CANN）但不能跑模型�
   patch_overlay.py         B 补丁覆盖层：拷贝 site-packages/vllm_ascend → /ab/patched/<版本>/，打 patches/<版本>/*.patch，写 A/B sha256 清单和 overlay.diff；build / verify；--selftest
   patch_b.sh               覆盖层的 bash 包装：build / verify / export / run（PYTHONPATH 前置运行一条命令）
   run_023_ab.py            vllm-ascend 0.23.0 的 ⑤ 图参数更新老路径 A/B 夹具：③ build + ⑤ update_graph_params（PA / FIA 分支）+ 重放段；--variant A|B、--source vendored|installed|dir、--compare、--selftest；--acl-backend 可选
-  run_023.sh               一键：自检 → 空白对照（补丁目录为空）→ 每个夹具 A / B 交替 → --compare → 文字汇报；容器里 AB_SOURCE=installed（B 走 patch_b.sh run）
+  run_023.sh               一键：打印仓库版本 → 自检 → 空白对照（补丁目录为空）→ 每个夹具 A / B 交替 → --compare → 文字汇报；源码来源自动判断（能 import vllm_ascend → installed，B 走 patch_b.sh run；否则 vendored），AB_SOURCE 可强制
+  check_capture_ladder.py   掉图自检（不碰卡）：给 --max-num-seqs 等启动参数，按 vllm-ascend 0.23.0 的源码算出哪些批大小有计算图、哪些会掉图；--selftest
   0.23镜像_查看_起容器_补丁AB测试.md   在 vllm-ascend 0.23 镜像里：查看镜像、起不挂卡的容器、打补丁前后的 A/B 测试方案与判读规则
   inspect_image.sh         只读查看镜像里装了什么（一次性容器，不挂卡），并存下 vllm_ascend 全部 .py 的 sha256 清单（A 基线）
   run_container_023.sh     用镜像起测试容器：覆盖入口为 bash、挂仓库到 /ab、不联网、不挂卡；ASCEND=1 只读挂驱动库
@@ -63,7 +67,7 @@ acl/                      有卡（鲲鹏 920 + HDK + CANN）但不能跑模型�
   check_acl_env.sh         只读自检：Python、驱动 / CANN 版本、设备节点、库文件、脚本自检；不初始化设备
   run_acl.sh               一键：自检 → 探测 → acl-fake 基线 → acl-h2d 默认矩阵 → NUMA 放置（local / cross_socket）→ 文字汇报 → 打包
 patches/                   按版本的 B 补丁（patch -p1 格式，打到容器里 vllm_ascend 的拷贝上，不改安装文件）；README.md 是命名规则与各版本现状
-  v0.23.0/                 基于 tag v0.23.0：110-s2-reuse-query-start-loc（③ 复用设备上的 query_start_loc）、120-s2-cache-pa-workspace（⑤ PA workspace 每步只查一次）；130 未生成（问题不存在）；README.md + selftest.sh
+  v0.23.0/                 基于 tag v0.23.0：110-s2-reuse-query-start-loc（③ 复用设备上的 query_start_loc）、120-s2-cache-pa-workspace（⑤ PA workspace 按键复用，回移 main #15579）；130 未生成（问题不存在）；README.md + selftest.sh（第 5 步是 120 的专项核对）
 real/                     真机（有 NPU 的宿主机）阶段：硬件摸底、镜像准备指南、起容器、环境核对、基线 bench
   AGENT_TASK.md            真机任务书（分"外网操作员"和"内网 agent"两段）
   survey_npu_host.sh       宿主机只读摸底：NPU 型号、驱动/固件版本、docker、磁盘
@@ -71,7 +75,7 @@ real/                     真机（有 NPU 的宿主机）阶段：硬件摸底�
   run_container.sh         按硬件类型起容器（官方 docker run 参数）
   verify_env.py            容器内核对：版本、源码与 harness 的 A 一致、UpdatableGraph 生效
   bench_serve.sh/.client   基线：vllm serve + vllm bench serve（并发 8 / 16）；S0=1 开打点，NUMA_NODE=N 用 vLLM 自带的 --numa-bind-nodes
-  s0_tracer.py             S0 分环节打点：不改被测代码，进程内挂钩子逐步记 CSV；launch / summarize / --selftest；0.23–0.28 老路径 ⑤ 有按名字匹配的兜底钩子（update_v1 → update，update_full_graph_params → graph_call_update）
+  s0_tracer.py             S0 分环节打点：不改被测代码，进程内挂钩子逐步记 CSV；launch / summarize / --selftest；0.23–0.28 老路径 ⑤ 有按名字匹配的兜底钩子（update_v1 → update，update_full_graph_params → graph_call_update）；r3 起另有掉图记录（graph_* 列：挂在 vLLM CudagraphDispatcher.dispatch 和 ACLGraphWrapper.__call__，汇总给「掉图步数 / 总步数」）
 tools/update_source.py    跟进 main：整体替换 source/ 并重写 SOURCES.json（需联网）
 dispatch_ab_mock/          测试包（可整体拷走）
   run_ab.py                入口；--bench 是只跑循环、给 perf 用的模式；--cpu 绑核、--membind 绑内存节点；--acl-backend 可选启用真实 ACL 后端
@@ -84,7 +88,7 @@ dispatch_ab_mock/          测试包（可整体拷走）
   src_v023.py              vllm-ascend v0.23.0 源码副本的校验与加载：按 0.23 的 import 写 vllm.* stub，复用 mock_npu；Python 3.9 开发模式下编译期补 `from __future__ import annotations`
   variant_b.py             B / B+
   source/                  main 的 5 个源文件 + SOURCES.json（sha256）
-  source_v0.23.0/          vllm-ascend v0.23.0 的 4 个源文件 + 2 个空 __init__ + SOURCES.json（git blob sha + sha256）；等同 A，不可手改
+  source_v0.23.0/          vllm-ascend v0.23.0 的 5 个源文件（含 platform.py）+ vLLM v0.23.0 的 config/vllm.py + 2 个空 __init__ + SOURCES.json（git blob sha + sha256）；等同 A，不可手改
   results/                 输出（git 忽略）
 ci/  .github/workflows/    GitHub Actions：x86_64 / aarch64 runner 上用 docker 跑 openEuler 镜像
 ci-results/                CI 跑出的报告，按 架构/镜像 分目录
