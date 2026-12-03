@@ -5,6 +5,7 @@
 #   AB_SOURCE=installed bash acl/run_023.sh     # 容器：A = 装好的 vllm_ascend，B = acl/patch_b.sh 的覆盖层（build → verify → PYTHONPATH 前置）
 #                                               #   AB_SOURCE 不设时自动判断：python3 能 import vllm_ascend → installed，否则 vendored（开头会打印用了哪一种）
 #   DEV=1 bash acl/run_023.sh                   # 仅开发：允许 Python 3.9（结果不可汇报）
+#   LAYERS=28 bash acl/run_023.sh                # 按测试模型的层数跑（Qwen3-0.6B 应为 28 层，以它的 config.json 为准）；默认 36（Qwen3-4B）
 #   ROUNDS=15 LOOPS=200 bash acl/run_023.sh     # 每个进程的轮数 × 每轮步数（默认 15 × 200）
 #   AB_REPEATS=3 bash acl/run_023.sh            # A / B 交替几轮（默认 2）：每一轮 A 一个进程、B 一个进程，各跑 ROUNDS 轮；每轮结束做一次等价核对
 #   OPS="fia" BATCHES="8" bash acl/run_023.sh   # 只跑部分夹具（默认 FIA / PA × 8 / 16）
@@ -20,6 +21,7 @@ PKG="$ROOT/dispatch_ab_mock"
 RESULTS="$PKG/results"
 SRC=${AB_SOURCE:-vendored}
 ROUNDS=${ROUNDS:-15}
+LAYERS=${LAYERS:-36}
 LOOPS=${LOOPS:-200}
 REPEATS=${AB_REPEATS:-2}
 OPS=${OPS:-"fia pa"}
@@ -80,7 +82,7 @@ run_variant() {
   local v=$1 op=$2 batch=$3; shift 3
   local label=$v
   [ "$v" = "blank" ] && label=blank
-  local common=(--source "$SRC" --op "$op" --batch "$batch" --layers 36 --rounds "$ROUNDS" --loops "$LOOPS" --output "$RESULTS" "${EXTRA[@]+"${EXTRA[@]}"}" "$@")
+  local common=(--source "$SRC" --op "$op" --batch "$batch" --layers "$LAYERS" --rounds "$ROUNDS" --loops "$LOOPS" --output "$RESULTS" "${EXTRA[@]+"${EXTRA[@]}"}" "$@")
   if [ "$v" = "blank" ]; then
     local empty; empty=$(mktemp -d)
     "$PY" "$HERE/run_023_ab.py" --variant B --label blank --patches-dir "$empty" "${common[@]}"
