@@ -21,6 +21,11 @@ on:
         type: choice
         options: [full, default, quick-full]
         default: full
+      r023:
+        description: "容器内 0.23 的 A/B（run_023.sh）跑多细：quick = 1 轮 × 2 轮 × 20 步（默认，每次推送都跑）；full = 3 轮 A/B 交替 × 4 轮 × 60 步（约多 5 分钟，n=3，用于出正式数字）"
+        type: choice
+        options: [quick, full]
+        default: quick
       arm64:
         description: "加跑一个 aarch64 runner（openEuler arm64 镜像）。公开仓库免费；私有仓库按 arm64 费率计分钟，确认后再勾"
         type: boolean
@@ -48,6 +53,8 @@ jobs:
       # 没有补丁、没有 patch 命令、Python < 3.10 的镜像记状态不失败）。结果 report.md / report.json / report023.md / report023.txt 落到 ci-results/<arch>/<镜像名>/
       - name: 容器内运行 run_ab.py + run_023.sh
         run: ci/ci_run.sh "${{ matrix.image }}" full
+        env:
+          AB_CI_R023: ${{ inputs.r023 || 'quick' }}
       - name: 手动指定的镜像
         if: github.event_name == 'workflow_dispatch' && inputs.image != ''
         run: ci/ci_run.sh "${{ inputs.image }}" "${{ (inputs.matrix == 'quick-full' && 'full') || inputs.matrix }}" "${{ inputs.matrix == 'quick-full' && '--quick' || '' }}"
