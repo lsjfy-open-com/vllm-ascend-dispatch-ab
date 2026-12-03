@@ -62,8 +62,12 @@ if [ -f "$ROOT/tools/repo_version.py" ] && v=$("$PY" "$ROOT/tools/repo_version.p
 # 源码来源：AB_SOURCE 设了就用它；没设时自动判断 —— python3 能 import vllm_ascend 就用 installed（容器里），否则 vendored（本机 / CI）。
 # 这一步只做 import，不碰卡；和下面的 Python 版本检查相互独立，先后顺序不影响结果。
 if [ -z "${AB_SOURCE:-}" ]; then
-  if "$PY" -c "import vllm_ascend" >/dev/null 2>&1; then
-    SRC=installed; why="python3 能 import vllm_ascend（容器里：A = 装好的 vllm_ascend，B = 覆盖层）"
+  VA_VER=$("$PY" -c "import vllm_ascend; print(getattr(vllm_ascend, '__version__', '') or '')" 2>/dev/null)
+  if [ -n "$VA_VER" ] && [ "${VA_VER#0.23.}" = "$VA_VER" ]; then
+    # 装的是别的版本：补丁是按 v0.23.0 写的，不能打到它上面。改用仓库里的 0.23 源码副本，并且明说
+    SRC=vendored; why="容器里装的 vllm_ascend 是 $VA_VER，不是 0.23，补丁不适用；改用仓库里的 source_v0.23.0"
+  elif "$PY" -c "import vllm_ascend" >/dev/null 2>&1; then
+    SRC=installed; why="python3 能 import vllm_ascend $VA_VER（容器里：A = 装好的 vllm_ascend，B = 覆盖层）"
   else
     SRC=vendored; why="python3 不能 import vllm_ascend（本机 / CI：A = 仓库里的 source_v0.23.0）"
   fi
