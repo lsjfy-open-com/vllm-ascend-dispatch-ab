@@ -57,9 +57,9 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_katbvzpr/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_ozpjdgst/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023_katbvzpr/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_ozpjdgst/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
            ^^^^^^^^^^^^^^^
 AttributeError: module 'torch.nn' has no attribute 'Module'
@@ -88,9 +88,9 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_a81wrai8/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_kz4828iy/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023_a81wrai8/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_kz4828iy/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
            ^^^^^^^^^^^^^^^
 AttributeError: module 'torch.nn' has no attribute 'Module'
@@ -119,9 +119,9 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_vugunl1j/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_ks5vdxbs/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023_vugunl1j/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_ks5vdxbs/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
            ^^^^^^^^^^^^^^^
 AttributeError: module 'torch.nn' has no attribute 'Module'
@@ -150,9 +150,9 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_x7tdptm6/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_6g0buac7/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023_x7tdptm6/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_6g0buac7/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
            ^^^^^^^^^^^^^^^
 AttributeError: module 'torch.nn' has no attribute 'Module'
@@ -433,9 +433,9 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_3ewtsqbt/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_6_3xy96e/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023_3ewtsqbt/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_6_3xy96e/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
            ^^^^^^^^^^^^^^^
 AttributeError: module 'torch.nn' has no attribute 'Module'
@@ -464,9 +464,9 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_eyqj5lwk/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_2i8e14dx/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023_eyqj5lwk/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_2i8e14dx/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
            ^^^^^^^^^^^^^^^
 AttributeError: module 'torch.nn' has no attribute 'Module'
@@ -495,9 +495,9 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_buibdl0o/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_kcoed4k4/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023_buibdl0o/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_kcoed4k4/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
            ^^^^^^^^^^^^^^^
 AttributeError: module 'torch.nn' has no attribute 'Module'
@@ -526,9 +526,9 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_ujd16j2c/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_to1kcw2t/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023_ujd16j2c/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_to1kcw2t/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
            ^^^^^^^^^^^^^^^
 AttributeError: module 'torch.nn' has no attribute 'Module'
@@ -809,9 +809,9 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_fvtzn5pz/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_j9vgxykq/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023_fvtzn5pz/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_j9vgxykq/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
            ^^^^^^^^^^^^^^^
 AttributeError: module 'torch.nn' has no attribute 'Module'
@@ -840,9 +840,9 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_9athk1d6/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_pviws6ro/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023_9athk1d6/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_pviws6ro/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
            ^^^^^^^^^^^^^^^
 AttributeError: module 'torch.nn' has no attribute 'Module'
@@ -871,9 +871,9 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023__7nz5l1z/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_i_j_mtjb/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023__7nz5l1z/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_i_j_mtjb/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
            ^^^^^^^^^^^^^^^
 AttributeError: module 'torch.nn' has no attribute 'Module'
@@ -902,9 +902,9 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_5yoofew1/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_nvhm3464/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023_5yoofew1/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_nvhm3464/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
            ^^^^^^^^^^^^^^^
 AttributeError: module 'torch.nn' has no attribute 'Module'
