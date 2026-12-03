@@ -1,0 +1,82 @@
+ACL 后端脚本自检：不通过（rc=2）。末尾 80 行，带 + 的是执行到的命令：
+
+  补丁 110-s2-reuse-query-start-loc.patch: applied
+  补丁 120-s2-cache-pa-workspace.patch: applied
+  补丁 210-fia-capture-plan.patch: applied
+  补丁 211-fia-shared-kwargs.patch: applied
+通过  [B/fia] 一步：36 × begin / end / 算子 / record，replay 1、synchronize 1
+通过  [B/fia] 补丁 110：③ build 不再 pin_memory / H2D（一步 0 次）
+通过  [blank/fia] 一步：36 × begin / end / 算子 / record，replay 1、synchronize 1
+通过  [B/fia] 与 A 等价：③ 产物摘要 + ⑤ 轨迹摘要 + 算子计数，4/4 组通过
+通过  [blank/fia] 与 A 等价：③ 产物摘要 + ⑤ 轨迹摘要 + 算子计数，4/4 组通过
+通过  [A/fia] 计时 2 轮 × 5 步：⑤ update > 0（77.8 µs）；每步堆块净增量 ≥ 0（中位数 4），调用算子时 ⑤ 持有的字节数 976
+通过  [B/fia] 计时 2 轮 × 5 步：⑤ update > 0（61.4 µs）；每步堆块净增量 ≥ 0（中位数 5），调用算子时 ⑤ 持有的字节数 1088
+通过  [blank/fia] 计时 2 轮 × 5 步：⑤ update > 0（77.5 µs）；每步堆块净增量 ≥ 0（中位数 5），调用算子时 ⑤ 持有的字节数 1056
+通过  [A/pa] 一步：36 × begin / end / 算子 / record，replay 1、synchronize 0
+  补丁 110-s2-reuse-query-start-loc.patch: applied
+  补丁 120-s2-cache-pa-workspace.patch: applied
+  补丁 210-fia-capture-plan.patch: applied
+  补丁 211-fia-shared-kwargs.patch: applied
+通过  [B/pa] 一步：36 × begin / end / 算子 / record，replay 1、synchronize 0
+通过  [B/pa] 补丁 120（回移 #15579）：36 层键相同 → workspace 查询 36 → 1
+通过  [B/pa] 补丁 120 键判断：第 35 层 num_heads=16（其余 32）→ B 查询 2 次（第 0、35 层），A 36 次；36 次算子 kwargs 逐项相同
+通过  [B/pa] 补丁 120 键判断：特殊层在中间（第 5 层）→ B 查询 3 次（第 0、5、6 层：#15579 只记住上一次的键），A 36 次；kwargs 逐项相同
+通过  [blank/pa] 一步：36 × begin / end / 算子 / record，replay 1、synchronize 0
+通过  [B/pa] 与 A 等价：③ 产物摘要 + ⑤ 轨迹摘要 + 算子计数，4/4 组通过
+通过  [blank/pa] 与 A 等价：③ 产物摘要 + ⑤ 轨迹摘要 + 算子计数，4/4 组通过
+通过  [A/pa] 计时 2 轮 × 5 步：⑤ update > 0（100.3 µs）；每步堆块净增量 ≥ 0（中位数 4），调用算子时 ⑤ 持有的字节数 520
+通过  [B/pa] 计时 2 轮 × 5 步：⑤ update > 0（86.7 µs）；每步堆块净增量 ≥ 0（中位数 4），调用算子时 ⑤ 持有的字节数 520
+通过  [blank/pa] 计时 2 轮 × 5 步：⑤ update > 0（98.3 µs）；每步堆块净增量 ≥ 0（中位数 4），调用算子时 ⑤ 持有的字节数 520
+  补丁 110-s2-reuse-query-start-loc.patch: applied
+  补丁 120-s2-cache-pa-workspace.patch: applied
+通过  [set base] 只打了集合里的补丁：110-s2-reuse-query-start-loc.patch, 120-s2-cache-pa-workspace.patch；源码里的标记 110 / 120
+通过  [set base/fia] 与 A 等价：③ 产物摘要 + ⑤ 轨迹摘要 + 算子计数，4/4 组通过
+通过  [set base/pa] 与 A 等价：③ 产物摘要 + ⑤ 轨迹摘要 + 算子计数，4/4 组通过
+  补丁 110-s2-reuse-query-start-loc.patch: applied
+  补丁 120-s2-cache-pa-workspace.patch: applied
+  补丁 210-fia-capture-plan.patch: applied
+通过  [set 210] 只打了集合里的补丁：110-s2-reuse-query-start-loc.patch, 120-s2-cache-pa-workspace.patch, 210-fia-capture-plan.patch；源码里的标记 110 / 120 / 210
+通过  [set 210/fia] 与 A 等价：③ 产物摘要 + ⑤ 轨迹摘要 + 算子计数，4/4 组通过
+通过  [set 210/pa] 与 A 等价：③ 产物摘要 + ⑤ 轨迹摘要 + 算子计数，4/4 组通过
+  补丁 110-s2-reuse-query-start-loc.patch: applied
+  补丁 120-s2-cache-pa-workspace.patch: applied
+  补丁 210-fia-capture-plan.patch: applied
+  补丁 211-fia-shared-kwargs.patch: applied
+通过  [set 211] 只打了集合里的补丁：110-s2-reuse-query-start-loc.patch, 120-s2-cache-pa-workspace.patch, 210-fia-capture-plan.patch, 211-fia-shared-kwargs.patch；源码里的标记 110 / 120 / 210 / 211
+通过  [set 211/fia] 与 A 等价：③ 产物摘要 + ⑤ 轨迹摘要 + 算子计数，4/4 组通过
+通过  [set 211/pa] 与 A 等价：③ 产物摘要 + ⑤ 轨迹摘要 + 算子计数，4/4 组通过
+通过  [set blank] 只打了集合里的补丁：（空集合）；源码里的标记 无
+通过  [set blank/fia] 与 A 等价：③ 产物摘要 + ⑤ 轨迹摘要 + 算子计数，4/4 组通过
+通过  [set blank/pa] 与 A 等价：③ 产物摘要 + ⑤ 轨迹摘要 + 算子计数，4/4 组通过
+通过  [set 210] 两步 ⑤ FIA：每步 36 次算子调用（B [36, 36]），36 × begin / end / record，每次调用的 kwargs（张量形状 / dtype、标量、两个列表的内容）逐项与 A 相同
+通过  [set 210] 快路径取的是本步的列表和 block_table（第二步的值随步输入变化，且与 A 相同）
+通过  [set 210] c8 量化分支（input_layout=BNSD + 5 个 antiquant 关键字）：36 次调用的 kwargs 逐项与 A 相同
+通过  [set 210] 元数据键每步重新判断：层名第一步不在 attn_metadata 里、第二步在 → B 第二步改用那个键下的元数据，36 次调用的 kwargs 与 A 相同（调用数 [36, 36]）
+通过  [set 210] 重新捕获图（同一个 GraphParams 对象 + 新 workspace）：模板重建，36 次调用用的都是新的 16 头张量，不再是用旧模板
+通过  [set 210] 重新捕获图（同一个对象 + 沿用旧 workspace（只能靠 param 元组的身份发现））：模板重建，36 次调用用的都是新的 16 头张量，不再是用旧模板
+通过  [set 210] 重新捕获图（换成新的 GraphParams 对象）：模板重建，36 次调用用的都是新的 16 头张量，不再是用旧模板
+通过  [set 211] 两步 ⑤ FIA：每步 36 次算子调用（B [36, 36]），36 × begin / end / record，每次调用的 kwargs（张量形状 / dtype、标量、两个列表的内容）逐项与 A 相同
+通过  [set 211] 快路径取的是本步的列表和 block_table（第二步的值随步输入变化，且与 A 相同）
+通过  [set 211] c8 量化分支（input_layout=BNSD + 5 个 antiquant 关键字）：36 次调用的 kwargs 逐项与 A 相同
+通过  [set 211] 元数据键每步重新判断：层名第一步不在 attn_metadata 里、第二步在 → B 第二步改用那个键下的元数据，36 次调用的 kwargs 与 A 相同（调用数 [36, 36]）
+通过  [set 211] 重新捕获图（同一个 GraphParams 对象 + 新 workspace）：模板重建，36 次调用用的都是新的 16 头张量，不再是用旧模板
+通过  [set 211] 重新捕获图（同一个对象 + 沿用旧 workspace（只能靠 param 元组的身份发现））：模板重建，36 次调用用的都是新的 16 头张量，不再是用旧模板
+通过  [set 211] 重新捕获图（换成新的 GraphParams 对象）：模板重建，36 次调用用的都是新的 16 头张量，不再是用旧模板
+通过  [A/fia] 写出 ab023_runnervm3lb7s_20261203_090739_A_fia_b8.json / .md
+通过  [B/fia] 写出 ab023_runnervm3lb7s_20261203_090739_B_fia_b8.json / .md
+通过  [blank/fia] 写出 ab023_runnervm3lb7s_20261203_090739_blank_fia_b8.json / .md
+通过  [A/pa] 写出 ab023_runnervm3lb7s_20261203_090739_A_pa_b8.json / .md
+通过  [B/pa] 写出 ab023_runnervm3lb7s_20261203_090739_B_pa_b8.json / .md
+通过  [blank/pa] 写出 ab023_runnervm3lb7s_20261203_090739_blank_pa_b8.json / .md
+通过  --compare A.json B.json：等价核对 4/4 组通过，退出码 0，带「堆块净增量」一行
+通过  Markdown 里有补丁集合 set=all 和每步的堆块净增量、调用时持有的字节数几行
+通过  带 --patch-set 的结果：文件名以 _B_fia_b8_set210.json 结尾，json params.patch_set=210，Markdown 写 set=210
+通过  report_text.py 能读 ab023_*.json 并输出 r023| 行（3 行；set= 字段在 layers= 之后，行尾 allocA= / allocB= / tmpA= / tmpB=）
+run_023_ab.py 自检：通过
++ bash -n patches/v0.23.0/selftest.sh
++ rc=0
+++ bash patches/v0.23.0/selftest.sh
++ out=$'== 1/6 校验 A（source_v0.23.0/ 的 sha256）并拷贝到 /tmp/tmp.fR022ISv8g\n结论：8 个文件逐字节一致（tag v0.23.0）\n== 2/6 按文件名顺序：每个补丁先 patch -p1 --dry-run，再真打上（211 以 210 打上之后的文件为基准，所以必须按顺序、打一个验一个）\n  dry-run 通过：110-s2-reuse-query-start-loc.patch\n  已打：110-s2-reuse-query-start-loc.patch\n  dry-run 通过：120-s2-cache-pa-workspace.patch\n  已打：120-s2-cache-pa-workspace.patch\n  dry-run 通过：210-fia-capture-plan.patch\n  已
++ echo $'== 1/6 校验 A（source_v0.23.0/ 的 sha256）并拷贝到 /tmp/tmp.fR022ISv8g\n结论：8 个文件逐字节一致（tag v0.23.0）\n== 2/6 按文件名顺序：每个补丁先 patch -p1 --dry-run，再真打上（211 以 210 打上之后的文件为基准，所以必须按顺序、打一个验一个）\n  dry-run 通过：110-s2-reuse-query-start-loc.patch\n  已打：110-s2-reuse-query-start-loc.patch\n  dry-run 通过：120-s2-cache-pa-workspace.patch\n  已打：120-s2-cache-pa-workspace.patch\n  dry-run 通过：210-fia-capture-plan.patch\n  
++ grep -E 'dry-run|已打|等价核对|通过  [①-⑤]|selftest.sh'
+grep: Invalid collation character

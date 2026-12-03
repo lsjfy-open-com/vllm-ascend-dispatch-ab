@@ -25,14 +25,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
   !! 自检不通过
 
 == [1/3 集合 base] 2/4 空白对照（blank = B 的流程，但集合 blank 是空的；数字应与 A 相同）
@@ -59,14 +59,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_fakyda_8/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/tmp/ab023_fakyda_8/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/tmp/ab023_fakyda_8/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/tmp/ab023_w5h9f1l6/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/tmp/ab023_w5h9f1l6/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/tmp/ab023_w5h9f1l6/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 B（source=vendored）
   !! set=base blank fia b8 运行失败
   set=base  blank fia b16
@@ -92,14 +92,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_evubpv2_/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/tmp/ab023_evubpv2_/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/tmp/ab023_evubpv2_/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/tmp/ab023_st718hbm/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/tmp/ab023_st718hbm/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/tmp/ab023_st718hbm/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 B（source=vendored）
   !! set=base blank fia b16 运行失败
   set=base  blank pa b8
@@ -125,14 +125,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_wwi6d0hk/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/tmp/ab023_wwi6d0hk/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/tmp/ab023_wwi6d0hk/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/tmp/ab023_n_z3_8vj/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/tmp/ab023_n_z3_8vj/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/tmp/ab023_n_z3_8vj/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 B（source=vendored）
   !! set=base blank pa b8 运行失败
   set=base  blank pa b16
@@ -158,14 +158,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_gj4aqaog/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/tmp/ab023_gj4aqaog/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/tmp/ab023_gj4aqaog/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/tmp/ab023_vux87dez/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/tmp/ab023_vux87dez/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/tmp/ab023_vux87dez/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 B（source=vendored）
   !! set=base blank pa b16 运行失败
 
@@ -193,14 +193,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 A（source=vendored）
   !! set=base A fia b8 运行失败
   set=base  第 1/2 轮  fia b16  A
@@ -226,14 +226,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 A（source=vendored）
   !! set=base A fia b16 运行失败
   set=base  第 1/2 轮  pa b8  A
@@ -259,14 +259,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 A（source=vendored）
   !! set=base A pa b8 运行失败
   set=base  第 1/2 轮  pa b16  A
@@ -292,14 +292,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 A（source=vendored）
   !! set=base A pa b16 运行失败
   set=base  第 2/2 轮  fia b8  A
@@ -325,14 +325,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 A（source=vendored）
   !! set=base A fia b8 运行失败
   set=base  第 2/2 轮  fia b16  A
@@ -358,14 +358,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 A（source=vendored）
   !! set=base A fia b16 运行失败
   set=base  第 2/2 轮  pa b8  A
@@ -391,14 +391,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 A（source=vendored）
   !! set=base A pa b8 运行失败
   set=base  第 2/2 轮  pa b16  A
@@ -424,14 +424,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 A（source=vendored）
   !! set=base A pa b16 运行失败
 
@@ -459,14 +459,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_9gor9b44/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/tmp/ab023_9gor9b44/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/tmp/ab023_9gor9b44/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/tmp/ab023_zpd94pe8/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/tmp/ab023_zpd94pe8/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/tmp/ab023_zpd94pe8/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 B（source=vendored）
   !! set=210 blank fia b8 运行失败
   set=210  blank fia b16
@@ -492,14 +492,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023__7ib3wkw/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/tmp/ab023__7ib3wkw/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/tmp/ab023__7ib3wkw/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/tmp/ab023_gc5v8fen/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/tmp/ab023_gc5v8fen/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/tmp/ab023_gc5v8fen/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 B（source=vendored）
   !! set=210 blank fia b16 运行失败
   set=210  blank pa b8
@@ -525,14 +525,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_zfwp1i52/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/tmp/ab023_zfwp1i52/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/tmp/ab023_zfwp1i52/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/tmp/ab023_0uoj94yd/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/tmp/ab023_0uoj94yd/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/tmp/ab023_0uoj94yd/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 B（source=vendored）
   !! set=210 blank pa b8 运行失败
   set=210  blank pa b16
@@ -558,14 +558,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_75_bu5l2/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/tmp/ab023_75_bu5l2/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/tmp/ab023_75_bu5l2/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/tmp/ab023_so1c0ep_/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/tmp/ab023_so1c0ep_/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/tmp/ab023_so1c0ep_/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 B（source=vendored）
   !! set=210 blank pa b16 运行失败
 
@@ -593,14 +593,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 A（source=vendored）
   !! set=210 A fia b8 运行失败
   set=210  第 1/2 轮  fia b16  A
@@ -626,14 +626,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 A（source=vendored）
   !! set=210 A fia b16 运行失败
   set=210  第 1/2 轮  pa b8  A
@@ -659,14 +659,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 A（source=vendored）
   !! set=210 A pa b8 运行失败
   set=210  第 1/2 轮  pa b16  A
@@ -692,14 +692,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 A（source=vendored）
   !! set=210 A pa b16 运行失败
   set=210  第 2/2 轮  fia b8  A
@@ -725,14 +725,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 A（source=vendored）
   !! set=210 A fia b8 运行失败
   set=210  第 2/2 轮  fia b16  A
@@ -758,14 +758,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 A（source=vendored）
   !! set=210 A fia b16 运行失败
   set=210  第 2/2 轮  pa b8  A
@@ -791,14 +791,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 A（source=vendored）
   !! set=210 A pa b8 运行失败
   set=210  第 2/2 轮  pa b16  A
@@ -824,14 +824,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 A（source=vendored）
   !! set=210 A pa b16 运行失败
 
@@ -859,14 +859,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_iv3jqj8j/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/tmp/ab023_iv3jqj8j/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/tmp/ab023_iv3jqj8j/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/tmp/ab023__w9z603v/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/tmp/ab023__w9z603v/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/tmp/ab023__w9z603v/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 B（source=vendored）
   !! set=211 blank fia b8 运行失败
   set=211  blank fia b16
@@ -892,14 +892,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_w0lolbd3/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/tmp/ab023_w0lolbd3/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/tmp/ab023_w0lolbd3/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/tmp/ab023_zltrdy6u/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/tmp/ab023_zltrdy6u/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/tmp/ab023_zltrdy6u/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 B（source=vendored）
   !! set=211 blank fia b16 运行失败
   set=211  blank pa b8
@@ -925,14 +925,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_jpizh401/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/tmp/ab023_jpizh401/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/tmp/ab023_jpizh401/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/tmp/ab023_t3c8p04y/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/tmp/ab023_t3c8p04y/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/tmp/ab023_t3c8p04y/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 B（source=vendored）
   !! set=211 blank pa b8 运行失败
   set=211  blank pa b16
@@ -958,14 +958,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_4f_vdl49/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/tmp/ab023_4f_vdl49/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/tmp/ab023_4f_vdl49/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/tmp/ab023_e0k80wgn/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/tmp/ab023_e0k80wgn/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/tmp/ab023_e0k80wgn/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 B（source=vendored）
   !! set=211 blank pa b16 运行失败
 
@@ -993,14 +993,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 A（source=vendored）
   !! set=211 A fia b8 运行失败
   set=211  第 1/2 轮  fia b16  A
@@ -1026,14 +1026,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 A（source=vendored）
   !! set=211 A fia b16 运行失败
   set=211  第 1/2 轮  pa b8  A
@@ -1059,14 +1059,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 A（source=vendored）
   !! set=211 A pa b8 运行失败
   set=211  第 1/2 轮  pa b16  A
@@ -1092,14 +1092,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 A（source=vendored）
   !! set=211 A pa b16 运行失败
   set=211  第 2/2 轮  fia b8  A
@@ -1125,14 +1125,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 A（source=vendored）
   !! set=211 A fia b8 运行失败
   set=211  第 2/2 轮  fia b16  A
@@ -1158,14 +1158,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 A（source=vendored）
   !! set=211 A fia b16 运行失败
   set=211  第 2/2 轮  pa b8  A
@@ -1191,14 +1191,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 A（source=vendored）
   !! set=211 A pa b8 运行失败
   set=211  第 2/2 轮  pa b16  A
@@ -1224,14 +1224,14 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 43, in <module>
-    from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 35, in <module>
-    class AttentionMaskBuilder:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
-    def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
-                                                     ^^^^^^^^^^^
-AttributeError: module 'torch' has no attribute 'dtype'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+    from vllm_ascend.compilation.acl_graph import (
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+    class GraphParams:
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
+                            ^^^^^^^^^^^^
+AttributeError: module 'torch_npu' has no attribute '_C'
 == 载入 A（source=vendored）
   !! set=211 A pa b16 运行失败
 
