@@ -25,14 +25,15 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
-    from vllm_ascend.compilation.acl_graph import (
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
-    class GraphParams:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
-    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
-                            ^^^^^^^^^^^^
-AttributeError: module 'torch_npu' has no attribute '_C'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+    class AscendAttentionBackendImpl(AttentionImpl):
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+    layer: torch.nn.Module,
+           ^^^^^^^^
+  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
+    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: nn
   !! 自检不通过
 
 == [1/3 集合 base] 2/4 空白对照（blank = B 的流程，但集合 blank 是空的；数字应与 A 相同）
@@ -59,14 +60,15 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_e4gnwmcl/vllm_ascend/attention/attention_v1.py", line 59, in <module>
-    from vllm_ascend.compilation.acl_graph import (
-  File "/tmp/ab023_e4gnwmcl/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
-    class GraphParams:
-  File "/tmp/ab023_e4gnwmcl/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
-    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
-                            ^^^^^^^^^^^^
-AttributeError: module 'torch_npu' has no attribute '_C'
+  File "/tmp/ab023_nvhejq5a/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+    class AscendAttentionBackendImpl(AttentionImpl):
+  File "/tmp/ab023_nvhejq5a/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+    layer: torch.nn.Module,
+           ^^^^^^^^
+  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
+    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: nn
 == 载入 B（source=vendored）
   !! set=base blank fia b8 运行失败
   set=base  blank fia b16
@@ -92,14 +94,15 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_ohzb_rtw/vllm_ascend/attention/attention_v1.py", line 59, in <module>
-    from vllm_ascend.compilation.acl_graph import (
-  File "/tmp/ab023_ohzb_rtw/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
-    class GraphParams:
-  File "/tmp/ab023_ohzb_rtw/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
-    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
-                            ^^^^^^^^^^^^
-AttributeError: module 'torch_npu' has no attribute '_C'
+  File "/tmp/ab023_u399lkma/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+    class AscendAttentionBackendImpl(AttentionImpl):
+  File "/tmp/ab023_u399lkma/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+    layer: torch.nn.Module,
+           ^^^^^^^^
+  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
+    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: nn
 == 载入 B（source=vendored）
   !! set=base blank fia b16 运行失败
   set=base  blank pa b8
@@ -125,14 +128,15 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_a8lnpw6b/vllm_ascend/attention/attention_v1.py", line 59, in <module>
-    from vllm_ascend.compilation.acl_graph import (
-  File "/tmp/ab023_a8lnpw6b/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
-    class GraphParams:
-  File "/tmp/ab023_a8lnpw6b/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
-    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
-                            ^^^^^^^^^^^^
-AttributeError: module 'torch_npu' has no attribute '_C'
+  File "/tmp/ab023_js0hyw1o/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+    class AscendAttentionBackendImpl(AttentionImpl):
+  File "/tmp/ab023_js0hyw1o/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+    layer: torch.nn.Module,
+           ^^^^^^^^
+  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
+    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: nn
 == 载入 B（source=vendored）
   !! set=base blank pa b8 运行失败
   set=base  blank pa b16
@@ -158,14 +162,15 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_ibpkhx2s/vllm_ascend/attention/attention_v1.py", line 59, in <module>
-    from vllm_ascend.compilation.acl_graph import (
-  File "/tmp/ab023_ibpkhx2s/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
-    class GraphParams:
-  File "/tmp/ab023_ibpkhx2s/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
-    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
-                            ^^^^^^^^^^^^
-AttributeError: module 'torch_npu' has no attribute '_C'
+  File "/tmp/ab023_8y2uuvq_/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+    class AscendAttentionBackendImpl(AttentionImpl):
+  File "/tmp/ab023_8y2uuvq_/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+    layer: torch.nn.Module,
+           ^^^^^^^^
+  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
+    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: nn
 == 载入 B（source=vendored）
   !! set=base blank pa b16 运行失败
 
@@ -193,14 +198,15 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
-    from vllm_ascend.compilation.acl_graph import (
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
-    class GraphParams:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
-    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
-                            ^^^^^^^^^^^^
-AttributeError: module 'torch_npu' has no attribute '_C'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+    class AscendAttentionBackendImpl(AttentionImpl):
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+    layer: torch.nn.Module,
+           ^^^^^^^^
+  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
+    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: nn
 == 载入 A（source=vendored）
   !! set=base A fia b8 运行失败
   set=base  第 1/1 轮  fia b16  A
@@ -226,14 +232,15 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
-    from vllm_ascend.compilation.acl_graph import (
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
-    class GraphParams:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
-    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
-                            ^^^^^^^^^^^^
-AttributeError: module 'torch_npu' has no attribute '_C'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+    class AscendAttentionBackendImpl(AttentionImpl):
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+    layer: torch.nn.Module,
+           ^^^^^^^^
+  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
+    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: nn
 == 载入 A（source=vendored）
   !! set=base A fia b16 运行失败
   set=base  第 1/1 轮  pa b8  A
@@ -259,14 +266,15 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
-    from vllm_ascend.compilation.acl_graph import (
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
-    class GraphParams:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
-    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
-                            ^^^^^^^^^^^^
-AttributeError: module 'torch_npu' has no attribute '_C'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+    class AscendAttentionBackendImpl(AttentionImpl):
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+    layer: torch.nn.Module,
+           ^^^^^^^^
+  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
+    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: nn
 == 载入 A（source=vendored）
   !! set=base A pa b8 运行失败
   set=base  第 1/1 轮  pa b16  A
@@ -292,14 +300,15 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
-    from vllm_ascend.compilation.acl_graph import (
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
-    class GraphParams:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
-    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
-                            ^^^^^^^^^^^^
-AttributeError: module 'torch_npu' has no attribute '_C'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+    class AscendAttentionBackendImpl(AttentionImpl):
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+    layer: torch.nn.Module,
+           ^^^^^^^^
+  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
+    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: nn
 == 载入 A（source=vendored）
   !! set=base A pa b16 运行失败
 
@@ -327,14 +336,15 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_jw0q5qom/vllm_ascend/attention/attention_v1.py", line 59, in <module>
-    from vllm_ascend.compilation.acl_graph import (
-  File "/tmp/ab023_jw0q5qom/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
-    class GraphParams:
-  File "/tmp/ab023_jw0q5qom/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
-    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
-                            ^^^^^^^^^^^^
-AttributeError: module 'torch_npu' has no attribute '_C'
+  File "/tmp/ab023__kiuyqhe/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+    class AscendAttentionBackendImpl(AttentionImpl):
+  File "/tmp/ab023__kiuyqhe/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+    layer: torch.nn.Module,
+           ^^^^^^^^
+  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
+    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: nn
 == 载入 B（source=vendored）
   !! set=210 blank fia b8 运行失败
   set=210  blank fia b16
@@ -360,14 +370,15 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_idets5ie/vllm_ascend/attention/attention_v1.py", line 59, in <module>
-    from vllm_ascend.compilation.acl_graph import (
-  File "/tmp/ab023_idets5ie/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
-    class GraphParams:
-  File "/tmp/ab023_idets5ie/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
-    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
-                            ^^^^^^^^^^^^
-AttributeError: module 'torch_npu' has no attribute '_C'
+  File "/tmp/ab023_36l_2nhg/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+    class AscendAttentionBackendImpl(AttentionImpl):
+  File "/tmp/ab023_36l_2nhg/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+    layer: torch.nn.Module,
+           ^^^^^^^^
+  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
+    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: nn
 == 载入 B（source=vendored）
   !! set=210 blank fia b16 运行失败
   set=210  blank pa b8
@@ -393,14 +404,15 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_3sqefwr9/vllm_ascend/attention/attention_v1.py", line 59, in <module>
-    from vllm_ascend.compilation.acl_graph import (
-  File "/tmp/ab023_3sqefwr9/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
-    class GraphParams:
-  File "/tmp/ab023_3sqefwr9/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
-    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
-                            ^^^^^^^^^^^^
-AttributeError: module 'torch_npu' has no attribute '_C'
+  File "/tmp/ab023_a0g88wre/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+    class AscendAttentionBackendImpl(AttentionImpl):
+  File "/tmp/ab023_a0g88wre/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+    layer: torch.nn.Module,
+           ^^^^^^^^
+  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
+    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: nn
 == 载入 B（source=vendored）
   !! set=210 blank pa b8 运行失败
   set=210  blank pa b16
@@ -426,14 +438,15 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_2cnj087z/vllm_ascend/attention/attention_v1.py", line 59, in <module>
-    from vllm_ascend.compilation.acl_graph import (
-  File "/tmp/ab023_2cnj087z/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
-    class GraphParams:
-  File "/tmp/ab023_2cnj087z/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
-    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
-                            ^^^^^^^^^^^^
-AttributeError: module 'torch_npu' has no attribute '_C'
+  File "/tmp/ab023_3jd33y1m/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+    class AscendAttentionBackendImpl(AttentionImpl):
+  File "/tmp/ab023_3jd33y1m/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+    layer: torch.nn.Module,
+           ^^^^^^^^
+  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
+    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: nn
 == 载入 B（source=vendored）
   !! set=210 blank pa b16 运行失败
 
@@ -461,14 +474,15 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
-    from vllm_ascend.compilation.acl_graph import (
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
-    class GraphParams:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
-    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
-                            ^^^^^^^^^^^^
-AttributeError: module 'torch_npu' has no attribute '_C'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+    class AscendAttentionBackendImpl(AttentionImpl):
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+    layer: torch.nn.Module,
+           ^^^^^^^^
+  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
+    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: nn
 == 载入 A（source=vendored）
   !! set=210 A fia b8 运行失败
   set=210  第 1/1 轮  fia b16  A
@@ -494,14 +508,15 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
-    from vllm_ascend.compilation.acl_graph import (
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
-    class GraphParams:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
-    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
-                            ^^^^^^^^^^^^
-AttributeError: module 'torch_npu' has no attribute '_C'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+    class AscendAttentionBackendImpl(AttentionImpl):
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+    layer: torch.nn.Module,
+           ^^^^^^^^
+  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
+    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: nn
 == 载入 A（source=vendored）
   !! set=210 A fia b16 运行失败
   set=210  第 1/1 轮  pa b8  A
@@ -527,14 +542,15 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
-    from vllm_ascend.compilation.acl_graph import (
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
-    class GraphParams:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
-    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
-                            ^^^^^^^^^^^^
-AttributeError: module 'torch_npu' has no attribute '_C'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+    class AscendAttentionBackendImpl(AttentionImpl):
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+    layer: torch.nn.Module,
+           ^^^^^^^^
+  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
+    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: nn
 == 载入 A（source=vendored）
   !! set=210 A pa b8 运行失败
   set=210  第 1/1 轮  pa b16  A
@@ -560,14 +576,15 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
-    from vllm_ascend.compilation.acl_graph import (
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
-    class GraphParams:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
-    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
-                            ^^^^^^^^^^^^
-AttributeError: module 'torch_npu' has no attribute '_C'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+    class AscendAttentionBackendImpl(AttentionImpl):
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+    layer: torch.nn.Module,
+           ^^^^^^^^
+  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
+    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: nn
 == 载入 A（source=vendored）
   !! set=210 A pa b16 运行失败
 
@@ -595,14 +612,15 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_kfg9x9vx/vllm_ascend/attention/attention_v1.py", line 59, in <module>
-    from vllm_ascend.compilation.acl_graph import (
-  File "/tmp/ab023_kfg9x9vx/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
-    class GraphParams:
-  File "/tmp/ab023_kfg9x9vx/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
-    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
-                            ^^^^^^^^^^^^
-AttributeError: module 'torch_npu' has no attribute '_C'
+  File "/tmp/ab023_z12rj7u9/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+    class AscendAttentionBackendImpl(AttentionImpl):
+  File "/tmp/ab023_z12rj7u9/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+    layer: torch.nn.Module,
+           ^^^^^^^^
+  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
+    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: nn
 == 载入 B（source=vendored）
   !! set=211 blank fia b8 运行失败
   set=211  blank fia b16
@@ -628,14 +646,15 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_dfhrsky3/vllm_ascend/attention/attention_v1.py", line 59, in <module>
-    from vllm_ascend.compilation.acl_graph import (
-  File "/tmp/ab023_dfhrsky3/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
-    class GraphParams:
-  File "/tmp/ab023_dfhrsky3/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
-    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
-                            ^^^^^^^^^^^^
-AttributeError: module 'torch_npu' has no attribute '_C'
+  File "/tmp/ab023_r35_1i79/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+    class AscendAttentionBackendImpl(AttentionImpl):
+  File "/tmp/ab023_r35_1i79/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+    layer: torch.nn.Module,
+           ^^^^^^^^
+  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
+    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: nn
 == 载入 B（source=vendored）
   !! set=211 blank fia b16 运行失败
   set=211  blank pa b8
@@ -661,14 +680,15 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_xuu5138z/vllm_ascend/attention/attention_v1.py", line 59, in <module>
-    from vllm_ascend.compilation.acl_graph import (
-  File "/tmp/ab023_xuu5138z/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
-    class GraphParams:
-  File "/tmp/ab023_xuu5138z/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
-    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
-                            ^^^^^^^^^^^^
-AttributeError: module 'torch_npu' has no attribute '_C'
+  File "/tmp/ab023_3ias9jxc/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+    class AscendAttentionBackendImpl(AttentionImpl):
+  File "/tmp/ab023_3ias9jxc/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+    layer: torch.nn.Module,
+           ^^^^^^^^
+  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
+    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: nn
 == 载入 B（source=vendored）
   !! set=211 blank pa b8 运行失败
   set=211  blank pa b16
@@ -694,14 +714,15 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023__4jyma90/vllm_ascend/attention/attention_v1.py", line 59, in <module>
-    from vllm_ascend.compilation.acl_graph import (
-  File "/tmp/ab023__4jyma90/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
-    class GraphParams:
-  File "/tmp/ab023__4jyma90/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
-    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
-                            ^^^^^^^^^^^^
-AttributeError: module 'torch_npu' has no attribute '_C'
+  File "/tmp/ab023_7ro_t0vs/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+    class AscendAttentionBackendImpl(AttentionImpl):
+  File "/tmp/ab023_7ro_t0vs/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+    layer: torch.nn.Module,
+           ^^^^^^^^
+  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
+    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: nn
 == 载入 B（source=vendored）
   !! set=211 blank pa b16 运行失败
 
@@ -729,14 +750,15 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
-    from vllm_ascend.compilation.acl_graph import (
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
-    class GraphParams:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
-    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
-                            ^^^^^^^^^^^^
-AttributeError: module 'torch_npu' has no attribute '_C'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+    class AscendAttentionBackendImpl(AttentionImpl):
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+    layer: torch.nn.Module,
+           ^^^^^^^^
+  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
+    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: nn
 == 载入 A（source=vendored）
   !! set=211 A fia b8 运行失败
   set=211  第 1/1 轮  fia b16  A
@@ -762,14 +784,15 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
-    from vllm_ascend.compilation.acl_graph import (
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
-    class GraphParams:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
-    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
-                            ^^^^^^^^^^^^
-AttributeError: module 'torch_npu' has no attribute '_C'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+    class AscendAttentionBackendImpl(AttentionImpl):
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+    layer: torch.nn.Module,
+           ^^^^^^^^
+  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
+    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: nn
 == 载入 A（source=vendored）
   !! set=211 A fia b16 运行失败
   set=211  第 1/1 轮  pa b8  A
@@ -795,14 +818,15 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
-    from vllm_ascend.compilation.acl_graph import (
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
-    class GraphParams:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
-    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
-                            ^^^^^^^^^^^^
-AttributeError: module 'torch_npu' has no attribute '_C'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+    class AscendAttentionBackendImpl(AttentionImpl):
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+    layer: torch.nn.Module,
+           ^^^^^^^^
+  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
+    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: nn
 == 载入 A（source=vendored）
   !! set=211 A pa b8 运行失败
   set=211  第 1/1 轮  pa b16  A
@@ -828,14 +852,15 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 59, in <module>
-    from vllm_ascend.compilation.acl_graph import (
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
-    class GraphParams:
-  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
-    handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
-                            ^^^^^^^^^^^^
-AttributeError: module 'torch_npu' has no attribute '_C'
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+    class AscendAttentionBackendImpl(AttentionImpl):
+  File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+    layer: torch.nn.Module,
+           ^^^^^^^^
+  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
+    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: nn
 == 载入 A（source=vendored）
   !! set=211 A pa b16 运行失败
 

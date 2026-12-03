@@ -60,9 +60,9 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_8irvrq9x/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_w8st2q2r/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023_8irvrq9x/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_w8st2q2r/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
            ^^^^^^^^
   File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
@@ -94,9 +94,9 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_h5e89bez/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_49lawogg/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023_h5e89bez/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_49lawogg/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
            ^^^^^^^^
   File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
@@ -128,9 +128,9 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_josmdbw8/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_2rjkdw00/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023_josmdbw8/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_2rjkdw00/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
            ^^^^^^^^
   File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
@@ -162,9 +162,9 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_1t3j2jev/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_ujbb5w2u/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023_1t3j2jev/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_ujbb5w2u/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
            ^^^^^^^^
   File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
@@ -336,9 +336,9 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_2y0rnx6x/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_muogmaml/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023_2y0rnx6x/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_muogmaml/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
            ^^^^^^^^
   File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
@@ -370,9 +370,9 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_pa7d4y93/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_96_ya_ut/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023_pa7d4y93/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_96_ya_ut/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
            ^^^^^^^^
   File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
@@ -404,9 +404,9 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_iivdeo4k/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_icuonuhu/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023_iivdeo4k/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_icuonuhu/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
            ^^^^^^^^
   File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
@@ -438,9 +438,9 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_3er_66ze/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_2otonjxo/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023_3er_66ze/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_2otonjxo/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
            ^^^^^^^^
   File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
@@ -612,9 +612,9 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023__jkupmmt/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_8k1ssmf8/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023__jkupmmt/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_8k1ssmf8/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
            ^^^^^^^^
   File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
@@ -646,9 +646,9 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_l3hdbwc0/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_sicn3xh3/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023_l3hdbwc0/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_sicn3xh3/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
            ^^^^^^^^
   File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
@@ -680,9 +680,9 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_76hd4mes/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_dv53e3tv/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023_76hd4mes/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_dv53e3tv/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
            ^^^^^^^^
   File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
@@ -714,9 +714,9 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_wbee9htd/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_dbavxqmg/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023_wbee9htd/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_dbavxqmg/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
            ^^^^^^^^
   File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
