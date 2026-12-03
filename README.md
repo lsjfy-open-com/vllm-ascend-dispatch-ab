@@ -15,6 +15,7 @@
 | 为什么选这些优化项（总览） | `鲲鹏920_图下发_流程拆分与优化空间.md` |
 | 每个环节具体改哪里、谁改、怎么验收 | `鲲鹏920_图下发_技术方案.md` |
 | 逐环节代码行号与社区证据 | `鲲鹏920_图下发全环节拆解与优化方案.md`、`.research/vllm-ascend_host侧PR证据表_20261130.md` |
+| 社区里报告过的性能劣化问题，以及由此启发的优化点子 | `.research/vllm-ascend_性能劣化issue筛选_20261203.md`（31 条，归成 6 类） |
 | 公开基线、官方 benchmark 套件、profiler | `公开测试资源与baseline对比方案.md` |
 | GitHub Actions 在 openEuler 容器里跑出的 x86_64 / aarch64 结果 | `ci-results/` |
 
