@@ -43,8 +43,10 @@ A 的 ⑤ PA 分支对**每一层**都调 `_npu_paged_attention_get_workspace(qu
 
 B 在层循环外初始化 `workspace = None`，第一层查到后其余层复用（每步仍用当前 `seq_lens` 重新查，不沿用捕获期的 workspace）。
 
-- 和 main #15579 的差别：main 在**捕获期**用 `get_capture_resource(_PA_WORKSPACE_KEY, …)` 按 key 缓存 workspace，update 时不再查；
-  0.23 的 update 路径没有这个缓存，而 `context_lens` 每步变化，直接套 main 的做法会改变行为，所以这里只做"每步一次"。
+- 和 main 的关系：思路来自 #15579（已合入），**是回移，不是新贡献**。三者的做法：
+  - #15579 合入时：每步算一组键（`seq_lens` 地址、各张量的形状和类型、头数、scale），键不变就复用、变了重新查；
+  - main 现在（有了 UpdatableGraph 之后）：在**捕获期**用 `get_capture_resource(_PA_WORKSPACE_KEY, …)` 按 key 缓存，update 时不再查；
+  - 补丁 120：每步只查第一层，其余层直接复用，**没有键判断**。比 #15579 少了"层配置不同就重新查"的保护。
 - 等价性：`_npu_paged_attention` 的 36 次调用 kwargs（含 `workspace` 的形状 / dtype / 设备）与 A 逐项相同；
   唯一变化是 `pa_get_workspace` 计数 36 → 1。
 - 风险（只能在容器确认）：假设 `_npu_paged_attention_get_workspace` 的返回值只取决于形状和 `context_lens`，不取决于 `query / key_cache /

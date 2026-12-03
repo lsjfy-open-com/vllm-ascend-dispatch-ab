@@ -5,7 +5,7 @@
                  graph_params = get_graph_params()
              with torch.npu.stream(update_stream):
 +                # [AB-120] workspace 查询提到层循环外：同一注意力组里各层的形状和 seq_lens 相同，每步用第一层的参数查一次即可
-+                # （main #15579 的做法是按资源键缓存；这里保留"每步用当前 seq_lens 重新查"，不沿用捕获期的 workspace）。
++                # 思路来自 main #15579（回移）。#15579 每步按一组键判断、键变了才重新查；这里简化为只用第一层的结果，没有键判断。
 +                # 依据与等价性说明见 patches/v0.23.0/README.md。
 +                workspace = None
                  for key, param, handle, event in zip(
