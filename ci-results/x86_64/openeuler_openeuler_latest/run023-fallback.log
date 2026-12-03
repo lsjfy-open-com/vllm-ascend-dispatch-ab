@@ -59,11 +59,11 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_j60azvwc/vllm_ascend/attention/attention_v1.py", line 43, in <module>
+  File "/tmp/ab023_jjtv947n/vllm_ascend/attention/attention_v1.py", line 43, in <module>
     from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/tmp/ab023_j60azvwc/vllm_ascend/attention/attention_mask.py", line 35, in <module>
+  File "/tmp/ab023_jjtv947n/vllm_ascend/attention/attention_mask.py", line 35, in <module>
     class AttentionMaskBuilder:
-  File "/tmp/ab023_j60azvwc/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
+  File "/tmp/ab023_jjtv947n/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
     def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
                                                      ^^^^^^^^^^^
 AttributeError: module 'torch' has no attribute 'dtype'
@@ -92,11 +92,11 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_9fi1_x23/vllm_ascend/attention/attention_v1.py", line 43, in <module>
+  File "/tmp/ab023_hpwneujc/vllm_ascend/attention/attention_v1.py", line 43, in <module>
     from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/tmp/ab023_9fi1_x23/vllm_ascend/attention/attention_mask.py", line 35, in <module>
+  File "/tmp/ab023_hpwneujc/vllm_ascend/attention/attention_mask.py", line 35, in <module>
     class AttentionMaskBuilder:
-  File "/tmp/ab023_9fi1_x23/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
+  File "/tmp/ab023_hpwneujc/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
     def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
                                                      ^^^^^^^^^^^
 AttributeError: module 'torch' has no attribute 'dtype'
@@ -125,11 +125,11 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_4rgxuuk9/vllm_ascend/attention/attention_v1.py", line 43, in <module>
+  File "/tmp/ab023_m7axmrxe/vllm_ascend/attention/attention_v1.py", line 43, in <module>
     from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/tmp/ab023_4rgxuuk9/vllm_ascend/attention/attention_mask.py", line 35, in <module>
+  File "/tmp/ab023_m7axmrxe/vllm_ascend/attention/attention_mask.py", line 35, in <module>
     class AttentionMaskBuilder:
-  File "/tmp/ab023_4rgxuuk9/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
+  File "/tmp/ab023_m7axmrxe/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
     def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
                                                      ^^^^^^^^^^^
 AttributeError: module 'torch' has no attribute 'dtype'
@@ -158,11 +158,11 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_51etbhsc/vllm_ascend/attention/attention_v1.py", line 43, in <module>
+  File "/tmp/ab023_37z_jiz4/vllm_ascend/attention/attention_v1.py", line 43, in <module>
     from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/tmp/ab023_51etbhsc/vllm_ascend/attention/attention_mask.py", line 35, in <module>
+  File "/tmp/ab023_37z_jiz4/vllm_ascend/attention/attention_mask.py", line 35, in <module>
     class AttentionMaskBuilder:
-  File "/tmp/ab023_51etbhsc/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
+  File "/tmp/ab023_37z_jiz4/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
     def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
                                                      ^^^^^^^^^^^
 AttributeError: module 'torch' has no attribute 'dtype'
@@ -459,11 +459,11 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_cb3btrmr/vllm_ascend/attention/attention_v1.py", line 43, in <module>
+  File "/tmp/ab023_4ml28gvc/vllm_ascend/attention/attention_v1.py", line 43, in <module>
     from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/tmp/ab023_cb3btrmr/vllm_ascend/attention/attention_mask.py", line 35, in <module>
+  File "/tmp/ab023_4ml28gvc/vllm_ascend/attention/attention_mask.py", line 35, in <module>
     class AttentionMaskBuilder:
-  File "/tmp/ab023_cb3btrmr/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
+  File "/tmp/ab023_4ml28gvc/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
     def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
                                                      ^^^^^^^^^^^
 AttributeError: module 'torch' has no attribute 'dtype'
@@ -492,11 +492,11 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_wz0v2irp/vllm_ascend/attention/attention_v1.py", line 43, in <module>
+  File "/tmp/ab023_9t6jp1g9/vllm_ascend/attention/attention_v1.py", line 43, in <module>
     from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/tmp/ab023_wz0v2irp/vllm_ascend/attention/attention_mask.py", line 35, in <module>
+  File "/tmp/ab023_9t6jp1g9/vllm_ascend/attention/attention_mask.py", line 35, in <module>
     class AttentionMaskBuilder:
-  File "/tmp/ab023_wz0v2irp/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
+  File "/tmp/ab023_9t6jp1g9/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
     def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
                                                      ^^^^^^^^^^^
 AttributeError: module 'torch' has no attribute 'dtype'
@@ -525,11 +525,11 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_serqd2r7/vllm_ascend/attention/attention_v1.py", line 43, in <module>
+  File "/tmp/ab023_8b619rex/vllm_ascend/attention/attention_v1.py", line 43, in <module>
     from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/tmp/ab023_serqd2r7/vllm_ascend/attention/attention_mask.py", line 35, in <module>
+  File "/tmp/ab023_8b619rex/vllm_ascend/attention/attention_mask.py", line 35, in <module>
     class AttentionMaskBuilder:
-  File "/tmp/ab023_serqd2r7/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
+  File "/tmp/ab023_8b619rex/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
     def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
                                                      ^^^^^^^^^^^
 AttributeError: module 'torch' has no attribute 'dtype'
@@ -558,11 +558,11 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_0c4veg86/vllm_ascend/attention/attention_v1.py", line 43, in <module>
+  File "/tmp/ab023_lvcof8j2/vllm_ascend/attention/attention_v1.py", line 43, in <module>
     from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/tmp/ab023_0c4veg86/vllm_ascend/attention/attention_mask.py", line 35, in <module>
+  File "/tmp/ab023_lvcof8j2/vllm_ascend/attention/attention_mask.py", line 35, in <module>
     class AttentionMaskBuilder:
-  File "/tmp/ab023_0c4veg86/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
+  File "/tmp/ab023_lvcof8j2/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
     def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
                                                      ^^^^^^^^^^^
 AttributeError: module 'torch' has no attribute 'dtype'
@@ -859,11 +859,11 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_y79rmaf8/vllm_ascend/attention/attention_v1.py", line 43, in <module>
+  File "/tmp/ab023_8gwrinap/vllm_ascend/attention/attention_v1.py", line 43, in <module>
     from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/tmp/ab023_y79rmaf8/vllm_ascend/attention/attention_mask.py", line 35, in <module>
+  File "/tmp/ab023_8gwrinap/vllm_ascend/attention/attention_mask.py", line 35, in <module>
     class AttentionMaskBuilder:
-  File "/tmp/ab023_y79rmaf8/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
+  File "/tmp/ab023_8gwrinap/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
     def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
                                                      ^^^^^^^^^^^
 AttributeError: module 'torch' has no attribute 'dtype'
@@ -892,11 +892,11 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_wuw9l0dv/vllm_ascend/attention/attention_v1.py", line 43, in <module>
+  File "/tmp/ab023_h0bslwdu/vllm_ascend/attention/attention_v1.py", line 43, in <module>
     from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/tmp/ab023_wuw9l0dv/vllm_ascend/attention/attention_mask.py", line 35, in <module>
+  File "/tmp/ab023_h0bslwdu/vllm_ascend/attention/attention_mask.py", line 35, in <module>
     class AttentionMaskBuilder:
-  File "/tmp/ab023_wuw9l0dv/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
+  File "/tmp/ab023_h0bslwdu/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
     def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
                                                      ^^^^^^^^^^^
 AttributeError: module 'torch' has no attribute 'dtype'
@@ -925,11 +925,11 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_b1ell91b/vllm_ascend/attention/attention_v1.py", line 43, in <module>
+  File "/tmp/ab023_nqtpmvhe/vllm_ascend/attention/attention_v1.py", line 43, in <module>
     from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/tmp/ab023_b1ell91b/vllm_ascend/attention/attention_mask.py", line 35, in <module>
+  File "/tmp/ab023_nqtpmvhe/vllm_ascend/attention/attention_mask.py", line 35, in <module>
     class AttentionMaskBuilder:
-  File "/tmp/ab023_b1ell91b/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
+  File "/tmp/ab023_nqtpmvhe/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
     def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
                                                      ^^^^^^^^^^^
 AttributeError: module 'torch' has no attribute 'dtype'
@@ -958,11 +958,11 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_6tw0emnt/vllm_ascend/attention/attention_v1.py", line 43, in <module>
+  File "/tmp/ab023_kwcbquny/vllm_ascend/attention/attention_v1.py", line 43, in <module>
     from vllm_ascend.attention.attention_mask import AttentionMaskBuilder
-  File "/tmp/ab023_6tw0emnt/vllm_ascend/attention/attention_mask.py", line 35, in <module>
+  File "/tmp/ab023_kwcbquny/vllm_ascend/attention/attention_mask.py", line 35, in <module>
     class AttentionMaskBuilder:
-  File "/tmp/ab023_6tw0emnt/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
+  File "/tmp/ab023_kwcbquny/vllm_ascend/attention/attention_mask.py", line 44, in AttentionMaskBuilder
     def get_attn_mask(self, max_seq_len: int, dtype: torch.dtype):
                                                      ^^^^^^^^^^^
 AttributeError: module 'torch' has no attribute 'dtype'
