@@ -46,7 +46,8 @@ IMAGE=<镜像名:标签> bash acl/inspect_image.sh    # 只读查看 vllm-ascend
 IMAGE=<镜像名:标签> bash acl/run_container_023.sh   # 用镜像起测试容器（不挂卡、不联网），仓库挂在 /ab
 python3 acl/acl_probe.py --selftest   # 没有卡也能跑：用假库验证探测脚本自己的控制流与清理
 python3 acl/e2e_probe.py --selftest   # E2E-H 可行性探测的自检：临时目录里放假的 torch / vllm_ascend 包，验证流程、json schema、退出码 2、子进程超时
-python3 acl/patch_overlay.py --selftest   # B 补丁覆盖层的自检：假包上验证拷贝、打补丁、sha256 校验、diff（需要 patch、diff 命令）
+python3 acl/patch_overlay.py --selftest   # B 补丁覆盖层的自检：假包上验证拷贝、打补丁、sha256 校验、diff（需要 diff 命令；有 patch 命令时还会把内置应用器和 patch 的结果逐字节比较）
+（打补丁工具）                          # 没有 patch 命令时自动用 acl/patch_overlay.py 的内置应用器（纯标准库，和 patch 的结果逐字节相同）；AB_PATCH_TOOL=python|external|auto 可强制
 python3 dispatch_ab_mock/src_v023.py --selftest   # vllm-ascend 0.23.0 源码副本的校验与加载（FIA 一步 36 × begin/end/算子）
 python3 acl/run_023_ab.py --selftest        # 0.23 ⑤ 图参数更新老路径的 A/B 夹具：A / B / 空白对照等价核对、计数、计时、json（带 repo_release）、r023| 行
 bash patches/v0.23.0/selftest.sh            # 0.23 的四个补丁：拷贝 → 按顺序 dry-run → 打上 → --source-dir 加载 → 与 A 等价核对 → 补丁 120、210 / 211 专项核对（需要 patch 命令）
@@ -94,6 +95,7 @@ patches/               按版本的 B 补丁（容器里的 vllm-ascend 0.23–0
   v0.23.0/              110 复用设备上的 query_start_loc、120 PA workspace 按键复用（回移 main #15579）、210 / 211 FIA 参数模板（优化原型，收益很小）（130 未生成）；sets.txt 补丁集合；README.md 说明与 selftest.sh
 real/                  真机完整测试（暂停）：AGENT_TASK.md、survey_npu_host.sh、bench_serve.sh 等
 ci/ci_run.sh           GitHub Actions 用：docker 拉镜像 → 跑 → 结果落 ci-results/
+ci/host_selftest.sh     GitHub Actions 的主机侧自检步骤（正文 ci/host_selftest_body.sh）；失败时把末尾日志写进步骤摘要
 .github/workflows/     openEuler 容器内运行的工作流
 .research/             研究过程档案（x86 探针、配对批测方法、PR 证据表等）
 ```

@@ -270,7 +270,12 @@ def ab023_lines():
         for sec in r["cpus"]:
             for fx in sec.get("fixtures", []):
                 key = (sec.get("label") or sec.get("cpu"), fx["op"], fx["batch"], fx.get("layers", 36), r.get("params", {}).get("patch_set") or "all")
+                if (fx.get("variant") or "A") == "blank":
+                    key = key[:4] + ("blank",)   # 空白对照是空集合，各补丁集合共用同一份：按 放置 + 算子 + 批 + 层数 对齐，不按集合
                 groups.setdefault(key, {}).setdefault(fx.get("variant") or "A", []).append(fx)
+    for key, by_v in list(groups.items()):        # 没有自带空白对照的集合，借用同一 放置 / 算子 / 批 / 层数 的空集合空白对照（旧结果里 blank 带着集合名的照常可用）
+        if "blank" not in by_v:
+            by_v["blank"] = groups.get(key[:4] + ("blank",), {}).get("blank", [])
 
     def med(fxs, v, seg):
         """同一变体多份结果取中位数的中位数；没有返回 None。"""
@@ -297,6 +302,8 @@ def ab023_lines():
         return str(int(m)) if float(m).is_integer() else f"{m:.1f}"
 
     for (label, op, batch, layers, pset), by_v in sorted(groups.items(), key=lambda kv: (kv[0][1], kv[0][2], kv[0][4], str(kv[0][0]))):
+        if pset == "blank" and not (by_v.get("A") or by_v.get("B")):
+            continue   # 只有空白对照的空集合行不输出：blank_step 已经写进各补丁集合的 r023| 行
         def save(seg):
             a, b = med(by_v.get("A"), "A", seg), med(by_v.get("B"), "B", seg)
             return f"{100 * (1 - b / a):.1f}" if a and b else NA

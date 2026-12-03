@@ -15,6 +15,8 @@
 #                                               #   base = 110 + 120（回移）；210 = base + 210（⑤ FIA 模板，每步 copy）；211 = base + 210 + 211（字典常驻，不 copy）
 #                                               #   容器里（AB_SOURCE=installed）B 的覆盖层按集合分开：/ab/patched/v0.23.0-set-<集合名>
 #   AB_RESULTS=/tmp/r bash acl/run_023.sh      # 结果目录（默认 dispatch_ab_mock/results；CI 容器里指到挂载的可写目录）
+#   AB_PATCH_TOOL=python bash acl/run_023.sh   # 打补丁的工具：python = acl/patch_overlay.py 的内置应用器（纯标准库），external = patch 命令，auto = 有 patch 用 patch、
+#                                               #   没有用内置的（默认）。开头会打印一行"打补丁工具：…"。vendored 和容器里（AB_SOURCE=installed）两条路径都用它
 #
 # 顺序：自检 → 每个补丁集合：空白对照（B 的流程、空集合 blank，标签 blank）→ 每个夹具 A → B 交替 AB_REPEATS 轮 → 每轮 --compare → 文字汇报。
 # 结果：dispatch_ab_mock/results/ab023_<主机>_<时间>_<A|B|blank>_<op>_b<batch>_set<集合名>.json / .md；report_text.sh 把它们汇成 r023| 行。
@@ -74,7 +76,17 @@ case "$SRC" in
   vendored|installed) ;;
   *) echo "AB_SOURCE 只能是 vendored / installed（当前 $SRC）"; exit 2 ;;
 esac
-if ! command -v patch >/dev/null 2>&1; then echo "需要 patch 命令（打 B 补丁用）"; exit 2; fi
+# 打补丁工具：有 patch 命令就用它，没有就用 acl/patch_overlay.py 的内置应用器（纯标准库，和 patch 的结果逐字节相同）；
+# AB_PATCH_TOOL=python|external|auto 可强制（auto 是默认）。工具由 patch_overlay.py --print-patch-tool 解析，下面打印一行用了哪种。
+if PATCH_TOOL=$("$PY" "$HERE/patch_overlay.py" --print-patch-tool 2>/dev/null); then
+  # vendored 和 installed 两条路径都由 run_023_ab.py / patch_overlay.py 按同一个选择打补丁
+  case "$PATCH_TOOL" in
+    external) note "打补丁工具：patch 命令（源码来源 $SRC）" ;;
+    python)   note "打补丁工具：内置应用器（没有 patch 命令；acl/patch_overlay.py 的 apply_unified_diff，纯标准库；源码来源 $SRC）" ;;
+  esac
+else
+  echo "无法确定打补丁工具：AB_PATCH_TOOL 只能是 auto / external / python（当前 '${AB_PATCH_TOOL:-}'）"; exit 2
+fi
 "$PY" - "${ALLOW_PY39:-0}" <<'EOF' || exit 2
 import sys
 if sys.version_info < (3, 10) and not (len(sys.argv) > 1 and sys.argv[1] == "1"):
@@ -93,10 +105,12 @@ run_variant() {
   local common=(--source "$SRC" --op "$op" --batch "$batch" --layers "$LAYERS" --rounds "$ROUNDS" --loops "$LOOPS" --output "$RESULTS"
                 --patch-set "$pset" "${EXTRA[@]+"${EXTRA[@]}"}" "$@")
   if [ "$v" = "blank" ]; then
-    # 空白对照 = B 的流程，但集合 blank 是空的（sets.txt 里 "blank="）：一个补丁都不打，数字应与 A 相同
+    # 空白对照 = B 的流程，但集合 blank 是空的（sets.txt 里 "blank="）：一个补丁都不打，数字应与 A 相同。
+    # 以前的空白对照传的是当前集合，量的其实是 B；文字汇报里 blank 按算子 + 批大小 + 层数对齐，不按集合
+    common[14]="--patch-set"; common[15]=blank
     "$PY" "$HERE/run_023_ab.py" --variant B --label blank --patches-dir "$ROOT/patches/$VER" "${common[@]}"
   elif [ "$v" = "B" ] && [ "$SRC" = "installed" ]; then
-    # 容器：B 走覆盖层（拷贝 site-packages/vllm_ascend → 按集合打 patch -p1 → sha256 校验 → PYTHONPATH 前置），原装文件一个字节不动
+    # 容器：B 走覆盖层（拷贝 site-packages/vllm_ascend → 按集合打补丁（patch 命令或内置应用器）→ sha256 校验 → PYTHONPATH 前置），原装文件一个字节不动
     AB_PATCH_SET="$pset" bash "$HERE/patch_b.sh" run "$VER" "$PY" "$HERE/run_023_ab.py" --variant B "${common[@]}"
   else
     "$PY" "$HERE/run_023_ab.py" --variant "$v" "${common[@]}"

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # patches/v0.23.0 的本机自检：拷贝 A → 按文件名顺序每个补丁 `patch -p1 --dry-run` → 真打上 → 用 --source-dir 加载这份 B → 与 A 等价核对 + 计时对比。
 # 不碰卡、不改 source_v0.23.0/（那是 A，不可手改）；全部在临时目录里做，退出时删掉。
+# 没有 patch 命令的机器请用 `python3 acl/patch_overlay.py --selftest`，它会把内置应用器和 patch 的结果逐字节比较。
 #
 #   bash patches/v0.23.0/selftest.sh            # 需要 Python >= 3.10
 #   DEV=1 bash patches/v0.23.0/selftest.sh      # 开发模式：允许 Python 3.9（数字不可汇报）

@@ -57,6 +57,7 @@ acl/                      有卡（鲲鹏 920 + HDK + CANN）但不能跑模型�
   E2E主机侧全流程方案.md     三层口径（① 调用单价 / ② E2E-H 主机侧全流程 / ③ 真正端到端）各自能回答什么；三种替身策略预判；探测 → mock → B 补丁三步
   e2e_probe.py             E2E-H 可行性探测（只读）：环境 / 三种替身策略（各一个子进程，带超时）/ 算子静态扫描 / 模型配置与 CPU 加载权重 / ACL；写 e2e_probe.json + 文字汇报；无 torch 或无 vllm_ascend 退出码 2；--selftest 用假包
   patch_overlay.py         B 补丁覆盖层：拷贝 site-packages/vllm_ascend → /ab/patched/<版本>[-set-<集合名>]/，打 patches/<版本>/*.patch 或某个补丁集合（--patch-set / AB_PATCH_SET），写 A/B sha256 清单和 overlay.diff；build / verify；--selftest
+  （打补丁工具）             没有 patch 命令时自动用 acl/patch_overlay.py 的内置应用器（纯标准库，和 patch 的结果逐字节相同）；`AB_PATCH_TOOL=python|external|auto` 可强制
   patch_b.sh               覆盖层的 bash 包装：build / verify / export / run（PYTHONPATH 前置运行一条命令）
   run_023_ab.py            vllm-ascend 0.23.0 的 ⑤ 图参数更新老路径 A/B 夹具：③ build + ⑤ update_graph_params（PA / FIA 分支）+ 重放段；--variant A|B、--source vendored|installed|dir、--patch-set、--compare、--selftest（含 210 / 211 的 kwargs 逐项核对、c8 分支、重新捕获图）；结果带每步堆块净增量和调用算子时 ⑤ 持有的字节数；--acl-backend 可选
   run_023.sh               一键：打印仓库版本 → 自检 → 每个补丁集合（SETS，默认 base 210 211）：空白对照（空集合）→ 每个夹具 A / B 交替 → --compare → 文字汇报；源码来源自动判断（能 import vllm_ascend → installed，B 走 patch_b.sh run；否则 vendored），AB_SOURCE 可强制；AB_RESULTS 换结果目录
@@ -92,6 +93,7 @@ dispatch_ab_mock/          测试包（可整体拷走）
   source_v0.23.0/          vllm-ascend v0.23.0 的 5 个源文件（含 platform.py）+ vLLM v0.23.0 的 config/vllm.py + 2 个空 __init__ + SOURCES.json（git blob sha + sha256）；等同 A，不可手改
   results/                 输出（git 忽略）
 ci/  .github/workflows/    GitHub Actions：x86_64 / aarch64 runner 上用 docker 跑 openEuler 镜像
+ci/host_selftest.sh（+ host_selftest_body.sh）   主机侧自检步骤的正文和包装：失败时把带执行轨迹的末尾日志写进 $GITHUB_STEP_SUMMARY（令牌没有下载日志的权限时靠它看原因）
 ci-results/                CI 跑出的报告，按 架构/镜像 分目录
 .research/                 研究档案：环节拆分、PR 证据表、配对块分析脚本、trace 模板
 *.md（根目录）              研究文档；总览是 `鲲鹏920_图下发_流程拆分与优化空间.md`

@@ -9,7 +9,7 @@
              （顺序同 0.23 NPUModelRunner._model_forward 的非 ENPU 分支：先 run_model 再 update）
 
 A   = 原样（--source vendored：仓库里按字节落盘的 v0.23.0 源码；--source installed：容器里 sys.path 上的第一份 vllm_ascend）
-B   = 把 patches/v0.23.0/*.patch 打到 A 的临时副本上（patch -p1），其余完全一样；
+B   = 把 patches/v0.23.0/*.patch 打到 A 的临时副本上（有 patch 命令就 patch -p1，没有就用 patch_overlay.py 的内置应用器；AB_PATCH_TOOL 可强制），其余完全一样；
        --patch-set <集合名> 时只打 patches/v0.23.0/sets.txt 里该集合列出的补丁（base / 210 / 211 / blank），结果文件名带 _set<集合名>
 blank= 对照组：B 的流程，但补丁目录为空（--patches-dir 指向空目录，--label blank），用来证明"拷贝 + 打补丁 + 加载"本身不改变数字
 
@@ -124,7 +124,18 @@ def apply_patches(tree, patches_dir, files=None):
     for p in (sorted(patches_dir.glob("*.patch")) if files is None else files):
         rec = {"name": p.name, "sha256": hashlib.sha256(p.read_bytes()).hexdigest(), "status": None}
         raw = p.read_bytes()
-        if _patch(tree, raw, extra=("--dry-run",)) == 0:
+        rec["tool"] = patch_overlay.resolve_patch_tool()   # external = patch 命令；python = 内置应用器（容器里没有 patch 命令时，例如 CI 的 openEuler 镜像）
+        if rec["tool"] == "python":
+            # 内置应用器不做 dry-run、不认识"已经打过"：先直接打；打不上且补丁里每一行新增内容都已在目标文件里，才算已经打过（容器里 patch_b.sh 建好的覆盖层）
+            rc, notes = patch_overlay.apply_patch_bytes(raw, tree, p.name)
+            if rc == 0:
+                rec["status"] = "applied"
+            elif _applied_stamp(p, tree):
+                rec["status"] = "already_applied"
+            else:
+                rec["status"] = "failed"
+                sys.stderr.write(f"补丁 {p.name} 打不上（内置应用器）：\n{notes}")
+        elif _patch(tree, raw, extra=("--dry-run",)) == 0:
             rc = _patch(tree, raw, extra=("--forward", "-N"))
             rec["status"] = "applied" if rc == 0 else "failed"
         elif _patch(tree, raw, extra=("-R", "--dry-run")) == 0:
@@ -136,6 +147,20 @@ def apply_patches(tree, patches_dir, files=None):
         if rec["status"] == "failed":
             raise SystemExit(f"补丁 {p.name} 打不上：源码可能不是 v0.23.0 原文，或与前面的补丁冲突")
     return out
+
+
+def _applied_stamp(p, tree):
+    """内置应用器的"已经打过"判断：容器里 patch_b.sh 建好的覆盖层，其输出目录里有一份 patch_applied.json，列着成功打上的补丁（名字 + sha256）。
+    这份补丁的 sha256 在其中，并且 tree 就在那个覆盖层目录下，才算已经打过；其余情况一律 False。"""
+    try:
+        import os
+        out = Path(os.environ.get("AB_PATCH_OUT") or (patch_overlay.HERE / "overlay_out"))
+        stamp = json.loads((out / "patch_applied.json").read_text(encoding="utf-8"))
+        return (stamp.get("schema") == "acl_patch_applied/1"
+                and Path(stamp.get("dir", "")).resolve() == Path(tree).resolve().parent
+                and any(x.get("sha256") == hashlib.sha256(Path(p).read_bytes()).hexdigest() for x in stamp.get("patches", [])))
+    except (OSError, ValueError, AttributeError, KeyError):
+        return False
 
 
 def _patch(tree, raw, extra=()):

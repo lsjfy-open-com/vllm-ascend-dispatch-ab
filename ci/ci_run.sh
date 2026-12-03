@@ -5,7 +5,8 @@
 # 退出码：0 = 跑完或"预期内的不可用"（镜像拉不到、架构不符、Python 太旧被脚本拒绝）；其他 = 脚本本身出错，或容器里 run_023.sh 的等价核对不通过。
 #
 # run_023.sh 这一步（run023）：仓库整个挂到容器的 /ab，QUICK=1 跑一遍补丁集合 base / 210 / 211；QUICK 因为环境以外的原因失败时回退到
-#   SETS="base 210 211" ROUNDS=3 LOOPS=50 再跑一次。容器里没有 patch 命令、Python < 3.10（22.03）都是"预期内的不可用"：记进 env.txt 的 status，不让任务失败。
+#   SETS="base 210 211" ROUNDS=3 LOOPS=50 再跑一次。容器里没有 patch 命令时 run_023.sh 自动用 acl/patch_overlay.py 的内置应用器打补丁（不再是"预期内的不可用"）；
+#   Python < 3.10（22.03）仍是"预期内的不可用"：记进 env.txt 的 status，不让任务失败。
 #   结果：report023.md = 各集合 B 的 Markdown 汇总；report023.txt = 文字汇报的 0.23 说明行 + r023| 行（一行一个夹具一个集合，带 set= / allocA= / allocB=）。
 set -u
 IMAGE=${1:?用法: ci/ci.sh <image> [matrix] [额外参数]}
@@ -27,9 +28,6 @@ run023() {
   rc=$?
   set -e
   if [ "$rc" -ne 0 ]; then
-    if grep -q "需要 patch 命令" "$OUT/run023.log"; then
-      echo "${tag}status: RUN023_NO_PATCH" >> "$OUT/env.txt"; echo "容器里没有 patch 命令，run_023.sh 按设计拒绝运行（B 的补丁打不上）"; rm -f "$OUT/run023.log"; return 0
-    fi
     if grep -q "需要 Python >= 3.10" "$OUT/run023.log"; then
       echo "${tag}status: RUN023_PY_TOO_OLD" >> "$OUT/env.txt"; echo "容器里的 python3 低于 3.10，run_023.sh 按设计拒绝运行"; rm -f "$OUT/run023.log"; return 0
     fi
