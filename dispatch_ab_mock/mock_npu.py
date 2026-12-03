@@ -418,11 +418,11 @@ class _Missing:
         raise AttributeError(f"替身 torch 没有实现 {self._name}（只能出现在 import 时求值的标注里）")
 
     def __getattr__(self, item):
-        raise AttributeError(f"替身 torch 没有实现 {self._name}.{item}")
+        return _Missing(f"{self._name}.{item}")   # 标注里会连着取：torch_npu._C._NPUTaskGroupHandle；真正调用时才报错
 
 
 class _TorchStub(types.ModuleType):
-    """torch 替身模块：install() 里显式设置过的属性照常；没有设置的返回 _Missing 占位（见 _Missing 的说明）。"""
+    """torch / torch_npu / torch.npu 的替身模块：install() 里显式设置过的属性照常；没有设置的返回 _Missing 占位（见 _Missing 的说明）。"""
 
     def __getattr__(self, name):
         if name.startswith("__") or (self.__name__ + "." + name) in sys.modules:
@@ -445,7 +445,7 @@ def install(counts):
     torch.zeros = lambda *shape: Tensor([0] * math.prod(shape), shape, dtype="float32")
     torch.get_default_device = lambda: "npu"
 
-    npu = types.ModuleType("torch.npu")
+    npu = _TorchStub("torch.npu")
     npu.NPUGraph = NPUGraph
     npu.Stream = Stream
     npu.Event = Event
@@ -461,7 +461,7 @@ def install(counts):
     npu.synchronize = lambda: _C.hit("device_sync")
     torch.npu = npu
 
-    torch_npu = types.ModuleType("torch_npu")
+    torch_npu = _TorchStub("torch_npu")
     torch_npu._npu_fused_infer_attention_score_get_max_workspace = _fia_get_max_workspace
     torch_npu._npu_fused_infer_attention_score_v2_get_max_workspace = _fiav2_get_max_workspace
     torch_npu._npu_paged_attention_get_workspace = _pa_get_workspace

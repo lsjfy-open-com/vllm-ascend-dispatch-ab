@@ -28,7 +28,7 @@ echo "$out" | grep -E "捕获的批大小|结论"
 python3 acl/run_023_ab.py --selftest --dev-py39
 bash -n patches/*/*.sh
 rc=0; out=$(bash patches/v0.23.0/selftest.sh 2>&1) || rc=$?      # 期望 0：拷贝 → patch -p1 --dry-run → 打上 → --source-dir 加载 → 与 A 等价核对（bash -e 下不能写 out=$(…); rc=$?）
-echo "$out" | grep -E "dry-run|已打|等价核对|通过  [①-⑤]|selftest.sh"
+echo "$out" | grep -E "dry-run|已打|等价核对|通过  [①②③④⑤]|selftest.sh"
 [ "$rc" -eq 0 ] && echo "patches/v0.23.0/selftest.sh：四个补丁 dry-run / 打上 / 加载 / 等价核对（110、120 回移 + 210、211 优化原型）通过"
 rc=0; out=$(python3 acl/e2e_probe.py --output /tmp/e2e_probe.json 2>&1) || rc=$?   # 期望 2：没有 torch / vllm_ascend（同样不能写 out=$(…); rc=$?）
 echo "$out" | head -1
