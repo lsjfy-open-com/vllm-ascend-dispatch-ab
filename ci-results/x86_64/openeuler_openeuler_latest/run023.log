@@ -59,11 +59,11 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_4nk459p_/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+  File "/tmp/ab023_m03qfnid/vllm_ascend/attention/attention_v1.py", line 59, in <module>
     from vllm_ascend.compilation.acl_graph import (
-  File "/tmp/ab023_4nk459p_/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+  File "/tmp/ab023_m03qfnid/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
     class GraphParams:
-  File "/tmp/ab023_4nk459p_/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+  File "/tmp/ab023_m03qfnid/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
     handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
                             ^^^^^^^^^^^^
 AttributeError: module 'torch_npu' has no attribute '_C'
@@ -92,11 +92,11 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_z9k8fw3a/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+  File "/tmp/ab023_72ze24qu/vllm_ascend/attention/attention_v1.py", line 59, in <module>
     from vllm_ascend.compilation.acl_graph import (
-  File "/tmp/ab023_z9k8fw3a/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+  File "/tmp/ab023_72ze24qu/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
     class GraphParams:
-  File "/tmp/ab023_z9k8fw3a/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+  File "/tmp/ab023_72ze24qu/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
     handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
                             ^^^^^^^^^^^^
 AttributeError: module 'torch_npu' has no attribute '_C'
@@ -125,11 +125,11 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_gkg0nalc/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+  File "/tmp/ab023_tmtwx8zt/vllm_ascend/attention/attention_v1.py", line 59, in <module>
     from vllm_ascend.compilation.acl_graph import (
-  File "/tmp/ab023_gkg0nalc/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+  File "/tmp/ab023_tmtwx8zt/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
     class GraphParams:
-  File "/tmp/ab023_gkg0nalc/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+  File "/tmp/ab023_tmtwx8zt/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
     handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
                             ^^^^^^^^^^^^
 AttributeError: module 'torch_npu' has no attribute '_C'
@@ -158,11 +158,11 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_m90lhtzg/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+  File "/tmp/ab023_0n2mzig2/vllm_ascend/attention/attention_v1.py", line 59, in <module>
     from vllm_ascend.compilation.acl_graph import (
-  File "/tmp/ab023_m90lhtzg/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+  File "/tmp/ab023_0n2mzig2/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
     class GraphParams:
-  File "/tmp/ab023_m90lhtzg/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+  File "/tmp/ab023_0n2mzig2/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
     handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
                             ^^^^^^^^^^^^
 AttributeError: module 'torch_npu' has no attribute '_C'
@@ -327,11 +327,11 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_gempfcjm/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+  File "/tmp/ab023_nqe1yt3v/vllm_ascend/attention/attention_v1.py", line 59, in <module>
     from vllm_ascend.compilation.acl_graph import (
-  File "/tmp/ab023_gempfcjm/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+  File "/tmp/ab023_nqe1yt3v/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
     class GraphParams:
-  File "/tmp/ab023_gempfcjm/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+  File "/tmp/ab023_nqe1yt3v/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
     handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
                             ^^^^^^^^^^^^
 AttributeError: module 'torch_npu' has no attribute '_C'
@@ -360,11 +360,11 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_pkewimjm/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+  File "/tmp/ab023_hh1cm598/vllm_ascend/attention/attention_v1.py", line 59, in <module>
     from vllm_ascend.compilation.acl_graph import (
-  File "/tmp/ab023_pkewimjm/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+  File "/tmp/ab023_hh1cm598/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
     class GraphParams:
-  File "/tmp/ab023_pkewimjm/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+  File "/tmp/ab023_hh1cm598/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
     handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
                             ^^^^^^^^^^^^
 AttributeError: module 'torch_npu' has no attribute '_C'
@@ -393,11 +393,11 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_98haiyt3/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+  File "/tmp/ab023_g0hwmij4/vllm_ascend/attention/attention_v1.py", line 59, in <module>
     from vllm_ascend.compilation.acl_graph import (
-  File "/tmp/ab023_98haiyt3/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+  File "/tmp/ab023_g0hwmij4/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
     class GraphParams:
-  File "/tmp/ab023_98haiyt3/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+  File "/tmp/ab023_g0hwmij4/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
     handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
                             ^^^^^^^^^^^^
 AttributeError: module 'torch_npu' has no attribute '_C'
@@ -426,11 +426,11 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_gbntmirw/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+  File "/tmp/ab023_0sie9dvk/vllm_ascend/attention/attention_v1.py", line 59, in <module>
     from vllm_ascend.compilation.acl_graph import (
-  File "/tmp/ab023_gbntmirw/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+  File "/tmp/ab023_0sie9dvk/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
     class GraphParams:
-  File "/tmp/ab023_gbntmirw/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+  File "/tmp/ab023_0sie9dvk/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
     handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
                             ^^^^^^^^^^^^
 AttributeError: module 'torch_npu' has no attribute '_C'
@@ -595,11 +595,11 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_s8o_5oxb/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+  File "/tmp/ab023_5xiaaue8/vllm_ascend/attention/attention_v1.py", line 59, in <module>
     from vllm_ascend.compilation.acl_graph import (
-  File "/tmp/ab023_s8o_5oxb/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+  File "/tmp/ab023_5xiaaue8/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
     class GraphParams:
-  File "/tmp/ab023_s8o_5oxb/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+  File "/tmp/ab023_5xiaaue8/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
     handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
                             ^^^^^^^^^^^^
 AttributeError: module 'torch_npu' has no attribute '_C'
@@ -628,11 +628,11 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_8p92lih6/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+  File "/tmp/ab023_j0nymm4n/vllm_ascend/attention/attention_v1.py", line 59, in <module>
     from vllm_ascend.compilation.acl_graph import (
-  File "/tmp/ab023_8p92lih6/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+  File "/tmp/ab023_j0nymm4n/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
     class GraphParams:
-  File "/tmp/ab023_8p92lih6/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+  File "/tmp/ab023_j0nymm4n/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
     handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
                             ^^^^^^^^^^^^
 AttributeError: module 'torch_npu' has no attribute '_C'
@@ -661,11 +661,11 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_gkffq3z8/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+  File "/tmp/ab023_jn3vgbsp/vllm_ascend/attention/attention_v1.py", line 59, in <module>
     from vllm_ascend.compilation.acl_graph import (
-  File "/tmp/ab023_gkffq3z8/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+  File "/tmp/ab023_jn3vgbsp/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
     class GraphParams:
-  File "/tmp/ab023_gkffq3z8/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+  File "/tmp/ab023_jn3vgbsp/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
     handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
                             ^^^^^^^^^^^^
 AttributeError: module 'torch_npu' has no attribute '_C'
@@ -694,11 +694,11 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_qtmp5lgy/vllm_ascend/attention/attention_v1.py", line 59, in <module>
+  File "/tmp/ab023_qrp_xcvk/vllm_ascend/attention/attention_v1.py", line 59, in <module>
     from vllm_ascend.compilation.acl_graph import (
-  File "/tmp/ab023_qtmp5lgy/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
+  File "/tmp/ab023_qrp_xcvk/vllm_ascend/compilation/acl_graph.py", line 293, in <module>
     class GraphParams:
-  File "/tmp/ab023_qtmp5lgy/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
+  File "/tmp/ab023_qrp_xcvk/vllm_ascend/compilation/acl_graph.py", line 296, in GraphParams
     handles: dict[int, list[torch_npu._C._NPUTaskGroupHandle]]
                             ^^^^^^^^^^^^
 AttributeError: module 'torch_npu' has no attribute '_C'
