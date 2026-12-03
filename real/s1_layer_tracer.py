@@ -38,13 +38,21 @@ from collections import Counter
 from pathlib import Path
 
 TARGET = "vllm_ascend.compilation.updatable_graph"
-COLS = ["step_idx", "wall_start_ns", "warm", "n_tasks", "update_ns", "presync_ns", "ws_ns", "begin_ns", "op_ns", "end_ns", "rec_ns", "loop_ns", "dev_us", "opdev_us", "ops"]
+COLS = ["step_idx", "wall_start_ns", "warm", "n_tasks", "update_ns", "presync_ns", "ws_ns", "begin_ns", "op_ns", "end_ns", "rec_ns", "loop_ns", "dev_us", "opdev_us", "same", "ptr_same", "ops"]
 # S1_SYNC_BEFORE=1：每层更新前先等更新流上的任务全部做完（单独记到 presync_ns）。
 # 用来判断"算子调用"那段时间是主机自己的开销，还是在排队等卡执行；默认不开，因为会拖慢每一步。
 SYNC_BEFORE = os.environ.get("S1_SYNC_BEFORE") == "1"
 # S1_OP_DEVICE=1：每层更新前后在更新流上各记一个时间戳，等这一层做完后读出时长（记到 opdev_us）。
 # 回答"卡上执行这一层更新要多久"：接近每层主机耗时 → 主机在等卡；远小于主机耗时 → 瓶颈在主机侧的调用。诊断用，会拖慢每一步。
 OP_DEVICE = os.environ.get("S1_OP_DEVICE") == "1"
+# S1_PTRS=1：每步记录每个更新任务的"可变参数"签名（地址、形状、主机侧取值），统计有多少任务和上一步完全相同。
+# 用来回答"有没有哪一步的更新其实什么都没改、可以跳过"。开销很小。
+PTRS = os.environ.get("S1_PTRS") == "1"
+# S1_GROUP=k：把相邻 k 个注意力融合算子的更新任务并成一个更新组（一个 handle、一个事件）。0 = 不合并，和 vllm-ascend 原样一致。
+# 每个组只在头尾各做一次 begin / end / record，省下中间任务的事务开销；组与组之间仍然保持"更新下一组时设备在算上一组"。
+# 只在本脚本启动的进程里生效，不改 vllm-ascend 的文件。实验用：结果是否正确需要另外核对。
+GROUP = int(os.environ.get("S1_GROUP") or 0)
+SIG_KEYS = ("actual_seq_lengths", "actual_seq_lengths_kv", "block_table")
 OP_NAMES = {"npu_fused_infer_attention_score": "fia", "npu_fused_infer_attention_score_v2": "fia2", "_npu_paged_attention": "pa"}
 
 
@@ -82,8 +90,31 @@ class LayerTracer:
 
 
 
-def install(tracer):
-    """给已经导入的 vllm_ascend.compilation.updatable_graph 装钩子。返回挂上的钩子名列表。"""
+def _sig_of(kwargs):
+    """一个更新任务里"每步会变的参数"的签名：(地址/类型/形状, 主机上能看到的取值)。设备张量的内容主机上看不到，不比较取值。"""
+    ptr, val = [], []
+    for k in SIG_KEYS:
+        v = kwargs.get(k)
+        if hasattr(v, "data_ptr"):
+            ptr.append((k, v.data_ptr(), tuple(v.shape)))
+            val.append(None)
+        elif hasattr(v, "__len__"):
+            ptr.append((k, type(v).__name__, len(v)))
+            val.append((k, tuple(int(x) for x in v)))
+        else:
+            ptr.append((k, type(v).__name__))
+            val.append((k, None if v is None else int(v)))
+    return tuple(ptr), tuple(val)
+
+
+def install(tracer, group=None, ptrs=None):
+    """给已经导入的 vllm_ascend.compilation.updatable_graph 装钩子。返回挂上的钩子名列表。
+
+    group=S1_GROUP：把相邻 k 个 FIA 任务并成一个更新组（一个 handle、一个事件）；0 表示不合并（和 vllm-ascend 原样一致）。
+    ptrs=S1_PTRS：每步记录各任务的参数签名，统计和上一步相同的任务数。
+    """
+    group = GROUP if group is None else group
+    ptrs = PTRS if ptrs is None else ptrs
     mod = sys.modules[TARGET]
     torch = sys.modules["torch"]
     npu = torch.npu
@@ -92,47 +123,91 @@ def install(tracer):
     pc = time.perf_counter_ns
     orig_apply = Task.apply
     orig_update = Graph.update
+    orig_register = Graph.register_task
+    orig_capture_end = Graph.capture_end
     hooks = []
+    _prev = [None, False]   # 上一步各任务的签名；是否已经打印过参数类型
 
     class _Ws:
         v = 0   # 这一步里查 workspace 花的时间
         presync = 0   # 这一步里"更新前同步"花的时间（只在 S1_SYNC_BEFORE / S1_OP_DEVICE 时非零）
-        opdev = 0.0   # 这一步里各层"卡上执行更新"的时长之和（µs，只在 S1_OP_DEVICE 时非零）
+        opdev = 0.0   # 这一步里各层"更新在卡上的执行"时长之和（µs，只在 S1_OP_DEVICE 时非零）
         postsync = 0   # 这一步里"更新后同步"花的时间（只在 S1_OP_DEVICE 时非零）
         ea = eb = None
 
-    def apply(self, update_stream, _ws):
-        a = pc()
+    def apply1(self, update_stream, ws, first, last):
+        """一个任务的更新。first / last：它是不是所在更新组的第一 / 最后一个任务（组合并后，组内只在头尾做 begin / end / record）。"""
         acc = tracer.acc
         if acc is None:   # 不在 update() 里（不应发生）：走原路径
             return orig_apply(self, update_stream)
-        ws = _ws
+        post = 0
         if SYNC_BEFORE or OP_DEVICE:
             s0 = pc()
             update_stream.synchronize()
             ws.presync += pc() - s0
         if OP_DEVICE:
             ws.ea.record(update_stream)
-        npu.graph_task_update_begin(update_stream, self.handle)
+        a = pc()   # 更新前同步不计入 begin
+        if first:
+            npu.graph_task_update_begin(update_stream, self.handle)
         b = pc()
         self.operation(**self.kwargs)
         c = pc()
-        npu.graph_task_update_end(update_stream)
+        if last:
+            npu.graph_task_update_end(update_stream)
         d = pc()
         if OP_DEVICE:
             ws.eb.record(update_stream)
             s1 = pc()
             update_stream.synchronize()
             ws.postsync += pc() - s1
+            post = pc() - s1
             ws.opdev += ws.ea.elapsed_time(ws.eb) * 1000
-        self.event.record(update_stream)
+        if last:
+            self.event.record(update_stream)
         e = pc()
         acc[0] += b - a
         acc[1] += c - b
         acc[2] += d - c
-        acc[3] += e - d
+        acc[3] += e - d - post   # 更新后同步不计入 record
         acc[4] += 1
         acc[5][op_tag(self.operation)] += 1
+
+    def apply(self, update_stream, _ws=None):
+        apply1(self, update_stream, _Ws(), True, True)
+
+    def register_task(self, operation, kwargs, provider):
+        if not group or op_tag(operation) not in ("fia", "fia2"):
+            return orig_register(self, operation, kwargs, provider)
+        stream = torch.npu.current_stream()
+        n = getattr(self, "_s1_n", 0) + 1
+        self._s1_n = n
+        if (n - 1) % group == 0:
+            self._s1_event = torch.npu.ExternalEvent()
+            self._s1_event.wait(stream)
+            self._s1_event.reset(stream)
+            torch.npu.graph_task_group_begin(stream)
+            self._s1_pending = []
+        operation(**kwargs)
+        provider_index = self.provider_sizes.get(provider, 0)
+        task = Task(operation, mod.weak_ref_tensors(kwargs), provider, provider_index, None, self._s1_event)
+        self.provider_sizes[provider] = provider_index + 1
+        self.tasks.append(task)
+        self._s1_pending.append(task)
+        if n % group == 0:
+            handle = torch.npu.graph_task_group_end(stream)
+            for t in self._s1_pending:
+                t.handle = handle
+            self._s1_pending = []
+
+    def capture_end(self):
+        pend = getattr(self, "_s1_pending", None)
+        if pend:   # 最后一个组没凑满 k 个：在构图结束前把它收尾
+            handle = torch.npu.graph_task_group_end(torch.npu.current_stream())
+            for t in pend:
+                t.handle = handle
+            self._s1_pending = []
+        return orig_capture_end(self)
 
     def update(self, update_stream, resolved_tasks):
         ws = _Ws()
@@ -144,6 +219,18 @@ def install(tracer):
             if eb.query():
                 dev = f"{ea.elapsed_time(eb) * 1000:.1f}"
             tracer.pending = None
+        n_same = n_ptr = -1
+        if ptrs:
+            sigs = [_sig_of(t.kwargs) for t in resolved_tasks]
+            if _prev[0] is not None and len(_prev[0]) == len(sigs):
+                n_ptr = sum(a[0] == b[0] for a, b in zip(sigs, _prev[0]))
+                n_same = sum(a == b for a, b in zip(sigs, _prev[0]))
+            if not _prev[1]:
+                _prev[1] = True
+                print("[s1] 每步传给更新算子的可变参数（前 2 个任务）：", file=sys.stderr, flush=True)
+                for s in sigs[:2]:
+                    print(f"[s1]   地址/类型/形状 {s[0]}\n[s1]   主机侧取值   {s[1]}", file=sys.stderr, flush=True)
+            _prev[0] = sigs
         t0 = pc()
         get_ws = sys.modules["torch_npu"]._npu_paged_attention_get_workspace
         acc = [0, 0, 0, 0, 0, Counter()]
@@ -156,7 +243,8 @@ def install(tracer):
             ws_buffer = {}
             pa_op = sys.modules["torch_npu"]._npu_paged_attention
             get_key = mod._get_ws_key
-            for task in resolved_tasks:
+            n = len(resolved_tasks)
+            for i, task in enumerate(resolved_tasks):
                 if task.operation == pa_op:
                     ws_key = get_key(task.kwargs)
                     if ws_buffer.get(ws_key) is None:
@@ -166,7 +254,12 @@ def install(tracer):
                         ws_buffer[ws_key] = get_ws(**ws_kwargs)
                         ws.v += pc() - w0
                     task.kwargs["workspace"] = ws_buffer[ws_key]
-                task.apply(update_stream, ws)
+                if group:
+                    first = i == 0 or task.handle is not resolved_tasks[i - 1].handle
+                    last = i == n - 1 or resolved_tasks[i + 1].handle is not task.handle
+                else:
+                    first = last = True
+                apply1(task, update_stream, ws, first, last)
             t2 = pc()
             eb.record(update_stream)
         t3 = pc()
@@ -175,12 +268,17 @@ def install(tracer):
         loop = (t2 - t1) - acc[0] - acc[1] - acc[2] - acc[3] - ws.v - ws.presync - ws.postsync
         with tracer.lock:
             tracer.w.writerow([tracer.step, time.time_ns(), int(tracer.step < tracer.warmup), acc[4], t3 - t0, ws.presync, ws.v,
-                               acc[0], acc[1], acc[2], acc[3], loop, dev, f"{ws.opdev:.1f}", "+".join(f"{k}={v}" for k, v in sorted(acc[5].items()))])
+                               acc[0], acc[1], acc[2], acc[3], loop, dev, f"{ws.opdev:.1f}", n_same, n_ptr,
+                               "+".join(f"{k}={v}" for k, v in sorted(acc[5].items()))])
             tracer.step += 1
 
     Task.apply = apply
     Graph.update = update
     hooks += ["GraphUpdateTask.apply", "UpdatableGraph.update"]
+    if group:
+        Graph.register_task = register_task
+        Graph.capture_end = capture_end
+        hooks += ["UpdatableGraph.register_task", "UpdatableGraph.capture_end"]
     if orig_update.__doc__:
         update.__doc__ = orig_update.__doc__
     return hooks
@@ -239,6 +337,9 @@ def summarize_rows(rows):
     out = {"steps": len(rows)}
     for c in ("n_tasks", "update_ns", "presync_ns", "ws_ns", "begin_ns", "op_ns", "end_ns", "rec_ns", "loop_ns", "dev_us", "opdev_us"):
         out[c] = med([float(r[c]) for r in rows if r.get(c) not in ("", None)])
+    on = [r for r in rows if r.get("same") not in ("", None, "-1")]
+    out["same"] = 100.0 * sum(float(r["same"]) for r in on) / max(1, sum(float(r["n_tasks"]) for r in on)) if on else -1.0
+    out["ptr_same"] = 100.0 * sum(float(r["ptr_same"]) for r in on) / max(1, sum(float(r["n_tasks"]) for r in on)) if on else -1.0
     out["ops"] = Counter(r["ops"] for r in rows).most_common(1)[0][0] if rows else ""
     return out
 
@@ -267,6 +368,9 @@ def render(summaries, labels):
     row("其中 循环本身", "loop_ns", "µs", scale=1e-3)
     row("设备上执行时长（估）", "dev_us", "µs", scale=1.0)
     row("其中 各层更新在卡上的执行时长（开了 S1_OP_DEVICE 才有）", "opdev_us", "µs", scale=1.0)
+    for name, key in (("可变参数和上一步完全相同的任务占比（开了 S1_PTRS 才有）", "same"), ("其中 地址 / 类型 / 形状相同的任务占比", "ptr_same")):
+        cells = [f"{s[key]:.0f} %" if s[key] >= 0 else "—" for s in summaries]
+        lines.append(f"| {name} | " + " | ".join(cells) + " |")
     lines.append("| 算子 | " + " | ".join(s["ops"] for s in summaries) + " |")
     lines.append("")
     lines.append("每层平均（µs）：")
@@ -315,18 +419,42 @@ def _selftest():
     import types
 
     d = tempfile.mkdtemp(prefix="s1_")
-    # 假的 updatable_graph 模块
+    # 假的 updatable_graph 模块（结构和真实的 0.30 版本一致）
     ug = types.ModuleType(TARGET)
     calls = []
+    ug.weak_ref_tensors = lambda kw: kw
 
     class Task:
-        def __init__(self, op, kw, handle=1):
-            self.operation, self.kwargs, self.handle, self.event = op, kw, handle, types.SimpleNamespace(record=lambda s: calls.append("rec"))
+        def __init__(self, op, kw, provider=None, provider_index=0, handle=1, event=None):
+            self.operation, self.kwargs, self.handle, self.event = op, kw, handle, event or types.SimpleNamespace(record=lambda s: calls.append("rec"))
+            self.provider, self.provider_index = provider, provider_index
 
         def apply(self, update_stream, ws=None):
             self.operation(**self.kwargs)
 
     class Graph:
+        def __init__(self):
+            self.tasks = []
+            self.provider_sizes = {}
+
+        def register_task(self, operation, kwargs, provider):
+            stream = fake_npu.current_stream()
+            event = fake_npu.ExternalEvent()
+            event.wait(stream)
+            event.reset(stream)
+            fake_npu.graph_task_group_begin(stream)
+            operation(**kwargs)
+            handle = fake_npu.graph_task_group_end(stream)
+            provider_index = self.provider_sizes.get(provider, 0)
+            self.provider_sizes[provider] = provider_index + 1
+            self.tasks.append(Task(operation, kwargs, provider, provider_index, handle, event))
+
+        def capture_end(self):
+            calls.append("capend")
+
+        def resolve_tasks(self, params):
+            return tuple(Task(t.operation, {**t.kwargs, **p}, t.provider, t.provider_index, t.handle, t.event) for t, p in zip(self.tasks, params))
+
         def update(self, update_stream, resolved_tasks):
             with fake_npu.stream(update_stream):
                 for t in resolved_tasks:
@@ -347,9 +475,25 @@ def _selftest():
         def elapsed_time(self, other):
             return 1.5
 
-    fake_npu = types.SimpleNamespace(Event=lambda enable_timing=False: Ev(), stream=lambda s: contextlib.nullcontext(),
-                                   graph_task_update_begin=lambda *a: calls.append("begin"), graph_task_update_end=lambda *a: calls.append("end"),
-                                   synchronize=lambda: calls.append("sync"))
+    class Ext(Ev):
+        def wait(self, s):
+            pass
+
+        def record(self, s):
+            calls.append("rec")
+
+        def reset(self, s):
+            pass
+
+    def group_end(s):
+        calls.append("grp_end")
+        return object()
+
+    fake_npu = types.SimpleNamespace(Event=lambda enable_timing=False: Ev(), ExternalEvent=Ext, current_stream=lambda: "stream",
+                                    stream=lambda s: contextlib.nullcontext(),
+                                    graph_task_update_begin=lambda *a: calls.append("begin"), graph_task_update_end=lambda *a: calls.append("end"),
+                                    graph_task_group_begin=lambda *a: calls.append("grp_begin"),
+                                    graph_task_group_end=group_end, synchronize=lambda: calls.append("sync"))
     S = types.SimpleNamespace(synchronize=lambda: calls.append("sync"))   # 假的更新流
     tn = types.SimpleNamespace(_npu_paged_attention=lambda **kw: None, _npu_paged_attention_get_workspace=lambda **kw: None)
     tn._npu_paged_attention.__name__ = "_npu_paged_attention"
@@ -360,8 +504,10 @@ def _selftest():
     ug.UpdatableGraph = Graph
     ug._get_ws_key = lambda kw: 1
     sys.modules[TARGET] = ug
+
+    # 1）不合并：每个任务各做一次 begin / op / end / record
     tr = LayerTracer(d, warmup=1)
-    hooks = install(tr)
+    hooks = install(tr, group=0, ptrs=False)
     ok = hooks == ["GraphUpdateTask.apply", "UpdatableGraph.update"]
     g = Graph()
     pa = tn._npu_paged_attention
@@ -372,8 +518,43 @@ def _selftest():
     ok = ok and len(rows) == 3 and rows[-1]["n_tasks"] == "5" and rows[-1]["ops"] == "fia=4+pa=1" and rows[-1]["warm"] == "0" and rows[0]["warm"] == "1"
     ok = ok and float(rows[-1]["dev_us"]) > 0 and all(int(rows[-1][c]) >= 0 for c in ("begin_ns", "op_ns", "end_ns", "rec_ns", "loop_ns", "ws_ns"))
     s = summarize_rows(rows)
+
+    # 2）每 2 个任务并成一组，并统计参数签名：5 个任务 → 3 个组，begin / end / record 各 3 次，算子仍是 5 次
+    tr2 = LayerTracer(d, warmup=0)
+    hooks2 = install(tr2, group=2, ptrs=True)
+
+    class T:
+        def __init__(self, p):
+            self.p, self.shape = p, (8,)
+
+        def data_ptr(self):
+            return self.p
+
+    prov = object()
+    g2 = Graph()
+    for i in range(5):
+        g2.register_task(op_fia, {"actual_seq_lengths": T(100 + i), "actual_seq_lengths_kv": [3], "block_table": T(200)}, prov)
+    h = [t.handle for t in g2.tasks]
+    ok = ok and hooks2[-2:] == ["UpdatableGraph.register_task", "UpdatableGraph.capture_end"] and h[0] is h[1] and h[1] is not h[2] and h[2] is h[3] and h[3] is not h[4]
+    calls.clear()
+    for kv in (4, 4, 5):
+        g2.update(S, g2.resolve_tasks([{"actual_seq_lengths_kv": [kv]}] * 5))
+    tr2.f.flush()
+    c = Counter(calls)
+    r = read_csv(tr2.path)
+    ok = ok and (c["begin"], c["fia"], c["end"], c["rec"]) == (9, 15, 9, 9) and "grp_end" not in c
+    # 第 1 步没有上一步可比（−1）；第 2 步取值没变 → 5 个任务全部相同；第 3 步取值变了 → 地址仍相同、取值不同
+    ok = ok and len(r) == 3 and r[0]["n_tasks"] == "5" and (r[0]["same"], r[0]["ptr_same"]) == ("-1", "-1")
+    ok = ok and (r[1]["same"], r[1]["ptr_same"], r[2]["same"], r[2]["ptr_same"]) == ("5", "5", "0", "5")
+    s2 = summarize_rows(r)
+    ok = ok and s2["same"] == 50.0 and s2["ptr_same"] == 100.0
+    # 最后一个组没凑满（5 个任务每 2 个一组 → 最后一组只有 1 个）：构图结束时收尾一次，再调用不会重复
+    calls.clear()
+    g2.capture_end()
+    g2.capture_end()
+    ok = ok and calls == ["grp_end", "capend", "capend"] and g2.tasks[4].handle is not h[3]
     print("s1_layer_tracer.py 自检：" + ("通过" if ok else "不通过") + f"  {rows[-1]}")
-    print(render([s], ["selftest"]))
+    print(render([s, s2], ["不合并", "每 2 个一组"]))
     return 0 if ok else 1
 
 
