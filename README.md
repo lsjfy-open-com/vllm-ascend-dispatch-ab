@@ -7,6 +7,7 @@
 | 想知道 | 看 |
 |---|---|
 | **我是 coding agent，要在内网服务器上跑这个测试** | `AGENTS.md` → `intranet/AGENT_TASK.md` |
+| **到目前为止验证了什么、哪些是我们的贡献、哪些只是回移** | `验证与贡献记录.md`（只记有结论的条目） |
 | **在有卡、有 CANN、但不能跑模型的鲲鹏 920 上量驱动入口成本** | `acl/AGENT_TASK.md`（任务书）、`acl/测试方案.md`（设计） |
 | **（暂停）有 NPU 的真机上跑完整的 vllm-ascend（main）测试** | `real/AGENT_TASK.md`；镜像怎么准备见 `real/IMAGE_PREP.md` |
 | 怎么在内网跑 | `dispatch_ab_mock/README.md` |
