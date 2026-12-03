@@ -58,6 +58,8 @@ jobs:
       - name: 手动指定的镜像
         if: github.event_name == 'workflow_dispatch' && inputs.image != ''
         run: ci/ci_run.sh "${{ inputs.image }}" "${{ (inputs.matrix == 'quick-full' && 'full') || inputs.matrix }}" "${{ inputs.matrix == 'quick-full' && '--quick' || '' }}"
+        env:
+          AB_CI_R023: ${{ inputs.r023 || 'quick' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -148,6 +150,8 @@ jobs:
       # 同上：run_ab.py 之后还有 run_023.sh（22.03 镜像两个脚本都因 Python 版本按设计拒绝，记状态不失败）
       - name: 容器内运行 run_ab.py + run_023.sh
         run: ci/ci_run.sh "${{ matrix.image }}" "${{ (inputs.matrix == 'quick-full' && 'full') || inputs.matrix }}" "${{ inputs.matrix == 'quick-full' && '--quick' || '' }}"
+        env:
+          AB_CI_R023: ${{ inputs.r023 || 'quick' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

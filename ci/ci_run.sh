@@ -24,7 +24,12 @@ run023() {
   local tag=${1:-} how=quick rc=0
   echo "## 容器内 run_023.sh（vllm-ascend 0.23.0 ⑤ 老路径 A/B，补丁集合 base / 210 / 211）" >> "$OUT/env.txt"
   set +e
-  docker run --rm -v "$ROOT":/ab -w /ab "$IMAGE" sh -c 'QUICK=1 bash acl/run_023.sh' > "$OUT/run023.log" 2>&1
+  if [ "${AB_CI_R023:-quick}" = full ]; then
+    # 手动触发时选 full：A / B 交替 3 轮，每轮 4 × 60 步，n=3，用于出正式数字（约多 5 分钟）
+    docker run --rm -v "$ROOT":/ab -w /ab "$IMAGE" sh -c 'SETS="base 210 211" ROUNDS=4 LOOPS=60 AB_REPEATS=3 bash acl/run_023.sh' > "$OUT/run023.log" 2>&1
+  else
+    docker run --rm -v "$ROOT":/ab -w /ab "$IMAGE" sh -c 'QUICK=1 bash acl/run_023.sh' > "$OUT/run023.log" 2>&1
+  fi
   rc=$?
   set -e
   if [ "$rc" -ne 0 ]; then
