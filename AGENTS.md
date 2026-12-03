@@ -56,10 +56,10 @@ acl/                      有卡（鲲鹏 920 + HDK + CANN）但不能跑模型�
   测试方案.md               设计：量什么、三种口径怎么相减、接口签名出处、哪些点必须靠探测确认
   E2E主机侧全流程方案.md     三层口径（① 调用单价 / ② E2E-H 主机侧全流程 / ③ 真正端到端）各自能回答什么；三种替身策略预判；探测 → mock → B 补丁三步
   e2e_probe.py             E2E-H 可行性探测（只读）：环境 / 三种替身策略（各一个子进程，带超时）/ 算子静态扫描 / 模型配置与 CPU 加载权重 / ACL；写 e2e_probe.json + 文字汇报；无 torch 或无 vllm_ascend 退出码 2；--selftest 用假包
-  patch_overlay.py         B 补丁覆盖层：拷贝 site-packages/vllm_ascend → /ab/patched/<版本>/，打 patches/<版本>/*.patch，写 A/B sha256 清单和 overlay.diff；build / verify；--selftest
+  patch_overlay.py         B 补丁覆盖层：拷贝 site-packages/vllm_ascend → /ab/patched/<版本>[-set-<集合名>]/，打 patches/<版本>/*.patch 或某个补丁集合（--patch-set / AB_PATCH_SET），写 A/B sha256 清单和 overlay.diff；build / verify；--selftest
   patch_b.sh               覆盖层的 bash 包装：build / verify / export / run（PYTHONPATH 前置运行一条命令）
-  run_023_ab.py            vllm-ascend 0.23.0 的 ⑤ 图参数更新老路径 A/B 夹具：③ build + ⑤ update_graph_params（PA / FIA 分支）+ 重放段；--variant A|B、--source vendored|installed|dir、--compare、--selftest；--acl-backend 可选
-  run_023.sh               一键：打印仓库版本 → 自检 → 空白对照（补丁目录为空）→ 每个夹具 A / B 交替 → --compare → 文字汇报；源码来源自动判断（能 import vllm_ascend → installed，B 走 patch_b.sh run；否则 vendored），AB_SOURCE 可强制
+  run_023_ab.py            vllm-ascend 0.23.0 的 ⑤ 图参数更新老路径 A/B 夹具：③ build + ⑤ update_graph_params（PA / FIA 分支）+ 重放段；--variant A|B、--source vendored|installed|dir、--patch-set、--compare、--selftest（含 210 / 211 的 kwargs 逐项核对、c8 分支、重新捕获图）；结果带每步堆块净增量和调用算子时 ⑤ 持有的字节数；--acl-backend 可选
+  run_023.sh               一键：打印仓库版本 → 自检 → 每个补丁集合（SETS，默认 base 210 211）：空白对照（空集合）→ 每个夹具 A / B 交替 → --compare → 文字汇报；源码来源自动判断（能 import vllm_ascend → installed，B 走 patch_b.sh run；否则 vendored），AB_SOURCE 可强制；AB_RESULTS 换结果目录
   check_capture_ladder.py   掉图自检（不碰卡）：给 --max-num-seqs 等启动参数，按 vllm-ascend 0.23.0 的源码算出哪些批大小有计算图、哪些会掉图；--selftest
   0.23镜像_查看_起容器_补丁AB测试.md   在 vllm-ascend 0.23 镜像里：查看镜像、起不挂卡的容器、打补丁前后的 A/B 测试方案与判读规则
   inspect_image.sh         只读查看镜像里装了什么（一次性容器，不挂卡），并存下 vllm_ascend 全部 .py 的 sha256 清单（A 基线）
@@ -68,7 +68,7 @@ acl/                      有卡（鲲鹏 920 + HDK + CANN）但不能跑模型�
   check_acl_env.sh         只读自检：Python、驱动 / CANN 版本、设备节点、库文件、脚本自检；不初始化设备
   run_acl.sh               一键：自检 → 探测 → acl-fake 基线 → acl-h2d 默认矩阵 → NUMA 放置（local / cross_socket）→ 文字汇报 → 打包
 patches/                   按版本的 B 补丁（patch -p1 格式，打到容器里 vllm_ascend 的拷贝上，不改安装文件）；README.md 是命名规则与各版本现状
-  v0.23.0/                 基于 tag v0.23.0：110-s2-reuse-query-start-loc（③ 复用设备上的 query_start_loc）、120-s2-cache-pa-workspace（⑤ PA workspace 按键复用，回移 main #15579）；130 未生成（问题不存在）；README.md + selftest.sh（第 5 步是 120 的专项核对）
+  v0.23.0/                 基于 tag v0.23.0：110-s2-reuse-query-start-loc（③ 复用设备上的 query_start_loc）、120-s2-cache-pa-workspace（⑤ PA workspace 按键复用，回移 main #15579）、210-fia-capture-plan / 211-fia-shared-kwargs（⑤ FIA 参数模板，本仓库提出的优化原型，收益很小）；130 未生成（问题不存在）；sets.txt（补丁集合 base / 210 / 211 / blank）；README.md + selftest.sh（第 5 步 120、第 6 步 210 / 211 的专项核对）
 real/                     真机（有 NPU 的宿主机）阶段：硬件摸底、镜像准备指南、起容器、环境核对、基线 bench
   AGENT_TASK.md            真机任务书（分"外网操作员"和"内网 agent"两段）
   survey_npu_host.sh       宿主机只读摸底：NPU 型号、驱动/固件版本、docker、磁盘

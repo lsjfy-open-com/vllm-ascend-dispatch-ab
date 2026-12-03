@@ -44,7 +44,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: rm -rf ci-results   # 只上传本次跑出的结果。仓库里已提交的结果若一起上传，发布任务合并时会用别的 job 里的旧副本覆盖新结果
-      - name: 容器内运行 run_ab.py
+      # ci/ci_run.sh：容器内先跑 run_ab.py，再跑 acl/run_023.sh（vllm-ascend 0.23.0 ⑤ 老路径 A/B，QUICK=1，补丁集合 base / 210 / 211；
+      # 没有补丁、没有 patch 命令、Python < 3.10 的镜像记状态不失败）。结果 report.md / report.json / report023.md / report023.txt 落到 ci-results/<arch>/<镜像名>/
+      - name: 容器内运行 run_ab.py + run_023.sh
         run: ci/ci_run.sh "${{ matrix.image }}" full
       - name: 手动指定的镜像
         if: github.event_name == 'workflow_dispatch' && inputs.image != ''
@@ -129,7 +131,7 @@ jobs:
           python3 acl/e2e_probe.py --selftest                  # 临时目录里放假的 torch / torch_npu / vllm / vllm_ascend / safetensors 包：全流程、json schema、退出码 2、策略子进程超时
           python3 acl/patch_overlay.py --selftest             # 临时假包：拷贝、patch -p1、A/B sha256 清单校验、diff -ru 存档
           # vllm-ascend 0.23.0 的 ⑤ 老路径 A/B：vendored 源码校验 + 加载、夹具自检（A / B / 空白对照等价核对、36 × begin/end/算子、json、r023| 行）、补丁 dry-run
-          python3 -m py_compile dispatch_ab_mock/src_v023.py acl/run_023_ab.py
+          python3 -m py_compile dispatch_ab_mock/src_v023.py acl/run_023_ab.py acl/patch_overlay.py
           python3 dispatch_ab_mock/src_v023.py --selftest
           python3 dispatch_ab_mock/src_v023.py --verify | tail -1
           # r3：仓库版本号（VERSION）、掉图自检（在 vendored 的 platform.py / vllm/config/vllm.py 上原样执行上游函数）、S0 打点（含掉图记录）
@@ -143,8 +145,8 @@ jobs:
           python3 acl/run_023_ab.py --selftest --dev-py39
           bash -n patches/*/*.sh
           rc=0; out=$(bash patches/v0.23.0/selftest.sh 2>&1) || rc=$?      # 期望 0：拷贝 → patch -p1 --dry-run → 打上 → --source-dir 加载 → 与 A 等价核对（bash -e 下不能写 out=$(…); rc=$?）
-          echo "$out" | grep -E "dry-run|已打|等价核对|selftest.sh"
-          [ "$rc" -eq 0 ] && echo "patches/v0.23.0/selftest.sh：两个补丁 dry-run / 打上 / 加载 / 等价核对通过"
+          echo "$out" | grep -E "dry-run|已打|等价核对|通过  [①-⑤]|selftest.sh"
+          [ "$rc" -eq 0 ] && echo "patches/v0.23.0/selftest.sh：四个补丁 dry-run / 打上 / 加载 / 等价核对（110、120 回移 + 210、211 优化原型）通过"
           rc=0; out=$(python3 acl/e2e_probe.py --output /tmp/e2e_probe.json 2>&1) || rc=$?   # 期望 2：没有 torch / vllm_ascend（同样不能写 out=$(…); rc=$?）
           echo "$out" | head -1
           [ "$rc" -eq 2 ] && python3 -c "import json; r=json.load(open('/tmp/e2e_probe.json')); assert r['schema']=='acl_e2e_probe/1' and r['exit_code']==2 and r['prerequisites']['env']['verdict']=='false' and 'torch' in r['prerequisites']['env']['reason']" \
@@ -165,7 +167,8 @@ jobs:
       - run: rm -rf ci-results   # 只上传本次跑出的结果。仓库里已提交的结果若一起上传，发布任务合并时会用别的 job 里的旧副本覆盖新结果
       - name: NUMA 内存绑定在 aarch64 上自检（系统调用号与 x86 不同）
         run: python3 dispatch_ab_mock/numa_policy.py --selftest
-      - name: 容器内运行 run_ab.py
+      # 同上：run_ab.py 之后还有 run_023.sh（22.03 镜像两个脚本都因 Python 版本按设计拒绝，记状态不失败）
+      - name: 容器内运行 run_ab.py + run_023.sh
         run: ci/ci_run.sh "${{ matrix.image }}" "${{ (inputs.matrix == 'quick-full' && 'full') || inputs.matrix }}" "${{ inputs.matrix == 'quick-full' && '--quick' || '' }}"
       - uses: actions/upload-artifact@v4
         if: always()

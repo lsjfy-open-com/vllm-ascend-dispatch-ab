@@ -1,0 +1,40 @@
+# 211-fia-shared-kwargs.patch —— 本仓库提出的优化原型，不是回移。基于 210 打上之后的文件（先打 210，再打 211）。
+#
+# 改哪里：同 210 的快路径，只改一处：kw = entry[2].copy() → kw = entry[2]。
+# 思路：210 每层每步仍要复制一次 17 项的模板字典；211 让每层的参数字典常驻（模板本身就是它），每步只原地改
+#        actual_seq_lengths / actual_seq_lengths_kv / block_table 三个键再调用，36 层省掉 36 次字典复制和 36 个临时字典。
+# 说明：各层捕获的张量（query / key / value / attn_output / softmax_lse）不同，所以字典只能"每层一个、跨步复用"，
+#        不能跨层共用同一个对象。
+# 不过期：与 210 相同（param 元组身份比对、workspace 身份比对、层数、graph_params 对象换了就清空）。
+# 风险：假设 torch_npu 不会保留传入的参数字典（和 main 上 B+ 的假设相同）—— 同一个字典对象会在连续两步之间被
+#        再次修改；如果真实算子异步读取这个字典，会读到下一步的值。另外字典会一直持有本步的两个列表和 block_table
+#        （原版调用完就释放）。这两点只能在真机上确认；确认之前用 210。
+#
+--- a/vllm_ascend/attention/attention_v1.py	2026-12-03 16:22:59
++++ b/vllm_ascend/attention/attention_v1.py	2026-12-03 16:22:59
+@@ -76,6 +76,7 @@
+ # （捕获进图的张量和全部标量）第一次运行时整理成一个模板字典，之后每步每层只做"取模板 → 填入本步变化的几个值 → 调用"。
+ # 缓存键：(id(graph_params), num_tokens)；每个捕获参数元组再做一次身份比较，不是同一个对象（重新捕获了图）就重建。
+ # "owner" 记着模板属于哪个 graph_params 对象，换了对象就把旧模板全部丢掉。draft 模型不走这里。
++# [AB-211] 在 210 之上：不再每步 template.copy()，每层的字典常驻、每步原地改三个键（见循环里的 [AB-211]）。
+ _FIA_UPDATE_PLANS = {"owner": None, "plans": {}}
+ _ATTN_KEYS_BUFFER = None
+ 
+@@ -740,7 +741,7 @@
+                             metadata_key = entry[1] if entry[1] is not None and entry[1] in attn_metadata else key
+                             metadata = attn_metadata.get(metadata_key)
+                             if metadata is not None:
+-                                kw = entry[2].copy()
++                                kw = entry[2]  # [AB-211] 不复制：这一层的字典常驻，每步只原地改这三个键
+                                 kw["actual_seq_lengths"] = metadata.actual_seq_lengths_q
+                                 kw["actual_seq_lengths_kv"] = metadata.seq_lens_list
+                                 if entry[3]:
+@@ -814,7 +815,7 @@
+                         sparse_mode = 0
+                     if plans is not None:
+                         # [AB-210] 原路径解析完这一层后，把不变的部分记成模板（键和顺序同下面的调用）。
+-                        # 本步变化的那几个值也先放进去，快路径每步都会覆盖它们。
++                        # [AB-211] 这个字典之后每步原地修改、不再复制，所以它就是这一层真正的参数字典。
+                         template = {
+                             "query": query,
+                             "key": key_cache,

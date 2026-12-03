@@ -49,8 +49,9 @@ python3 acl/e2e_probe.py --selftest   # E2E-H 可行性探测的自检：临时�
 python3 acl/patch_overlay.py --selftest   # B 补丁覆盖层的自检：假包上验证拷贝、打补丁、sha256 校验、diff（需要 patch、diff 命令）
 python3 dispatch_ab_mock/src_v023.py --selftest   # vllm-ascend 0.23.0 源码副本的校验与加载（FIA 一步 36 × begin/end/算子）
 python3 acl/run_023_ab.py --selftest        # 0.23 ⑤ 图参数更新老路径的 A/B 夹具：A / B / 空白对照等价核对、计数、计时、json（带 repo_release）、r023| 行
-bash patches/v0.23.0/selftest.sh            # 0.23 的两个补丁：拷贝 → dry-run → 打上 → --source-dir 加载 → 与 A 等价核对 → 补丁 120 专项核对（需要 patch 命令）
-DEV=1 bash acl/run_023.sh                   # 一键：打印仓库版本 → 自检 → 空白对照 → A / B 交替 → 文字汇报（本机 Python 3.9 要加 DEV=1；源码来源自动判断，不用设 AB_SOURCE）
+bash patches/v0.23.0/selftest.sh            # 0.23 的四个补丁：拷贝 → 按顺序 dry-run → 打上 → --source-dir 加载 → 与 A 等价核对 → 补丁 120、210 / 211 专项核对（需要 patch 命令）
+DEV=1 bash acl/run_023.sh                   # 一键：打印仓库版本 → 自检 → 每个补丁集合（base / 210 / 211）：空白对照 → A / B 交替 → 文字汇报（本机 Python 3.9 要加 DEV=1；源码来源自动判断，不用设 AB_SOURCE）
+SETS="base 210" DEV=1 bash acl/run_023.sh   # 只跑部分补丁集合（patches/v0.23.0/sets.txt）；结果文件名带 _set<集合名>，r023| 行带 set=
 python3 acl/check_capture_ladder.py --selftest          # 掉图自检的自检：按 0.23.0 源码算捕获阶梯，核对 issue #16049 的表格
 python3 acl/check_capture_ladder.py --max-num-seqs 32   # 用现场启动参数算：哪些批大小有计算图、哪些会掉图（退出码 1 = 有掉图）
 python3 real/s0_tracer.py --selftest           # S0 打点脚本的自检（假类）：分环节计时 + 掉图记录（graph_* 列）
@@ -90,7 +91,7 @@ acl/                   有卡但不能跑模型的鲲鹏 920：AGENT_TASK.md 任
   run_023_ab.py, run_023.sh      vllm-ascend 0.23.0 的 ⑤ 图参数更新老路径 A/B：--variant A|B、--source vendored|installed、--compare、--selftest；一键含空白对照与 A/B 交替
   check_capture_ladder.py  掉图自检：给启动参数，按 0.23.0 源码算哪些批大小会掉出计算图（vllm-ascend #16049）
 patches/               按版本的 B 补丁（容器里的 vllm-ascend 0.23–0.28 没有 UpdatableGraph，B 要按版本重写）
-  v0.23.0/              110 复用设备上的 query_start_loc、120 PA workspace 按键复用（回移 main #15579）（130 未生成）；README.md 说明与 selftest.sh
+  v0.23.0/              110 复用设备上的 query_start_loc、120 PA workspace 按键复用（回移 main #15579）、210 / 211 FIA 参数模板（优化原型，收益很小）（130 未生成）；sets.txt 补丁集合；README.md 说明与 selftest.sh
 real/                  真机完整测试（暂停）：AGENT_TASK.md、survey_npu_host.sh、bench_serve.sh 等
 ci/ci_run.sh           GitHub Actions 用：docker 拉镜像 → 跑 → 结果落 ci-results/
 .github/workflows/     openEuler 容器内运行的工作流

@@ -1,0 +1,12 @@
+# patches/v0.23.0 的补丁集合：每行 `集合名=补丁1,补丁2,…`，# 开头是注释。
+# 用法：python3 acl/run_023_ab.py --variant B --patch-set 210      （不传 --patch-set = 目录下全部补丁按文件名顺序打，和以前一样）
+#       SETS="base 210 211" bash acl/run_023.sh                       （每个集合各跑一遍 空白对照 → A → B 交替）
+#       AB_PATCH_SET=210 bash acl/patch_b.sh run v0.23.0 …           （容器里的覆盖层按集合打，目录 /ab/patched/v0.23.0-set-210）
+# base  = 目前 v0.23.0 的默认 B（两项回移：110 复用设备上的 query_start_loc、120 PA workspace 按键复用）
+# 210   = base + 210-fia-capture-plan.patch（⑤ FIA v1 分支：每层不变参数做成模板，每步 copy 后填入变化的值）
+# 211   = 210 + 211-fia-shared-kwargs.patch（每层字典常驻、不再 copy；以 210 打上之后的文件为基准）
+# blank = 空集合（空白对照：B 的流程，但不打任何补丁，数字应与 A 相同）
+base=110-s2-reuse-query-start-loc.patch,120-s2-cache-pa-workspace.patch
+210=110-s2-reuse-query-start-loc.patch,120-s2-cache-pa-workspace.patch,210-fia-capture-plan.patch
+211=110-s2-reuse-query-start-loc.patch,120-s2-cache-pa-workspace.patch,210-fia-capture-plan.patch,211-fia-shared-kwargs.patch
+blank=

@@ -1,0 +1,113 @@
+# 210-fia-capture-plan.patch —— 本仓库提出的优化原型，不是回移（基于 vllm-ascend tag v0.23.0 原文）
+#
+# 改哪里：vllm_ascend/attention/attention_v1.py，AscendAttentionBackendImpl.update_graph_params 最后一个 else 分支
+#        （FIA v1：npu_fused_infer_attention_score.out）。文件开头新增模块级缓存 _FIA_UPDATE_PLANS。
+# 思路：原版每步每层都"解包 22 项的 param 元组 → 两次 attn_metadata[metadata_key] 查找 + 一次 layer_name in attn_metadata
+#        → 构造 17 个关键字的参数 → begin → 算子 → end → record"。其中 query / key / value / attn_mask / attn_output /
+#        softmax_lse 这些张量和全部标量是捕获进图后就不变的；每步变化的只有 actual_seq_lengths、actual_seq_lengths_kv
+#        （来自 attn_metadata），以及非 SWA 模型的 block_table（原版同样每步从 attn_metadata 取）。
+#        210 把不变部分在每层第一次运行时整理成一个"模板字典"，之后每层只做
+#        "kw = template.copy() → 填入三个值 → op(**kw)"。每层仍有自己的参数字典。
+# 不过期：缓存键 (id(graph_params), num_tokens)；每层再比对 param 元组的身份（entry[0] is param），不是同一个对象
+#        （重新捕获图）就在原路径里重建；workspace 对象换了、层数变了整体重建；graph_params 对象换了就把旧模板全部清掉。
+#        元数据键不缓存，每步照原版规则重新判断（layer_name 在不在 attn_metadata 里），键查不到就回原路径。
+# 回原路径：draft 模型、_EXTRA_CTX.sinks（FIA v2）、PA 分支、元数据键查不到 —— 行为与原版相同。
+# 等价：发往设备的调用次数、顺序、每个调用的参数值与原版一致（patches/v0.23.0/selftest.sh 逐项核对）。
+# 风险：out=[attn_output, softmax_lse] 这个列表对象在原版里每次调用新建，210 里由模板持有、跨步复用
+#        （torch_npu 的 out 参数只读取列表里的张量，但真机要确认）；c8 量化分支（input_layout=BNSD、antiquant 参数）
+#        由模板一并缓存，夹具有用例，但没有真机验证。详见 patches/v0.23.0/README.md。
+#
+--- a/vllm_ascend/attention/attention_v1.py	2026-12-03 16:22:50
++++ b/vllm_ascend/attention/attention_v1.py	2026-12-03 16:22:50
+@@ -71,6 +71,12 @@
+ 
+ # default max value of sliding window size
+ SWA_INT_MAX = 2147483647
++
++# [AB-210] 本仓库提出的优化原型（不是回移）：⑤ update_graph_params 的 FIA v1 分支，每层参数里"每步不变"的部分
++# （捕获进图的张量和全部标量）第一次运行时整理成一个模板字典，之后每步每层只做"取模板 → 填入本步变化的几个值 → 调用"。
++# 缓存键：(id(graph_params), num_tokens)；每个捕获参数元组再做一次身份比较，不是同一个对象（重新捕获了图）就重建。
++# "owner" 记着模板属于哪个 graph_params 对象，换了对象就把旧模板全部丢掉。draft 模型不走这里。
++_FIA_UPDATE_PLANS = {"owner": None, "plans": {}}
+ _ATTN_KEYS_BUFFER = None
+ 
+ 
+@@ -705,13 +711,45 @@
+                 # window layers from accidentally sharing the same metadata.
+                 attn_keys = [attn_keys[index % num_layers] for index in range(graph_param_count)]
+             attn_count = 0
++            # [AB-210] 模板缓存（见文件开头的 _FIA_UPDATE_PLANS）。plans 为 None 表示这一步全部走原路径：
++            # draft 模型、workspace 对象换了、捕获到的层数变了。plans 是 (workspace, [每层一项])，每层一项在
++            # 该层第一次走原路径时记下：(param 元组, layer_name, 模板字典, 是否每步刷新 block_table)。元数据键不记，
++            # 每步照原版的规则重新判断（layer_name 在不在 attn_metadata 里），免得这一步和下一步的键不同时取错元数据。
++            plan_key = (id(graph_params), num_tokens)
++            plans = None if _EXTRA_CTX.is_draft_model else _FIA_UPDATE_PLANS["plans"].get(plan_key)
++            if plans is not None and (plans[0] is not workspace or len(plans[1]) != graph_param_count):
++                plans = None
++            if plans is None and not _EXTRA_CTX.is_draft_model:
++                if _FIA_UPDATE_PLANS["owner"] != plan_key[0]:
++                    _FIA_UPDATE_PLANS["owner"] = plan_key[0]  # 捕获参数对象换了：旧对象的模板全部丢弃
++                    _FIA_UPDATE_PLANS["plans"].clear()
++                plans = _FIA_UPDATE_PLANS["plans"][plan_key] = (workspace, [None] * graph_param_count)
+             with torch.npu.stream(update_stream):
+-                for key, param, handle, event in zip(
++                for layer_idx, (key, param, handle, event) in enumerate(zip(
+                     attn_keys,
+                     captured_attn_params,
+                     handles,
+                     events,
+-                ):
++                )):
++                    # [AB-210] 快路径：这一层的模板已经记下，且捕获参数元组还是同一个对象。每步变化的只有
++                    # actual_seq_lengths / actual_seq_lengths_kv（来自元数据）和（非 SWA 模型）block_table；
++                    # 元数据键查不到时也回原路径（那里会像原来一样抛 KeyError）。
++                    if plans is not None:
++                        entry = plans[1][layer_idx]
++                        if entry is not None and entry[0] is param:
++                            metadata_key = entry[1] if entry[1] is not None and entry[1] in attn_metadata else key
++                            metadata = attn_metadata.get(metadata_key)
++                            if metadata is not None:
++                                kw = entry[2].copy()
++                                kw["actual_seq_lengths"] = metadata.actual_seq_lengths_q
++                                kw["actual_seq_lengths_kv"] = metadata.seq_lens_list
++                                if entry[3]:
++                                    kw["block_table"] = metadata.block_tables
++                                torch.npu.graph_task_update_begin(update_stream, handle)
++                                torch_npu.npu_fused_infer_attention_score.out(**kw)
++                                torch.npu.graph_task_update_end(update_stream)
++                                event.record(update_stream)
++                                continue
+                     (
+                         query,
+                         key_cache,
+@@ -774,6 +812,30 @@
+                         }
+                         input_layout = "BNSD"
+                         sparse_mode = 0
++                    if plans is not None:
++                        # [AB-210] 原路径解析完这一层后，把不变的部分记成模板（键和顺序同下面的调用）。
++                        # 本步变化的那几个值也先放进去，快路径每步都会覆盖它们。
++                        template = {
++                            "query": query,
++                            "key": key_cache,
++                            "value": value,
++                            "block_table": block_tables,
++                            "atten_mask": attn_mask,
++                            "input_layout": input_layout,
++                            "block_size": block_size,
++                            "actual_seq_lengths": actual_seq_lengths_q,
++                            "actual_seq_lengths_kv": seq_lens,
++                            "num_key_value_heads": num_kv_heads,
++                            "num_heads": num_heads,
++                            "scale": scale,
++                            "sparse_mode": sparse_mode,
++                            "pre_tokens": pre_tokens,
++                            "next_tokens": next_tokens,
++                        }
++                        template.update(extra_args)
++                        template["workspace"] = workspace
++                        template["out"] = [attn_output, softmax_lse]
++                        plans[1][layer_idx] = (param, layer_name, template, sliding_window is None)
+                     torch_npu.npu_fused_infer_attention_score.out(
+                         query=query,
+                         key=key_cache,

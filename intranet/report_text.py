@@ -22,7 +22,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RESULTS = ROOT / "dispatch_ab_mock" / "results"
+RESULTS = Path(os.environ["AB_RESULTS"]) if os.environ.get("AB_RESULTS") else ROOT / "dispatch_ab_mock" / "results"  # AB_RESULTS：换个结果目录（CI 容器）
 NA = "NA"
 sys.path.insert(0, str(ROOT / "tools"))  # 仓库版本号（VERSION）在 tools/repo_version.py
 
@@ -254,20 +254,22 @@ def other_lines():
 def ab023_lines():
     """0.23 ⑤ 老路径的 A/B（acl/run_023_ab.py → results/ab023_*.json）。没有结果时不输出任何行，v1 文字汇报保持原样。
 
-    r023|<放置>|op=fia|batch=8|A_update=…|B_update=…|A_step=…|B_step=…|blank_step=…|upd_save=…|step_save=…|jitter=…
-    A / B / blank 各来自一份 json（params.label），按 放置 + 算子 + 批大小 对齐；缺的那项写 NA。sav = B 相对 A 的节省 %。
+    r023|<放置>|op=fia|batch=8|layers=36|set=<补丁集合>|A_update=…|B_update=…|A_step=…|B_step=…|blank_step=…|upd_save=…|step_save=…|jitter=…|n=…|allocA=…|allocB=…|tmpA=…|tmpB=…
+    A / B / blank 各来自一份 json（params.label），按 放置 + 算子 + 批大小 + 层数 + 补丁集合（params.patch_set，没有的旧 json 记作 all）对齐；缺的那项写 NA。
+    sav = B 相对 A 的节省 %。allocA / allocB = 每步的 Python 堆块净增量（中位数），tmpA / tmpB = 调用算子时 ⑤ 仍持有的字节数：都只报告、不下结论，旧 json 没有就写 NA。
     """
     reps = [r for r in (load_json(p) for p in sorted(glob.glob(str(RESULTS / "ab023_*.json")))) if r and r.get("cpus")]
     if not reps:
         return []
     L = ["# 0.23 ⑤ 老路径（vllm-ascend 0.23.0，acl/run_023_ab.py）。µs：update=⑤ update_graph_params step=build+synchronize+replay+update；"
-         "A=原样 B=patches/v0.23.0 blank=空白对照（补丁目录为空）；sav=B 相对 A 的节省 %"]
+         "A=原样 B=patches/v0.23.0 的某个补丁集合（set=）blank=空白对照（补丁目录为空）；sav=B 相对 A 的节省 %；"
+         "allocA/allocB=每步 Python 堆块净增量，tmpA/tmpB=调用算子时 ⑤ 仍持有的字节数（都只报告、不下结论）"]
     # groups[(放置, 算子, 批, 层数)][变体] = [同一变体的多份结果（A/B 交替几轮就各有几份）]
     groups = {}
     for r in reps:
         for sec in r["cpus"]:
             for fx in sec.get("fixtures", []):
-                key = (sec.get("label") or sec.get("cpu"), fx["op"], fx["batch"], fx.get("layers", 36))
+                key = (sec.get("label") or sec.get("cpu"), fx["op"], fx["batch"], fx.get("layers", 36), r.get("params", {}).get("patch_set") or "all")
                 groups.setdefault(key, {}).setdefault(fx.get("variant") or "A", []).append(fx)
 
     def med(fxs, v, seg):
@@ -281,13 +283,28 @@ def ab023_lines():
         p25, p75 = st.get("p25_us"), st.get("p75_us")
         return f"{p75 / p25:.3f}" if p25 and p75 else NA
 
-    for (label, op, batch, layers), by_v in sorted(groups.items(), key=lambda kv: (kv[0][1], kv[0][2], str(kv[0][0]))):
+    def alloc(fxs, v, part):
+        """每步堆块净增量（step）或调用算子时 ⑤ 持有的字节数（tmp）：同一变体多份结果取中位数；旧 json 没有这项返回 None。"""
+        vals = []
+        for fx in fxs or []:
+            a = fx.get("alloc_per_step") or {}
+            x = a.get("step_median") if part == "step" else (a.get("tmp_bytes") or {}).get("median")
+            if isinstance(x, (int, float)):
+                vals.append(x)
+        if not vals:
+            return None
+        m = statistics.median(vals)
+        return str(int(m)) if float(m).is_integer() else f"{m:.1f}"
+
+    for (label, op, batch, layers, pset), by_v in sorted(groups.items(), key=lambda kv: (kv[0][1], kv[0][2], kv[0][4], str(kv[0][0]))):
         def save(seg):
             a, b = med(by_v.get("A"), "A", seg), med(by_v.get("B"), "B", seg)
             return f"{100 * (1 - b / a):.1f}" if a and b else NA
-        L.append(f"r023|{label}|op={op}|batch={batch}|layers={layers}|A_update={f1(med(by_v.get('A'), 'A', 'update'))}|B_update={f1(med(by_v.get('B'), 'B', 'update'))}"
+        L.append(f"r023|{label}|op={op}|batch={batch}|layers={layers}|set={pset}|A_update={f1(med(by_v.get('A'), 'A', 'update'))}|B_update={f1(med(by_v.get('B'), 'B', 'update'))}"
                  f"|A_step={f1(med(by_v.get('A'), 'A', 'step'))}|B_step={f1(med(by_v.get('B'), 'B', 'step'))}|blank_step={f1(med(by_v.get('blank'), 'blank', 'step'))}"
-                 f"|upd_save={save('update')}|step_save={save('step')}|jitter={jitter_of(by_v.get('A'))}|n={len(by_v.get('A') or [])}")
+                 f"|upd_save={save('update')}|step_save={save('step')}|jitter={jitter_of(by_v.get('A'))}|n={len(by_v.get('A') or [])}"
+                 f"|allocA={alloc(by_v.get('A'), 'A', 'step') or NA}|allocB={alloc(by_v.get('B'), 'B', 'step') or NA}"
+                 f"|tmpA={alloc(by_v.get('A'), 'A', 'tmp') or NA}|tmpB={alloc(by_v.get('B'), 'B', 'tmp') or NA}")
     return L
 
 

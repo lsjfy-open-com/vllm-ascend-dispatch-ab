@@ -17,6 +17,8 @@
 #   AB_SITE_PACKAGES    A 所在的 site-packages；不设则用当前 python3 的 purelib
 #   AB_PATCH_OUT        清单 / diff / json 的输出目录，默认 acl/overlay_out/<版本>/
 #   AB_PATCH_PYTHON     用来找 site-packages 的解释器，默认 python3
+#   AB_PATCH_SET        补丁集合名（patches/<版本>/sets.txt 里的一行）：只打这个集合列出的补丁，B 放到 <root>/<版本>-set-<集合名>；
+#                       不设 = 目录下全部补丁按文件名顺序打（B 放到 <root>/<版本>，和以前一样）。acl/run_023.sh 在容器里按集合各建一份
 #
 # 退出码：0 成功；1 失败（找不到 A、有 patch 没打上、校验不一致、被运行的命令失败）；2 用法错误。
 set -uo pipefail
@@ -33,8 +35,11 @@ ARGS=()
 [ -n "${AB_OVERLAY_ROOT:-}" ] && ARGS+=(--root "$AB_OVERLAY_ROOT")
 [ -n "${AB_PATCH_OUT:-}" ] && ARGS+=(--out "$AB_PATCH_OUT")
 [ -n "${AB_PATCH_PYTHON:-}" ] && ARGS+=(--python "$AB_PATCH_PYTHON")
+[ -n "${AB_PATCH_SET:-}" ] && ARGS+=(--patch-set "$AB_PATCH_SET")
 ROOT=${AB_OVERLAY_ROOT:-/ab/patched}
-PYPATH="$ROOT/$VER"
+VDIR=$VER
+[ -n "${AB_PATCH_SET:-}" ] && VDIR="$VER-set-$AB_PATCH_SET"
+PYPATH="$ROOT/$VDIR"
 
 case "$CMD" in
   build)

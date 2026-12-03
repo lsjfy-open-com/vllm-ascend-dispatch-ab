@@ -225,8 +225,12 @@ def analyze(d):
             W.append(f"0.23 {x['label']}（{x.get('op')} b{x.get('batch')}）：空白对照 blank 的整步 {Bl:.1f} µs 与 A {A:.1f} µs 相差 {100 * (Bl / A - 1):+.1f}%，"
                      "拷贝 + 打补丁 + 加载的流程本身引入了差异，B 的数字先不要用。")
         if A and B:
-            V.append(f"0.23 ⑤ 老路径（{x['label']}，{str(x.get('op')).upper()} b{x.get('batch')}）：⑤ update A {num(x.get('A_update')) or 0:.1f} / B {num(x.get('B_update')) or 0:.1f} µs"
-                     f"（B 省 {x.get('upd_save')}%）；整步 A {A:.1f} / B {B:.1f} µs（B 省 {x.get('step_save')}%）；一步跨界 A/B = {x.get('cross_a', 'NA')} / {x.get('cross_b', 'NA')}。")
+            pset = x.get("set") or "all"  # 没有 set= 的旧汇报：按"全部补丁"理解
+            tag = "" if pset == "all" else f"，set={pset}"  # 旧汇报的文字保持原样，只在有集合名时多写一段
+            V.append(f"0.23 ⑤ 老路径（{x['label']}，{str(x.get('op')).upper()} b{x.get('batch')}{tag}）：⑤ update A {num(x.get('A_update')) or 0:.1f} / B {num(x.get('B_update')) or 0:.1f} µs"
+                     f"（B 省 {x.get('upd_save')}%）；整步 A {A:.1f} / B {B:.1f} µs（B 省 {x.get('step_save')}%）；一步跨界 A/B = {x.get('cross_a', 'NA')} / {x.get('cross_b', 'NA')}。"
+                     + (f"每步堆块净增量 A/B = {x.get('allocA', NA)} / {x.get('allocB', NA)}，调用算子时 ⑤ 持有的字节数 A/B = {x.get('tmpA', NA)} / {x.get('tmpB', NA)}（只报告）。"
+                        if x.get("allocA") is not None else ""))
     # ACL：有卡的鲲鹏 920 上跨界调用真实发到 ACL 运行时（mode=acl-h2d）。同一夹具下和 count-only 的 r| / p| 行对比，得到"真实占比"
     out["acl"] = analyze_acl(d, out["tables"])
     V.extend(out["acl"]["verdicts"])
@@ -299,12 +303,21 @@ def render(out):
         L.append("")
     r023 = out.get("r023") or []
     if r023:
-        L += ["## vllm-ascend 0.23.0 ⑤ 图参数更新老路径（µs；blank = 空白对照，应与 A 相同）", "",
-              "| 放置 | 算子 | 批 | ⑤ update A | ⑤ update B | B 省 | 整步 A | 整步 B | B 省 | 整步 blank | 抖动 p75/p25 |",
-              "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
-        for x in r023:
-            L.append(f"| {x['label']} | {str(x.get('op')).upper()} | {x.get('batch')} | {x.get('A_update', NA)} | {x.get('B_update', NA)} | {x.get('upd_save', NA)}% | "
-                     f"{x.get('A_step', NA)} | {x.get('B_step', NA)} | {x.get('step_save', NA)}% | {x.get('blank_step', NA)} | {x.get('jitter', NA)} |")
+        has_set = any(x.get("set") for x in r023)  # r3 之后：set= 补丁集合、allocA/B、tmpA/B；旧汇报没有这几项时表头不带上它们
+        L += ["## vllm-ascend 0.23.0 ⑤ 图参数更新老路径（µs；blank = 空白对照，应与 A 相同）", ""]
+        if has_set:
+            L += ["| 放置 | 算子 | 批 | 补丁集合 | ⑤ update A | ⑤ update B | B 省 | 整步 A | 整步 B | B 省 | 整步 blank | 抖动 p75/p25 | 堆块净增量 A / B | 调用时持有字节 A / B |",
+                  "|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+            for x in r023:
+                L.append(f"| {x['label']} | {str(x.get('op')).upper()} | {x.get('batch')} | {x.get('set') or 'all'} | {x.get('A_update', NA)} | {x.get('B_update', NA)} | {x.get('upd_save', NA)}% | "
+                         f"{x.get('A_step', NA)} | {x.get('B_step', NA)} | {x.get('step_save', NA)}% | {x.get('blank_step', NA)} | {x.get('jitter', NA)} | "
+                         f"{x.get('allocA', NA)} / {x.get('allocB', NA)} | {x.get('tmpA', NA)} / {x.get('tmpB', NA)} |")
+        else:
+            L += ["| 放置 | 算子 | 批 | ⑤ update A | ⑤ update B | B 省 | 整步 A | 整步 B | B 省 | 整步 blank | 抖动 p75/p25 |",
+                  "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+            for x in r023:
+                L.append(f"| {x['label']} | {str(x.get('op')).upper()} | {x.get('batch')} | {x.get('A_update', NA)} | {x.get('B_update', NA)} | {x.get('upd_save', NA)}% | "
+                         f"{x.get('A_step', NA)} | {x.get('B_step', NA)} | {x.get('step_save', NA)}% | {x.get('blank_step', NA)} | {x.get('jitter', NA)} |")
         L.append("")
     acl = out.get("acl") or {}
     if acl.get("rows"):
@@ -348,6 +361,7 @@ aclp|c0@n0/只绑核|mode=acl-fake|op=fia|A=450.0|B=280.0|BP=260.0|sav=37.8|jitt
 aclp|c0@n0/只绑核|mode=acl-h2d|op=pa|A=525.0|B=354.0|BP=320.0|sav=32.6|jitter=1.2
 r023|c0@n0/只绑核|op=fia|batch=8|layers=36|A_update=74.5|B_update=73.6|A_step=230.0|B_step=220.0|blank_step=231.0|upd_save=1.2|step_save=4.3|jitter=1.05
 r023|c0@n0/只绑核|op=pa|batch=8|layers=36|A_update=87.8|B_update=48.3|A_step=240.0|B_step=200.0|blank_step=255.0|upd_save=45.0|step_save=16.7|jitter=1.10
+r023|c0@n0/只绑核|op=fia|batch=8|layers=36|set=210|A_update=74.5|B_update=60.0|A_step=230.0|B_step=215.0|blank_step=231.0|upd_save=19.5|step_save=6.5|jitter=1.05|n=2|allocA=1|allocB=0|tmpA=2064|tmpB=2100
 perf|NA
 nr|auto|ver=NA|A=480.0|B=300.0|BP=260.0
 nr|c0@n0/m0 local|ver=100|A=420.0|B=250.0|BP=210.0
@@ -406,13 +420,19 @@ def _selftest_checks(text):
     md = render(out)
     check("渲染出的表含比值列", "| 鲲鹏/N2（A） |" in md and "c0@n0/m4 cross_socket | 60 |" in md)
     # 0.23 ⑤ 老路径（r023| 行）：v1 向后兼容 —— 没有 r023| 行时一切照旧
-    check(f"解析出 2 行 r023（FIA / PA；实际 {len(out['r023'])}）", len(out["r023"]) == 2 and out["r023"][1]["B_update"] == "48.3")
+    check(f"解析出 3 行 r023（FIA / PA 各 1 行没有 set=，另 1 行 set=210；实际 {len(out['r023'])}）", len(out["r023"]) == 3 and out["r023"][1]["B_update"] == "48.3" and "set" not in out["r023"][0])
     v = " ".join(out["verdicts"])
     check("0.23 结论：PA ⑤ update B 省 45.0%", "0.23 ⑤ 老路径（c0@n0/只绑核，PA b8）" in v and "B 省 45.0%" in v)
     w = " ".join(out["warnings"])
     check("PA 的 blank 整步 255 对 A 240 相差 +6.2% ≥ 5% → 警告；FIA 的 231 对 230 不警告",
           "+6.2%" in w and "（pa b8）" in w and "（fia b8）" not in w)
-    check("渲染出 0.23 表", "## vllm-ascend 0.23.0 ⑤ 图参数更新老路径" in md and "| FIA | 8 | 74.5 | 73.6 | 1.2% | 230.0 | 220.0 | 4.3% | 231.0 | 1.05 |" in md)
+    x210 = next((x for x in out["r023"] if x.get("set") == "210"), None)
+    check("带 set= 的 r023 行（r3 之后）：解析出集合名和行尾的 allocA / allocB / tmpA / tmpB",
+          x210 is not None and x210.get("B_update") == "60.0" and (x210.get("allocA"), x210.get("allocB"), x210.get("tmpA"), x210.get("tmpB")) == ("1", "0", "2064", "2100"))
+    check("set=210 的结论行写明集合名和两个分配口径；没有 set= 的两行文字不变",
+          "0.23 ⑤ 老路径（c0@n0/只绑核，FIA b8，set=210）" in v and "每步堆块净增量 A/B = 1 / 0" in v and v.count("只报告") == 1 and "，set=all" not in v)
+    check("没有 set= 的行在表里记 all；有 set= 的行照实写", "| c0@n0/只绑核 | FIA | 8 | all | 74.5 | 73.6 |" in md and "| c0@n0/只绑核 | FIA | 8 | 210 | 74.5 | 60.0 |" in md and "| 1 / 0 | 2064 / 2100 |" in md)
+    check("渲染出 0.23 表", "## vllm-ascend 0.23.0 ⑤ 图参数更新老路径" in md and "| FIA | 8 | all | 74.5 | 73.6 | 1.2% | 230.0 | 220.0 | 4.3% | 231.0 | 1.05 | NA / NA | NA / NA |" in md)
     # ver| 行（r3 起）：没有这一行的旧 v1 文字仍能解析；有而和仓库当前版本不同时提醒
     cur = repo_release()
     check("旧文字（没有 ver| 行）：不提醒、头部写明未标版本", not out["ver"] and not [x for x in out["warnings"] if "其他版本" in x] and "汇报未标版本" in md)

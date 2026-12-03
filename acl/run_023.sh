@@ -10,20 +10,27 @@
 #   AB_REPEATS=3 bash acl/run_023.sh            # A / B 交替几轮（默认 2）：每一轮 A 一个进程、B 一个进程，各跑 ROUNDS 轮；每轮结束做一次等价核对
 #   OPS="fia" BATCHES="8" bash acl/run_023.sh   # 只跑部分夹具（默认 FIA / PA × 8 / 16）
 #   QUICK=1 bash acl/run_023.sh                 # 冒烟：1 轮交替 × 2 轮 × 20 步
+#   SETS="base 210" bash acl/run_023.sh        # 补丁集合（patches/v0.23.0/sets.txt 里的一行），默认 "base 210 211"：每个集合各跑一遍
+#                                               #   空白对照 → A → B 交替，结果文件名带 _set<集合名>，r023| 行带 set=<集合名>
+#                                               #   base = 110 + 120（回移）；210 = base + 210（⑤ FIA 模板，每步 copy）；211 = base + 210 + 211（字典常驻，不 copy）
+#                                               #   容器里（AB_SOURCE=installed）B 的覆盖层按集合分开：/ab/patched/v0.23.0-set-<集合名>
+#   AB_RESULTS=/tmp/r bash acl/run_023.sh      # 结果目录（默认 dispatch_ab_mock/results；CI 容器里指到挂载的可写目录）
 #
-# 顺序：自检 → 空白对照（B 的流程、补丁目录为空，标签 blank）→ 每个夹具 A → B 交替 AB_REPEATS 轮 → 每轮 --compare → 文字汇报。
-# 结果：dispatch_ab_mock/results/ab023_<主机>_<时间>_<A|B|blank>_<op>_b<batch>.json / .md；report_text.sh 把它们汇成 r023| 行。
+# 顺序：自检 → 每个补丁集合：空白对照（B 的流程、空集合 blank，标签 blank）→ 每个夹具 A → B 交替 AB_REPEATS 轮 → 每轮 --compare → 文字汇报。
+# 结果：dispatch_ab_mock/results/ab023_<主机>_<时间>_<A|B|blank>_<op>_b<batch>_set<集合名>.json / .md；report_text.sh 把它们汇成 r023| 行。
 # 退出码：0 全部通过；1 有不通过（等价核对、计数、脚本）；2 用法 / 环境错误。
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$HERE/.." && pwd)
 PKG="$ROOT/dispatch_ab_mock"
-RESULTS="$PKG/results"
+RESULTS=${AB_RESULTS:-$PKG/results}
 SRC=${AB_SOURCE:-vendored}
 ROUNDS=${ROUNDS:-15}
 LAYERS=${LAYERS:-36}
 LOOPS=${LOOPS:-200}
 REPEATS=${AB_REPEATS:-2}
+SETS=${SETS:-"base 210 211"}
+NSETS=$(echo $SETS | wc -w | tr -d ' ')
 OPS=${OPS:-"fia pa"}
 BATCHES=${BATCHES:-"8 16"}
 DEV=${DEV:-0}
@@ -38,6 +45,7 @@ VER=v0.23.0
 mkdir -p "$RESULTS"
 FAIL=0
 A_JSON=(); B_JSON=()
+SET_FAIL=()   # 每个集合通过与否，最后汇总
 
 say() { printf '\n== %s\n' "$*"; }
 note() { echo "  $*"; }
@@ -77,65 +85,70 @@ if [ "$SRC" = "installed" ]; then
     || { echo "AB_SOURCE=installed 需要 sys.path 上有 vllm_ascend：本机没有安装，这一项只能在装了 vllm-ascend 0.23 的容器里跑"; exit 2; }
 fi
 
-# run_variant <A|B|blank> <op> <batch> [额外参数…]：按源码来源决定 B 怎么起
+# run_variant <A|B|blank> <op> <batch> <集合名> [额外参数…]：按源码来源决定 B 怎么起；集合名写进结果（set=<集合名>，文件名带 _set<集合名>）
 run_variant() {
-  local v=$1 op=$2 batch=$3; shift 3
+  local v=$1 op=$2 batch=$3 pset=$4; shift 4
   local label=$v
   [ "$v" = "blank" ] && label=blank
-  local common=(--source "$SRC" --op "$op" --batch "$batch" --layers "$LAYERS" --rounds "$ROUNDS" --loops "$LOOPS" --output "$RESULTS" "${EXTRA[@]+"${EXTRA[@]}"}" "$@")
+  local common=(--source "$SRC" --op "$op" --batch "$batch" --layers "$LAYERS" --rounds "$ROUNDS" --loops "$LOOPS" --output "$RESULTS"
+                --patch-set "$pset" "${EXTRA[@]+"${EXTRA[@]}"}" "$@")
   if [ "$v" = "blank" ]; then
-    local empty; empty=$(mktemp -d)
-    "$PY" "$HERE/run_023_ab.py" --variant B --label blank --patches-dir "$empty" "${common[@]}"
+    # 空白对照 = B 的流程，但集合 blank 是空的（sets.txt 里 "blank="）：一个补丁都不打，数字应与 A 相同
+    "$PY" "$HERE/run_023_ab.py" --variant B --label blank --patches-dir "$ROOT/patches/$VER" "${common[@]}"
   elif [ "$v" = "B" ] && [ "$SRC" = "installed" ]; then
-    # 容器：B 走覆盖层（拷贝 site-packages/vllm_ascend → patch -p1 → sha256 校验 → PYTHONPATH 前置），原装文件一个字节不动
-    bash "$HERE/patch_b.sh" run "$VER" "$PY" "$HERE/run_023_ab.py" --variant B "${common[@]}"
+    # 容器：B 走覆盖层（拷贝 site-packages/vllm_ascend → 按集合打 patch -p1 → sha256 校验 → PYTHONPATH 前置），原装文件一个字节不动
+    AB_PATCH_SET="$pset" bash "$HERE/patch_b.sh" run "$VER" "$PY" "$HERE/run_023_ab.py" --variant B "${common[@]}"
   else
     "$PY" "$HERE/run_023_ab.py" --variant "$v" "${common[@]}"
   fi
 }
 
-# latest_json <A|B|blank> <op> <batch>：这个标签最近写出的一份 json
+# latest_json <A|B|blank> <op> <batch> <集合名>：这个标签在这个集合下最近写出的一份 json
 latest_json() {
-  ls -t "$RESULTS"/ab023_*_"$1"_"$2"_b"$3".json 2>/dev/null | head -1
+  ls -t "$RESULTS"/ab023_*_"$1"_"$2"_b"$3"_set"$4".json 2>/dev/null | head -1
 }
 
 # ---- 1. 自检 ------------------------------------------------------------------------------------
 say "1/4 自检：run_023_ab.py --selftest（vendored A / B / blank，FIA + PA，等价核对、计数、计时、json、r023| 行）"
 if "$PY" "$HERE/run_023_ab.py" --selftest "${EXTRA[@]+"${EXTRA[@]}"}"; then note "自检通过"; else fail "自检不通过"; fi
 
-# ---- 2. 空白对照 ---------------------------------------------------------------------------------
-say "2/4 空白对照（blank = B 的流程，但补丁目录为空；数字应与 A 相同）"
-for op in $OPS; do
-  for batch in $BATCHES; do
-    note "blank $op b$batch"
-    run_variant blank "$op" "$batch" | grep -E "^== |已写出" || fail "blank $op b$batch 运行失败"
-  done
-done
-
-# ---- 3. A / B 交替 --------------------------------------------------------------------------------
-total=3
-say "3/4 A / B 交替 $REPEATS 轮（每轮每夹具：A 一个进程 → B 一个进程 → --compare 等价核对 + 时间对比）"
-for r in $(seq 1 "$REPEATS"); do
+# ---- 2–3. 每个补丁集合：空白对照 → A / B 交替 --------------------------------------------------------------------------------
+n=0
+for pset in $SETS; do
+  n=$((n + 1))
+  before=$FAIL
+  say "[$n/$NSETS 集合 $pset] 2/4 空白对照（blank = B 的流程，但集合 blank 是空的；数字应与 A 相同）"
   for op in $OPS; do
     for batch in $BATCHES; do
-      note "第 $r/$REPEATS 轮  $op b$batch  A"
-      run_variant A "$op" "$batch" | grep -E "^== |已写出" || { fail "A $op b$batch 运行失败"; continue; }
-      note "第 $r/$REPEATS 轮  $op b$batch  B"
-      run_variant B "$op" "$batch" | grep -E "^== |补丁|已写出" || { fail "B $op b$batch 运行失败"; continue; }
-      a=$(latest_json A "$op" "$batch"); b=$(latest_json B "$op" "$batch")
-      if "$PY" "$HERE/run_023_ab.py" --compare "$a" "$b"; then note "第 $r 轮 $op b$batch：等价核对通过"; else fail "第 $r 轮 $op b$batch：等价核对不通过"; fi
+      note "set=$pset  blank $op b$batch"
+      run_variant blank "$op" "$batch" "$pset" | grep -E "^== |已写出" || fail "set=$pset blank $op b$batch 运行失败"
     done
   done
+
+  say "[$n/$NSETS 集合 $pset] 3/4 A / B 交替 $REPEATS 轮（每轮每夹具：A 一个进程 → B 一个进程 → --compare 等价核对 + 时间对比）"
+  for r in $(seq 1 "$REPEATS"); do
+    for op in $OPS; do
+      for batch in $BATCHES; do
+        note "set=$pset  第 $r/$REPEATS 轮  $op b$batch  A"
+        run_variant A "$op" "$batch" "$pset" | grep -E "^== |已写出" || { fail "set=$pset A $op b$batch 运行失败"; continue; }
+        note "set=$pset  第 $r/$REPEATS 轮  $op b$batch  B"
+        run_variant B "$op" "$batch" "$pset" | grep -E "^== |补丁|已写出" || { fail "set=$pset B $op b$batch 运行失败"; continue; }
+        a=$(latest_json A "$op" "$batch" "$pset"); b=$(latest_json B "$op" "$batch" "$pset")
+        if "$PY" "$HERE/run_023_ab.py" --compare "$a" "$b" | grep -vE "^A = |^B = |仓库版本"; then note "set=$pset 第 $r 轮 $op b$batch：等价核对通过"; else fail "set=$pset 第 $r 轮 $op b$batch：等价核对不通过"; fi
+      done
+    done
+  done
+  if [ "$FAIL" -eq "$before" ]; then SET_FAIL+=("$pset:通过"); else SET_FAIL+=("$pset:不通过"); fi
 done
 
 # ---- 4. 文字汇报 ----------------------------------------------------------------------------------
-say "4/4 文字汇报（report_text.sh：ab023_*.json → r023| 行）"
-if bash "$ROOT/intranet/report_text.sh" | grep -E "^(r023\||# 0.23)"; then note "report_text.sh 完成"; else fail "report_text.sh 没有输出 r023| 行"; fi
+say "4/4 文字汇报（report_text.sh：ab023_*.json → r023| 行，按补丁集合分组）"
+if AB_RESULTS="$RESULTS" bash "$ROOT/intranet/report_text.sh" | grep -E "^(r023\||# 0.23)"; then note "report_text.sh 完成"; else fail "report_text.sh 没有输出 r023| 行"; fi
 
 echo
 if [ "$FAIL" -eq 0 ]; then
-  echo "run_023.sh：全部通过（$REPEATS 轮 × $ROUNDS 轮 × $LOOPS 步；源码 $SRC）"
+  echo "run_023.sh：全部通过（集合 $(printf '%s ' "$SETS")| $REPEATS 轮 × $ROUNDS 轮 × $LOOPS 步；源码 $SRC）"
 else
-  echo "run_023.sh：有不通过项，见上面的 !! 行"
+  echo "run_023.sh：有不通过项，见上面的 !! 行（各集合：${SET_FAIL[*]}）"
 fi
 exit "$FAIL"

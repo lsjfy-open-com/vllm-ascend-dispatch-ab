@@ -120,6 +120,37 @@ def run(cmd, cwd):
     return p.returncode, p.stdout or ""
 
 
+def read_patch_sets(sets_file):
+    """读 patches/<版本>/sets.txt：{集合名: [补丁文件名, …]}。每行 `集合名=补丁1,补丁2`，# 开头是注释，空集合允许（blank=）。"""
+    out = {}
+    if not Path(sets_file).is_file():
+        return out
+    for line in Path(sets_file).read_text(encoding="utf-8").splitlines():
+        line = line.split("#", 1)[0].strip()
+        if not line:
+            continue
+        name, _, rest = line.partition("=")
+        out[name.strip()] = [x.strip() for x in rest.split(",") if x.strip()]
+    return out
+
+
+def patches_of_set(patches_dir, name):
+    """集合名 → 补丁路径列表（按 sets.txt 里的顺序）。集合名未知、或集合里的文件不存在时报错。name 为 None 时返回 None（= 全部补丁）。"""
+    if name is None:
+        return None
+    patches_dir = Path(patches_dir)
+    sets = read_patch_sets(patches_dir / "sets.txt")
+    if name not in sets:
+        raise OverlayError(f"补丁集合 {name!r} 不在 {patches_dir / 'sets.txt'} 里（有：{', '.join(sorted(sets)) or '无'}）")
+    out = []
+    for f in sets[name]:
+        p = patches_dir / f
+        if not p.is_file():
+            raise OverlayError(f"补丁集合 {name} 里的 {f} 不存在：{p}")
+        out.append(p)
+    return out
+
+
 def changed_files(a, b):
     """B 相对 A：新增 / 修改 / 删除的文件（忽略 __pycache__）。"""
     ma, mb = manifest(a), manifest(b)
@@ -164,16 +195,24 @@ def diff_summary(a, b, out_file):
 # --------------------------------------------------------------------------------------
 # build / verify
 # --------------------------------------------------------------------------------------
-def build(version, site_packages=None, root=None, patches_dir=None, out=None, force=False, python=None):
+def overlay_dir(version, patch_set=None):
+    """B 的目录名：<版本>，或指定了补丁集合时 <版本>-set-<集合名>（各集合的覆盖层互不覆盖）。"""
+    return f"{version}-set-{patch_set}" if patch_set else version
+
+
+def build(version, site_packages=None, root=None, patches_dir=None, out=None, force=False, python=None, patch_set=None):
+    """patch_set=None：目录下全部补丁按文件名顺序打；给了集合名就只打 patches/<版本>/sets.txt 里该集合列出的补丁。"""
     if not version or "/" in version or version.startswith("."):
         raise OverlayError(f"--version 不合法：{version!r}")
+    patch_set = patch_set or os.environ.get("AB_PATCH_SET") or None
     root = Path(root or os.environ.get("AB_OVERLAY_ROOT") or "/ab/patched")
     patches_dir = Path(patches_dir or ROOT / "patches")
-    out = Path(out or os.environ.get("AB_PATCH_OUT") or HERE / "overlay_out" / version)
+    vdir = overlay_dir(version, patch_set)
+    out = Path(out or os.environ.get("AB_PATCH_OUT") or HERE / "overlay_out" / vdir)
     a = locate_a(site_packages, python)
-    b = root / version / PKG
-    report = {"schema": SCHEMA, "created": datetime.datetime.now().isoformat(timespec="seconds"), "version": version,
-              "hostname": platform.node(), "A": str(a), "B": str(b), "root": str(root), "pythonpath": str(root / version),
+    b = root / vdir / PKG
+    report = {"schema": SCHEMA, "created": datetime.datetime.now().isoformat(timespec="seconds"), "version": version, "patch_set": patch_set,
+              "hostname": platform.node(), "A": str(a), "B": str(b), "root": str(root), "pythonpath": str(root / vdir),
               "patches_dir": str(patches_dir / version), "patches": [], "steps": []}
     if b.exists():
         if not force:
@@ -184,10 +223,10 @@ def build(version, site_packages=None, root=None, patches_dir=None, out=None, fo
     report["steps"].append({"name": "copy", "ok": True, "files": len(manifest(b)), "us": (datetime.datetime.now() - t0).microseconds})
     # 打补丁
     pdir = patches_dir / version
-    patch_files = sorted(p for p in pdir.glob("*.patch")) if pdir.is_dir() else []
+    patch_files = patches_of_set(pdir, patch_set) if patch_set else (sorted(p for p in pdir.glob("*.patch")) if pdir.is_dir() else [])
     patch_ok = True
     for pf in patch_files:
-        rc, text = run(["patch", "-p1", "--forward", "--no-backup-if-mismatch", "-i", str(pf)], cwd=root / version)
+        rc, text = run(["patch", "-p1", "--forward", "--no-backup-if-mismatch", "-i", str(pf)], cwd=root / vdir)
         report["patches"].append({"file": pf.name, "rc": rc, "output_tail": text[-1500:]})
         if rc != 0:
             patch_ok = False
@@ -209,11 +248,13 @@ def build(version, site_packages=None, root=None, patches_dir=None, out=None, fo
     return report
 
 
-def verify(version, site_packages=None, root=None, out=None, python=None):
+def verify(version, site_packages=None, root=None, out=None, python=None, patch_set=None):
+    patch_set = patch_set or os.environ.get("AB_PATCH_SET") or None
     root = Path(root or os.environ.get("AB_OVERLAY_ROOT") or "/ab/patched")
-    out = Path(out or os.environ.get("AB_PATCH_OUT") or HERE / "overlay_out" / version)
+    vdir = overlay_dir(version, patch_set)
+    out = Path(out or os.environ.get("AB_PATCH_OUT") or HERE / "overlay_out" / vdir)
     a = locate_a(site_packages, python)
-    b = root / version / PKG
+    b = root / vdir / PKG
     problems = []
     if not b.is_dir():
         return {"ok": False, "version": version, "A": str(a), "B": str(b), "problems": [f"{b} 不存在：先 build"], "out_dir": str(out)}
@@ -236,7 +277,7 @@ def verify(version, site_packages=None, root=None, out=None, python=None):
             problems.append(f"overlay.diff 里的文件集合和现在的 A/B 差异不一致：现在有、diff 里没有 {sorted(want - got)[:5]}；diff 里有、现在没有 {sorted(got - want)[:5]}")
     else:
         problems.append(f"缺 {f}：先 build")
-    return {"ok": not problems, "version": version, "A": str(a), "B": str(b), "problems": problems, "out_dir": str(out),
+    return {"ok": not problems, "version": version, "patch_set": patch_set, "A": str(a), "B": str(b), "problems": problems, "out_dir": str(out),
             "a_files": len(ma), "b_files": len(mb)}
 
 
@@ -267,6 +308,7 @@ def main(argv=None):
         s.add_argument("--python", help="用来找 site-packages 的解释器（默认当前 python3）")
         s.add_argument("--root", help="B 的根目录（默认 $AB_OVERLAY_ROOT 或 /ab/patched）")
         s.add_argument("--out", help="清单 / diff / json 的输出目录（默认 $AB_PATCH_OUT 或 acl/overlay_out/<版本>）")
+        s.add_argument("--patch-set", help="只打 patches/<版本>/sets.txt 里这个集合列出的补丁（也可用环境变量 AB_PATCH_SET）；B 目录变成 <版本>-set-<集合名>")
         if name == "build":
             s.add_argument("--patches-dir", help=f"补丁根目录（默认 {ROOT / 'patches'}）")
             s.add_argument("--force", action="store_true", help="B 已存在时先删再建")
@@ -278,13 +320,13 @@ def main(argv=None):
         return EXIT_USAGE
     try:
         if a.cmd == "build":
-            r = build(a.version, a.site_packages, a.root, a.patches_dir, a.out, a.force, a.python)
+            r = build(a.version, a.site_packages, a.root, a.patches_dir, a.out, a.force, a.python, a.patch_set)
             print_report(r)
             if not r["ok"]:
                 print("!! 有 patch 没打上：B 不可用，不要用它跑测试", file=sys.stderr)
                 return EXIT_FAIL
             return EXIT_OK
-        r = verify(a.version, a.site_packages, a.root, a.out, a.python)
+        r = verify(a.version, a.site_packages, a.root, a.out, a.python, a.patch_set)
         print_report(r)
         return EXIT_OK if r["ok"] else EXIT_FAIL
     except OverlayError as e:
@@ -354,6 +396,21 @@ def selftest():
         v = verify("v0.23.0", sp, root, out)
         check("A 被改动（容器里的安装文件变了）后：verify 不通过，指出 A 清单不一致", not v["ok"] and any(p.startswith("A 和 build") for p in v["problems"]))
         (sp / PKG / "__init__.py").write_text("__version__ = '0.0-fake'\n", encoding="utf-8")
+        # 3b. 补丁集合（sets.txt）：只打集合里列出的补丁，B 目录带 -set-<集合名>
+        (patches / "v0.23.0" / "sets.txt").write_text("# 注释\nonly010=010-test.patch\nblank=\n", encoding="utf-8")
+        r = build("v0.23.0", sp, root, patches, d / "out-set", True, None, "only010")
+        check("补丁集合 only010：只打 010，B 目录是 v0.23.0-set-only010，报告里记了 patch_set",
+              r["ok"] and len(r["patches"]) == 1 and r["patches"][0]["file"] == "010-test.patch" and r["patch_set"] == "only010" and r["B"] == str(root / "v0.23.0-set-only010" / PKG))
+        r = build("v0.23.0", sp, root, patches, d / "out-set", True, None, "blank")
+        check("补丁集合 blank（空集合）：一个补丁都不打，B == A", r["ok"] and not r["patches"] and not r["changed"]["modified"])
+        v = verify("v0.23.0", sp, root, d / "out-set", None, "blank")
+        check("补丁集合 blank 的 verify：通过", v["ok"] and v["patch_set"] == "blank", v["problems"])
+        try:
+            build("v0.23.0", sp, root, patches, d / "out-set", True, None, "nope")
+            rejected = False
+        except OverlayError:
+            rejected = True
+        check("未知的集合名：报错", rejected)
         # 4. 没有补丁目录：B == A 的对照组
         r = build("v9.9.9", sp, root, patches, d / "out9")
         check("patches/<版本>/ 不存在：拷贝成功、无补丁、B 与 A 相同", r["ok"] and not r["patches"] and not r["changed"]["modified"] and r["changed"]["unchanged"] == 2)
@@ -386,6 +443,8 @@ def selftest():
         check("命令行 verify：退出码 0", rc == EXIT_OK)
         rc = cli("build", "--version", "v0.23.0", "--site-packages", str(sp), "--root", str(root), "--patches-dir", str(patches), "--out", str(out), "--force")
         check("命令行 build：退出码 0", rc == EXIT_OK)
+        rc = cli("build", "--version", "v0.23.0", "--site-packages", str(sp), "--root", str(root), "--patches-dir", str(patches), "--out", str(d / "out-set"), "--force", "--patch-set", "only010")
+        check("命令行 build --patch-set：退出码 0", rc == EXIT_OK)
         bad = d / "bad-patches" / "v0.23.0"
         bad.mkdir(parents=True)
         (bad / "010-broken.patch").write_text(
