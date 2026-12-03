@@ -425,8 +425,11 @@ class _TorchStub(types.ModuleType):
     """torch / torch_npu / torch.npu 的替身模块：install() 里显式设置过的属性照常；没有设置的返回 _Missing 占位（见 _Missing 的说明）。"""
 
     def __getattr__(self, name):
-        if name.startswith("__") or (self.__name__ + "." + name) in sys.modules:
-            raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
+        if name.startswith("__"):
+            raise AttributeError(name)
+        sub = sys.modules.get(self.__name__ + "." + name)
+        if sub is not None:
+            return sub   # 已注册的子模块（torch.nn 等）：import 机制和源码里的标注（如 layer: torch.nn.Module）都从这里取
         return _Missing(f"{self.__name__}.{name}")
 
 
