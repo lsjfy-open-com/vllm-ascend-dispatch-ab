@@ -335,7 +335,10 @@ def weak_ref_tensors(obj):
 
 
 def _mod(name, package=False, **attrs):
-    m = types.ModuleType(name)
+    # torch.* 的替身用 mock_npu._TorchStub：0.23 源码类体 / 签名里的标注（如 layer: torch.nn.Module）在 Python 3.10+ 导入时就要求值，
+    # 没有实现的属性返回占位对象（被调用才报错）。vllm.* 的替身保持严格：缺属性立刻 AttributeError。
+    import mock_npu
+    m = mock_npu._TorchStub(name) if name.split(".")[0] in ("torch", "torch_npu") else types.ModuleType(name)
     m.__dict__.update(attrs)
     if package:
         m.__path__ = []
