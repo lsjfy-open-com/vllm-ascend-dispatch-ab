@@ -38,7 +38,13 @@ from collections import Counter
 from pathlib import Path
 
 TARGET = "vllm_ascend.compilation.updatable_graph"
-COLS = ["step_idx", "wall_start_ns", "warm", "n_tasks", "update_ns", "ws_ns", "begin_ns", "op_ns", "end_ns", "rec_ns", "loop_ns", "dev_us", "ops"]
+COLS = ["step_idx", "wall_start_ns", "warm", "n_tasks", "update_ns", "presync_ns", "ws_ns", "begin_ns", "op_ns", "end_ns", "rec_ns", "loop_ns", "dev_us", "opdev_us", "ops"]
+# S1_SYNC_BEFORE=1：每层更新前先等更新流上的任务全部做完（单独记到 presync_ns）。
+# 用来判断"算子调用"那段时间是主机自己的开销，还是在排队等卡执行；默认不开，因为会拖慢每一步。
+SYNC_BEFORE = os.environ.get("S1_SYNC_BEFORE") == "1"
+# S1_OP_DEVICE=1：每层更新前后在更新流上各记一个时间戳，等这一层做完后读出时长（记到 opdev_us）。
+# 回答"卡上执行这一层更新要多久"：接近每层主机耗时 → 主机在等卡；远小于主机耗时 → 瓶颈在主机侧的调用。诊断用，会拖慢每一步。
+OP_DEVICE = os.environ.get("S1_OP_DEVICE") == "1"
 OP_NAMES = {"npu_fused_infer_attention_score": "fia", "npu_fused_infer_attention_score_v2": "fia2", "_npu_paged_attention": "pa"}
 
 
@@ -90,18 +96,35 @@ def install(tracer):
 
     class _Ws:
         v = 0   # 这一步里查 workspace 花的时间
+        presync = 0   # 这一步里"更新前同步"花的时间（只在 S1_SYNC_BEFORE / S1_OP_DEVICE 时非零）
+        opdev = 0.0   # 这一步里各层"卡上执行更新"的时长之和（µs，只在 S1_OP_DEVICE 时非零）
+        postsync = 0   # 这一步里"更新后同步"花的时间（只在 S1_OP_DEVICE 时非零）
+        ea = eb = None
 
-    def apply(self, update_stream):
+    def apply(self, update_stream, _ws):
         a = pc()
         acc = tracer.acc
         if acc is None:   # 不在 update() 里（不应发生）：走原路径
             return orig_apply(self, update_stream)
+        ws = _ws
+        if SYNC_BEFORE or OP_DEVICE:
+            s0 = pc()
+            update_stream.synchronize()
+            ws.presync += pc() - s0
+        if OP_DEVICE:
+            ws.ea.record(update_stream)
         npu.graph_task_update_begin(update_stream, self.handle)
         b = pc()
         self.operation(**self.kwargs)
         c = pc()
         npu.graph_task_update_end(update_stream)
         d = pc()
+        if OP_DEVICE:
+            ws.eb.record(update_stream)
+            s1 = pc()
+            update_stream.synchronize()
+            ws.postsync += pc() - s1
+            ws.opdev += ws.ea.elapsed_time(ws.eb) * 1000
         self.event.record(update_stream)
         e = pc()
         acc[0] += b - a
@@ -113,6 +136,8 @@ def install(tracer):
 
     def update(self, update_stream, resolved_tasks):
         ws = _Ws()
+        if OP_DEVICE:
+            ws.ea, ws.eb = npu.Event(enable_timing=True), npu.Event(enable_timing=True)
         dev = ""
         if tracer.pending is not None:
             ea, eb = tracer.pending
@@ -141,16 +166,16 @@ def install(tracer):
                         ws_buffer[ws_key] = get_ws(**ws_kwargs)
                         ws.v += pc() - w0
                     task.kwargs["workspace"] = ws_buffer[ws_key]
-                task.apply(update_stream)
+                task.apply(update_stream, ws)
             t2 = pc()
             eb.record(update_stream)
         t3 = pc()
         tracer.acc = None
         tracer.pending = (ea, eb)
-        loop = (t2 - t1) - acc[0] - acc[1] - acc[2] - acc[3] - ws.v
+        loop = (t2 - t1) - acc[0] - acc[1] - acc[2] - acc[3] - ws.v - ws.presync - ws.postsync
         with tracer.lock:
-            tracer.w.writerow([tracer.step, time.time_ns(), int(tracer.step < tracer.warmup), acc[4], t3 - t0, ws.v,
-                               acc[0], acc[1], acc[2], acc[3], loop, dev, "+".join(f"{k}={v}" for k, v in sorted(acc[5].items()))])
+            tracer.w.writerow([tracer.step, time.time_ns(), int(tracer.step < tracer.warmup), acc[4], t3 - t0, ws.presync, ws.v,
+                               acc[0], acc[1], acc[2], acc[3], loop, dev, f"{ws.opdev:.1f}", "+".join(f"{k}={v}" for k, v in sorted(acc[5].items()))])
             tracer.step += 1
 
     Task.apply = apply
@@ -170,13 +195,11 @@ class ImportHook(importlib.abc.MetaPathFinder):
     def find_spec(self, fullname, path=None, target=None):
         if fullname != TARGET:
             return None
-        for finder in sys.meta_info:
-            if finder is self:
-                continue
-            spec = finder.find_spec(fullname, path, target) if hasattr(finder, "find_spec") else None
-            if spec is not None:
-                break
-        else:
+        try:
+            spec = importlib.machinery.PathFinder.find_spec(fullname, path)
+        except Exception:  # noqa: BLE001
+            return None
+        if spec is None or spec.loader is None or not hasattr(spec.loader, "exec_module"):
             return None
         orig_exec = spec.loader.exec_module
 
@@ -214,7 +237,7 @@ def med(xs):
 def summarize_rows(rows):
     rows = [r for r in rows if r.get("warm") != "1"] or rows
     out = {"steps": len(rows)}
-    for c in ("n_tasks", "update_ns", "ws_ns", "begin_ns", "op_ns", "end_ns", "rec_ns", "loop_ns", "dev_us"):
+    for c in ("n_tasks", "update_ns", "presync_ns", "ws_ns", "begin_ns", "op_ns", "end_ns", "rec_ns", "loop_ns", "dev_us", "opdev_us"):
         out[c] = med([float(r[c]) for r in rows if r.get(c) not in ("", None)])
     out["ops"] = Counter(r["ops"] for r in rows).most_common(1)[0][0] if rows else ""
     return out
@@ -235,6 +258,7 @@ def render(summaries, labels):
     row("步数（去掉预热）", "steps", "", scale=1.0)
     row("每步任务数（层数）", "n_tasks", "")
     row("update() 总时间", "update_ns", "µs", scale=1e-3)
+    row("其中 更新前同步（开了 S1_SYNC_BEFORE 才有）", "presync_ns", "µs", scale=1e-3)
     row("其中 begin", "begin_ns", "µs", scale=1e-3)
     row("其中 算子调用", "op_ns", "µs", scale=1e-3)
     row("其中 end", "end_ns", "µs", scale=1e-3)
@@ -242,6 +266,7 @@ def render(summaries, labels):
     row("其中 查 workspace（PA）", "ws_ns", "µs", scale=1e-3)
     row("其中 循环本身", "loop_ns", "µs", scale=1e-3)
     row("设备上执行时长（估）", "dev_us", "µs", scale=1.0)
+    row("其中 各层更新在卡上的执行时长（开了 S1_OP_DEVICE 才有）", "opdev_us", "µs", scale=1.0)
     lines.append("| 算子 | " + " | ".join(s["ops"] for s in summaries) + " |")
     lines.append("")
     lines.append("每层平均（µs）：")
@@ -265,13 +290,23 @@ def cmd_summarize(args):
     return 0
 
 
+def cos0():
+    """同时开整段打点（s0_tracer.py，和本文件同目录）：resolve_tasks / update 两个整段 + 每步总时间。
+    引擎子进程是 spawn 起来的，不会执行 cmd_launch，只会重新执行本文件的顶层代码，所以两个地方都要调用。"""
+    if os.environ.get("VLLM_ASCEND_S0_TRACE") != "1":
+        return
+    import s0_tracer  # noqa: E402
+    s0_tracer.install(s0_tracer.get_tracer())
+
+
 def cmd_launch(args):
     os.environ["AB_S1"] = "1"   # 子进程继承；被 spawn 的引擎进程重新执行本文件顶层时据此装钩子
     hook = ImportHook(get_tracer())
     sys.meta_path.insert(0, hook)
+    cos0()
     sys.argv = ["vllm", *args.vllm_args]
     import runpy
-    runpy.run_module("vllm.entrypoints.cli.main", run_name="__main__", alter_sys=True)
+    runpy.run_module("vllm.entrypoints.cli.main", run_name="__main__", alter_sys=False)  # 原因见 s0_tracer.py
     return 0
 
 
@@ -288,7 +323,7 @@ def _selftest():
         def __init__(self, op, kw, handle=1):
             self.operation, self.kwargs, self.handle, self.event = op, kw, handle, types.SimpleNamespace(record=lambda s: calls.append("rec"))
 
-        def apply(self, update_stream):
+        def apply(self, update_stream, ws=None):
             self.operation(**self.kwargs)
 
     class Graph:
@@ -313,7 +348,9 @@ def _selftest():
             return 1.5
 
     fake_npu = types.SimpleNamespace(Event=lambda enable_timing=False: Ev(), stream=lambda s: contextlib.nullcontext(),
-                                   graph_task_update_begin=lambda *a: calls.append("begin"), graph_task_update_end=lambda *a: calls.append("end"))
+                                   graph_task_update_begin=lambda *a: calls.append("begin"), graph_task_update_end=lambda *a: calls.append("end"),
+                                   synchronize=lambda: calls.append("sync"))
+    S = types.SimpleNamespace(synchronize=lambda: calls.append("sync"))   # 假的更新流
     tn = types.SimpleNamespace(_npu_paged_attention=lambda **kw: None, _npu_paged_attention_get_workspace=lambda **kw: None)
     tn._npu_paged_attention.__name__ = "_npu_paged_attention"
     sys.modules["torch"] = types.SimpleNamespace(npu=fake_npu)
@@ -329,7 +366,7 @@ def _selftest():
     g = Graph()
     pa = tn._npu_paged_attention
     for i in range(3):
-        g.update(0, [Task(op_fia, {"a": 1}) for _ in range(4)] + [Task(pa, {"workspace": None})])
+        g.update(S, [Task(op_fia, {"a": 1}) for _ in range(4)] + [Task(pa, {"workspace": None})])
     tr.f.flush()
     rows = read_csv(tr.path)
     ok = ok and len(rows) == 3 and rows[-1]["n_tasks"] == "5" and rows[-1]["ops"] == "fia=4+pa=1" and rows[-1]["warm"] == "0" and rows[0]["warm"] == "1"
@@ -361,10 +398,12 @@ def main():
     return 2
 
 
-# 被 spawn 的子进程会把本文件当 __main__ 重新导入：环境变量在，钩子就在。fork 出来的子进程直接继承已装好的钩子。
+# 引擎子进程是 spawn 起来的：它会把本文件当 __main__ 重新导入，环境变量在，钩子就在。
+# （fork 出来的子进程则直接继承已装好的钩子。）整段打点也要在这里装，原因见 cos0()。
 if os.environ.get("AB_S1") == "1" and __name__ != "__main__":
     try:
         sys.meta_path.insert(0, ImportHook(get_tracer()))
+        cos0()
     except Exception:  # noqa: BLE001
         print("[s1] 装钩子失败：\n" + traceback.format_exc(), file=sys.stderr)
 

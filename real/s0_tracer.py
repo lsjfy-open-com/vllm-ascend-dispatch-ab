@@ -52,7 +52,12 @@ import time
 import traceback
 from pathlib import Path
 
-RUNNER_MODULE = "vllm_ascend.worker.model_runner"
+# 运行器所在的模块，按版本列出：0.23–0.28 是 worker/model_runner.py；0.30 拆成 worker/model_runner_v1.py（默认）
+# 和 worker/v2/model_runner.py（开发中，默认不用）。三个都监听，哪个被导入就给哪个挂。
+RUNNER_MODULES = ("vllm_ascend.worker.model_runner",
+                  "vllm_ascend.worker.model_runner_v1",
+                  "vllm_ascend.worker.v2.model_runner")
+RUNNER_MODULE = RUNNER_MODULES[0]   # 兼容旧名字
 STAGES = ("prep", "build", "sync", "replay", "resolve", "update", "graph_call", "sampler", "forward", "step", "graph_call_update")
 CALLS = ("prep", "build", "sync")
 # 新加的列放在末尾；旧 CSV 没有这些列，read_csv 按 0 / 空串补
@@ -531,6 +536,8 @@ class ImportHook(importlib.abc.MetaPathFinder):
         except Exception:  # noqa: BLE001
             return None
         if spec is None or spec.loader is None or not hasattr(spec.loader, "exec_module"):
+            if os.environ.get("S0_DEBUG"):
+                _log(f"调试：{fullname} 没拿到可用的模块定位信息（path={path!r}，spec={spec!r}）")
             return None
         orig_exec = spec.loader.exec_module
 
@@ -547,21 +554,24 @@ class ImportHook(importlib.abc.MetaPathFinder):
 _INSTALLED = set()
 
 
-def install(tracer, target_module=RUNNER_MODULE, spec_factory=real_spec):
-    if target_module in _INSTALLED:
-        return
-    _INSTALLED.add(target_module)
+def install(tracer, target_module=RUNNER_MODULES, spec_factory=real_spec):
+    """target_module 可以是一个模块名，也可以是多个（默认按版本列出的几个）。"""
+    targets = (target_module,) if isinstance(target_module, str) else tuple(target_module)
+    for target in targets:
+        if target in _INSTALLED:
+            continue
+        _INSTALLED.add(target)
 
-    def on_import(name, module):
-        cls = pick_runner_cls(module)
-        if cls is None:
-            _log(f"{name} 里找不到 ModelRunner 类，放弃打点")
-            return
-        wrap_execute_model(tracer, cls, spec_factory())
-        _log(f"已给 {cls.__name__}.execute_model 挂上打点；输出目录 {tracer.out_dir}")
-    sys.meta_path.insert(0, ImportHook(target_module, on_import))
-    if target_module in sys.modules:  # 已经导入过（例如 fork 出来的子进程）
-        on_import(target_module, sys.modules[target_module])
+        def on_import(name, module):
+            cls = pick_runner_cls(module)
+            if cls is None:
+                _log(f"{name} 里找不到 ModelRunner 类，放弃打点")
+                return
+            wrap_execute_model(tracer, cls, spec_factory())
+            _log(f"已给 {cls.__name__}.execute_model 挂上打点（{name}）；输出目录 {tracer.out_dir}")
+        sys.meta_path.insert(0, ImportHook(target, on_import))
+        if target in sys.modules:  # 已经导入过（例如 fork 出来的子进程）
+            on_import(target, sys.modules[target])
 
 
 def get_tracer():
@@ -736,7 +746,10 @@ def cmd_launch(args):
     install(get_tracer())
     sys.argv = ["vllm", *args.vllm_args]
     import runpy
-    runpy.run_module("vllm.entrypoints.cli.main", run_name="__main__", alter_sys=True)  # 等价于 python -m vllm.entrypoints.cli.main
+    # alter_sys 必须为 False：若为 True，sys.modules["__main__"] 会被换成 vllm 的入口模块，之后 spawn 出来的
+    # 引擎子进程重新导入的就是 vllm 的入口而不是本文件，下面的钩子安装代码不会执行（真机上踩过）。
+    # 为 False 时等价于 python -m vllm.entrypoints.cli.main，且主模块仍是本文件。
+    runpy.run_module("vllm.entrypoints.cli.main", run_name="__main__", alter_sys=False)
     return 0
 
 
