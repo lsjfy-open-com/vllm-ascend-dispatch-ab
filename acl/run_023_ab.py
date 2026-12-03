@@ -35,6 +35,7 @@ import contextlib
 import datetime
 import gc
 import hashlib
+import importlib.util
 import json
 import os
 import random
@@ -92,11 +93,17 @@ def prepare_source(variant, source, source_dir, patches_dir, patch_set=None):
         manifest["files"] = {f["local"]: f["sha256"] for f in manifest["files"]}  # SOURCES.json 的列表 → {路径: sha256}
     elif source == "installed":
         origin = None
-        for entry in sys.path:
-            cand = (Path(entry) if entry else Path.cwd()) / src_v023.PKG / "__init__.py"
-            if cand.is_file():
-                origin = cand.parent.parent
-                break
+        try:   # editable 安装（pip install -e）时包不在 sys.path 的任何目录下，由 .pth 装的查找器定位；find_spec 只定位、不 import
+            spec = importlib.util.find_spec(src_v023.PKG)
+            origin = Path(spec.origin).parent.parent if spec and spec.origin else None
+        except (ImportError, AttributeError, ValueError):
+            origin = None
+        if origin is None:
+            for entry in sys.path:
+                cand = (Path(entry) if entry else Path.cwd()) / src_v023.PKG / "__init__.py"
+                if cand.is_file():
+                    origin = cand.parent.parent
+                    break
         if origin is None:
             raise SystemExit("--source installed 需要 sys.path 上有 vllm_ascend：本机没有安装，这一项只能在装了 vllm-ascend 0.23 的容器里跑")
         manifest = {"repo": "installed", "ref": f"installed:{origin}", "files": src_v023.source_dir_digest(origin)}

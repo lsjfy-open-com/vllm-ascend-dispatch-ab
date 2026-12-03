@@ -366,12 +366,44 @@ def default_site_packages(python=None):
         raise OverlayError(f"执行 {py} 失败：{e}")
 
 
+def _editable_location(python=None, purelib=None):
+    """editable 安装（pip install -e）：site-packages 里没有 vllm_ascend/ 目录，只有指向源码目录的 .pth 或查找器。
+
+    先看 purelib 下的 .pth 文件里有没有哪个路径下有 vllm_ascend/（不 import 任何东西）；找不到再让这个解释器 import 一次、取 __file__。都没有返回 None。"""
+    py = python or sys.executable
+    try:
+        for pth in Path(purelib or default_site_packages(py)).glob("*.pth"):
+            for line in pth.read_text(errors="replace").splitlines():
+                d = line.strip()
+                if d and not d.startswith(("import ", "import\t")) and (Path(d) / PKG).is_dir():
+                    return Path(d)
+    except (OverlayError, OSError):
+        pass
+    try:
+        out = subprocess.run([py, "-c", f"import {PKG}; print({PKG}.__file__)"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=120)
+        f = (out.stdout or "").strip().splitlines()
+        if out.returncode == 0 and f:
+            a = Path(f[-1]).parent.parent   # __file__ 是 <源码目录>/vllm_ascend/__init__.py，要返回它的上一级（和 <site-packages>/vllm_ascend 同一层）
+            if (a / PKG).is_dir():
+                return a
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return None
+
+
 def locate_a(site_packages=None, python=None):
     sp = Path(site_packages) if site_packages else Path(default_site_packages(python))
     a = sp / PKG
-    if not a.is_dir():
-        raise OverlayError(f"{a} 不存在：--site-packages 给错了，或这个 python 里没装 {PKG}")
-    return a
+    if a.is_dir():
+        return a
+    if site_packages:
+        raise OverlayError(f"{a} 不存在：--site-packages 给错了，或这个目录下没有 {PKG}")
+    e = _editable_location(python)   # 没有 --site-packages 时才自动找；显式给了路径就不替用户猜
+    if e is not None:
+        print(f"site-packages 里没有 {PKG}/：这是 editable 安装，A 取 {e}")
+        return e
+    raise OverlayError(f"{a} 不存在：这个 python 里没有以普通方式安装 {PKG}，也不是能识别的 editable 安装。"
+                       "请用 --site-packages 指出 vllm_ascend/ 所在的目录")
 
 
 def run(cmd, cwd):
@@ -741,6 +773,19 @@ def _selftest_overlay(st, d, tool):
         except OverlayError:
             rejected = True
         st.check(name + "site-packages 里没有 vllm_ascend：报错", rejected)
+        # editable 安装（pip install -e）：site-packages 里没有 vllm_ascend/，只有 .pth 指向源码目录。不设 --site-packages 时要能自动找到
+        src = d / "editable-src" / PKG
+        shutil.copytree(sp / PKG, src)
+        saved_tree = d / "saved-tree"
+        shutil.move(str(sp / PKG), str(saved_tree))
+        sp2 = d / "sp-editable"
+        sp2.mkdir()
+        (sp2 / "__editable__.vllm_ascend.pth").write_text("import os; os.environ['X'] = '1'\n" + str(src.parent) + "\n", encoding="utf-8")
+        found = _editable_location(None, sp2)
+        st.check(name + "editable 安装：.pth 指向源码目录，自动找到 A", found == src.parent)
+        (sp2 / "__editable__.vllm_ascend.pth").unlink()
+        st.check(name + "既没有 vllm_ascend/ 也没有 .pth：找不到（返回 None）", _editable_location(None, sp2) is None)
+        shutil.move(str(saved_tree), str(sp / PKG))
         rc, _ = cli("build")
         rc2, _ = cli("nonsense")
         st.check(name + "缺 --version / 未知子命令：退出码 2", rc == EXIT_USAGE and rc2 == EXIT_USAGE)

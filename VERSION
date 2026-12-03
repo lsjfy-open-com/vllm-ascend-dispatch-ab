@@ -1,4 +1,4 @@
-release=r3
+release=r4
 date=2026-12-03
-since=r1
-note=补丁 120 改为与 main #15579 一致的版本；新增掉图自检；增加版本号、内网增量说明和内网 agent 总结 prompt；测试模型改为 Qwen3-0.6B
+since=r3
+note=测试工具能在 Python 3.10 及以上运行（r3 的 zip 要手工修补）；自动识别 editable 安装；加入自研优化原型 210 / 211 的补丁集合，待鲲鹏 920 确认

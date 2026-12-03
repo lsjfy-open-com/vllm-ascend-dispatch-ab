@@ -26,6 +26,7 @@ run023() {
   set +e
   if [ "${AB_CI_R023:-quick}" = full ]; then
     # 手动触发时选 full：A / B 交替 3 轮，每轮 4 × 60 步，n=3，用于出正式数字（约多 5 分钟）
+    how=full
     docker run --rm -v "$ROOT":/ab -w /ab "$IMAGE" sh -c 'SETS="base 210 211" ROUNDS=4 LOOPS=60 AB_REPEATS=3 bash acl/run_023.sh' > "$OUT/run023.log" 2>&1
   else
     docker run --rm -v "$ROOT":/ab -w /ab "$IMAGE" sh -c 'QUICK=1 bash acl/run_023.sh' > "$OUT/run023.log" 2>&1

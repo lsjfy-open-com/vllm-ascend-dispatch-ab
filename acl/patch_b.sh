@@ -14,7 +14,7 @@
 #
 # 环境变量（都可不设）：
 #   AB_OVERLAY_ROOT     B 的根目录，默认 /ab/patched（容器里应是一个可写目录；没有就指到 /tmp/patched）
-#   AB_SITE_PACKAGES    A 所在的 site-packages；不设则用当前 python3 的 purelib
+#   AB_SITE_PACKAGES    A 所在的 site-packages；不设则用当前 python3 的 purelib。editable 安装（site-packages 里没有 vllm_ascend/）会自动找到源码目录，不用再设
 #   AB_PATCH_OUT        清单 / diff / json 的输出目录，默认 acl/overlay_out/<版本>/
 #   AB_PATCH_PYTHON     用来找 site-packages 的解释器，默认 python3
 #   AB_PATCH_SET        补丁集合名（patches/<版本>/sets.txt 里的一行）：只打这个集合列出的补丁，B 放到 <root>/<版本>-set-<集合名>；
