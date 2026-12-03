@@ -29,11 +29,8 @@ Traceback (most recent call last):
     class AscendAttentionBackendImpl(AttentionImpl):
   File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
-           ^^^^^^^^
-  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
-    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: nn
+           ^^^^^^^^^^^^^^^
+AttributeError: module 'torch.nn' has no attribute 'Module'
   !! 自检不通过
 
 == [1/3 集合 base] 2/4 空白对照（blank = B 的流程，但集合 blank 是空的；数字应与 A 相同）
@@ -60,15 +57,12 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_w8st2q2r/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_hexo040y/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023_w8st2q2r/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_hexo040y/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
-           ^^^^^^^^
-  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
-    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: nn
+           ^^^^^^^^^^^^^^^
+AttributeError: module 'torch.nn' has no attribute 'Module'
 == 载入 B（source=vendored）
   !! set=base blank fia b8 运行失败
   set=base  blank fia b16
@@ -94,15 +88,12 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_49lawogg/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_t6w448wt/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023_49lawogg/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_t6w448wt/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
-           ^^^^^^^^
-  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
-    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: nn
+           ^^^^^^^^^^^^^^^
+AttributeError: module 'torch.nn' has no attribute 'Module'
 == 载入 B（source=vendored）
   !! set=base blank fia b16 运行失败
   set=base  blank pa b8
@@ -128,15 +119,12 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_2rjkdw00/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_8p1y430h/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023_2rjkdw00/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_8p1y430h/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
-           ^^^^^^^^
-  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
-    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: nn
+           ^^^^^^^^^^^^^^^
+AttributeError: module 'torch.nn' has no attribute 'Module'
 == 载入 B（source=vendored）
   !! set=base blank pa b8 运行失败
   set=base  blank pa b16
@@ -162,15 +150,12 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_ujbb5w2u/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_xm6oj_45/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023_ujbb5w2u/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_xm6oj_45/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
-           ^^^^^^^^
-  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
-    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: nn
+           ^^^^^^^^^^^^^^^
+AttributeError: module 'torch.nn' has no attribute 'Module'
 == 载入 B（source=vendored）
   !! set=base blank pa b16 运行失败
 
@@ -202,11 +187,8 @@ Traceback (most recent call last):
     class AscendAttentionBackendImpl(AttentionImpl):
   File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
-           ^^^^^^^^
-  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
-    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: nn
+           ^^^^^^^^^^^^^^^
+AttributeError: module 'torch.nn' has no attribute 'Module'
 == 载入 A（source=vendored）
   !! set=base A fia b8 运行失败
   set=base  第 1/1 轮  fia b16  A
@@ -236,11 +218,8 @@ Traceback (most recent call last):
     class AscendAttentionBackendImpl(AttentionImpl):
   File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
-           ^^^^^^^^
-  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
-    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: nn
+           ^^^^^^^^^^^^^^^
+AttributeError: module 'torch.nn' has no attribute 'Module'
 == 载入 A（source=vendored）
   !! set=base A fia b16 运行失败
   set=base  第 1/1 轮  pa b8  A
@@ -270,11 +249,8 @@ Traceback (most recent call last):
     class AscendAttentionBackendImpl(AttentionImpl):
   File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
-           ^^^^^^^^
-  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
-    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: nn
+           ^^^^^^^^^^^^^^^
+AttributeError: module 'torch.nn' has no attribute 'Module'
 == 载入 A（source=vendored）
   !! set=base A pa b8 运行失败
   set=base  第 1/1 轮  pa b16  A
@@ -304,11 +280,8 @@ Traceback (most recent call last):
     class AscendAttentionBackendImpl(AttentionImpl):
   File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
-           ^^^^^^^^
-  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
-    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: nn
+           ^^^^^^^^^^^^^^^
+AttributeError: module 'torch.nn' has no attribute 'Module'
 == 载入 A（source=vendored）
   !! set=base A pa b16 运行失败
 
@@ -336,15 +309,12 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_muogmaml/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_bx8mbuyr/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023_muogmaml/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_bx8mbuyr/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
-           ^^^^^^^^
-  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
-    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: nn
+           ^^^^^^^^^^^^^^^
+AttributeError: module 'torch.nn' has no attribute 'Module'
 == 载入 B（source=vendored）
   !! set=210 blank fia b8 运行失败
   set=210  blank fia b16
@@ -370,15 +340,12 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_96_ya_ut/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_8fv0pyg_/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023_96_ya_ut/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_8fv0pyg_/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
-           ^^^^^^^^
-  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
-    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: nn
+           ^^^^^^^^^^^^^^^
+AttributeError: module 'torch.nn' has no attribute 'Module'
 == 载入 B（source=vendored）
   !! set=210 blank fia b16 运行失败
   set=210  blank pa b8
@@ -404,15 +371,12 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_icuonuhu/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_ph0u3hyc/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023_icuonuhu/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_ph0u3hyc/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
-           ^^^^^^^^
-  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
-    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: nn
+           ^^^^^^^^^^^^^^^
+AttributeError: module 'torch.nn' has no attribute 'Module'
 == 载入 B（source=vendored）
   !! set=210 blank pa b8 运行失败
   set=210  blank pa b16
@@ -438,15 +402,12 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_2otonjxo/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_x7r4a0oo/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023_2otonjxo/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_x7r4a0oo/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
-           ^^^^^^^^
-  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
-    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: nn
+           ^^^^^^^^^^^^^^^
+AttributeError: module 'torch.nn' has no attribute 'Module'
 == 载入 B（source=vendored）
   !! set=210 blank pa b16 运行失败
 
@@ -478,11 +439,8 @@ Traceback (most recent call last):
     class AscendAttentionBackendImpl(AttentionImpl):
   File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
-           ^^^^^^^^
-  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
-    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: nn
+           ^^^^^^^^^^^^^^^
+AttributeError: module 'torch.nn' has no attribute 'Module'
 == 载入 A（source=vendored）
   !! set=210 A fia b8 运行失败
   set=210  第 1/1 轮  fia b16  A
@@ -512,11 +470,8 @@ Traceback (most recent call last):
     class AscendAttentionBackendImpl(AttentionImpl):
   File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
-           ^^^^^^^^
-  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
-    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: nn
+           ^^^^^^^^^^^^^^^
+AttributeError: module 'torch.nn' has no attribute 'Module'
 == 载入 A（source=vendored）
   !! set=210 A fia b16 运行失败
   set=210  第 1/1 轮  pa b8  A
@@ -546,11 +501,8 @@ Traceback (most recent call last):
     class AscendAttentionBackendImpl(AttentionImpl):
   File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
-           ^^^^^^^^
-  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
-    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: nn
+           ^^^^^^^^^^^^^^^
+AttributeError: module 'torch.nn' has no attribute 'Module'
 == 载入 A（source=vendored）
   !! set=210 A pa b8 运行失败
   set=210  第 1/1 轮  pa b16  A
@@ -580,11 +532,8 @@ Traceback (most recent call last):
     class AscendAttentionBackendImpl(AttentionImpl):
   File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
-           ^^^^^^^^
-  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
-    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: nn
+           ^^^^^^^^^^^^^^^
+AttributeError: module 'torch.nn' has no attribute 'Module'
 == 载入 A（source=vendored）
   !! set=210 A pa b16 运行失败
 
@@ -612,15 +561,12 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_8k1ssmf8/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_s8tfe611/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023_8k1ssmf8/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_s8tfe611/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
-           ^^^^^^^^
-  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
-    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: nn
+           ^^^^^^^^^^^^^^^
+AttributeError: module 'torch.nn' has no attribute 'Module'
 == 载入 B（source=vendored）
   !! set=211 blank fia b8 运行失败
   set=211  blank fia b16
@@ -646,15 +592,12 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_sicn3xh3/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_5y7dzq47/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023_sicn3xh3/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_5y7dzq47/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
-           ^^^^^^^^
-  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
-    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: nn
+           ^^^^^^^^^^^^^^^
+AttributeError: module 'torch.nn' has no attribute 'Module'
 == 载入 B（source=vendored）
   !! set=211 blank fia b16 运行失败
   set=211  blank pa b8
@@ -680,15 +623,12 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_dv53e3tv/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_cdj6mv_a/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023_dv53e3tv/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_cdj6mv_a/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
-           ^^^^^^^^
-  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
-    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: nn
+           ^^^^^^^^^^^^^^^
+AttributeError: module 'torch.nn' has no attribute 'Module'
 == 载入 B（source=vendored）
   !! set=211 blank pa b8 运行失败
   set=211  blank pa b16
@@ -714,15 +654,12 @@ Traceback (most recent call last):
   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/ab023_dbavxqmg/vllm_ascend/attention/attention_v1.py", line 397, in <module>
+  File "/tmp/ab023_x4m8capk/vllm_ascend/attention/attention_v1.py", line 397, in <module>
     class AscendAttentionBackendImpl(AttentionImpl):
-  File "/tmp/ab023_dbavxqmg/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
+  File "/tmp/ab023_x4m8capk/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
-           ^^^^^^^^
-  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
-    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: nn
+           ^^^^^^^^^^^^^^^
+AttributeError: module 'torch.nn' has no attribute 'Module'
 == 载入 B（source=vendored）
   !! set=211 blank pa b16 运行失败
 
@@ -754,11 +691,8 @@ Traceback (most recent call last):
     class AscendAttentionBackendImpl(AttentionImpl):
   File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
-           ^^^^^^^^
-  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
-    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: nn
+           ^^^^^^^^^^^^^^^
+AttributeError: module 'torch.nn' has no attribute 'Module'
 == 载入 A（source=vendored）
   !! set=211 A fia b8 运行失败
   set=211  第 1/1 轮  fia b16  A
@@ -788,11 +722,8 @@ Traceback (most recent call last):
     class AscendAttentionBackendImpl(AttentionImpl):
   File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
-           ^^^^^^^^
-  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
-    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: nn
+           ^^^^^^^^^^^^^^^
+AttributeError: module 'torch.nn' has no attribute 'Module'
 == 载入 A（source=vendored）
   !! set=211 A fia b16 运行失败
   set=211  第 1/1 轮  pa b8  A
@@ -822,11 +753,8 @@ Traceback (most recent call last):
     class AscendAttentionBackendImpl(AttentionImpl):
   File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
-           ^^^^^^^^
-  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
-    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: nn
+           ^^^^^^^^^^^^^^^
+AttributeError: module 'torch.nn' has no attribute 'Module'
 == 载入 A（source=vendored）
   !! set=211 A pa b8 运行失败
   set=211  第 1/1 轮  pa b16  A
@@ -856,11 +784,8 @@ Traceback (most recent call last):
     class AscendAttentionBackendImpl(AttentionImpl):
   File "/ab/dispatch_ab_mock/source_v0.23.0/vllm_ascend/attention/attention_v1.py", line 1410, in AscendAttentionBackendImpl
     layer: torch.nn.Module,
-           ^^^^^^^^
-  File "/ab/dispatch_ab_mock/mock_npu.py", line 429, in __getattr__
-    raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: nn
+           ^^^^^^^^^^^^^^^
+AttributeError: module 'torch.nn' has no attribute 'Module'
 == 载入 A（source=vendored）
   !! set=211 A pa b16 运行失败
 
