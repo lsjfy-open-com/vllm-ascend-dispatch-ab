@@ -427,7 +427,7 @@ class _TorchStub(types.ModuleType):
     def __getattr__(self, name):
         if name.startswith("__") or (self.__name__ + "." + name) in sys.modules:
             raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
-        return _Missing(f"torch.{name}")
+        return _Missing(f"{self.__name__}.{name}")
 
 
 def install(counts):
