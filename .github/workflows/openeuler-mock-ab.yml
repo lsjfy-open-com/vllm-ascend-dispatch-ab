@@ -116,6 +116,13 @@ jobs:
       - name: ACL 后端脚本自检（无卡 runner：编译 + 假库自检 + 无卡时退出码 2）
         # 正文在 ci/host_selftest_body.sh；ci/host_selftest.sh 负责失败时把末尾日志写进步骤摘要（不用下载完整日志也能看到原因）
         run: bash ci/host_selftest.sh
+      # 主机侧自检的日志（失败时带执行轨迹的末尾 80 行）也交给"结果提交回仓库"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ci-results-host
+          path: ci-results/
+          if-no-files-found: ignore
   arm64:
     name: ${{ matrix.image }}（aarch64 runner）
     if: github.event_name == 'workflow_dispatch' && inputs.arm64

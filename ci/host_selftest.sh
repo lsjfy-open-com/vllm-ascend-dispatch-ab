@@ -10,5 +10,12 @@ rc=0
 if [ "$rc" -ne 0 ] && [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
   { echo; echo '## ACL 后端脚本自检：失败（末尾 60 行，带 + 的是执行到的命令）'; echo; echo '```'; tail -60 "$LOG" | cut -c1-400; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 fi
-if [ "$rc" -ne 0 ]; then echo '!! ACL 后端脚本自检没有通过，末尾日志：' >&2; tail -40 "$LOG" | cut -c1-400 >&2; fi
+# 同时留一份到 ci-results/<架构>/host_selftest.log（随"结果提交回仓库"进仓库；令牌没有下载日志的权限，靠它看失败原因）
+RES="$PWD/ci-results/$(uname -m)/host_selftest.log"; mkdir -p "$(dirname "$RES")"
+if [ "$rc" -ne 0 ]; then
+  { echo "ACL 后端脚本自检：不通过（rc=$rc）。末尾 80 行，带 + 的是执行到的命令："; echo; tail -80 "$LOG" | cut -c1-400; } > "$RES"
+  echo '!! ACL 后端脚本自检没有通过，末尾日志：' >&2; tail -40 "$LOG" | cut -c1-400 >&2
+else
+  echo "ACL 后端脚本自检：通过" > "$RES"
+fi
 exit "$rc"

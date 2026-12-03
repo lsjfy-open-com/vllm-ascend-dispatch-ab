@@ -399,11 +399,42 @@ class _Dtype:
         return f"torch.{self.name}"
 
 
+class _Missing:
+    """替身 torch 没有实现的属性（例如 torch.dtype、torch.arange）的占位对象。
+
+    被测源码在类体和函数签名里写 `dtype: torch.dtype` 这类标注；Python 3.10+ 不加 `from __future__ import annotations` 时，
+    标注在 import 那一刻就要求值，所以 `torch.dtype` 必须取得到。占位对象只能被"取到、存起来"：
+    一旦被调用或再取属性（也就是真的想在运行中使用它），立刻报错，不会悄悄混进 ⑤ 路径的调用里。"""
+
+    __slots__ = ("_name",)
+
+    def __init__(self, name):
+        self._name = name
+
+    def __repr__(self):
+        return f"<替身 torch 没有实现 {self._name}>"
+
+    def __call__(self, *args, **kwargs):
+        raise AttributeError(f"替身 torch 没有实现 {self._name}（只能出现在 import 时求值的标注里）")
+
+    def __getattr__(self, item):
+        raise AttributeError(f"替身 torch 没有实现 {self._name}.{item}")
+
+
+class _TorchStub(types.ModuleType):
+    """torch 替身模块：install() 里显式设置过的属性照常；没有设置的返回 _Missing 占位（见 _Missing 的说明）。"""
+
+    def __getattr__(self, name):
+        if name.startswith("__") or (self.__name__ + "." + name) in sys.modules:
+            raise AttributeError(name)   # 子模块（torch.nn 等）交给 import 机制按 sys.modules 处理
+        return _Missing(f"torch.{name}")
+
+
 def install(counts):
     """把替身模块注册进 sys.modules，让 vendored 的 main 源码可以原样 import。"""
     global _C
     _C = counts
-    torch = types.ModuleType("torch")
+    torch = _TorchStub("torch")
     torch.Tensor = Tensor
     for name in ("int8", "int16", "int32", "int64", "float16", "bfloat16", "float32", "bool"):
         setattr(torch, name, _dtype(name))
