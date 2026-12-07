@@ -1,0 +1,47 @@
+[
+  {
+    "case": "eligible",
+    "named_calls": 1,
+    "equal": true
+  },
+  {
+    "case": "float16",
+    "named_calls": 0,
+    "equal": true
+  },
+  {
+    "case": "strided_x",
+    "named_calls": 0,
+    "equal": true
+  },
+  {
+    "case": "strided_z",
+    "named_calls": 0,
+    "equal": true
+  },
+  {
+    "case": "no_gate",
+    "named_calls": 0,
+    "equal": true
+  },
+  {
+    "case": "bias",
+    "named_calls": 0,
+    "equal": true
+  },
+  {
+    "case": "other_width",
+    "named_calls": 0,
+    "equal": true
+  },
+  {
+    "case": "other_eps",
+    "named_calls": 0,
+    "equal": true
+  },
+  {
+    "case": "gate_first",
+    "named_calls": 0,
+    "equal": true
+  }
+]

@@ -17,6 +17,7 @@
 | 每个环节具体改哪里、谁改、怎么验收 | `鲲鹏920_图下发_技术方案.md` |
 | 逐环节代码行号与社区证据 | `鲲鹏920_图下发全环节拆解与优化方案.md`、`.research/vllm-ascend_host侧PR证据表_20261130.md` |
 | 社区里报告过的性能劣化问题，以及由此启发的优化点子 | `.research/vllm-ascend_性能劣化issue筛选_20261203.md`（31 条，归成 6 类） |
+| **暖启动：编译缓存为什么没命中、补丁怎么打、省了多少** | `warm-start/README.md`（v0.30.0，鲲鹏 45.76 s / x86 13.51 s） |
 | 公开基线、官方 benchmark 套件、profiler | `公开测试资源与baseline对比方案.md` |
 | GitHub Actions 在 openEuler 容器里跑出的 x86_64 / aarch64 结果 | `ci-results/` |
 
@@ -93,6 +94,7 @@ acl/                   有卡但不能跑模型的鲲鹏 920：AGENT_TASK.md 任
   check_capture_ladder.py  掉图自检：给启动参数，按 0.23.0 源码算哪些批大小会掉出计算图（vllm-ascend #16049）
 patches/               按版本的 B 补丁（容器里的 vllm-ascend 0.23–0.28 没有 UpdatableGraph，B 要按版本重写）
   v0.23.0/              110 复用设备上的 query_start_loc、120 PA workspace 按键复用（回移 main #15579）、210 / 211 FIA 参数模板（优化原型，收益很小）（130 未生成）；sets.txt 补丁集合；README.md 说明与 selftest.sh
+warm-start/            暖启动补丁（v0.30.0）：gated RMSNorm 具名自定义算子让图缓存命中；补丁、六次双机结果、guard 用例与脚本
 real/                  真机完整测试（暂停）：AGENT_TASK.md、survey_npu_host.sh、bench_serve.sh 等
 ci/ci_run.sh           GitHub Actions 用：docker 拉镜像 → 跑 → 结果落 ci-results/
 ci/host_selftest.sh     GitHub Actions 的主机侧自检步骤（正文 ci/host_selftest_body.sh）；失败时把末尾日志写进步骤摘要

@@ -1,0 +1,34 @@
+--- a/vllm_ascend/ops/layernorm.py
++++ b/vllm_ascend/ops/layernorm.py
+@@ -171,6 +171,15 @@
+         return y.reshape(x_shape_og)
+ 
+ 
++@torch.library.custom_op("kp920research::qwen_rmsnorm_gated_v2", mutates_args=())
++def _qwen35_gated_rmsnorm_v2(x: torch.Tensor, weight: torch.Tensor, z: torch.Tensor) -> torch.Tensor:
++    return LayerNormFn.apply(x, weight, None, z, 1e-6, None, True, True)
++
++@_qwen35_gated_rmsnorm_v2.register_fake
++def _qwen35_gated_rmsnorm_v2_fake(x, weight, z):
++    return torch.empty_like(x, memory_format=torch.contiguous_format)
++
++
+ class AscendRMSNormGated(RMSNormGated):
+     def __init__(
+         self,
+@@ -210,7 +219,14 @@
+ 
+     def forward_oot(self, x, z=None):
+         """If z is not None, we do norm(x) * silu(z) if norm_before_gate, else norm(x * silu(z))"""
+-        return LayerNormFn.apply(x, self.weight, self.bias, z, self.eps, self.group_size, self.norm_before_gate, True)
++        if (torch.is_grad_enabled() or self.bias is not None or z is None or self.group_size is not None
++                or self.eps != 1e-6 or not self.norm_before_gate or x.device.type != "npu"
++                or x.dtype != torch.bfloat16 or self.weight.dtype != x.dtype or z.dtype != x.dtype
++                or self.weight.device != x.device or z.device != x.device
++                or x.shape[-1] != 128 or self.weight.shape != (128,) or z.shape != x.shape
++                or not x.is_contiguous() or not z.is_contiguous() or not self.weight.is_contiguous()):
++            return LayerNormFn.apply(x, self.weight, self.bias, z, self.eps, self.group_size, self.norm_before_gate, True)
++        return _qwen35_gated_rmsnorm_v2(x, self.weight, z)
+ 
+ 
+ def __getattr__(name: str):
