@@ -1,0 +1,3 @@
+host,profiled_ttft_ms,before_graphs_ms,graphs_ms,after_graphs_ms,clock_anchor_drift_ms
+arm,87.464,10.877,62.65,13.937,0.021
+xeon,32.112,5.335,22.794,3.982,0.015

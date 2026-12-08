@@ -1,0 +1,36 @@
+{
+  "all/AscendCL@Slice_Tiling": {
+    "count": 24,
+    "inclusive_us": 203.35199999999998
+  },
+  "all/AscendCL@aclnnContiguous": {
+    "count": 24,
+    "inclusive_us": 899.231
+  },
+  "all/AscendCL@aclrtLaunchKernelWithHostArgs": {
+    "count": 937,
+    "inclusive_us": 5394.771000000008
+  },
+  "conv_dequeue": {
+    "count": 24,
+    "inclusive_us": 1721.629
+  },
+  "nested/AscendCL@Slice_Tiling": {
+    "count": 24,
+    "inclusive_us": 203.35199999999998
+  },
+  "nested/AscendCL@aclnnContiguous": {
+    "count": 24,
+    "inclusive_us": 899.231
+  },
+  "nested/AscendCL@aclrtLaunchKernelWithHostArgs": {
+    "count": 48,
+    "inclusive_us": 485.85799999999995
+  },
+  "counts": {
+    "Dequeue@aclnnInplaceCopy": 462,
+    "aten::copy_": 1008,
+    "aten::clone": 192,
+    "aten::contiguous": 192
+  }
+}

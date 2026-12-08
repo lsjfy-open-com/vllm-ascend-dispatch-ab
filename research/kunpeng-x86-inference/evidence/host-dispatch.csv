@@ -1,0 +1,4 @@
+platform,cpu,op,layers,batch,spec,arm,a_us,candidate_us,reduction_pct,trace_len
+aarch64,0,fia,36,8,0,B,292.75,159.8,45.41,144
+x86_64,0,fia,36,8,0,B,246.1,138.527,43.71,144
+ref-main,69,fia,36,8,0,B,500.113,265.446,46.92,144

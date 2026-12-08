@@ -1,0 +1,8 @@
+rows,width,positions,reference,treatment,processes,mean_A_ns,mean_B_ns,mean_B_minus_A_ns,lo95_ns,hi95_ns,paired_B_faster
+32,256,mixed,identity-numpy,scalar,14,6235.96,2083.79,-4152.17,-4172.98,-4131.25,14
+32,256,mixed,identity-take,identity-numpy,14,9120.17,6235.96,-2884.21,-2924.98,-2840.54,14
+32,256,mixed,identity-torch,identity-numpy,14,24173.29,6235.96,-17937.33,-18099.95,-17776.32,14
+32,256,mixed,installed,identity-numpy,14,62906.48,6235.96,-56670.52,-57010.21,-56315.06,14
+32,256,mixed,installed,neon,14,62906.48,2041.94,-60864.54,-61201.22,-60511.47,14
+32,256,mixed,neon,neon-pf8,14,2041.94,2059.87,17.93,8.97,26.51,3
+32,256,mixed,scalar,neon,14,2083.79,2041.94,-41.85,-48.98,-35.15,14

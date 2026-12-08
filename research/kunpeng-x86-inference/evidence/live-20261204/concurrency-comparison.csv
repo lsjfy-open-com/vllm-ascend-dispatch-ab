@@ -1,0 +1,13 @@
+host,client_concurrency,configuration,trial_group,windows,requests,mismatched_requests,output_tokens_per_s,ttft_window_p50_ms_mean,tpot_window_p50_ms_mean,process_tree_cpu_s_per_1000_output_tokens
+arm,1,original_sync,live15,4,32,0,45.45,122.23,15.24,22.52
+arm,1,gated_sync,live17+19,4,32,0,45.92,116.72,15.44,21.29
+arm,1,gated_async,live17+19,4,32,0,60.09,119.51,9.73,18.71
+arm,4,original_sync,live15,4,128,0,120.87,270.2,17.07,8.59
+arm,4,gated_sync,live17+19,4,128,0,125.83,249.78,17.05,8.23
+arm,4,gated_async,live17+19,4,128,0,151.72,253.38,11.08,7.46
+x86,1,original_sync,live15,4,32,0,77.08,34.93,11.47,8.57
+x86,1,gated_sync,live17+19,4,32,0,79.31,30.26,11.4,8.12
+x86,1,gated_async,live17+19,4,32,0,88.22,32.12,9.91,7.58
+x86,4,original_sync,live15,4,128,0,237.33,74.05,12.98,3.05
+x86,4,gated_sync,live17+19,4,128,0,245.58,66.58,12.89,2.91
+x86,4,gated_async,live17+19,4,128,0,266.67,69.52,11.24,2.8

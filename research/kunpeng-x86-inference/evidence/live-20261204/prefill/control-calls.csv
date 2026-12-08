@@ -1,0 +1,498 @@
+host,mode,samples,file,line,function,calls_per_forward,self_ms_per_forward,inclusive_ms_per_forward
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_library/custom_ops.py,346,backend_impl,24.0,11.1547,11.3129
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,818,__call__,946.33,7.3375,1440.072
+arm,NONE,3,~,0,<built-in method torch._C._nn.linear>,152.0,7.2341,7.2341
+arm,NONE,3,~,0,<method 'contiguous' of 'torch._C.TensorBase' objects>,440.0,7.0123,7.0123
+arm,NONE,3,~,0,<built-in method torch._ops.fla_npu_stable.npu_causal_conv1d_fn>,24.0,3.9776,3.9776
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/jit.py,711,run,152.0,3.9001,22.0282
+arm,NONE,3,~,0,<built-in method torch._ops.fla_npu_stable.npu_chunk_gated_delta_rule_fwd>,24.0,3.5023,3.5023
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/gdn.py,452,_forward_core,24.0,2.8985,56.0865
+arm,NONE,3,~,0,<built-in method torch.empty>,128.0,2.3386,2.3386
+arm,NONE,3,~,0,<built-in method triton._C.libtriton.native_specialize_impl>,1240.0,1.8278,1.8278
+arm,NONE,3,~,0,<method 'view' of 'torch._C.TensorBase' objects>,104.0,1.7333,1.7333
+arm,NONE,3,~,0,<built-in method torch._ops.npu.>,32.0,1.6778,1.6778
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/triton/mamba/state_index.py,74,_validate_state_and_indices,48.0,1.5844,1.8783
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/jit.py,1090,__call__,168.0,1.4785,2.6504
+arm,NONE,3,~,0,<method 'transpose' of 'torch._C.TensorBase' objects>,192.0,1.4377,1.4377
+arm,NONE,3,~,0,<built-in method torch.empty_like>,72.0,1.4047,1.4047
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/device/device_op.py,876,fla_gdn_prefill,24.0,1.3357,25.2724
+arm,NONE,3,~,0,<built-in method torch._ops.npu.npu_fused_infer_attention_score>,8.0,1.1586,1.1586
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/jit.py,370,<lambda>,152.0,1.0631,23.783
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/backends/ascend/utils.py,226,_get_deprecated_npu_options,152.0,1.0454,1.1378
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/jit.py,579,compute_cache_key,152.0,1.0153,1.4827
+arm,NONE,3,/vllm-workspace/vllm/vllm/third_party/flash_linear_attention/ops/l2norm.py,95,l2norm_fwd,48.0,0.9342,11.0137
+arm,NONE,3,~,0,<built-in method apply>,24.0,0.9331,9.4153
+arm,NONE,3,~,0,<method 'reshape' of 'torch._C.TensorBase' objects>,72.0,0.9235,0.9235
+arm,NONE,3,~,0,<method 'get' of 'dict' objects>,746.0,0.824,0.824
+arm,NONE,3,~,0,<method 'stride' of 'torch._C.TensorBase' objects>,457.0,0.824,0.824
+arm,NONE,3,~,0,<built-in method builtins.isinstance>,2126.0,0.7897,0.7897
+arm,NONE,3,~,0,<built-in method __triton_launcher.launch>,24.0,0.7769,0.8502
+arm,NONE,3,<frozen os>,710,__getitem__,152.0,0.7352,1.2158
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/compiler/compiler.py,504,launch_metadata,152.0,0.7298,0.9004
+arm,NONE,3,~,0,<method 'to' of 'torch._C.TensorBase' objects>,72.0,0.7008,0.7008
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/attention/attention_v1.py,875,forward_fused_infer_attention,8.0,0.6873,2.264
+arm,NONE,3,/vllm-workspace/vllm/vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py,1921,qwen_gdn_attention_core,24.0,0.649,56.795
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/autotuner.py,456,run,48.0,0.6454,4.4523
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/backends/ascend/driver.py,298,get_current_stream,152.0,0.6103,0.8691
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch_npu/npu/utils.py,97,current_device,200.0,0.6004,1.0453
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/triton/layernorm_gated.py,103,layer_norm_fwd_npu,24.0,0.563,7.0236
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/backends/ascend/driver.py,235,__call__,152.0,0.5441,7.5068
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/gdn.py,138,_normalize_causal_cache_indices,24.0,0.543,0.6286
+arm,NONE,3,~,0,<built-in method torch._C._disabled_torch_function_impl>,152.0,0.5387,10.8824
+arm,NONE,3,~,0,<built-in method torch._ops.vllm.>,24.0,0.5023,57.2973
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/core.py,346,_unwrap_if_constexpr,336.0,0.496,0.9336
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/triton/mamba/state_index.py,124,gather_ssm_states,24.0,0.4851,6.4697
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/backends/ascend/driver.py,280,get_current_device,152.0,0.4654,1.2399
+arm,NONE,3,~,0,<built-in method torch.split_with_sizes>,24.0,0.4454,0.4454
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/knobs.py,421,__call__,304.0,0.4437,0.4437
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/backends/ascend/utils.py,260,_remove_deprecated_npu_options,152.0,0.4327,1.922
+arm,NONE,3,~,0,<built-in method torch._ops.npu.npu_scatter_pa_kv_cache>,8.0,0.4237,0.4237
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_tensor.py,1051,split,24.0,0.3991,0.9757
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/triton/fused_gdn_gating.py,59,fused_gdn_gating_patch,24.0,0.3962,5.8943
+arm,NONE,3,/vllm-workspace/vllm/vllm/model_executor/parameter.py,122,__torch_function__,152.0,0.392,11.2745
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/nn/modules/module.py,1952,__getattr__,195.0,0.3915,0.3915
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/layernorm.py,127,forward,24.0,0.3813,8.4822
+arm,NONE,3,<frozen _collections_abc>,811,__contains__,152.0,0.3799,1.5957
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/backends/ascend/compiler.py,1553,use_alignment_specialization,152.0,0.3666,2.3541
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/triton/mamba/state_index.py,170,scatter_ssm_states_,24.0,0.3528,5.987
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/triton/mamba/state_index.py,109,_validate_scatter_inputs,24.0,0.3519,1.2763
+arm,NONE,3,~,0,<built-in method builtins.sorted>,152.0,0.3514,0.3514
+arm,NONE,3,~,0,<method 'unsqueeze' of 'torch._C.TensorBase' objects>,72.0,0.3512,0.3512
+arm,NONE,3,~,0,<method 'squeeze' of 'torch._C.TensorBase' objects>,24.0,0.3308,0.3308
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/backends/ascend/utils.py,280,_warn_deprecated_ascend_env_var,152.0,0.3287,1.9244
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/linear.py,49,unquantized_gemm,152.0,0.3208,7.5549
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/fla_npu/ops/ascendc/_stable.py,248,_current_stream_ptr,48.0,0.3114,0.7131
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/attention/attention_v1.py,1271,forward,8.0,0.2957,3.7
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/fla_npu/ops/ascendc/__init__.py,577,wrapper,48.0,0.2873,9.5592
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/fla_npu/ops/ascendc/_stable.py,1472,npu_chunk_gated_delta_rule_fwd,24.0,0.2845,4.494
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/fla_npu/ops/ascendc/_stable.py,1018,npu_causal_conv1d_fn,24.0,0.2783,4.7779
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/attention/attention_v1.py,1170,reshape_and_cache,8.0,0.2744,0.8376
+arm,NONE,3,~,0,<method 'encode' of 'str' objects>,152.0,0.2442,0.2442
+arm,NONE,3,~,0,<built-in method torch_npu._C._npu_getCurrentRawStreamNoWait>,200.0,0.2428,0.2428
+arm,NONE,3,~,0,<built-in method torch_npu._C._npu_getDevice>,200.0,0.2405,0.2405
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/gdn.py,187,_split_head_first_conv_output,24.0,0.2257,2.1454
+arm,NONE,3,~,0,<built-in method builtins.hasattr>,331.33,0.2234,0.2511
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py,1165,_fn,29.0,0.2112,10.6187
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/autograd/function.py,567,apply,24.0,0.2097,10.1662
+arm,NONE,3,~,0,<built-in method torch._ops.kp920research.>,24.0,0.2047,11.5176
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch_npu/npu/__init__.py,292,_lazy_init,200.0,0.2044,0.2044
+arm,NONE,3,~,0,<built-in method torch._ops.aten.>,24.0,0.204,0.204
+arm,NONE,3,<frozen os>,792,encode,152.0,0.2018,0.4806
+arm,NONE,3,<string>,2,dynamic_func,48.0,0.1983,1.2593
+arm,NONE,3,~,0,<method 'items' of 'dict' objects>,368.0,0.1982,0.1982
+arm,NONE,3,~,0,<built-in method builtins.getattr>,126.0,0.1907,0.376
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/gdn.py,196,<genexpr>,96.0,0.1854,0.9441
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/jit.py,364,__getitem__,152.0,0.1679,0.1679
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,1197,__call__,65.0,0.1613,9.2682
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/triton/linearnorm/split_qkv_rmsnorm_mrope.py,282,triton_split_qkv_rmsnorm_mrope,8.0,0.1594,2.0292
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_functorch/utils.py,32,unwrap_dead_wrappers,24.0,0.156,0.4945
+arm,NONE,3,~,0,<built-in method builtins.min>,72.0,0.1557,0.1557
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/fla_npu/ops/ascendc/_stable.py,686,_host_ints,48.0,0.1549,0.2264
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/attention/attention_v1.py,1248,forward_impl,8.0,0.1498,2.5962
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_functorch/utils.py,34,<genexpr>,216.0,0.1491,0.3385
+arm,NONE,3,~,0,<method 'values' of 'dict' objects>,305.0,0.1463,0.1463
+arm,NONE,3,~,0,<method 'numel' of 'torch._C.TensorBase' objects>,168.0,0.1437,0.1437
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/__init__.py,66,cdiv,168.0,0.1419,0.1419
+arm,NONE,3,~,0,<method 'disable' of '_lsprof.Profiler' objects>,1.0,0.1349,0.1349
+arm,NONE,3,/vllm-workspace/vllm/vllm/utils/math_utils.py,15,next_power_of_2,72.0,0.1302,0.1748
+arm,NONE,3,~,0,<built-in method math.prod>,96.0,0.129,0.129
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/nn/modules/module.py,820,get_parameter,24.0,0.1105,0.238
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/triton/mamba/state_index.py,95,_validate_gather_inputs,24.0,0.108,1.126
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/driver.py,25,active,304.0,0.105,0.105
+arm,NONE,3,~,0,<built-in method torch._C._any_output_is_alias_to_input_or_output>,24.0,0.0932,0.0932
+arm,NONE,3,~,0,<method 'keys' of 'dict' objects>,153.0,0.093,0.093
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/attention_fence.py,98,record_attention_compute_start,24.0,0.0899,0.1068
+arm,NONE,3,~,0,<built-in method torch._C._functorch.unwrap_if_dead>,72.0,0.0866,0.0866
+arm,NONE,3,~,0,<method 'is_contiguous' of 'torch._C.TensorBase' objects>,72.0,0.0831,0.0831
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/layernorm.py,174,_qwen35_gated_rmsnorm_v2,24.0,0.083,10.2492
+arm,NONE,3,~,0,<built-in method torch._ops._C_ascend.>,1.0,0.0808,0.0808
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/device/device_op.py,174,npu_fused_infer_attention_score,8.0,0.0791,1.2859
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_compile.py,42,inner,29.0,0.0767,10.7182
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ascend_forward_context.py,469,__getattr__,8.0,0.0765,0.102
+arm,NONE,3,~,0,<built-in method torch._C._increment_version>,25.0,0.0736,0.0738
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/device/device_op.py,143,reshape_and_cache,8.0,0.0703,0.5444
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/gdn.py,133,_get_packed_conv_weights,24.0,0.0694,0.6981
+arm,NONE,3,~,0,<method 'element_size' of 'torch._C.TensorBase' objects>,72.0,0.0686,0.0686
+arm,NONE,3,~,0,<built-in method builtins.len>,164.0,0.0666,0.0666
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/compiler/compiler.py,396,__init__,152.0,0.0662,0.0662
+arm,NONE,3,~,0,<built-in method builtins.callable>,152.0,0.0655,0.0655
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/compiler/compiler.py,461,_init_handles,152.0,0.0597,0.0597
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/device/hardware_profile.py,240,supports,32.0,0.0564,0.1051
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/gdn.py,66,_get_base_conv1d,24.0,0.0538,0.3906
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/device/device_op.py,940,fused_gdn_gating,24.0,0.0531,5.9474
+arm,NONE,3,/vllm-workspace/vllm/vllm/model_executor/layers/attention/attention.py,758,unified_attention_with_output,8.0,0.0506,3.8493
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_library/utils.py,393,_c_check_aliasing_constraint,24.0,0.048,0.1582
+arm,NONE,3,~,0,<built-in method torch._C._dynamo.eval_frame.set_eval_frame>,116.0,0.0465,0.0465
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_library/custom_ops.py,377,wrapped_fn,24.0,0.0451,10.2944
+arm,NONE,3,~,0,<method 'bit_length' of 'int' objects>,72.0,0.0447,0.0447
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/compiler/compiler.py,498,run,152.0,0.0439,0.0439
+arm,NONE,3,~,0,<built-in method torch._ops.profiler._record_function_enter_new>,1.0,0.0428,0.0428
+arm,NONE,3,~,0,<method 'dim' of 'torch._C.TensorBase' objects>,48.0,0.0419,0.0419
+arm,NONE,3,~,0,<built-in method builtins.next>,18.0,0.0388,0.1237
+arm,NONE,3,/vllm-workspace/vllm/vllm/model_executor/layers/attention/attention.py,673,get_attention_context,8.0,0.0388,0.0533
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/attention/utils.py,596,maybe_save_kv_layer_to_connector,24.0,0.0383,0.0517
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/attention_fence.py,106,attention_transfer_window,16.0,0.0358,0.0414
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py,229,_callback_from_stance,29.0,0.0351,0.0351
+arm,NONE,3,/vllm-workspace/vllm/vllm/utils/torch_utils.py,1039,_resolve_layer_name,32.0,0.0348,0.0591
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_VF.py,27,__getattr__,24.0,0.0337,0.0535
+arm,NONE,3,/vllm-workspace/vllm/vllm/distributed/kv_transfer/kv_transfer_state.py,26,has_kv_transfer_group,64.0,0.0333,0.0333
+arm,NONE,3,~,0,<method 'rpartition' of 'str' objects>,24.0,0.0318,0.0318
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/contextlib.py,141,__exit__,9.0,0.0313,0.0779
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/fla_npu/ops/ascendc/_stable.py,713,_char_code,24.0,0.0312,0.0368
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/contextlib.py,299,helper,9.0,0.0307,0.0688
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/attention/utils.py,582,wait_for_kv_layer_from_connector,24.0,0.0305,0.0426
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/enum.py,1266,__hash__,32.0,0.0302,0.0487
+arm,NONE,3,/vllm-workspace/vllm/vllm/distributed/parallel_state.py,1630,get_pcp_group,48.0,0.0298,0.0298
+arm,NONE,3,~,0,<built-in method torch._C._are_functorch_transforms_active>,24.0,0.0291,0.0291
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/contextlib.py,104,__init__,9.0,0.0289,0.0381
+arm,NONE,3,/vllm-workspace/vllm/vllm/forward_context.py,199,get_forward_context,67.0,0.0287,0.0287
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/fla_npu/ops/ascendc/_stable.py,468,_op,24.0,0.0287,0.0488
+arm,NONE,3,/vllm-workspace/vllm/vllm/model_executor/layers/attention/kv_transfer_utils.py,37,wrapper,8.0,0.0263,3.8823
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/autograd/function.py,40,save_for_backward,24.0,0.0261,0.0261
+arm,NONE,3,~,0,<method '__exit__' of '_thread.RLock' objects>,32.0,0.0226,0.0226
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/device/hardware_profile.py,398,get_current_hardware_profile,32.0,0.0203,0.0203
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/fla_npu/ops/ascendc/_stable.py,351,_modules,48.0,0.0201,0.0201
+arm,NONE,3,~,0,<built-in method builtins.hash>,33.0,0.0193,0.0193
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/attention/attention_v1.py,832,_get_fia_params,8.0,0.0186,0.0186
+arm,NONE,3,~,0,<built-in method torch._ops.profiler.>,1.0,0.0182,0.0182
+arm,NONE,3,~,0,<built-in method torch._C._has_torch_function_unary>,24.0,0.0181,0.0181
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/fla_npu/ops/ascendc/_stable.py,140,_nowait_stream_fn,48.0,0.0177,0.0177
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/autograd/function.py,600,_is_setup_context_defined,24.0,0.0176,0.0176
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/triton/triton_utils.py,106,get_vectorcore_num,32.0,0.0174,0.0174
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/contextlib.py,132,__enter__,9.0,0.017,0.0941
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/autograd/profiler.py,806,__exit__,1.0,0.0169,0.1116
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/fla_npu/ops/ascendc/_stable.py,200,_nowait_allowed,48.0,0.0163,0.0163
+arm,NONE,3,<string>,5,<lambda>,24.0,0.0155,0.0155
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1462,tree_iter,7.0,0.015,0.0518
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/fla_npu/ops/ascendc/_stable.py,124,_enqueues_launch,48.0,0.0137,0.0137
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/triton/layernorm_gated.py,13,<lambda>,24.0,0.0131,0.0131
+arm,NONE,3,/vllm-workspace/vllm/vllm/compilation/decorators.py,735,maybe_use_cudagraph_partition_wrapper,2.0,0.0115,0.0434
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/attention/utils.py,613,notify_kv_cache_written,8.0,0.0113,0.0149
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/nn/modules/module.py,674,get_submodule,24.0,0.0108,0.0108
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,694,is_namedtuple_class,7.0,0.0104,0.0181
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/triton/layernorm_gated.py,14,<lambda>,24.0,0.0093,0.0093
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ascend_forward_context.py,458,check_extra_attr,8.0,0.0084,0.0084
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ascend_forward_context.py,465,_ctx,8.0,0.0083,0.0119
+arm,NONE,3,~,0,<method 'size' of 'torch._C.TensorBase' objects>,2.0,0.0077,0.0077
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1784,tree_any,1.0,0.0075,0.0664
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1048,_get_node_type,7.0,0.0072,0.0253
+arm,NONE,3,/vllm-workspace/vllm/vllm/config/compilation.py,96,separate_routine,4.0,0.0071,0.0138
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/autograd/profiler.py,800,__enter__,1.0,0.0069,0.0531
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/compiler/__init__.py,479,is_exporting,29.0,0.0067,0.0067
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/enum.py,202,__get__,8.0,0.006,0.0082
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,1031,__call__,1.0,0.0057,0.0935
+arm,NONE,3,/vllm-workspace/vllm/vllm/config/compilation.py,71,has_mode,2.0,0.0056,0.0224
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py,226,maybe_mark_dynamic_helper,1.0,0.0053,0.0082
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/_weakrefset.py,63,__iter__,1.33,0.0051,0.017
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_dynamo/utils.py,4979,record_pregraph_bytecode_enter,1.0,0.005,0.0055
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_dynamo/utils.py,4808,call_size,2.0,0.0048,0.0125
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/utils.py,48,strict_zip,1.0,0.0048,0.0052
+arm,NONE,3,~,0,<built-in method torch._C._get_tracing_state>,1.0,0.0047,0.0047
+arm,NONE,3,/vllm-workspace/vllm/vllm/compilation/piecewise_backend.py,343,_find_range_for_shape,1.0,0.0045,0.0093
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1060,tree_is_leaf,4.0,0.0042,0.0213
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,801,_dict_flatten,1.0,0.004,0.0053
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/autograd/profiler.py,787,__init__,1.0,0.0039,0.0069
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/autograd/graph.py,238,increment_version,1.0,0.0039,0.0098
+arm,NONE,3,~,0,<built-in method builtins.any>,1.0,0.0038,0.0588
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1447,tree_unflatten,1.0,0.0037,0.0098
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1275,unflatten,1.0,0.0036,0.0048
+arm,NONE,3,/vllm-workspace/vllm/vllm/config/compilation.py,77,requires_piecewise_compilation,2.0,0.0036,0.026
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/compilation/acl_graph.py,142,__getattr__,1.0,0.0033,0.0137
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,1081,_must_dispatch_in_python,1.0,0.0032,0.0696
+arm,NONE,3,/vllm-workspace/vllm/vllm/config/utils.py,408,__hash__,1.0,0.0031,0.0039
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/_weakrefset.py,53,_commit_removals,1.33,0.0031,0.0044
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_dynamo/utils.py,4813,call_stride,1.0,0.003,0.0048
+arm,NONE,3,<frozen importlib._bootstrap>,1390,_handle_fromlist,1.0,0.003,0.0039
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/_weakrefset.py,27,__exit__,1.33,0.003,0.0081
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/logging/__init__.py,1790,isEnabledFor,2.0,0.0029,0.0029
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/typing.py,392,inner,1.0,0.0028,0.0028
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/tqdm/std.py,100,acquire,0.33,0.0028,0.0037
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/_weakrefset.py,37,__init__,0.67,0.0028,0.0156
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/tqdm/_monitor.py,56,get_instances,0.67,0.0026,0.0254
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/tqdm/std.py,104,release,0.33,0.0023,0.0029
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/enum.py,1291,value,8.0,0.0022,0.0022
+arm,NONE,3,~,0,<built-in method builtins.issubclass>,7.0,0.0021,0.0021
+arm,NONE,3,/vllm-workspace/vllm/vllm/config/compilation.py,93,has_piecewise_cudagraphs,2.0,0.0021,0.0281
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/_weakrefset.py,21,__enter__,1.33,0.002,0.0028
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/threading.py,311,_acquire_restore,0.33,0.002,0.0026
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,771,_tuple_flatten,2.0,0.0019,0.0019
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/compiler/__init__.py,439,is_compiling,1.0,0.0019,0.0022
+arm,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/worker/model_runner_v1.py,3146,_update_full_graph_params_if_needed,1.0,0.0019,0.0019
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,1083,<lambda>,1.0,0.0019,0.0033
+arm,NONE,3,~,0,<method 'extend' of 'list' objects>,2.0,0.0019,0.0019
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py,293,record_runtime_wrapper_prologue_enter,1.0,0.0017,0.0017
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/_weakrefset.py,120,update,0.67,0.0017,0.0128
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_dynamo/utils.py,4990,record_pregraph_bytecode_exit,1.0,0.0016,0.0019
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/_weakrefset.py,95,copy,0.67,0.0014,0.017
+arm,NONE,3,~,0,<method 'pop' of 'list' objects>,1.33,0.0013,0.0013
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/utils.py,87,normalize_as_list,1.0,0.0013,0.0016
+arm,NONE,3,~,0,<method 'copy' of 'set' objects>,1.0,0.0012,0.0012
+arm,NONE,3,~,0,<method 'acquire' of '_thread.lock' objects>,1.0,0.0012,0.0012
+arm,NONE,3,~,0,<built-in method torch.is_grad_enabled>,1.0,0.0012,0.0012
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/threading.py,302,__exit__,0.33,0.001,0.0012
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/_weakrefset.py,17,__init__,1.33,0.0009,0.0009
+arm,NONE,3,~,0,<method '__exit__' of 'torch._C.DisableTorchFunctionSubclass' objects>,1.0,0.0009,0.0009
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch_npu/dynamo/npugraph_ex/_acl_concrete_graph/acl_graph.py,944,config,2.0,0.0008,0.0008
+arm,NONE,3,~,0,<method 'add' of 'set' objects>,1.33,0.0008,0.0008
+arm,NONE,3,/vllm-workspace/vllm/vllm/config/utils.py,399,__contains__,1.0,0.0008,0.0008
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/threading.py,299,__enter__,0.33,0.0008,0.0012
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1383,_is_pytreespec_instance,1.0,0.0008,0.0013
+arm,NONE,3,~,0,<method 'acquire' of '_multiprocessing.SemLock' objects>,0.33,0.0007,0.0007
+arm,NONE,3,~,0,<method 'remove' of 'set' objects>,1.33,0.0007,0.0007
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/contextlib.py,778,__exit__,2.0,0.0007,0.0007
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/threading.py,308,_release_save,0.33,0.0006,0.0008
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_jit_internal.py,98,is_scripting,2.0,0.0006,0.0006
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/tqdm/std.py,108,__enter__,0.33,0.0006,0.0043
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1183,is_leaf,1.0,0.0006,0.0006
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/tqdm/std.py,111,__exit__,0.33,0.0006,0.0034
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/contextlib.py,772,__init__,2.0,0.0005,0.0005
+arm,NONE,3,~,0,<method 'remove' of 'collections.deque' objects>,0.33,0.0005,0.0005
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/contextlib.py,775,__enter__,2.0,0.0004,0.0004
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/tqdm/std.py,766,get_lock,0.33,0.0004,0.001
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch_npu/dynamo/npugraph_ex/_acl_concrete_graph/acl_graph.py,985,fx_forward,1.0,0.0004,0.0004
+arm,NONE,3,~,0,<method '__enter__' of '_thread.lock' objects>,0.33,0.0003,0.0003
+arm,NONE,3,~,0,<method 'release' of '_thread.RLock' objects>,0.33,0.0003,0.0003
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/threading.py,314,_is_owned,0.33,0.0003,0.0007
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py,322,<genexpr>,1.0,0.0003,0.0003
+arm,NONE,3,~,0,<built-in method time.time>,0.33,0.0003,0.0003
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py,307,record_runtime_wrapper_prologue_exit,1.0,0.0003,0.0003
+arm,NONE,3,/vllm-workspace/vllm/vllm/forward_context.py,208,is_forward_context_available,1.0,0.0003,0.0003
+arm,NONE,3,~,0,<method 'acquire' of '_thread.RLock' objects>,0.33,0.0003,0.0003
+arm,NONE,3,~,0,<method 'release' of '_multiprocessing.SemLock' objects>,0.33,0.0002,0.0002
+arm,NONE,3,~,0,<built-in method _thread.allocate_lock>,0.33,0.0002,0.0002
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/jit/__init__.py,129,annotate,1.0,0.0002,0.0002
+arm,NONE,3,~,0,<method 'release' of '_thread.lock' objects>,0.33,0.0002,0.0002
+arm,NONE,3,~,0,<method '__exit__' of '_thread.lock' objects>,0.33,0.0002,0.0002
+arm,NONE,3,~,0,<method 'append' of 'collections.deque' objects>,0.33,0.0002,0.0002
+arm,NONE,3,/usr/local/python3.12.16/lib/python3.12/threading.py,601,is_set,0.33,0.0002,0.0002
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_library/custom_ops.py,346,backend_impl,24.0,3.8255,3.8898
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,818,__call__,946.0,2.1399,414.8764
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/jit.py,711,run,152.0,1.6834,7.5319
+x86,NONE,3,~,0,<method 'contiguous' of 'torch._C.TensorBase' objects>,440.0,1.5931,1.5931
+x86,NONE,3,~,0,<built-in method torch._ops.fla_npu_stable.npu_causal_conv1d_fn>,24.0,1.5171,1.5171
+x86,NONE,3,~,0,<built-in method torch._C._nn.linear>,152.0,1.3626,1.3626
+x86,NONE,3,~,0,<built-in method torch._ops.fla_npu_stable.npu_chunk_gated_delta_rule_fwd>,24.0,1.2655,1.2655
+x86,NONE,3,~,0,<built-in method torch._ops.vllm.>,304.0,1.2477,2.9735
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/gdn.py,452,_forward_core,24.0,1.0122,17.6942
+x86,NONE,3,~,0,<built-in method torch.empty>,128.0,0.5457,0.5457
+x86,NONE,3,~,0,<built-in method triton._C.libtriton.native_specialize_impl>,1240.0,0.5258,0.5258
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/jit.py,1090,__call__,168.0,0.4316,0.8965
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/jit.py,370,<lambda>,152.0,0.4274,8.2946
+x86,NONE,3,~,0,<built-in method torch._ops.npu.>,32.0,0.4162,0.4162
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/device/device_op.py,876,fla_gdn_prefill,24.0,0.4006,7.1101
+x86,NONE,3,~,0,<built-in method torch._ops.npu.npu_fused_infer_attention_score>,8.0,0.3953,0.3953
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/triton/mamba/state_index.py,74,_validate_state_and_indices,48.0,0.3853,0.476
+x86,NONE,3,~,0,<built-in method apply>,24.0,0.3489,3.1461
+x86,NONE,3,~,0,<method 'view' of 'torch._C.TensorBase' objects>,104.0,0.341,0.341
+x86,NONE,3,~,0,<method 'transpose' of 'torch._C.TensorBase' objects>,192.0,0.3362,0.3362
+x86,NONE,3,/vllm-workspace/vllm/vllm/third_party/flash_linear_attention/ops/l2norm.py,95,l2norm_fwd,48.0,0.3178,3.1656
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/autotuner.py,456,run,48.0,0.3143,1.6292
+x86,NONE,3,~,0,<built-in method torch.empty_like>,72.0,0.3106,0.3106
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/backends/ascend/utils.py,226,_get_deprecated_npu_options,152.0,0.3098,0.3454
+x86,NONE,3,~,0,<method 'get' of 'dict' objects>,746.0,0.307,0.307
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/jit.py,579,compute_cache_key,152.0,0.2937,0.4558
+x86,NONE,3,~,0,<built-in method builtins.isinstance>,2126.0,0.2859,0.2859
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/compiler/compiler.py,504,launch_metadata,152.0,0.2708,0.3447
+x86,NONE,3,~,0,<built-in method __triton_launcher.launch>,24.0,0.2449,0.2658
+x86,NONE,3,/vllm-workspace/vllm/vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py,1921,qwen_gdn_attention_core,24.0,0.2395,17.9543
+x86,NONE,3,~,0,<method 'stride' of 'torch._C.TensorBase' objects>,457.0,0.2318,0.2318
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/triton/layernorm_gated.py,103,layer_norm_fwd_npu,24.0,0.228,2.4142
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/core.py,346,_unwrap_if_constexpr,336.0,0.2122,0.3734
+x86,NONE,3,<frozen os>,710,__getitem__,152.0,0.2057,0.3721
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/attention/attention_v1.py,875,forward_fused_infer_attention,8.0,0.1891,0.7205
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/backends/ascend/driver.py,298,get_current_stream,152.0,0.1883,0.2545
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/triton/mamba/state_index.py,124,gather_ssm_states,24.0,0.1822,2.0753
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/backends/ascend/driver.py,235,__call__,152.0,0.1765,2.3406
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch_npu/npu/utils.py,97,current_device,200.0,0.1754,0.2806
+x86,NONE,3,~,0,<method 'reshape' of 'torch._C.TensorBase' objects>,72.0,0.1734,0.1734
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/gdn.py,138,_normalize_causal_cache_indices,24.0,0.1663,0.193
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/backends/ascend/utils.py,260,_remove_deprecated_npu_options,152.0,0.1634,0.5965
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/layernorm.py,127,forward,24.0,0.1625,2.7972
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/nn/modules/module.py,1952,__getattr__,195.0,0.1592,0.1592
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/triton/fused_gdn_gating.py,59,fused_gdn_gating_patch,24.0,0.1574,2.2278
+x86,NONE,3,~,0,<method 'unsqueeze' of 'torch._C.TensorBase' objects>,72.0,0.1486,0.1486
+x86,NONE,3,~,0,<method 'to' of 'torch._C.TensorBase' objects>,72.0,0.1456,0.1456
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/backends/ascend/compiler.py,1553,use_alignment_specialization,152.0,0.1375,0.7644
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/knobs.py,421,__call__,304.0,0.1319,0.1319
+x86,NONE,3,<frozen _collections_abc>,811,__contains__,152.0,0.1299,0.502
+x86,NONE,3,~,0,<built-in method torch._C._disabled_torch_function_impl>,152.0,0.1291,2.162
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/fla_npu/ops/ascendc/_stable.py,248,_current_stream_ptr,48.0,0.1267,0.2494
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_tensor.py,1051,split,24.0,0.1259,0.2753
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/triton/mamba/state_index.py,170,scatter_ssm_states_,24.0,0.1256,1.8681
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/backends/ascend/driver.py,280,get_current_device,152.0,0.1202,0.326
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/fla_npu/ops/ascendc/_stable.py,1472,npu_chunk_gated_delta_rule_fwd,24.0,0.1199,1.6235
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/fla_npu/ops/ascendc/__init__.py,577,wrapper,48.0,0.1143,3.5504
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/fla_npu/ops/ascendc/_stable.py,1018,npu_causal_conv1d_fn,24.0,0.1137,1.8126
+x86,NONE,3,~,0,<built-in method torch._ops.npu.npu_scatter_pa_kv_cache>,8.0,0.11,0.11
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/triton/mamba/state_index.py,109,_validate_scatter_inputs,24.0,0.1085,0.3414
+x86,NONE,3,~,0,<built-in method torch.split_with_sizes>,24.0,0.1072,0.1072
+x86,NONE,3,/vllm-workspace/vllm/vllm/model_executor/parameter.py,122,__torch_function__,152.0,0.1007,2.2627
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/gdn.py,187,_split_head_first_conv_output,24.0,0.0965,0.716
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/attention/attention_v1.py,1170,reshape_and_cache,8.0,0.0922,0.2537
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py,1165,_fn,29.0,0.0917,3.6617
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/backends/ascend/utils.py,280,_warn_deprecated_ascend_env_var,152.0,0.0911,0.5931
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/autograd/function.py,567,apply,24.0,0.0902,3.47
+x86,NONE,3,~,0,<built-in method builtins.sorted>,152.0,0.0877,0.0877
+x86,NONE,3,<frozen os>,792,encode,152.0,0.0871,0.1664
+x86,NONE,3,~,0,<method 'items' of 'dict' objects>,368.0,0.0848,0.0848
+x86,NONE,3,~,0,<method 'disable' of '_lsprof.Profiler' objects>,1.0,0.0817,0.0817
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/linear.py,49,unquantized_gemm,152.0,0.0802,1.4428
+x86,NONE,3,<string>,2,dynamic_func,48.0,0.0797,0.3607
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/attention/attention_v1.py,1271,forward,8.0,0.0738,1.1767
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_functorch/utils.py,34,<genexpr>,216.0,0.0736,0.1455
+x86,NONE,3,~,0,<built-in method builtins.hasattr>,331.0,0.0723,0.0845
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/gdn.py,196,<genexpr>,96.0,0.0719,0.3442
+x86,NONE,3,~,0,<method 'squeeze' of 'torch._C.TensorBase' objects>,24.0,0.0716,0.0716
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_functorch/utils.py,32,unwrap_dead_wrappers,24.0,0.0657,0.2113
+x86,NONE,3,~,0,<built-in method builtins.getattr>,126.0,0.0652,0.1432
+x86,NONE,3,~,0,<method 'values' of 'dict' objects>,305.0,0.0645,0.0645
+x86,NONE,3,~,0,<method 'encode' of 'str' objects>,152.0,0.0633,0.0633
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch_npu/npu/__init__.py,292,_lazy_init,200.0,0.0569,0.0569
+x86,NONE,3,~,0,<built-in method torch._ops.kp920research.>,24.0,0.0561,3.9458
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,1197,__call__,65.0,0.0538,3.3562
+x86,NONE,3,~,0,<built-in method torch_npu._C._npu_getCurrentRawStreamNoWait>,200.0,0.0537,0.0537
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/__init__.py,66,cdiv,168.0,0.0521,0.0521
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/triton/linearnorm/split_qkv_rmsnorm_mrope.py,282,triton_split_qkv_rmsnorm_mrope,8.0,0.0517,0.7359
+x86,NONE,3,~,0,<method 'numel' of 'torch._C.TensorBase' objects>,168.0,0.0515,0.0515
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/nn/modules/module.py,820,get_parameter,24.0,0.0501,0.1074
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/attention/attention_v1.py,1248,forward_impl,8.0,0.0487,0.8492
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/jit.py,364,__getitem__,152.0,0.0484,0.0484
+x86,NONE,3,~,0,<built-in method torch_npu._C._npu_getDevice>,200.0,0.0482,0.0482
+x86,NONE,3,~,0,<built-in method torch._ops.aten.>,24.0,0.0481,0.0481
+x86,NONE,3,/vllm-workspace/vllm/vllm/utils/math_utils.py,15,next_power_of_2,72.0,0.0477,0.0663
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/fla_npu/ops/ascendc/_stable.py,686,_host_ints,48.0,0.0477,0.0715
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/attention_fence.py,98,record_attention_compute_start,24.0,0.0445,0.0542
+x86,NONE,3,~,0,<built-in method builtins.min>,72.0,0.0437,0.0437
+x86,NONE,3,~,0,<built-in method math.prod>,96.0,0.0435,0.0435
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/triton/mamba/state_index.py,95,_validate_gather_inputs,24.0,0.0423,0.3072
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/driver.py,25,active,304.0,0.0393,0.0393
+x86,NONE,3,~,0,<built-in method torch._C._any_output_is_alias_to_input_or_output>,24.0,0.039,0.039
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/device/device_op.py,174,npu_fused_infer_attention_score,8.0,0.0376,0.4488
+x86,NONE,3,~,0,<method 'keys' of 'dict' objects>,153.0,0.0359,0.0359
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/layernorm.py,174,_qwen35_gated_rmsnorm_v2,24.0,0.0342,3.5041
+x86,NONE,3,~,0,<built-in method torch._C._functorch.unwrap_if_dead>,72.0,0.0337,0.0337
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/gdn.py,133,_get_packed_conv_weights,24.0,0.0305,0.2959
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_compile.py,42,inner,29.0,0.0293,3.7001
+x86,NONE,3,~,0,<built-in method torch._ops._C_ascend.>,1.0,0.0292,0.0292
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/device/hardware_profile.py,240,supports,32.0,0.0282,0.0495
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ascend_forward_context.py,469,__getattr__,8.0,0.0281,0.0387
+x86,NONE,3,~,0,<built-in method builtins.callable>,152.0,0.0276,0.0276
+x86,NONE,3,~,0,<method 'is_contiguous' of 'torch._C.TensorBase' objects>,72.0,0.0275,0.0275
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/compiler/compiler.py,461,_init_handles,152.0,0.0275,0.0275
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/device/device_op.py,143,reshape_and_cache,8.0,0.0272,0.1555
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/compiler/compiler.py,396,__init__,152.0,0.027,0.027
+x86,NONE,3,~,0,<built-in method builtins.len>,164.0,0.0267,0.0267
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/gdn.py,66,_get_base_conv1d,24.0,0.0252,0.1581
+x86,NONE,3,~,0,<method 'element_size' of 'torch._C.TensorBase' objects>,72.0,0.0231,0.0231
+x86,NONE,3,/vllm-workspace/vllm/vllm/model_executor/layers/attention/attention.py,758,unified_attention_with_output,8.0,0.0225,1.2271
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_library/utils.py,393,_c_check_aliasing_constraint,24.0,0.021,0.0643
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/device/device_op.py,940,fused_gdn_gating,24.0,0.0209,2.2487
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_library/custom_ops.py,377,wrapped_fn,24.0,0.0192,3.5233
+x86,NONE,3,~,0,<built-in method torch._C._dynamo.eval_frame.set_eval_frame>,116.0,0.0186,0.0186
+x86,NONE,3,~,0,<method 'bit_length' of 'int' objects>,72.0,0.0185,0.0185
+x86,NONE,3,/vllm-workspace/vllm/vllm/model_executor/layers/attention/attention.py,673,get_attention_context,8.0,0.0177,0.0231
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/distributed/kv_transfer/kv_pool/ascend_store/attention_fence.py,106,attention_transfer_window,16.0,0.0171,0.0206
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/compiler/compiler.py,498,run,152.0,0.017,0.017
+x86,NONE,3,~,0,<built-in method torch._C._increment_version>,25.0,0.0169,0.017
+x86,NONE,3,~,0,<method 'rpartition' of 'str' objects>,24.0,0.0161,0.0161
+x86,NONE,3,~,0,<method 'dim' of 'torch._C.TensorBase' objects>,48.0,0.016,0.016
+x86,NONE,3,~,0,<built-in method builtins.next>,18.0,0.016,0.0581
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/fla_npu/ops/ascendc/_stable.py,713,_char_code,24.0,0.0155,0.0179
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py,229,_callback_from_stance,29.0,0.015,0.015
+x86,NONE,3,~,0,<built-in method torch._ops.profiler._record_function_enter_new>,1.0,0.0145,0.0145
+x86,NONE,3,/vllm-workspace/vllm/vllm/utils/torch_utils.py,1039,_resolve_layer_name,32.0,0.0142,0.0201
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_VF.py,27,__getattr__,24.0,0.014,0.0216
+x86,NONE,3,~,0,<built-in method torch._C._are_functorch_transforms_active>,24.0,0.0139,0.0139
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/enum.py,1266,__hash__,32.0,0.0137,0.0213
+x86,NONE,3,/vllm-workspace/vllm/vllm/distributed/kv_transfer/kv_transfer_state.py,26,has_kv_transfer_group,64.0,0.0135,0.0135
+x86,NONE,3,<string>,5,<lambda>,24.0,0.0135,0.0135
+x86,NONE,3,~,0,<method '__exit__' of '_thread.RLock' objects>,32.0,0.0133,0.0133
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/contextlib.py,104,__init__,9.0,0.0131,0.0161
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/contextlib.py,132,__enter__,9.0,0.013,0.0518
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/attention/utils.py,596,maybe_save_kv_layer_to_connector,24.0,0.0123,0.0182
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/fla_npu/ops/ascendc/_stable.py,468,_op,24.0,0.012,0.0184
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/contextlib.py,299,helper,9.0,0.0114,0.0275
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/autograd/function.py,40,save_for_backward,24.0,0.0112,0.0112
+x86,NONE,3,/vllm-workspace/vllm/vllm/model_executor/layers/attention/kv_transfer_utils.py,37,wrapper,8.0,0.0108,1.2398
+x86,NONE,3,/vllm-workspace/vllm/vllm/forward_context.py,199,get_forward_context,67.0,0.0104,0.0104
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/fla_npu/ops/ascendc/_stable.py,351,_modules,48.0,0.0103,0.0103
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/contextlib.py,141,__exit__,9.0,0.0101,0.0294
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/attention/utils.py,582,wait_for_kv_layer_from_connector,24.0,0.009,0.0134
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/triton/triton_utils.py,106,get_vectorcore_num,32.0,0.0088,0.0088
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/fla_npu/ops/ascendc/_stable.py,140,_nowait_stream_fn,48.0,0.0087,0.0087
+x86,NONE,3,/vllm-workspace/vllm/vllm/distributed/parallel_state.py,1630,get_pcp_group,48.0,0.0086,0.0086
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/autograd/function.py,600,_is_setup_context_defined,24.0,0.0086,0.0086
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/attention/attention_v1.py,832,_get_fia_params,8.0,0.008,0.008
+x86,NONE,3,~,0,<built-in method builtins.hash>,33.0,0.008,0.008
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1462,tree_iter,7.0,0.0074,0.0234
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/fla_npu/ops/ascendc/_stable.py,200,_nowait_allowed,48.0,0.0074,0.0074
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/fla_npu/ops/ascendc/_stable.py,124,_enqueues_launch,48.0,0.0073,0.0073
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/autograd/profiler.py,806,__exit__,1.0,0.0072,0.0461
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/device/hardware_profile.py,398,get_current_hardware_profile,32.0,0.0063,0.0063
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/triton/layernorm_gated.py,13,<lambda>,24.0,0.0058,0.0058
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ops/triton/layernorm_gated.py,14,<lambda>,24.0,0.0057,0.0057
+x86,NONE,3,~,0,<built-in method torch._C._has_torch_function_unary>,24.0,0.0054,0.0054
+x86,NONE,3,/vllm-workspace/vllm/vllm/compilation/decorators.py,735,maybe_use_cudagraph_partition_wrapper,2.0,0.0053,0.0215
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/nn/modules/module.py,674,get_submodule,24.0,0.0048,0.0048
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,694,is_namedtuple_class,7.0,0.0047,0.0076
+x86,NONE,3,~,0,<built-in method torch._ops.profiler.>,1.0,0.0044,0.0044
+x86,NONE,3,/vllm-workspace/vllm/vllm/config/compilation.py,96,separate_routine,4.0,0.0042,0.0072
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ascend_forward_context.py,458,check_extra_attr,8.0,0.0038,0.0038
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/compiler/__init__.py,479,is_exporting,29.0,0.0037,0.0037
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1048,_get_node_type,7.0,0.0035,0.0111
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/attention/utils.py,613,notify_kv_cache_written,8.0,0.0035,0.0048
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/ascend_forward_context.py,465,_ctx,8.0,0.0033,0.0043
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/autograd/profiler.py,800,__enter__,1.0,0.0029,0.0188
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1784,tree_any,1.0,0.0029,0.0301
+x86,NONE,3,/vllm-workspace/vllm/vllm/config/compilation.py,71,has_mode,2.0,0.0028,0.0111
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/enum.py,202,__get__,8.0,0.0027,0.0035
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_dynamo/utils.py,4979,record_pregraph_bytecode_enter,1.0,0.0027,0.0029
+x86,NONE,3,/vllm-workspace/vllm/vllm/compilation/piecewise_backend.py,343,_find_range_for_shape,1.0,0.0026,0.0045
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1447,tree_unflatten,1.0,0.0024,0.0054
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,1031,__call__,1.0,0.0024,0.0385
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/autograd/profiler.py,787,__init__,1.0,0.0023,0.0036
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_dynamo/utils.py,4808,call_size,2.0,0.0022,0.0038
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py,226,maybe_mark_dynamic_helper,1.0,0.0022,0.0031
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1060,tree_is_leaf,4.0,0.002,0.0096
+x86,NONE,3,/vllm-workspace/vllm/vllm/config/compilation.py,77,requires_piecewise_compilation,2.0,0.0019,0.013
+x86,NONE,3,~,0,<built-in method builtins.any>,1.0,0.0019,0.0272
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/utils.py,48,strict_zip,1.0,0.0019,0.0021
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/compilation/acl_graph.py,142,__getattr__,1.0,0.0018,0.0058
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1275,unflatten,1.0,0.0017,0.0024
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/autograd/graph.py,238,increment_version,1.0,0.0017,0.0038
+x86,NONE,3,<frozen importlib._bootstrap>,1390,_handle_fromlist,1.0,0.0017,0.0021
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,1081,_must_dispatch_in_python,1.0,0.0016,0.0317
+x86,NONE,3,~,0,<method 'size' of 'torch._C.TensorBase' objects>,2.0,0.0016,0.0016
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,801,_dict_flatten,1.0,0.0016,0.0021
+x86,NONE,3,~,0,<built-in method torch._C._get_tracing_state>,1.0,0.0014,0.0014
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/logging/__init__.py,1790,isEnabledFor,2.0,0.0013,0.0013
+x86,NONE,3,/vllm-workspace/vllm/vllm/config/utils.py,408,__hash__,1.0,0.0012,0.0015
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/typing.py,392,inner,1.0,0.0012,0.0012
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_dynamo/utils.py,4813,call_stride,1.0,0.0011,0.0018
+x86,NONE,3,/vllm-workspace/vllm/vllm/config/compilation.py,93,has_piecewise_cudagraphs,2.0,0.0011,0.0141
+x86,NONE,3,~,0,<method 'extend' of 'list' objects>,2.0,0.0011,0.0011
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,1083,<lambda>,1.0,0.001,0.0019
+x86,NONE,3,~,0,<built-in method builtins.issubclass>,7.0,0.001,0.001
+x86,NONE,3,/data/kp-study-20261204-r1/forward-diag/vllm_ascend/worker/model_runner_v1.py,3146,_update_full_graph_params_if_needed,1.0,0.0009,0.0009
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/enum.py,1291,value,8.0,0.0008,0.0008
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/compiler/__init__.py,439,is_compiling,1.0,0.0008,0.0009
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,771,_tuple_flatten,2.0,0.0008,0.0008
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_dynamo/utils.py,4990,record_pregraph_bytecode_exit,1.0,0.0007,0.0008
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/utils.py,87,normalize_as_list,1.0,0.0006,0.0008
+x86,NONE,3,~,0,<method 'copy' of 'set' objects>,1.0,0.0005,0.0005
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch_npu/dynamo/npugraph_ex/_acl_concrete_graph/acl_graph.py,944,config,2.0,0.0005,0.0005
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py,293,record_runtime_wrapper_prologue_enter,1.0,0.0005,0.0005
+x86,NONE,3,/vllm-workspace/vllm/vllm/config/utils.py,399,__contains__,1.0,0.0004,0.0004
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1183,is_leaf,1.0,0.0004,0.0004
+x86,NONE,3,~,0,<built-in method torch.is_grad_enabled>,1.0,0.0004,0.0004
+x86,NONE,3,~,0,<method '__exit__' of 'torch._C.DisableTorchFunctionSubclass' objects>,1.0,0.0004,0.0004
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1383,_is_pytreespec_instance,1.0,0.0003,0.0005
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/contextlib.py,772,__init__,2.0,0.0003,0.0003
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/contextlib.py,775,__enter__,2.0,0.0002,0.0002
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_jit_internal.py,98,is_scripting,2.0,0.0002,0.0002
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/contextlib.py,778,__exit__,2.0,0.0002,0.0002
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py,307,record_runtime_wrapper_prologue_exit,1.0,0.0002,0.0002
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py,322,<genexpr>,1.0,0.0002,0.0002
+x86,NONE,3,/vllm-workspace/vllm/vllm/forward_context.py,208,is_forward_context_available,1.0,0.0001,0.0001
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch_npu/dynamo/npugraph_ex/_acl_concrete_graph/acl_graph.py,985,fx_forward,1.0,0.0001,0.0001
+x86,NONE,3,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/jit/__init__.py,129,annotate,1.0,0.0001,0.0001

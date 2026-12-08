@@ -1,0 +1,39 @@
+--- a/vllm_ascend/device/device_op.py
++++ b/vllm_ascend/device/device_op.py
+@@ -884,14 +884,20 @@
+         scale: float,
+         prebuilt_meta,
+         fused_fwd,
++        packed_qk: torch.Tensor | None = None,
+     ) -> tuple[torch.Tensor, torch.Tensor]:
+         """Run the A2/A3 Phase6 FLA NPU GDN prefill kernel."""
+         from vllm.third_party.flash_linear_attention.ops.l2norm import l2norm_fwd
+ 
+         # L2 normalization reduces only D. Normalize in the BNSD layout
+         # consumed by fused_fwd so head-first convolution views stay dense.
+-        q = l2norm_fwd(q.transpose(1, 2).contiguous())
+-        k = l2norm_fwd(k.transpose(1, 2).contiguous())
++        if packed_qk is None:
++            q = l2norm_fwd(q.transpose(1, 2).contiguous())
++            k = l2norm_fwd(k.transpose(1, 2).contiguous())
++        else:
++            # Producer owns [Q heads | K heads | V heads, T, D]. Normalize
++            # both Q/K head ranges with one launch, without concatenation.
++            q, k = l2norm_fwd(packed_qk.contiguous()).unsqueeze(0).chunk(2, dim=1)
+         v = v.transpose(1, 2).contiguous()
+         g = g.to(torch.float32).contiguous()
+         beta = beta.to(v.dtype).contiguous()
+--- a/vllm_ascend/ops/gdn.py
++++ b/vllm_ascend/ops/gdn.py
+@@ -802,6 +802,11 @@
+                     scale=key_non_spec.shape[-1] ** -0.5,
+                     prebuilt_meta=attn_metadata.non_spec_prefill_metadata.chunk,
+                     fused_fwd=fla_gdn_prefill_op,
++                    packed_qk=(
++                        mixed_qkv_non_spec[: 2 * (self.num_k_heads // self.tp_size)]
++                        if conv_head_num and spec_sequence_masks is None and attn_metadata.num_decodes == 0
++                        else None
++                    ),
+                 )
+                 scatter_ssm_states_(
+                     ssm_state,

@@ -1,0 +1,17 @@
+host,left,right,wave,total,mismatch
+arm,http-layout,http-packed,wave0-b1,8,0
+arm,http-layout,http-packed,wave1-b4,32,0
+arm,http-layout,http-packed,wave2-b4,32,0
+arm,http-layout,http-packed,wave3-b1,8,0
+arm,bind-manual,bind-native,wave0-b1,8,0
+arm,bind-manual,bind-native,wave1-b4,32,1
+arm,bind-manual,bind-native,wave2-b4,32,1
+arm,bind-manual,bind-native,wave3-b1,8,0
+arm,bind-manual,bind-fix,wave0-b1,8,0
+arm,bind-manual,bind-fix,wave1-b4,32,2
+arm,bind-manual,bind-fix,wave2-b4,32,1
+arm,bind-manual,bind-fix,wave3-b1,8,0
+x86,http-layout,http-packed,wave0-b1,8,0
+x86,http-layout,http-packed,wave1-b4,32,0
+x86,http-layout,http-packed,wave2-b4,32,1
+x86,http-layout,http-packed,wave3-b1,8,0

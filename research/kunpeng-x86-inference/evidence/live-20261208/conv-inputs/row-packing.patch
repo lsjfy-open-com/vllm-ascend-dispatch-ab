@@ -1,0 +1,13 @@
+--- a/fla_npu/ops/ascendc/_stable.py
++++ b/fla_npu/ops/ascendc/_stable.py
+@@ -1055,6 +1055,10 @@
+     op = _OP_CACHE.get("npu_causal_conv1d_fn")
+     if op is None:
+         op = _op("npu_causal_conv1d_fn")
++    import torch
++    if (x.ndim == 2 and x.stride(1) == 1 and x.stride(0) > x.size(1)
++            and not x.is_contiguous() and not torch.is_grad_enabled()):
++        x = x.contiguous()
+     result = op(
+         x, weight, bias, conv_states,
+         query_start_loc, cache_indices, has_initial_state,

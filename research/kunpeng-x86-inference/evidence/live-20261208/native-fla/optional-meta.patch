@@ -1,0 +1,29 @@
+--- a/csrc/include/stable/exec.h
++++ b/csrc/include/stable/exec.h
+@@ -121,7 +121,7 @@
+     return TensorArg(TensorMeta(), kAclFormatNd, /*logical_storage=*/true);
+   }
+   const TensorMeta meta = meta_of(*value);
+-  return TensorArg(meta.defined ? meta : TensorMeta(), kAclFormatNd,
++  return TensorArg(meta, kAclFormatNd,
+                    /*logical_storage=*/true);
+ }
+ 
+@@ -141,7 +141,7 @@
+     return TensorArg(TensorMeta(), kAclFormatAuto, /*logical_storage=*/true);
+   }
+   const TensorMeta meta = meta_of(*value);
+-  return TensorArg(meta.defined ? meta : TensorMeta(), kAclFormatAuto,
++  return TensorArg(meta, kAclFormatAuto,
+                    /*logical_storage=*/true);
+ }
+ inline TensorArg logical_optional_tensor(std::nullopt_t) {
+@@ -170,7 +170,7 @@
+     return TensorArg(TensorMeta());
+   }
+   const TensorMeta meta = meta_of(*value);
+-  return TensorArg(meta.defined ? meta : TensorMeta());
++  return TensorArg(meta);
+ }
+ 
+ inline OutTensorArg out_tensor(const TensorMeta& meta) {

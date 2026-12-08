@@ -1,0 +1,307 @@
+{
+  "version": 1,
+  "updated": "2026-12-08",
+  "purpose": "自演进优化的机器可读状态：候选池 + 判据 + 依赖。tools/kp_evolve.py 读它算优先级和下一批队列。",
+  "constraints": {
+    "noise_ttft_pct": 2.4,
+    "noise_tpot_pct": 1.2,
+    "min_effect_pct": 4.0,
+    "min_sign": "5/6",
+    "digest_required": "4ad8851a",
+    "prod_ttft_ms": 71.9,
+    "prod_host_ms": 39.0,
+    "eager_self_ms": 117.1,
+    "scale": {
+      "A": 0.45,
+      "B": 1.0,
+      "C": 1.0
+    }
+  },
+  "classes": {
+    "A": "只影响逐算子 host 路径；分段图会吃掉一部分，折算系数 0.45（锚点：L1 实测 12.2→5.5）",
+    "B": "影响图内 device 侧工作（拷贝/布局/kernel 数）；replay 后仍然发生，生产口径 = 1.0x",
+    "C": "在图外的主机路径（调度、采样、D2H、pytree）；生产口径 = 1.0x"
+  },
+  "items": [
+    {
+      "id": "L1",
+      "layer": "L1-解释器",
+      "title": "CPython PGO+跨文件+解除符号插入",
+      "class": "A",
+      "status": "measured",
+      "est_eager_ms": [
+        12.0,
+        12.5
+      ],
+      "observed_prod_ms": [
+        4.5,
+        6.5
+      ],
+      "conf": 1.0,
+      "cost_min": 0,
+      "dedup": "community",
+      "note": "社区方案，只做量化：逐算子 −12.9% 首字，生产配置 −7.7%（−5.5 ms）。不计贡献。",
+      "bundle": "interp"
+    },
+    {
+      "id": "L5a",
+      "layer": "L5-指令",
+      "title": "-mtune=tsv110 / +lse / 私有指令",
+      "class": "A",
+      "status": "closed",
+      "est_eager_ms": [
+        0,
+        0.6
+      ],
+      "conf": 0.05,
+      "cost_min": 0,
+      "dedup": "n/a",
+      "note": "12 轮配对 +0.5%，libpython 0 条 LSE/LLSC。冻结。重开条件：换 GCC 主版本且 LTO+PGO 同时生效，或出现鲲鹏新扩展。",
+      "bundle": "instr"
+    },
+    {
+      "id": "E1",
+      "layer": "L1-解释器",
+      "title": "PGO 训练集改为本任务负载",
+      "class": "A",
+      "status": "queued",
+      "est_eager_ms": [
+        1.0,
+        3.5
+      ],
+      "conf": 0.35,
+      "cost_min": 90,
+      "depends": [],
+      "dedup": "not-standard-but-known",
+      "kill_if": "T1 相对 T0 首字 <2% 且 <5/6 同向 → 关闭训练集线，解释器层整体冻结",
+      "note": "默认训练集是 -m test --pgo；换成 import+forward 是否还有增益。 决策型：即使收益低于门限也要跑，因为它决定 L1 是否整体冻结。",
+      "bundle": "interp",
+      "gate_exempt": true
+    },
+    {
+      "id": "C2",
+      "layer": "L2-布局",
+      "title": "GDN prefill 直出 BNSD，去掉 q/k/v transpose+copy",
+      "class": "B",
+      "status": "candidate",
+      "est_eager_ms": [
+        1.5,
+        3.0
+      ],
+      "conf": 0.45,
+      "cost_min": 90,
+      "depends": [
+        "P4"
+      ],
+      "dedup": "unknown",
+      "kill_if": "memcpy 微基准显示 8.39 ms 中 >70% 是带宽而非固定成本 → 布局改动无意义，转 C8",
+      "note": "每层 13 次 contiguous，其中 3 次是 q/k/v 转 BNSD 的真实拷贝（部署版文件已有过一轮 contiguous 消除）。",
+      "bundle": "layout"
+    },
+    {
+      "id": "C3",
+      "layer": "L2-布局",
+      "title": "l2norm 前后双重 contiguous 去冗余",
+      "class": "B",
+      "status": "candidate",
+      "est_eager_ms": [
+        0.2,
+        1.0
+      ],
+      "conf": 0.3,
+      "cost_min": 40,
+      "depends": [
+        "P4"
+      ],
+      "dedup": "unknown",
+      "kill_if": "内层输出已 guaranteed contiguous → 外层是 no-op，关闭",
+      "note": "q = l2norm_fwd(q.contiguous()).contiguous()，24 层 x 2 次。单项太小，必须与 C2 打包测。",
+      "bundle": "layout"
+    },
+    {
+      "id": "C4",
+      "layer": "L3-算子",
+      "title": "融合相邻 elementwise（RMSNorm→quant / rope→quant），减少 kernel 数",
+      "class": "B",
+      "status": "candidate",
+      "est_eager_ms": [
+        4.0,
+        8.0
+      ],
+      "conf": 0.4,
+      "cost_min": 150,
+      "depends": [
+        "P3"
+      ],
+      "dedup": "unknown",
+      "kill_if": "图内 kernel 数下降 <15% → 启动开销不是瓶颈，关闭",
+      "note": "152 次 Triton 启动，triton runtime 5.1 ms + 分发链路约 15 ms（有重叠）。",
+      "bundle": "dispatch"
+    },
+    {
+      "id": "C5",
+      "layer": "L2-分发",
+      "title": "linear 包装直调（预绑定 op 句柄）",
+      "class": "A",
+      "status": "candidate",
+      "est_eager_ms": [
+        2.0,
+        4.0
+      ],
+      "conf": 0.35,
+      "cost_min": 60,
+      "depends": [],
+      "dedup": "unknown",
+      "kill_if": "生产口径预估 <1 ms → 只记录不做（被图吃掉）",
+      "note": "152 次 aten linear / 7.62 ms；_ops.py:501 单次约 98 us。",
+      "bundle": "dispatch"
+    },
+    {
+      "id": "C6",
+      "layer": "L2-分发",
+      "title": "pytree 展平规格缓存（避免每步重建 TreeSpec）",
+      "class": "C",
+      "status": "candidate",
+      "est_eager_ms": [
+        2.0,
+        4.0
+      ],
+      "conf": 0.3,
+      "cost_min": 60,
+      "depends": [],
+      "dedup": "unknown",
+      "kill_if": "调用数在分段图下已降 27%，剩余 <2 ms → 关闭",
+      "note": "_pytree.py:1462 11973 次 / 3.08 ms；live22 显示分段图后总调用数 −27%。",
+      "bundle": "dispatch"
+    },
+    {
+      "id": "C7",
+      "layer": "L4-下发",
+      "title": "decode 每步 D2H 合并（_to_list 的 pinned 拷贝与同步）",
+      "class": "C",
+      "status": "candidate",
+      "est_eager_ms": [
+        1.5,
+        3.0
+      ],
+      "metric": "tpot",
+      "conf": 0.35,
+      "cost_min": 120,
+      "depends": [
+        "P6"
+      ],
+      "dedup": "unknown",
+      "kill_if": "decode 设备占比 >75% → 主机侧已不是瓶颈，关闭",
+      "note": "每步唯一硬同步；TPOT 15.36 中主机缺口 5.4 ms。收益应看每字间隔而非首字。",
+      "bundle": "decode"
+    },
+    {
+      "id": "C8",
+      "layer": "L5-访存",
+      "title": "KV cache / 权重对齐与 stride 检查（512B 对齐、NHD vs HND）",
+      "class": "B",
+      "status": "probe-first",
+      "est_eager_ms": [
+        0.0,
+        3.0
+      ],
+      "conf": 0.2,
+      "cost_min": 60,
+      "depends": [
+        "P5"
+      ],
+      "dedup": "unknown",
+      "kill_if": "所有关键张量已 512B 对齐且 stride 连续 → 关闭",
+      "note": "先量再改，禁止先改后量。",
+      "bundle": "mem"
+    },
+    {
+      "id": "C9",
+      "layer": "L4-下发",
+      "title": "线性注意力分支独立流，与主分支 overlap",
+      "class": "B",
+      "status": "parked",
+      "est_eager_ms": [
+        3.0,
+        8.0
+      ],
+      "conf": 0.2,
+      "cost_min": 240,
+      "depends": [
+        "P2"
+      ],
+      "dedup": "unknown",
+      "kill_if": "设备空闲率 <20% 或流间依赖无法解耦 → 放弃",
+      "note": "风险最高；只在 P2 显示设备大段空转、且主机下发是唯一瓶颈时才启动。",
+      "bundle": "decode"
+    },
+    {
+      "id": "C10",
+      "layer": "L5-访存",
+      "title": "主机侧分配器参数（arenas / tcache / mmap 阈值）",
+      "class": "C",
+      "status": "config",
+      "est_eager_ms": [
+        0.0,
+        2.0
+      ],
+      "conf": 0.2,
+      "cost_min": 45,
+      "dedup": "community",
+      "kill_if": "缺页率与 sys 时间占比都 <5% → 关闭",
+      "note": "纯配置，不计贡献；只在 P5 显示缺页/系统时间异常时才做。",
+      "bundle": "mem"
+    }
+  ],
+  "probes": [
+    {
+      "id": "P1",
+      "name": "解释器层是否到底",
+      "cost_min": 0,
+      "input": "E1 结果",
+      "routes": "E1<2% → L1 冻结"
+    },
+    {
+      "id": "P2",
+      "name": "主机/设备占比（分段图口径）",
+      "cost_min": 60,
+      "input": "设备侧 trace 或 step 时间分解",
+      "routes": "设备占比>70% → 冻结 L2/L3，转 L4"
+    },
+    {
+      "id": "P3",
+      "name": "单算子进入成本拆解",
+      "cost_min": 30,
+      "input": "cProfile 帧 + 微基准",
+      "routes": "固定成本>70% → C4/C5 有价值；否则转带宽"
+    },
+    {
+      "id": "P4",
+      "name": "拷贝带宽微基准",
+      "cost_min": 20,
+      "input": "同形状 copy_ / transpose+copy_ 计时",
+      "routes": "接近 DDR 带宽 → 布局类改动收益上限 = 迁移量/带宽"
+    },
+    {
+      "id": "P5",
+      "name": "页与缺页（THP/smaps/minor fault）",
+      "cost_min": 15,
+      "input": "/proc/<pid>/smaps, /proc/<pid>/stat",
+      "routes": "AnonHugePages 为 0 或缺页>50k/s → 开 C10"
+    },
+    {
+      "id": "P6",
+      "name": "decode 忙闲与同步点",
+      "cost_min": 45,
+      "input": "12-04 trace 已有，可复用",
+      "routes": "主机缺口>30% → C7 有价值"
+    },
+    {
+      "id": "P7",
+      "name": "簇/LLC 拓扑与 8 核亲和",
+      "cost_min": 10,
+      "input": "/sys/devices/system/cpu/*/topology",
+      "routes": "8 核跨簇 → 绑核实验（配置项，不计贡献）"
+    }
+  ]
+}

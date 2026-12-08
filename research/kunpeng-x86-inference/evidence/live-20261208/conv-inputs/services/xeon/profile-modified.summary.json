@@ -1,0 +1,20 @@
+{
+  "all/AscendCL@aclrtLaunchKernelWithHostArgs": {
+    "count": 937,
+    "inclusive_us": 5533.068999999998
+  },
+  "conv_dequeue": {
+    "count": 24,
+    "inclusive_us": 810.959
+  },
+  "nested/AscendCL@aclrtLaunchKernelWithHostArgs": {
+    "count": 24,
+    "inclusive_us": 398.52400000000006
+  },
+  "counts": {
+    "Dequeue@aclnnInplaceCopy": 486,
+    "aten::copy_": 1032,
+    "aten::clone": 216,
+    "aten::contiguous": 216
+  }
+}

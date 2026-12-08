@@ -1,0 +1,73 @@
+== dynamic_quant calls 64524 us_per_call 310.0
+samples 3999
+== 按库统计：自身耗时占比（采样停在该库的代码里） | 出现占比（调用栈里有该库）
+系统库 libc                            42.2% |  65.4%
+torch_npu (昇腾插件)                    22.0% |  74.5%
+torch Python 绑定                     12.5% |  20.7%
+torch 核心库                            6.6% |   9.9%
+其他:libnnopbase.so                    4.3% |   6.6%
+动态链接器                                2.9% |   2.9%
+未归类:loop_op.py:27                    2.2% |  95.4%
+系统库 libstdc++                        1.6% |   3.6%
+Python 解释器                           1.5% |   1.5%
+其他 CANN 库                            1.1% |   1.3%
+未归类:torch/_ops.py:1209               0.8% |  92.7%
+未归类:loop_op.py:39                    0.6% |  98.5%
+未归类:loop_op.py:38                    0.6% |   1.0%
+== 最耗时的 8 个函数（自身耗时）
+ 34.9%  write (libc.so.6)
+  2.2%  <lambda> (loop_op.py:27)
+  1.3%  malloc (libc.so.6)
+  1.3%  pybind11::cpp_function::dispatcher (libtorch_python.so)
+  1.2%  torch::jit::createStackForSchema (libtorch_python.so)
+  0.9%  at_npu::native::memory_swap (libtorch_npu.so)
+  0.9%  torch::jit::toIValue (libtorch_python.so)
+  0.8%  torch::jit::_maybe_handle_torch_function (libtorch_python.so)
+== quant_matmul calls 35758 us_per_call 559.3
+samples 3999
+== 按库统计：自身耗时占比（采样停在该库的代码里） | 出现占比（调用栈里有该库）
+torch_npu (昇腾插件)                    39.8% |  78.5%
+系统库 libc                            23.4% |  44.0%
+torch 核心库                           11.6% |  14.5%
+torch Python 绑定                     11.5% |  18.2%
+动态链接器                                2.7% |   2.7%
+Python 解释器                           2.0% |   2.1%
+未归类:loop_op.py:28                    2.0% |  96.9%
+系统库 libstdc++                        1.8% |   3.6%
+其他:libnnopbase.so                    1.7% |   3.0%
+未归类:loop_op.py:38                    0.8% |   1.1%
+未归类:torch/_ops.py:1209               0.6% |  94.7%
+== 最耗时的 8 个函数（自身耗时）
+ 15.8%  write (libc.so.6)
+  2.6%  torch::check_has_torch_function (libtorch_python.so)
+  2.0%  <lambda> (loop_op.py:28)
+  1.4%  malloc (libc.so.6)
+  1.4%  pthread_mutex_lock (libc.so.6)
+  1.1%  torch::jit::createStackForSchema (libtorch_python.so)
+  1.0%  torch::is_tensor_and_append_overloaded (libtorch_python.so)
+  0.8%  unicode_decode_utf8 (libpython3.12.so.1.0)
+== transpose_contiguous calls 43482 us_per_call 460.0
+samples 3999
+== 按库统计：自身耗时占比（采样停在该库的代码里） | 出现占比（调用栈里有该库）
+系统库 libc                            30.6% |  54.0%
+torch_npu (昇腾插件)                    27.0% |  75.3%
+torch 核心库                           16.8% |  22.5%
+torch Python 绑定                      8.8% |  21.3%
+其他:libnnopbase.so                    4.0% |   7.1%
+动态链接器                                2.8% |   2.8%
+未归类:loop_op.py:30                    2.4% |  94.1%
+其他 CANN 库                            1.5% |   1.7%
+未归类:loop_op.py:38                    1.4% |   1.9%
+系统库 libstdc++                        1.4% |   2.4%
+未归类:loop_op.py:40                    1.1% |   1.1%
+未归类:loop_op.py:39                    0.7% |  97.1%
+Python 解释器                           0.6% |   0.7%
+== 最耗时的 8 个函数（自身耗时）
+ 23.6%  write (libc.so.6)
+  2.4%  <lambda> (loop_op.py:30)
+  1.4%  <module> (loop_op.py:38)
+  1.4%  pthread_mutex_lock (libc.so.6)
+  1.2%  torch::PythonArgs::toInt64 (libtorch_python.so)
+  1.1%  <module> (loop_op.py:40)
+  0.9%  pybind11::gil_scoped_acquire::gil_scoped_acquire (libtorch_python.so)
+  0.9%  malloc (libc.so.6)

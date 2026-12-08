@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多级流水线同步 — 鲲鹏 920 / vLLM-Ascend</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:0;background:#fafafa;color:#1b1b1b;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC",sans-serif}
+main{max-width:1240px;margin:0 auto;padding:28px 20px 64px}
+h1{font-size:22px;line-height:1.25;margin:0 0 6px;font-weight:600}
+h2{font-size:17px;margin:30px 0 10px}
+.sub{color:#666;margin:0 0 20px;max-width:980px}
+figure{margin:0 0 26px;background:#fff;border:1px solid #e4e4e4;border-radius:10px;padding:14px 10px 8px;overflow-x:auto}
+svg{display:block;width:100%;min-width:760px;height:auto}
+figcaption{color:#666;font-size:12px;padding:6px 8px 2px}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:12.5px;margin:0 0 8px}
+th,td{border-bottom:1px solid #e6e6e6;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#f4f4f4;font-weight:600;white-space:nowrap}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+code{background:#f1f1f1;border-radius:4px;padding:1px 4px;font-size:12px}
+.note{color:#666;font-size:12px;margin:8px 0 0}
+.ok{color:#1b6b3f;font-weight:600}
+.warn{color:#a33;font-weight:600}
+@media (prefers-color-scheme:dark){
+ body{background:#141414;color:#e8e8e8} figure,table{background:#1d1d1d;border-color:#333}
+ th{background:#252525} th,td{border-color:#333} code{background:#2a2a2a} .sub,.note,figcaption{color:#aaa}
+}
+</style></head><body><main>
+<h1>鲲鹏 920 上 vLLM-Ascend 的多级流水线同步</h1>
+<p class="sub">Qwen3.5-4B · 单张 910B2 · TP=1 · 64 in / 16 out · batch=1 · <code>--no-async-scheduling</code> ·
+<code>cudagraph_mode=FULL_DECODE_ONLY</code>（诊断配置：decode 全图、prefill 逐算子）。数据：2026-12-07 17:11–18:51 UTC
+（P0 + preflight + 33 次 A/B trial）；decode 忙闲与 prefill 设备时间沿用 2026-12-04 trace。</p>
+
+<figure><svg viewBox="0 0 1200 372" role="img" aria-label="prefill 六级流水线时间线"><text x="10.0" y="22.0" font-size="15" fill="#111" text-anchor="start" font-weight="600" >A  prefill：一次 64-token 请求的六级流水线（eager，无图）</text><text x="10.0" y="41.0" font-size="11" fill="#666" text-anchor="start" font-weight="400" >实测锚点：TTFT 中位 120.3 ms；设备 33 ms；主机下发 1076 次。段内宽度为示意，未逐级计时</text><line x1="118.0" y1="62" x2="118.0" y2="284" stroke="#e8e8e8"/><text x="118.0" y="58.0" font-size="9" fill="#888" text-anchor="middle" font-weight="400" >0</text><line x1="203.3" y1="62" x2="203.3" y2="284" stroke="#e8e8e8"/><text x="203.3" y="58.0" font-size="9" fill="#888" text-anchor="middle" font-weight="400" >10</text><line x1="288.6" y1="62" x2="288.6" y2="284" stroke="#e8e8e8"/><text x="288.6" y="58.0" font-size="9" fill="#888" text-anchor="middle" font-weight="400" >20</text><line x1="374.0" y1="62" x2="374.0" y2="284" stroke="#e8e8e8"/><text x="374.0" y="58.0" font-size="9" fill="#888" text-anchor="middle" font-weight="400" >30</text><line x1="459.3" y1="62" x2="459.3" y2="284" stroke="#e8e8e8"/><text x="459.3" y="58.0" font-size="9" fill="#888" text-anchor="middle" font-weight="400" >40</text><line x1="544.6" y1="62" x2="544.6" y2="284" stroke="#e8e8e8"/><text x="544.6" y="58.0" font-size="9" fill="#888" text-anchor="middle" font-weight="400" >50</text><line x1="629.9" y1="62" x2="629.9" y2="284" stroke="#e8e8e8"/><text x="629.9" y="58.0" font-size="9" fill="#888" text-anchor="middle" font-weight="400" >60</text><line x1="715.3" y1="62" x2="715.3" y2="284" stroke="#e8e8e8"/><text x="715.3" y="58.0" font-size="9" fill="#888" text-anchor="middle" font-weight="400" >70</text><line x1="800.6" y1="62" x2="800.6" y2="284" stroke="#e8e8e8"/><text x="800.6" y="58.0" font-size="9" fill="#888" text-anchor="middle" font-weight="400" >80</text><line x1="885.9" y1="62" x2="885.9" y2="284" stroke="#e8e8e8"/><text x="885.9" y="58.0" font-size="9" fill="#888" text-anchor="middle" font-weight="400" >90</text><line x1="971.2" y1="62" x2="971.2" y2="284" stroke="#e8e8e8"/><text x="971.2" y="58.0" font-size="9" fill="#888" text-anchor="middle" font-weight="400" >100</text><line x1="1056.5" y1="62" x2="1056.5" y2="284" stroke="#e8e8e8"/><text x="1056.5" y="58.0" font-size="9" fill="#888" text-anchor="middle" font-weight="400" >110</text><line x1="1141.9" y1="62" x2="1141.9" y2="284" stroke="#e8e8e8"/><text x="1141.9" y="58.0" font-size="9" fill="#888" text-anchor="middle" font-weight="400" >120</text><text x="1178.0" y="58.0" font-size="9" fill="#888" text-anchor="start" font-weight="400" >ms</text><text x="109.0" y="109.0" font-size="11" fill="#333" text-anchor="end" font-weight="400" >L0 客户端</text><text x="109.0" y="143.0" font-size="11" fill="#333" text-anchor="end" font-weight="400" >L1 APIServer</text><text x="109.0" y="177.0" font-size="11" fill="#333" text-anchor="end" font-weight="400" >L2 EngineCore</text><text x="109.0" y="211.0" font-size="11" fill="#333" text-anchor="end" font-weight="400" >L3 Worker / Python</text><text x="109.0" y="245.0" font-size="11" fill="#333" text-anchor="end" font-weight="400" >L4 ACL / CANN</text><text x="109.0" y="279.0" font-size="11" fill="#333" text-anchor="end" font-weight="400" >L5 NPU</text><rect x="129.9" y="96.0" width="1006.8" height="18" rx="2" fill="#c9c9c9" fill-opacity="0.28" /><rect x="118.0" y="96.0" width="11.9" height="18" rx="2" fill="#2e9e5b" fill-opacity="1.0" /><rect x="1136.8" y="96.0" width="7.7" height="18" rx="2" fill="#2e9e5b" fill-opacity="1.0" /><text x="1147.0" y="109.0" font-size="9.5" fill="#1b6b3f" text-anchor="start" font-weight="400" >首 token</text><rect x="123.1" y="130.0" width="1005.1" height="18" rx="2" fill="#c9c9c9" fill-opacity="0.28" /><rect x="123.1" y="130.0" width="6.8" height="18" rx="2" fill="#d98613" fill-opacity="1.0" /><rect x="1128.2" y="130.0" width="16.2" height="18" rx="2" fill="#2e9e5b" fill-opacity="1.0" /><text x="164.9" y="143.0" font-size="9.5" fill="#444" text-anchor="start" font-weight="400" >parse + tokenize</text><rect x="138.5" y="164.0" width="989.7" height="18" rx="2" fill="#c9c9c9" fill-opacity="0.28" /><rect x="129.9" y="164.0" width="8.5" height="18" rx="2" fill="#7a4fd0" fill-opacity="1.0" /><rect x="1128.2" y="164.0" width="10.2" height="18" rx="2" fill="#ff5a5a" fill-opacity="1.0" /><rect x="1138.5" y="164.0" width="6.0" height="18" rx="2" fill="#7a4fd0" fill-opacity="1.0" /><text x="374.0" y="177.0" font-size="9.5" fill="#555" text-anchor="start" font-weight="400" >等 worker：整步同步，async_scheduling=False</text><rect x="138.5" y="198.0" width="989.7" height="18" rx="2" fill="#2e9e5b" fill-opacity="1.0" /><text x="152.1" y="211.0" font-size="9.5" fill="#fff" text-anchor="start" font-weight="400" >Python forward：293 函数 / 35,477 次调用；~100 ms 主机（cProfile self 117 ms）</text><rect x="1128.2" y="198.0" width="10.2" height="18" rx="2" fill="#b03a3a" fill-opacity="1.0" /><rect x="140.2" y="232.0" width="988.0" height="18" rx="2" fill="#d98613" fill-opacity="1.0" /><text x="155.5" y="245.0" font-size="9.5" fill="#fff" text-anchor="start" font-weight="400" >1076 次 kernel launch，逐个下发（prefill 不进图）</text><rect x="141.9" y="266.0" width="280.7" height="18" rx="2" fill="#2d6cdf" fill-opacity="1.0" /><rect x="422.6" y="266.0" width="705.6" height="18" rx="2" fill="#ff5a5a" fill-opacity="0.22" /><text x="147.0" y="279.0" font-size="9.5" fill="#fff" text-anchor="start" font-weight="400" >设备 33 ms</text><text x="715.3" y="279.0" font-size="9.5" fill="#8a2020" text-anchor="middle" font-weight="400" >设备空闲 ~82 ms（80%）：主机还在逐算子下发</text><line x1="118.0" y1="66" x2="118.0" y2="288" stroke="#b03a3a" stroke-width="1" stroke-dasharray="3 3"/><circle cx="118.0" cy="72" r="8.5" fill="#b03a3a"/><text x="118.0" y="75.2" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="600" >S1</text><line x1="129.9" y1="66" x2="129.9" y2="288" stroke="#b03a3a" stroke-width="1" stroke-dasharray="3 3"/><circle cx="129.9" cy="72" r="8.5" fill="#b03a3a"/><text x="129.9" y="75.2" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="600" >S2</text><line x1="138.5" y1="66" x2="138.5" y2="288" stroke="#b03a3a" stroke-width="1" stroke-dasharray="3 3"/><circle cx="138.5" cy="72" r="8.5" fill="#b03a3a"/><text x="138.5" y="75.2" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="600" >S3a</text><line x1="1128.2" y1="66" x2="1128.2" y2="288" stroke="#b03a3a" stroke-width="1" stroke-dasharray="3 3"/><circle cx="1128.2" cy="72" r="8.5" fill="#b03a3a"/><text x="1128.2" y="75.2" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="600" >S4</text><line x1="1138.5" y1="66" x2="1138.5" y2="288" stroke="#b03a3a" stroke-width="1" stroke-dasharray="3 3"/><circle cx="1138.5" cy="72" r="8.5" fill="#b03a3a"/><text x="1138.5" y="75.2" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="600" >S5</text><text x="10.0" y="318.0" font-size="10.5" fill="#555" text-anchor="start" font-weight="400" >S1 HTTP → S2 API→Core（ZMQ 队列）→ S3a Core→Worker execute_model（返回 None，仅入队）→ S4 Worker 内 sample_tokens：pinned D2H + transfer_event.synchronize（唯一硬同步）→ S5 Core→API→client（SSE）</text><text x="10.0" y="336.0" font-size="10.5" fill="#555" text-anchor="start" font-weight="400" >对照：x86 同形状主机 48 ms、设备 32 ms（12-04 trace，TTFT 54.5 ms，含 profiler 开销）；两端设备时间几乎相同，差的全在主机。</text><text x="10.0" y="354.0" font-size="10.5" fill="#777" text-anchor="start" font-weight="400" >注：12-04 trace 开着 npu profiler，TTFT 163 ms 与本轮 120 ms 不可直接相减；主机 ≈100 ms 是由“引擎线程忙 146 ms − profiler 开销”推得。</text></svg>
+<figcaption>A：prefill 六级流水线。设备 33 ms 在 1/4 处就算完，后 80% 时间设备空转、主机仍在逐个下发 1076 个算子；
+真正的同步只在 S4 的 sample_tokens 里。</figcaption></figure>
+
+<figure><svg viewBox="0 0 1200 236" role="img" aria-label="decode 单步设备忙闲"><text x="10.0" y="22.0" font-size="15" fill="#111" text-anchor="start" font-weight="600" >B  decode 单步：设备 9.96 ms，主机缺口 5.34 ms</text><text x="10.0" y="41.0" font-size="11" fill="#666" text-anchor="start" font-weight="400" >实测 TPOT 中位 15.30 ms（8 请求 × 16 token）；设备忙 9.96 ms 来自 12-04 trace，trace 开着 profiler 但设备任务本身基本不受影响</text><text x="120.0" y="93.0" font-size="11.5" fill="#333" text-anchor="end" font-weight="600" >鲲鹏 920</text><rect x="130.0" y="78.0" width="994.3" height="24" rx="2" fill="#eee" fill-opacity="1.0" /><rect x="130.0" y="78.0" width="647.4" height="24" rx="2" fill="#2d6cdf" fill-opacity="1.0" /><rect x="777.4" y="78.0" width="346.9" height="24" rx="2" fill="#ff5a5a" fill-opacity="0.28" /><text x="130.0" y="72.0" font-size="10" fill="#444" text-anchor="start" font-weight="400" >15.30 ms / 步</text><text x="453.7" y="94.0" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="400" >NPU 忙 9.96</text><text x="950.9" y="94.0" font-size="9.5" fill="#7a1d1d" text-anchor="middle" font-weight="400" >主机缺口 5.34</text><text x="120.0" y="155.0" font-size="11.5" fill="#333" text-anchor="end" font-weight="600" >x86（对照）</text><rect x="130.0" y="140.0" width="783.2" height="24" rx="2" fill="#eee" fill-opacity="1.0" /><rect x="130.0" y="140.0" width="647.4" height="24" rx="2" fill="#2d6cdf" fill-opacity="1.0" /><rect x="777.4" y="140.0" width="135.8" height="24" rx="2" fill="#ff5a5a" fill-opacity="0.28" /><text x="130.0" y="134.0" font-size="10" fill="#444" text-anchor="start" font-weight="400" >12.05 ms / 步</text><text x="453.7" y="156.0" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="400" >NPU 忙 9.96</text><text x="845.3" y="156.0" font-size="9.5" fill="#7a1d1d" text-anchor="middle" font-weight="400" >主机缺口 2.09</text><text x="10.0" y="176.0" font-size="11" fill="#333" text-anchor="start" font-weight="400" >缺口的钱花在哪：每步 2 次 executor RPC（execute_model → None，再 sample_tokens）+ Python/调度；进程树 CPU 实测 0.98 核持续打满，摊到每步约 21.5 ms CPU / token。</text><text x="10.0" y="194.0" font-size="11" fill="#333" text-anchor="start" font-weight="400" >12-04 trace 里每步还有 5 个 ≥0.5 ms 的空洞（最长 1.26 ms），x86 为 0 个：说明主机不是“在步末等一次”，而是每交一批就漏一个洞。</text><text x="10.0" y="212.0" font-size="11" fill="#777" text-anchor="start" font-weight="400" >唯一的硬同步在 S4：_to_list 用 pinned 缓冲拷 sampled_token_ids，再 transfer_event.synchronize()。它在每步末尾把设备尾巴等完，但缺口主体是主机算不过来。</text><text x="10.0" y="230.0" font-size="10.5" fill="#777" text-anchor="start" font-weight="400" >图例：蓝＝NPU 有任务；红底＝主机缺口（设备空闲）；数据见 §7.2 与 §8.2。</text></svg>
+<figcaption>B：decode 单步。两端设备时间相同（9.96 ms），差 5.3 ms 全在主机；主机 1 核打满。</figcaption></figure>
+
+<figure><svg viewBox="0 0 1200 396" role="img" aria-label="prefill 主机 Python self-time 排名"><text x="10.0" y="22.0" font-size="15" fill="#111" text-anchor="start" font-weight="600" >C  prefill 主机 self-time：117.1 ms / 次 forward（cProfile ×3，含约 10–15% 放大）</text><text x="10.0" y="41.0" font-size="11" fill="#666" text-anchor="start" font-weight="400" >293 个函数 / 35,477 次调用；top10 占 45.7%，175 个 &lt;0.1 ms 的函数合计 2.8%</text><text x="290.0" y="78.0" font-size="10.5" fill="#333" text-anchor="end" font-weight="400" >1. torch op __call__</text><rect x="300.0" y="64.0" width="740.0" height="17" rx="2" fill="#2d6cdf" fill-opacity="1.0" /><text x="1048.0" y="77.0" font-size="10" fill="#444" text-anchor="start" font-weight="400" >9.00 ms  7.7%  ×35</text><text x="290.0" y="103.0" font-size="10.5" fill="#333" text-anchor="end" font-weight="400" >2. linear</text><rect x="300.0" y="89.0" width="636.9" height="17" rx="2" fill="#2d6cdf" fill-opacity="1.0" /><text x="944.9" y="102.0" font-size="10" fill="#444" text-anchor="start" font-weight="400" >7.75 ms  6.6%  ×152</text><text x="290.0" y="128.0" font-size="10.5" fill="#333" text-anchor="end" font-weight="400" >3. Tensor.contiguous</text><rect x="300.0" y="114.0" width="622.6" height="17" rx="2" fill="#2d6cdf" fill-opacity="1.0" /><text x="930.6" y="127.0" font-size="10" fill="#444" text-anchor="start" font-weight="400" >7.57 ms  6.5%  ×416</text><text x="290.0" y="153.0" font-size="10.5" fill="#333" text-anchor="end" font-weight="400" >4. op dispatch</text><rect x="300.0" y="139.0" width="588.4" height="17" rx="2" fill="#2d6cdf" fill-opacity="1.0" /><text x="896.4" y="152.0" font-size="10" fill="#444" text-anchor="start" font-weight="400" >7.16 ms  6.1%  ×48</text><text x="290.0" y="178.0" font-size="10.5" fill="#333" text-anchor="end" font-weight="400" >5. ascend 算子分发</text><rect x="300.0" y="164.0" width="379.4" height="17" rx="2" fill="#2d6cdf" fill-opacity="1.0" /><text x="687.4" y="177.0" font-size="10" fill="#444" text-anchor="start" font-weight="400" >4.62 ms  3.9%  ×64</text><text x="290.0" y="203.0" font-size="10.5" fill="#333" text-anchor="end" font-weight="400" >6. npu_causal_conv1d_fn</text><rect x="300.0" y="189.0" width="357.1" height="17" rx="2" fill="#2d6cdf" fill-opacity="1.0" /><text x="665.1" y="202.0" font-size="10" fill="#444" text-anchor="start" font-weight="400" >4.34 ms  3.7%  ×24</text><text x="290.0" y="228.0" font-size="10.5" fill="#333" text-anchor="end" font-weight="400" >7. triton jit.run</text><rect x="300.0" y="214.0" width="311.9" height="17" rx="2" fill="#2d6cdf" fill-opacity="1.0" /><text x="619.9" y="227.0" font-size="10" fill="#444" text-anchor="start" font-weight="400" >3.79 ms  3.2%  ×152</text><text x="290.0" y="253.0" font-size="10.5" fill="#333" text-anchor="end" font-weight="400" >8. npu_chunk_gated_delta_rule_fwd</text><rect x="300.0" y="239.0" width="297.7" height="17" rx="2" fill="#2d6cdf" fill-opacity="1.0" /><text x="605.7" y="252.0" font-size="10" fill="#444" text-anchor="start" font-weight="400" >3.62 ms  3.1%  ×24</text><text x="290.0" y="278.0" font-size="10.5" fill="#333" text-anchor="end" font-weight="400" >9. gdn._forward_core</text><rect x="300.0" y="264.0" width="233.9" height="17" rx="2" fill="#2d6cdf" fill-opacity="1.0" /><text x="541.9" y="277.0" font-size="10" fill="#444" text-anchor="start" font-weight="400" >2.85 ms  2.4%  ×24</text><text x="290.0" y="303.0" font-size="10.5" fill="#333" text-anchor="end" font-weight="400" >10. Tensor.clone</text><rect x="300.0" y="289.0" width="231.7" height="17" rx="2" fill="#2d6cdf" fill-opacity="1.0" /><text x="539.7" y="302.0" font-size="10" fill="#444" text-anchor="start" font-weight="400" >2.82 ms  2.4%  ×48</text><text x="290.0" y="328.0" font-size="10.5" fill="#333" text-anchor="end" font-weight="400" >11. pytree.tree_iter</text><rect x="300.0" y="314.0" width="217.8" height="17" rx="2" fill="#2d6cdf" fill-opacity="1.0" /><text x="525.8" y="327.0" font-size="10" fill="#444" text-anchor="start" font-weight="400" >2.65 ms  2.3%  ×3991</text><text x="290.0" y="353.0" font-size="10.5" fill="#333" text-anchor="end" font-weight="400" >12. native_specialize_impl</text><rect x="300.0" y="339.0" width="162.1" height="17" rx="2" fill="#2d6cdf" fill-opacity="1.0" /><text x="470.1" y="352.0" font-size="10" fill="#444" text-anchor="start" font-weight="400" >1.97 ms  1.7%  ×1240</text><text x="10.0" y="390.0" font-size="10.5" fill="#777" text-anchor="start" font-weight="400" >cProfile 只覆盖 _model_forward（64 token），不含采样、HTTP 和 D2H 等待；绝对值和 TTFT 不能相减。</text></svg>
+<figcaption>C：prefill 主机 self-time 排名。贵的是 op 分发、布局转换和 GDN/fla 的 24 次边界调用，不是某个大算子。</figcaption></figure>
+
+<h2>D 主机时间按类别（self-time，n=3）</h2>
+<table>
+<tr><th>类别</th><th>ms / forward</th><th>占比</th><th>函数条目</th></tr>
+<tr><td>其他（长尾）</td><td class="n">39.0</td><td class="n">33.3%</td><td class="n">225</td></tr><tr><td>torch op 分发</td><td class="n">19.4</td><td class="n">16.6%</td><td class="n">11</td></tr><tr><td>布局 / 分配</td><td class="n">17.3</td><td class="n">14.7%</td><td class="n">11</td></tr><tr><td>GDN / fla_npu</td><td class="n">12.4</td><td class="n">10.6%</td><td class="n">10</td></tr><tr><td>linear (aten)</td><td class="n">7.7</td><td class="n">6.6%</td><td class="n">1</td></tr><tr><td>pytree</td><td class="n">7.5</td><td class="n">6.4%</td><td class="n">13</td></tr><tr><td>triton 启动</td><td class="n">5.1</td><td class="n">4.3%</td><td class="n">10</td></tr><tr><td>ascend op</td><td class="n">4.9</td><td class="n">4.2%</td><td class="n">2</td></tr><tr><td>attention</td><td class="n">2.8</td><td class="n">2.4%</td><td class="n">8</td></tr><tr><td>norm / rope</td><td class="n">0.9</td><td class="n">0.8%</td><td class="n">2</td></tr>
+</table>
+<p class="note">“其他（长尾）”是 225 个单个 &lt;0.4 ms 的函数；它们合起来仍占三分之一，说明这不是“优化一两个热点”能解决的形态。</p>
+
+<h2>E 排名前 12 的函数</h2>
+<table>
+<tr><th>#</th><th>函数</th><th>self ms</th><th>占比</th><th>次数</th><th>位置</th></tr>
+<tr><td class="n">1</td><td>torch op __call__</td><td class="n">9.00</td><td class="n">7.7%</td><td class="n">35</td><td><code>_ops.py:501</code></td></tr><tr><td class="n">2</td><td>linear</td><td class="n">7.75</td><td class="n">6.6%</td><td class="n">152</td><td><code>builtin:0</code></td></tr><tr><td class="n">3</td><td>Tensor.contiguous</td><td class="n">7.57</td><td class="n">6.5%</td><td class="n">416</td><td><code>builtin:0</code></td></tr><tr><td class="n">4</td><td>op dispatch</td><td class="n">7.16</td><td class="n">6.1%</td><td class="n">48</td><td><code>_ops.py:354</code></td></tr><tr><td class="n">5</td><td>ascend 算子分发</td><td class="n">4.62</td><td class="n">3.9%</td><td class="n">64</td><td><code>builtin:0</code></td></tr><tr><td class="n">6</td><td>npu_causal_conv1d_fn</td><td class="n">4.34</td><td class="n">3.7%</td><td class="n">24</td><td><code>builtin:0</code></td></tr><tr><td class="n">7</td><td>triton jit.run</td><td class="n">3.79</td><td class="n">3.2%</td><td class="n">152</td><td><code>jit.py:711</code></td></tr><tr><td class="n">8</td><td>npu_chunk_gated_delta_rule_fwd</td><td class="n">3.62</td><td class="n">3.1%</td><td class="n">24</td><td><code>builtin:0</code></td></tr><tr><td class="n">9</td><td>gdn._forward_core</td><td class="n">2.85</td><td class="n">2.4%</td><td class="n">24</td><td><code>gdn.py:452</code></td></tr><tr><td class="n">10</td><td>Tensor.clone</td><td class="n">2.82</td><td class="n">2.4%</td><td class="n">48</td><td><code>builtin:0</code></td></tr><tr><td class="n">11</td><td>pytree.tree_iter</td><td class="n">2.65</td><td class="n">2.3%</td><td class="n">3991</td><td><code>_pytree.py:1462</code></td></tr><tr><td class="n">12</td><td>native_specialize_impl</td><td class="n">1.97</td><td class="n">1.7%</td><td class="n">1240</td><td><code>builtin:0</code></td></tr>
+</table>
+
+<h2>F 同步点账本</h2>
+<table>
+<tr><th>级</th><th>同步点</th><th>机制（代码位置）</th><th>实测 / 推算</th><th>证据</th></tr>
+<tr><td>L0→L1</td><td>客户端 → APIServer</td><td>HTTP POST + SSE</td><td>TTFT 中位 120.3 ms（含以下所有级）</td><td>已核实</td></tr>
+<tr><td>L1→L2</td><td>APIServer → EngineCore</td><td>ZMQ 输入队列；<code>async_scheduling=False</code></td><td>未单独计时；同机 RPC 量级 &lt;1 ms</td><td>推算</td></tr>
+<tr><td>L2→L3a</td><td>Core → Worker <code>execute_model</code></td><td><code>v1/engine/core.py:601</code>；worker 只入队后返回 <code>None</code>（<code>model_runner_v1.py:2657</code>）</td><td>每步 1 次 RPC；不阻塞设备</td><td>已核实（代码）</td></tr>
+<tr><td>L2→L3b</td><td>Core → Worker <code>sample_tokens</code></td><td><code>v1/engine/core.py:609</code>；每步第二次 RPC</td><td>每步 1 次 RPC</td><td>已核实（代码）</td></tr>
+<tr><td>L3→L4</td><td>Worker → ACL/CANN</td><td>异步 enqueue</td><td>prefill 1076 次 / decode 28 次（每步）</td><td>已核实（§7.3）</td></tr>
+<tr><td>L4→L5</td><td>ACL → NPU</td><td>decode 走 ACL 图重放；prefill 逐算子</td><td>decode 设备 9.96 ms；prefill 设备 33 ms</td><td>已核实（trace）</td></tr>
+<tr><td>L5→L3</td><td>NPU → host 采样</td><td><code>_to_list</code>：pinned 拷贝 + <code>transfer_event.synchronize()</code>（<code>gpu_model_runner.py:7592</code>）</td><td>每步 1 次硬阻塞；把设备尾巴等完</td><td>已核实（代码）</td></tr>
+<tr><td>L3→L1</td><td>Worker → APIServer → 客户端</td><td>输出队列 + detokenize + SSE</td><td>未单独计时</td><td>架构</td></tr>
+</table>
+
+<h2>G 解释器 A/B（33 次 trial，同窗口轮转配对）</h2>
+<table>
+<tr><th>arm</th><th>轮数</th><th>TTFT p50</th><th>TPOT p50</th><th>CPU / token</th><th>核</th><th>冷启动 s</th></tr>
+<tr><td>system（现网解释器）</td><td class="n">3</td><td class="n">127.3</td><td class="n">15.56</td><td class="n">21.4</td><td class="n">0.95</td><td class="n">128.2</td></tr><tr><td>base（-O3，无 PGO/LTO）</td><td class="n">6</td><td class="n">123.1</td><td class="n">15.36</td><td class="n">21.6</td><td class="n">0.97</td><td class="n">124.7</td></tr><tr><td>pgo（PGO + LTO + no-semantic-interposition）</td><td class="n">12</td><td class="n">110.9</td><td class="n">14.86</td><td class="n">20.4</td><td class="n">0.98</td><td class="n">101.2</td></tr><tr><td>tuned（同上 + <code>-mtune=tsv110</code>）</td><td class="n">12</td><td class="n">111.6</td><td class="n">14.87</td><td class="n">20.3</td><td class="n">0.96</td><td class="n">100.7</td></tr>
+</table>
+<table>
+<tr><th>配对差（每轮相邻启动，取中位数）</th><th>TTFT</th><th>TPOT</th><th>CPU / token</th><th>冷启动</th><th>TTFT 更快</th></tr>
+<tr><td>base → pgo（6 轮配对）</td><td class="n">-8.7%</td><td class="n">-3.0%</td><td class="n">-6.0%</td><td class="n">-18.2%</td><td class="n">6/6</td></tr><tr><td>base → tuned（6 轮配对）</td><td class="n">-9.2%</td><td class="n">-3.3%</td><td class="n">-8.4%</td><td class="n">-17.1%</td><td class="n">6/6</td></tr><tr><td>pgo → tuned（12 轮配对）</td><td class="n">+0.5%</td><td class="n">+0.3%</td><td class="n">-0.4%</td><td class="n">-0.4%</td><td class="n">6/12</td></tr>
+</table>
+<p class="note"><span class="ok">已核实</span>：33 次 trial 的 <code>correctness_digest</code> 全等（<code>4ad8851a857de2e7</code>）；
+pgo/tuned 的 TTFT 在 6/6 轮都优于 base（中位 −8.7/−9.2%），TPOT 6/6 轮都优于 base（−3.0/−3.3%）；
+pgo 对 tuned 的 12 轮配对中位数 +0.5%（6/12 轮更快），<code>-mtune=tsv110</code> 无额外收益。
+同臂内 CV：TTFT 1.5–2.8%、TPOT 0.9–1.2%，所以 −8.7% 约 3–4 倍噪声。
+冷启动同时降 18.2%（124.7 → 101.2 s），与导入期全是主机代码相符。</p>
+<table>
+<tr><th>机制旁证（各臂 rep1 的 3 份 cProfile 聚合，单轮）</th><th>Python 层</th><th>内建/C</th><th>合计</th></tr>
+<tr><td>base</td><td class="n">67.5 ms</td><td class="n">56.2 ms</td><td class="n">123.9 ms</td></tr>
+<tr><td>pgo</td><td class="n">53.5 ms</td><td class="n">53.1 ms</td><td class="n">106.8 ms</td></tr>
+<tr><td>变化</td><td class="n ok">−20.8%</td><td class="n">−5.4%</td><td class="n ok">−13.8%</td></tr>
+</table>
+<p class="note">Python 层（155 个 <code>.py</code> 帧）降 20.8%，内建/C 帧（84 个）只降 5.4%——后者不随解释器编译方式改变，
+5.4% 可视作单轮 profile 的均匀噪声底。收益分散在分发、pytree、triton 启动上：最大单项
+<code>_ops.py:501</code> 只省 2.42 ms，前 16 项合计 11.6 ms（占全部节省的 68%）。profile 是单轮、非同窗口，只作机制旁证。</p>
+<p class="note"><span class="warn">归因边界</span>：pgo/tuned 走 CPython 的 <code>--enable-optimizations</code>，它一次带上三件事：
+<code>-fno-semantic-interposition</code>（编译日志 732 处）、<code>-flto -flto-partition=none</code>、以及
+<code>-fprofile-generate/use</code>（287 个 <code>.gcda</code>，训练集是 <code>-m test --pgo</code> 的 43 个模块）。
+base 三者都没有（编译日志 0 处）。所以 −8.7% 是这三者<strong>合成</strong>的，本轮没有单独拆 LTO-only / PGO-only。
+<code>.text</code> 2.3 → 2.2 MiB、<code>libpython3.12.so</code> 29.3 → 28.8 MiB，与"热冷分离 + 跨文件合并"一致。</p>
+<p class="note"><span class="warn">口径限制</span>：本序列固定 <code>FULL_DECODE_ONLY</code>（decode 全图、prefill 逐算子），
+这是把主机留在关键路径上的诊断配置，不是线上默认；vLLM v1 默认是 <code>FULL_AND_PIECEWISE</code>。
+同一个 64-token 形状，分段图实测 TTFT 115.3 → 72.6 ms（−37%），但六档候选有 3/60 请求输出偏离；
+64-token 限定回放（live26）做到 108/108 逐 token 一致、TTFT 75.1 ms，其他形状反而 +6–10 ms。
+所以 prefill 进图不是免费基线，仍是未闭合的正确性/形状问题。若在限定回放下重跑，
+TTFT 基数约 75 ms、主机仍约 70 ms，预计 PGO 的绝对收益从 −11 ms 降到 −4 到 −7 ms（相对 −6 到 −9%），
+结论方向不变但绝对值减半。</p>
+<p class="note">SHA-256：1606 MiB/s（正常）/ 317 MiB/s（<code>OPENSSL_armcap=0</code>），硬件路径 ≈ 5.1×。
+原子指令：HCCL 5608 条 LL/SC；torch_npu 12 条 LSE；libpython 0。</p>
+<p class="note">pstats 是 cProfile 对一次 64-token prefill <code>_model_forward</code> 的 3 次采样
+（117 ms self，被 profiler 放大 10–15%）；service-metrics 是主 8 请求、未开 profiler。
+profile 实际加载的是 <code>/data/kp1207/original/vllm_ascend</code>（0.30 树的打点副本），
+不是 <code>/vllm-workspace</code> 原树，行号以副本为准。</p>
+<h2>H 与 x86 的差距账户：配置项不算贡献</h2>
+<table>
+<tr><th>口径</th><th>鲲鹏 TTFT</th><th>x86 TTFT</th><th>差</th><th>倍数</th><th>性质</th></tr>
+<tr><td>默认配置（<code>FULL_AND_PIECEWISE</code> + 扩展 capture sizes + 异步调度）</td>
+<td class="n">72.6</td><td class="n">27.0</td><td class="n">45.6 ms</td><td class="n">2.69×</td><td>配置基线</td></tr>
+<tr><td>诊断配置（<code>FULL_DECODE_ONLY</code> + 关异步调度）</td>
+<td class="n">127.3</td><td class="n">34.7</td><td class="n">92.6 ms</td><td class="n">3.67×</td><td>人造基线，只为暴露主机</td></tr>
+</table>
+<p class="note"><span class="warn">两行不可相减</span>：模式、capture sizes、异步调度三个旋钮同时变。
+默认配置那行的 45.6 ms 才是目标；诊断配置的 92.6 ms 有一半是自己造出来的差距。</p>
+<table>
+<tr><th>动作</th><th>类型</th><th>默认配置下的收益</th><th>证据</th></tr>
+<tr><td><code>cudagraph_mode</code> / capture sizes / async</td><td>纯配置项</td><td>−42.7 ms（逐算子 → 分段图）</td><td>已核实，<strong>不计入贡献</strong></td></tr>
+<tr><td>CPython <code>--enable-optimizations --with-lto</code></td><td>标准构建选项</td><td>估 4–7 ms（差距的 9–15%）</td><td>eager 口径已核实 −12.2 ms，分段图下按 Python 层占比推算</td></tr>
+<tr><td>本课题自己的代码改动</td><td>贡献</td><td><strong>目前 0 ms</strong></td><td>—</td></tr>
+</table>
+<p class="note">分段图口径下 P1 的推算：主机 ≈ 72.6 − 33（设备）= 39.6 ms，其中 Python 层占 55% ≈ 22 ms，
+按 profile 实测的 −20.8% 折算 ≈ −4.6 ms；用 live22 的调用数（18,059 → 13,240，−27%）口径则约 −5 ms。
+两种算法一致，取 4–7 ms。</p>
+<p class="note">逐算子路径上还剩三个带行号的代码级候选（eager 口径，cProfile self）：
+① Triton 启动链 <code>_ops.py:501 __call__</code> 10.34 ms / 105 次 + <code>:354 dispatch</code> 8.29 / 144 +
+<code>jit.run</code> 4.44 / 456 + <code>native_specialize_impl</code> 1.97 / 1248；② <code>device_op.py:876 fla_gdn_prefill</code>
+每个 GDN 层 13 次 <code>.contiguous()</code>，312 次 / 7.31 ms；③ <code>linear.py:49</code> 152 次 aten <code>linear</code> / 7.62 ms。
+三项合计 29.7 ms，全部需要先查上游是否已修，且分段图口径下留存多少未测。</p>
+<h2>I 贡献账</h2>
+<table>
+<tr><th>项</th><th>类别</th><th>状态</th><th>可复现证据</th></tr>
+<tr><td>PGO+LTO 解释器：TTFT −8.7%、TPOT −3.0%、CPU/token −6.0%、冷启动 −18.2%</td>
+<td>工程实施（标准 flag，非新优化点）</td><td class="ok">已核实，33 trial，1 组门限通过</td>
+<td><code>isa-ab/results/</code>、<code>isa-decomp/</code></td></tr>
+<tr><td><code>-mtune=tsv110</code> 无收益；无专属指令可用；libpython 0 条 LSE/LLSC</td>
+<td>负面结论</td><td class="ok">已核实</td><td><code>audit/</code>、G 段</td></tr>
+<tr><td>SHA-256 走硬件（1605 vs 317 MiB/s）、HCCL 仍是 LL/SC</td><td>负面结论</td><td class="ok">已核实</td><td><code>sha-repeat.json</code></td></tr>
+<tr><td>prefill 主机占 TTFT 的 3/4，1076 次逐算子下发；decode 每步唯一硬同步是 <code>_to_list</code></td>
+<td>机理（可指导后续）</td><td class="ok">已核实</td><td>A/B/C/E/F 段</td></tr>
+<tr><td>三处代码级候选（Triton 启动链、GDN <code>contiguous</code>、<code>linear</code> 包装）</td>
+<td>候选贡献</td><td class="warn">未查重、未改码</td><td>profile top12</td></tr>
+</table>
+<p class="note">结论：本轮没有产出代码改动，差距收窄全部来自配置项与标准构建选项。真正算贡献的候选还停在“有行号、有耗时、未验证是否上游已修”。</p>
+</main></body></html>

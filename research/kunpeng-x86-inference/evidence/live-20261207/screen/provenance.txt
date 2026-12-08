@@ -1,0 +1,5 @@
+https://github.com/vllm-project/vllm-ascend
+c09d3e20b9c45c80b34ae3781440d90904a44023
+f4392f346816c85f138d7e033a924c6b628ae684cd4fcd7a6d8818518351b5c9  -
+f4392f346816c85f138d7e033a924c6b628ae684cd4fcd7a6d8818518351b5c9  /data/kp1207/original/vllm_ascend/device/device_op.py
+9fb14e8f0b35c04dd81583b181d0387bfc50d819724f1abe0458319f0a6283c8  /data/kp1207/layout/vllm_ascend/device/device_op.py

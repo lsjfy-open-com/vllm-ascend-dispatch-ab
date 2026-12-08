@@ -1,0 +1,9 @@
+host,batch,candidate,requests,mismatched_vs_first_original_matched_wave,outputs_unseen_in_original_repeats,distinct_prompts,unstable_original_prompts
+arm,1,candidate,32,0,0,8,0
+arm,1,layout,32,0,0,8,0
+arm,4,candidate,128,2,0,32,2
+arm,4,layout,128,7,1,32,2
+x86,1,candidate,32,0,0,8,0
+x86,1,layout,32,0,0,8,0
+x86,4,candidate,128,3,3,32,0
+x86,4,layout,128,1,1,32,0

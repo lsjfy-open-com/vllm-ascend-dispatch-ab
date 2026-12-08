@@ -1,0 +1,253 @@
+host,trial,sample,calls,profile_total_ms,file,line,function,function_calls,self_ms,inclusive_ms
+arm,base-1,prefill64-NONE-1.pstats,35408,124.765,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,501,__call__,35,10.495,401.718
+arm,base-1,prefill64-NONE-1.pstats,35408,124.765,~,0,<built-in method torch._C._nn.linear>,152,8.323,8.323
+arm,base-1,prefill64-NONE-1.pstats,35408,124.765,~,0,<method 'contiguous' of 'torch._C.TensorBase' objects>,416,8.128,8.128
+arm,base-1,prefill64-NONE-1.pstats,35408,124.765,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,354,dispatch,48,8.119,27.745
+arm,base-1,prefill64-NONE-1.pstats,35408,124.765,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/jit.py,711,run,152,4.523,23.968
+arm,base-1,prefill64-NONE-1.pstats,35408,124.765,~,0,<built-in method torch._ops.fla_npu_stable.npu_causal_conv1d_fn>,24,4.467,4.467
+arm,base-1,prefill64-NONE-1.pstats,35408,124.765,~,0,<built-in method torch._ops.fla_npu_stable.npu_chunk_gated_delta_rule_fwd>,24,3.933,3.933
+arm,base-1,prefill64-NONE-1.pstats,35408,124.765,/data/kp1207/original/vllm_ascend/ops/gdn.py,452,_forward_core,24,3.094,62.437
+arm,base-1,prefill64-NONE-1.pstats,35408,124.765,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1462,tree_iter,3991,3.025,9.088
+arm,base-1,prefill64-NONE-1.pstats,35408,124.765,~,0,<method 'clone' of 'torch._C.TensorBase' objects>,48,2.981,2.981
+arm,base-1,prefill64-NONE-1.pstats,35408,124.765,~,0,<built-in method triton._C.libtriton.native_specialize_impl>,1240,2.117,2.117
+arm,base-1,prefill64-NONE-1.pstats,35408,124.765,~,0,<method 'view' of 'torch._C.TensorBase' objects>,104,2.076,2.076
+arm,base-1,prefill64-NONE-2.pstats,35408,123.957,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,501,__call__,35,10.338,393.892
+arm,base-1,prefill64-NONE-2.pstats,35408,123.957,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,354,dispatch,48,8.402,28.204
+arm,base-1,prefill64-NONE-2.pstats,35408,123.957,~,0,<built-in method torch._C._nn.linear>,152,7.751,7.751
+arm,base-1,prefill64-NONE-2.pstats,35408,123.957,~,0,<method 'contiguous' of 'torch._C.TensorBase' objects>,416,7.472,7.472
+arm,base-1,prefill64-NONE-2.pstats,35408,123.957,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/jit.py,711,run,152,4.431,25.022
+arm,base-1,prefill64-NONE-2.pstats,35408,123.957,~,0,<built-in method torch._ops.fla_npu_stable.npu_causal_conv1d_fn>,24,4.317,4.317
+arm,base-1,prefill64-NONE-2.pstats,35408,123.957,~,0,<built-in method torch._ops.fla_npu_stable.npu_chunk_gated_delta_rule_fwd>,24,3.683,3.683
+arm,base-1,prefill64-NONE-2.pstats,35408,123.957,/data/kp1207/original/vllm_ascend/ops/gdn.py,452,_forward_core,24,3.115,62.098
+arm,base-1,prefill64-NONE-2.pstats,35408,123.957,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1462,tree_iter,3991,3.101,9.43
+arm,base-1,prefill64-NONE-2.pstats,35408,123.957,~,0,<method 'clone' of 'torch._C.TensorBase' objects>,48,2.797,2.797
+arm,base-1,prefill64-NONE-2.pstats,35408,123.957,~,0,<built-in method triton._C.libtriton.native_specialize_impl>,1240,2.164,2.164
+arm,base-1,prefill64-NONE-2.pstats,35408,123.957,~,0,<built-in method torch.empty>,104,1.985,1.985
+arm,base-1,prefill64-NONE-3.pstats,35408,123.03,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,501,__call__,35,10.194,388.868
+arm,base-1,prefill64-NONE-3.pstats,35408,123.03,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,354,dispatch,48,8.355,28.045
+arm,base-1,prefill64-NONE-3.pstats,35408,123.03,~,0,<built-in method torch._C._nn.linear>,152,7.75,7.75
+arm,base-1,prefill64-NONE-3.pstats,35408,123.03,~,0,<method 'contiguous' of 'torch._C.TensorBase' objects>,416,7.467,7.467
+arm,base-1,prefill64-NONE-3.pstats,35408,123.03,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/jit.py,711,run,152,4.358,24.762
+arm,base-1,prefill64-NONE-3.pstats,35408,123.03,~,0,<built-in method torch._ops.fla_npu_stable.npu_causal_conv1d_fn>,24,4.289,4.289
+arm,base-1,prefill64-NONE-3.pstats,35408,123.03,~,0,<built-in method torch._ops.fla_npu_stable.npu_chunk_gated_delta_rule_fwd>,24,3.676,3.676
+arm,base-1,prefill64-NONE-3.pstats,35408,123.03,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1462,tree_iter,3991,3.119,9.327
+arm,base-1,prefill64-NONE-3.pstats,35408,123.03,/data/kp1207/original/vllm_ascend/ops/gdn.py,452,_forward_core,24,3.107,61.51
+arm,base-1,prefill64-NONE-3.pstats,35408,123.03,~,0,<method 'clone' of 'torch._C.TensorBase' objects>,48,2.804,2.804
+arm,base-1,prefill64-NONE-3.pstats,35408,123.03,~,0,<built-in method triton._C.libtriton.native_specialize_impl>,1240,2.169,2.169
+arm,base-1,prefill64-NONE-3.pstats,35408,123.03,~,0,<built-in method torch.empty>,104,1.981,1.981
+arm,pgo-1,prefill64-NONE-1.pstats,35688,106.312,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,501,__call__,35,7.898,330.882
+arm,pgo-1,prefill64-NONE-1.pstats,35688,106.312,~,0,<built-in method torch._C._nn.linear>,152,7.353,7.353
+arm,pgo-1,prefill64-NONE-1.pstats,35688,106.312,~,0,<method 'contiguous' of 'torch._C.TensorBase' objects>,416,7.009,7.009
+arm,pgo-1,prefill64-NONE-1.pstats,35688,106.312,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,354,dispatch,48,6.545,22.426
+arm,pgo-1,prefill64-NONE-1.pstats,35688,106.312,~,0,<built-in method torch._ops.vllm.>,304,5.003,13.586
+arm,pgo-1,prefill64-NONE-1.pstats,35688,106.312,~,0,<built-in method torch._ops.fla_npu_stable.npu_causal_conv1d_fn>,24,4.257,4.257
+arm,pgo-1,prefill64-NONE-1.pstats,35688,106.312,~,0,<built-in method torch._ops.fla_npu_stable.npu_chunk_gated_delta_rule_fwd>,24,3.428,3.428
+arm,pgo-1,prefill64-NONE-1.pstats,35688,106.312,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/jit.py,711,run,152,3.387,19.559
+arm,pgo-1,prefill64-NONE-1.pstats,35688,106.312,~,0,<method 'clone' of 'torch._C.TensorBase' objects>,48,2.711,2.711
+arm,pgo-1,prefill64-NONE-1.pstats,35688,106.312,/data/kp1207/original/vllm_ascend/ops/gdn.py,452,_forward_core,24,2.702,51.251
+arm,pgo-1,prefill64-NONE-1.pstats,35688,106.312,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1462,tree_iter,3991,2.437,7.176
+arm,pgo-1,prefill64-NONE-1.pstats,35688,106.312,~,0,<built-in method triton._C.libtriton.native_specialize_impl>,1240,1.732,1.732
+arm,pgo-1,prefill64-NONE-2.pstats,35688,106.418,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,501,__call__,35,7.9,325.81
+arm,pgo-1,prefill64-NONE-2.pstats,35688,106.418,~,0,<built-in method torch._C._nn.linear>,152,7.316,7.316
+arm,pgo-1,prefill64-NONE-2.pstats,35688,106.418,~,0,<method 'contiguous' of 'torch._C.TensorBase' objects>,416,6.839,6.839
+arm,pgo-1,prefill64-NONE-2.pstats,35688,106.418,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,354,dispatch,48,6.623,22.661
+arm,pgo-1,prefill64-NONE-2.pstats,35688,106.418,~,0,<built-in method torch._ops.vllm.>,304,5.103,13.673
+arm,pgo-1,prefill64-NONE-2.pstats,35688,106.418,~,0,<built-in method torch._ops.fla_npu_stable.npu_causal_conv1d_fn>,24,4.17,4.17
+arm,pgo-1,prefill64-NONE-2.pstats,35688,106.418,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/jit.py,711,run,152,3.464,19.819
+arm,pgo-1,prefill64-NONE-2.pstats,35688,106.418,~,0,<built-in method torch._ops.fla_npu_stable.npu_chunk_gated_delta_rule_fwd>,24,3.385,3.385
+arm,pgo-1,prefill64-NONE-2.pstats,35688,106.418,/data/kp1207/original/vllm_ascend/ops/gdn.py,452,_forward_core,24,2.731,51.203
+arm,pgo-1,prefill64-NONE-2.pstats,35688,106.418,~,0,<method 'clone' of 'torch._C.TensorBase' objects>,48,2.648,2.648
+arm,pgo-1,prefill64-NONE-2.pstats,35688,106.418,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1462,tree_iter,3991,2.489,7.276
+arm,pgo-1,prefill64-NONE-2.pstats,35688,106.418,~,0,<built-in method triton._C.libtriton.native_specialize_impl>,1240,1.754,1.754
+arm,pgo-1,prefill64-NONE-3.pstats,35688,107.59,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,501,__call__,35,7.963,329.759
+arm,pgo-1,prefill64-NONE-3.pstats,35688,107.59,~,0,<built-in method torch._C._nn.linear>,152,7.547,7.547
+arm,pgo-1,prefill64-NONE-3.pstats,35688,107.59,~,0,<method 'contiguous' of 'torch._C.TensorBase' objects>,416,7.113,7.113
+arm,pgo-1,prefill64-NONE-3.pstats,35688,107.59,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,354,dispatch,48,6.637,22.897
+arm,pgo-1,prefill64-NONE-3.pstats,35688,107.59,~,0,<built-in method torch._ops.vllm.>,304,5.036,13.83
+arm,pgo-1,prefill64-NONE-3.pstats,35688,107.59,~,0,<built-in method torch._ops.fla_npu_stable.npu_causal_conv1d_fn>,24,4.256,4.256
+arm,pgo-1,prefill64-NONE-3.pstats,35688,107.59,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/jit.py,711,run,152,3.522,19.962
+arm,pgo-1,prefill64-NONE-3.pstats,35688,107.59,~,0,<built-in method torch._ops.fla_npu_stable.npu_chunk_gated_delta_rule_fwd>,24,3.463,3.463
+arm,pgo-1,prefill64-NONE-3.pstats,35688,107.59,/data/kp1207/original/vllm_ascend/ops/gdn.py,452,_forward_core,24,2.791,51.825
+arm,pgo-1,prefill64-NONE-3.pstats,35688,107.59,~,0,<method 'clone' of 'torch._C.TensorBase' objects>,48,2.777,2.777
+arm,pgo-1,prefill64-NONE-3.pstats,35688,107.59,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1462,tree_iter,3991,2.49,7.324
+arm,pgo-1,prefill64-NONE-3.pstats,35688,107.59,~,0,<built-in method triton._C.libtriton.native_specialize_impl>,1240,1.761,1.761
+arm,system-1,prefill64-NONE-1.pstats,35392,112.154,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,501,__call__,35,9.152,364.975
+arm,system-1,prefill64-NONE-1.pstats,35392,112.154,~,0,<built-in method torch._C._nn.linear>,152,7.671,7.671
+arm,system-1,prefill64-NONE-1.pstats,35392,112.154,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,354,dispatch,48,7.415,24.976
+arm,system-1,prefill64-NONE-1.pstats,35392,112.154,~,0,<method 'contiguous' of 'torch._C.TensorBase' objects>,416,7.301,7.301
+arm,system-1,prefill64-NONE-1.pstats,35392,112.154,~,0,<built-in method torch._ops.fla_npu_stable.npu_causal_conv1d_fn>,24,4.274,4.274
+arm,system-1,prefill64-NONE-1.pstats,35392,112.154,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/jit.py,711,run,152,3.757,21.379
+arm,system-1,prefill64-NONE-1.pstats,35392,112.154,~,0,<built-in method torch._ops.fla_npu_stable.npu_chunk_gated_delta_rule_fwd>,24,3.613,3.613
+arm,system-1,prefill64-NONE-1.pstats,35392,112.154,/data/kp1207/original/vllm_ascend/ops/gdn.py,452,_forward_core,24,2.877,56.006
+arm,system-1,prefill64-NONE-1.pstats,35392,112.154,~,0,<method 'clone' of 'torch._C.TensorBase' objects>,48,2.76,2.76
+arm,system-1,prefill64-NONE-1.pstats,35392,112.154,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1462,tree_iter,3991,2.664,7.988
+arm,system-1,prefill64-NONE-1.pstats,35392,112.154,~,0,<built-in method triton._C.libtriton.native_specialize_impl>,1240,1.948,1.948
+arm,system-1,prefill64-NONE-1.pstats,35392,112.154,~,0,<built-in method torch.empty>,104,1.885,1.885
+arm,system-1,prefill64-NONE-2.pstats,35392,112.791,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,501,__call__,35,9.11,361.701
+arm,system-1,prefill64-NONE-2.pstats,35392,112.791,~,0,<built-in method torch._C._nn.linear>,152,7.816,7.816
+arm,system-1,prefill64-NONE-2.pstats,35392,112.791,~,0,<method 'contiguous' of 'torch._C.TensorBase' objects>,416,7.604,7.604
+arm,system-1,prefill64-NONE-2.pstats,35392,112.791,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,354,dispatch,48,7.469,25.166
+arm,system-1,prefill64-NONE-2.pstats,35392,112.791,~,0,<built-in method torch._ops.fla_npu_stable.npu_causal_conv1d_fn>,24,4.339,4.339
+arm,system-1,prefill64-NONE-2.pstats,35392,112.791,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/jit.py,711,run,152,3.812,21.46
+arm,system-1,prefill64-NONE-2.pstats,35392,112.791,~,0,<built-in method torch._ops.fla_npu_stable.npu_chunk_gated_delta_rule_fwd>,24,3.669,3.669
+arm,system-1,prefill64-NONE-2.pstats,35392,112.791,/data/kp1207/original/vllm_ascend/ops/gdn.py,452,_forward_core,24,2.926,56.526
+arm,system-1,prefill64-NONE-2.pstats,35392,112.791,~,0,<method 'clone' of 'torch._C.TensorBase' objects>,48,2.855,2.855
+arm,system-1,prefill64-NONE-2.pstats,35392,112.791,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1462,tree_iter,3991,2.72,8.1
+arm,system-1,prefill64-NONE-2.pstats,35392,112.791,~,0,<built-in method triton._C.libtriton.native_specialize_impl>,1240,1.941,1.941
+arm,system-1,prefill64-NONE-2.pstats,35392,112.791,~,0,<built-in method torch.empty>,104,1.869,1.869
+arm,system-1,prefill64-NONE-3.pstats,35392,113.24,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,501,__call__,35,9.212,366.467
+arm,system-1,prefill64-NONE-3.pstats,35392,113.24,~,0,<built-in method torch._C._nn.linear>,152,7.835,7.835
+arm,system-1,prefill64-NONE-3.pstats,35392,113.24,~,0,<method 'contiguous' of 'torch._C.TensorBase' objects>,416,7.509,7.509
+arm,system-1,prefill64-NONE-3.pstats,35392,113.24,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,354,dispatch,48,7.426,25.245
+arm,system-1,prefill64-NONE-3.pstats,35392,113.24,~,0,<built-in method torch._ops.fla_npu_stable.npu_causal_conv1d_fn>,24,4.344,4.344
+arm,system-1,prefill64-NONE-3.pstats,35392,113.24,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/jit.py,711,run,152,3.846,21.655
+arm,system-1,prefill64-NONE-3.pstats,35392,113.24,~,0,<built-in method torch._ops.fla_npu_stable.npu_chunk_gated_delta_rule_fwd>,24,3.662,3.662
+arm,system-1,prefill64-NONE-3.pstats,35392,113.24,/data/kp1207/original/vllm_ascend/ops/gdn.py,452,_forward_core,24,2.951,56.787
+arm,system-1,prefill64-NONE-3.pstats,35392,113.24,~,0,<method 'clone' of 'torch._C.TensorBase' objects>,48,2.843,2.843
+arm,system-1,prefill64-NONE-3.pstats,35392,113.24,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1462,tree_iter,3991,2.716,8.127
+arm,system-1,prefill64-NONE-3.pstats,35392,113.24,~,0,<built-in method triton._C.libtriton.native_specialize_impl>,1240,1.95,1.95
+arm,system-1,prefill64-NONE-3.pstats,35392,113.24,~,0,<built-in method torch.empty>,104,1.88,1.88
+arm,tuned-1,prefill64-NONE-1.pstats,35408,108.766,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,501,__call__,35,8.595,357.005
+arm,tuned-1,prefill64-NONE-1.pstats,35408,108.766,~,0,<built-in method torch._C._nn.linear>,152,8.006,8.006
+arm,tuned-1,prefill64-NONE-1.pstats,35408,108.766,~,0,<method 'contiguous' of 'torch._C.TensorBase' objects>,416,7.744,7.744
+arm,tuned-1,prefill64-NONE-1.pstats,35408,108.766,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,354,dispatch,48,6.674,23.356
+arm,tuned-1,prefill64-NONE-1.pstats,35408,108.766,~,0,<built-in method torch._ops.fla_npu_stable.npu_causal_conv1d_fn>,24,4.326,4.326
+arm,tuned-1,prefill64-NONE-1.pstats,35408,108.766,~,0,<built-in method torch._ops.fla_npu_stable.npu_chunk_gated_delta_rule_fwd>,24,3.647,3.647
+arm,tuned-1,prefill64-NONE-1.pstats,35408,108.766,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/jit.py,711,run,152,3.587,20.493
+arm,tuned-1,prefill64-NONE-1.pstats,35408,108.766,/data/kp1207/original/vllm_ascend/ops/gdn.py,452,_forward_core,24,2.888,55.242
+arm,tuned-1,prefill64-NONE-1.pstats,35408,108.766,~,0,<method 'clone' of 'torch._C.TensorBase' objects>,48,2.849,2.849
+arm,tuned-1,prefill64-NONE-1.pstats,35408,108.766,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1462,tree_iter,3991,2.451,7.337
+arm,tuned-1,prefill64-NONE-1.pstats,35408,108.766,~,0,<method 'view' of 'torch._C.TensorBase' objects>,104,1.821,1.821
+arm,tuned-1,prefill64-NONE-1.pstats,35408,108.766,~,0,<built-in method torch._ops.npu.>,32,1.805,1.805
+arm,tuned-1,prefill64-NONE-2.pstats,35408,107.294,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,501,__call__,35,8.531,347.797
+arm,tuned-1,prefill64-NONE-2.pstats,35408,107.294,~,0,<built-in method torch._C._nn.linear>,152,7.68,7.68
+arm,tuned-1,prefill64-NONE-2.pstats,35408,107.294,~,0,<method 'contiguous' of 'torch._C.TensorBase' objects>,416,7.368,7.368
+arm,tuned-1,prefill64-NONE-2.pstats,35408,107.294,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,354,dispatch,48,6.647,23.133
+arm,tuned-1,prefill64-NONE-2.pstats,35408,107.294,~,0,<built-in method torch._ops.fla_npu_stable.npu_causal_conv1d_fn>,24,4.122,4.122
+arm,tuned-1,prefill64-NONE-2.pstats,35408,107.294,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/jit.py,711,run,152,3.822,20.728
+arm,tuned-1,prefill64-NONE-2.pstats,35408,107.294,~,0,<built-in method torch._ops.fla_npu_stable.npu_chunk_gated_delta_rule_fwd>,24,3.58,3.58
+arm,tuned-1,prefill64-NONE-2.pstats,35408,107.294,/data/kp1207/original/vllm_ascend/ops/gdn.py,452,_forward_core,24,2.749,54.713
+arm,tuned-1,prefill64-NONE-2.pstats,35408,107.294,~,0,<method 'clone' of 'torch._C.TensorBase' objects>,48,2.672,2.672
+arm,tuned-1,prefill64-NONE-2.pstats,35408,107.294,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1462,tree_iter,3991,2.466,7.395
+arm,tuned-1,prefill64-NONE-2.pstats,35408,107.294,~,0,<method 'view' of 'torch._C.TensorBase' objects>,104,1.815,1.815
+arm,tuned-1,prefill64-NONE-2.pstats,35408,107.294,~,0,<built-in method triton._C.libtriton.native_specialize_impl>,1240,1.749,1.749
+arm,tuned-1,prefill64-NONE-3.pstats,35408,103.584,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,501,__call__,35,8.104,334.084
+arm,tuned-1,prefill64-NONE-3.pstats,35408,103.584,~,0,<built-in method torch._C._nn.linear>,152,7.302,7.302
+arm,tuned-1,prefill64-NONE-3.pstats,35408,103.584,~,0,<method 'contiguous' of 'torch._C.TensorBase' objects>,416,7.052,7.052
+arm,tuned-1,prefill64-NONE-3.pstats,35408,103.584,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,354,dispatch,48,6.744,22.919
+arm,tuned-1,prefill64-NONE-3.pstats,35408,103.584,~,0,<built-in method torch._ops.fla_npu_stable.npu_causal_conv1d_fn>,24,4.074,4.074
+arm,tuned-1,prefill64-NONE-3.pstats,35408,103.584,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/jit.py,711,run,152,3.596,20.395
+arm,tuned-1,prefill64-NONE-3.pstats,35408,103.584,~,0,<built-in method torch._ops.fla_npu_stable.npu_chunk_gated_delta_rule_fwd>,24,3.409,3.409
+arm,tuned-1,prefill64-NONE-3.pstats,35408,103.584,/data/kp1207/original/vllm_ascend/ops/gdn.py,452,_forward_core,24,2.769,52.355
+arm,tuned-1,prefill64-NONE-3.pstats,35408,103.584,~,0,<method 'clone' of 'torch._C.TensorBase' objects>,48,2.631,2.631
+arm,tuned-1,prefill64-NONE-3.pstats,35408,103.584,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1462,tree_iter,3991,2.507,7.486
+arm,tuned-1,prefill64-NONE-3.pstats,35408,103.584,~,0,<built-in method triton._C.libtriton.native_specialize_impl>,1240,1.734,1.734
+arm,tuned-1,prefill64-NONE-3.pstats,35408,103.584,~,0,<built-in method torch.empty>,104,1.709,1.709
+x86,base-1,prefill64-NONE-1.pstats,35392,40.07,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,501,__call__,35,3.783,119.064
+x86,base-1,prefill64-NONE-1.pstats,35392,40.07,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,354,dispatch,48,3.638,10.546
+x86,base-1,prefill64-NONE-1.pstats,35392,40.07,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/jit.py,711,run,152,1.852,8.15
+x86,base-1,prefill64-NONE-1.pstats,35392,40.07,~,0,<method 'contiguous' of 'torch._C.TensorBase' objects>,416,1.557,1.557
+x86,base-1,prefill64-NONE-1.pstats,35392,40.07,~,0,<built-in method torch._ops.fla_npu_stable.npu_causal_conv1d_fn>,24,1.47,1.47
+x86,base-1,prefill64-NONE-1.pstats,35392,40.07,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1462,tree_iter,3991,1.366,4.075
+x86,base-1,prefill64-NONE-1.pstats,35392,40.07,~,0,<built-in method torch._C._nn.linear>,152,1.329,1.329
+x86,base-1,prefill64-NONE-1.pstats,35392,40.07,~,0,<built-in method torch._ops.fla_npu_stable.npu_chunk_gated_delta_rule_fwd>,24,1.223,1.223
+x86,base-1,prefill64-NONE-1.pstats,35392,40.07,/data/kp1207/original/vllm_ascend/ops/gdn.py,452,_forward_core,24,0.991,18.435
+x86,base-1,prefill64-NONE-1.pstats,35392,40.07,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,694,is_namedtuple_class,2023,0.759,1.226
+x86,base-1,prefill64-NONE-1.pstats,35392,40.07,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1048,_get_node_type,2023,0.646,1.873
+x86,base-1,prefill64-NONE-1.pstats,35392,40.07,~,0,<method 'clone' of 'torch._C.TensorBase' objects>,48,0.614,0.614
+x86,base-1,prefill64-NONE-2.pstats,35392,40.042,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,501,__call__,35,3.736,116.475
+x86,base-1,prefill64-NONE-2.pstats,35392,40.042,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,354,dispatch,48,3.658,10.559
+x86,base-1,prefill64-NONE-2.pstats,35392,40.042,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/jit.py,711,run,152,1.838,8.26
+x86,base-1,prefill64-NONE-2.pstats,35392,40.042,~,0,<method 'contiguous' of 'torch._C.TensorBase' objects>,416,1.564,1.564
+x86,base-1,prefill64-NONE-2.pstats,35392,40.042,~,0,<built-in method torch._ops.fla_npu_stable.npu_causal_conv1d_fn>,24,1.448,1.448
+x86,base-1,prefill64-NONE-2.pstats,35392,40.042,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1462,tree_iter,3991,1.391,4.13
+x86,base-1,prefill64-NONE-2.pstats,35392,40.042,~,0,<built-in method torch._C._nn.linear>,152,1.326,1.326
+x86,base-1,prefill64-NONE-2.pstats,35392,40.042,~,0,<built-in method torch._ops.fla_npu_stable.npu_chunk_gated_delta_rule_fwd>,24,1.22,1.22
+x86,base-1,prefill64-NONE-2.pstats,35392,40.042,/data/kp1207/original/vllm_ascend/ops/gdn.py,452,_forward_core,24,1.029,18.585
+x86,base-1,prefill64-NONE-2.pstats,35392,40.042,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,694,is_namedtuple_class,2023,0.767,1.233
+x86,base-1,prefill64-NONE-2.pstats,35392,40.042,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1048,_get_node_type,2023,0.658,1.891
+x86,base-1,prefill64-NONE-2.pstats,35392,40.042,~,0,<method 'clone' of 'torch._C.TensorBase' objects>,48,0.625,0.625
+x86,base-1,prefill64-NONE-3.pstats,35392,40.107,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,501,__call__,35,3.764,116.841
+x86,base-1,prefill64-NONE-3.pstats,35392,40.107,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,354,dispatch,48,3.664,10.615
+x86,base-1,prefill64-NONE-3.pstats,35392,40.107,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/jit.py,711,run,152,1.862,8.205
+x86,base-1,prefill64-NONE-3.pstats,35392,40.107,~,0,<method 'contiguous' of 'torch._C.TensorBase' objects>,416,1.579,1.579
+x86,base-1,prefill64-NONE-3.pstats,35392,40.107,~,0,<built-in method torch._ops.fla_npu_stable.npu_causal_conv1d_fn>,24,1.442,1.442
+x86,base-1,prefill64-NONE-3.pstats,35392,40.107,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1462,tree_iter,3991,1.394,4.15
+x86,base-1,prefill64-NONE-3.pstats,35392,40.107,~,0,<built-in method torch._C._nn.linear>,152,1.338,1.338
+x86,base-1,prefill64-NONE-3.pstats,35392,40.107,~,0,<built-in method torch._ops.fla_npu_stable.npu_chunk_gated_delta_rule_fwd>,24,1.211,1.211
+x86,base-1,prefill64-NONE-3.pstats,35392,40.107,/data/kp1207/original/vllm_ascend/ops/gdn.py,452,_forward_core,24,1.111,18.577
+x86,base-1,prefill64-NONE-3.pstats,35392,40.107,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,694,is_namedtuple_class,2023,0.775,1.25
+x86,base-1,prefill64-NONE-3.pstats,35392,40.107,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1048,_get_node_type,2023,0.646,1.896
+x86,base-1,prefill64-NONE-3.pstats,35392,40.107,~,0,<method 'clone' of 'torch._C.TensorBase' objects>,48,0.614,0.614
+x86,pgo-1,prefill64-NONE-1.pstats,35408,39.014,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,501,__call__,35,3.763,113.891
+x86,pgo-1,prefill64-NONE-1.pstats,35408,39.014,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,354,dispatch,48,3.707,10.461
+x86,pgo-1,prefill64-NONE-1.pstats,35408,39.014,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/jit.py,711,run,152,1.807,7.738
+x86,pgo-1,prefill64-NONE-1.pstats,35408,39.014,~,0,<method 'contiguous' of 'torch._C.TensorBase' objects>,416,1.486,1.486
+x86,pgo-1,prefill64-NONE-1.pstats,35408,39.014,~,0,<built-in method torch._ops.fla_npu_stable.npu_causal_conv1d_fn>,24,1.468,1.468
+x86,pgo-1,prefill64-NONE-1.pstats,35408,39.014,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1462,tree_iter,3991,1.455,4.292
+x86,pgo-1,prefill64-NONE-1.pstats,35408,39.014,~,0,<built-in method torch._ops.fla_npu_stable.npu_chunk_gated_delta_rule_fwd>,24,1.258,1.258
+x86,pgo-1,prefill64-NONE-1.pstats,35408,39.014,~,0,<built-in method torch._C._nn.linear>,152,1.249,1.249
+x86,pgo-1,prefill64-NONE-1.pstats,35408,39.014,/data/kp1207/original/vllm_ascend/ops/gdn.py,452,_forward_core,24,0.976,17.584
+x86,pgo-1,prefill64-NONE-1.pstats,35408,39.014,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,694,is_namedtuple_class,2023,0.842,1.323
+x86,pgo-1,prefill64-NONE-1.pstats,35408,39.014,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1048,_get_node_type,2023,0.695,2.018
+x86,pgo-1,prefill64-NONE-1.pstats,35408,39.014,~,0,<method 'clone' of 'torch._C.TensorBase' objects>,48,0.614,0.614
+x86,pgo-1,prefill64-NONE-2.pstats,35408,38.825,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,501,__call__,35,3.758,111.586
+x86,pgo-1,prefill64-NONE-2.pstats,35408,38.825,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,354,dispatch,48,3.715,10.469
+x86,pgo-1,prefill64-NONE-2.pstats,35408,38.825,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/jit.py,711,run,152,1.784,7.69
+x86,pgo-1,prefill64-NONE-2.pstats,35408,38.825,~,0,<method 'contiguous' of 'torch._C.TensorBase' objects>,416,1.507,1.507
+x86,pgo-1,prefill64-NONE-2.pstats,35408,38.825,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1462,tree_iter,3991,1.47,4.316
+x86,pgo-1,prefill64-NONE-2.pstats,35408,38.825,~,0,<built-in method torch._ops.fla_npu_stable.npu_causal_conv1d_fn>,24,1.453,1.453
+x86,pgo-1,prefill64-NONE-2.pstats,35408,38.825,~,0,<built-in method torch._ops.fla_npu_stable.npu_chunk_gated_delta_rule_fwd>,24,1.266,1.266
+x86,pgo-1,prefill64-NONE-2.pstats,35408,38.825,~,0,<built-in method torch._C._nn.linear>,152,1.26,1.26
+x86,pgo-1,prefill64-NONE-2.pstats,35408,38.825,/data/kp1207/original/vllm_ascend/ops/gdn.py,452,_forward_core,24,0.989,17.572
+x86,pgo-1,prefill64-NONE-2.pstats,35408,38.825,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,694,is_namedtuple_class,2023,0.855,1.335
+x86,pgo-1,prefill64-NONE-2.pstats,35408,38.825,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1048,_get_node_type,2023,0.687,2.022
+x86,pgo-1,prefill64-NONE-2.pstats,35408,38.825,~,0,<method 'clone' of 'torch._C.TensorBase' objects>,48,0.603,0.603
+x86,pgo-1,prefill64-NONE-3.pstats,35408,38.801,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,501,__call__,35,3.736,111.641
+x86,pgo-1,prefill64-NONE-3.pstats,35408,38.801,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,354,dispatch,48,3.735,10.453
+x86,pgo-1,prefill64-NONE-3.pstats,35408,38.801,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/jit.py,711,run,152,1.789,7.703
+x86,pgo-1,prefill64-NONE-3.pstats,35408,38.801,~,0,<method 'contiguous' of 'torch._C.TensorBase' objects>,416,1.523,1.523
+x86,pgo-1,prefill64-NONE-3.pstats,35408,38.801,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1462,tree_iter,3991,1.47,4.335
+x86,pgo-1,prefill64-NONE-3.pstats,35408,38.801,~,0,<built-in method torch._ops.fla_npu_stable.npu_causal_conv1d_fn>,24,1.452,1.452
+x86,pgo-1,prefill64-NONE-3.pstats,35408,38.801,~,0,<built-in method torch._ops.fla_npu_stable.npu_chunk_gated_delta_rule_fwd>,24,1.251,1.251
+x86,pgo-1,prefill64-NONE-3.pstats,35408,38.801,~,0,<built-in method torch._C._nn.linear>,152,1.247,1.247
+x86,pgo-1,prefill64-NONE-3.pstats,35408,38.801,/data/kp1207/original/vllm_ascend/ops/gdn.py,452,_forward_core,24,1.006,17.585
+x86,pgo-1,prefill64-NONE-3.pstats,35408,38.801,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,694,is_namedtuple_class,2023,0.861,1.349
+x86,pgo-1,prefill64-NONE-3.pstats,35408,38.801,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1048,_get_node_type,2023,0.699,2.048
+x86,pgo-1,prefill64-NONE-3.pstats,35408,38.801,~,0,<method 'clone' of 'torch._C.TensorBase' objects>,48,0.603,0.603
+x86,system-1,prefill64-NONE-1.pstats,35688,43.056,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,501,__call__,35,3.922,127.987
+x86,system-1,prefill64-NONE-1.pstats,35688,43.056,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,354,dispatch,48,3.71,10.797
+x86,system-1,prefill64-NONE-1.pstats,35688,43.056,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/jit.py,711,run,152,1.899,8.416
+x86,system-1,prefill64-NONE-1.pstats,35688,43.056,~,0,<method 'contiguous' of 'torch._C.TensorBase' objects>,416,1.634,1.634
+x86,system-1,prefill64-NONE-1.pstats,35688,43.056,~,0,<built-in method torch._ops.fla_npu_stable.npu_causal_conv1d_fn>,24,1.568,1.568
+x86,system-1,prefill64-NONE-1.pstats,35688,43.056,~,0,<built-in method torch._ops.vllm.>,304,1.409,3.198
+x86,system-1,prefill64-NONE-1.pstats,35688,43.056,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1462,tree_iter,3991,1.394,4.114
+x86,system-1,prefill64-NONE-1.pstats,35688,43.056,~,0,<built-in method torch._C._nn.linear>,152,1.368,1.368
+x86,system-1,prefill64-NONE-1.pstats,35688,43.056,~,0,<built-in method torch._ops.fla_npu_stable.npu_chunk_gated_delta_rule_fwd>,24,1.308,1.308
+x86,system-1,prefill64-NONE-1.pstats,35688,43.056,/data/kp1207/original/vllm_ascend/ops/gdn.py,452,_forward_core,24,1.062,19.237
+x86,system-1,prefill64-NONE-1.pstats,35688,43.056,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,694,is_namedtuple_class,2023,0.759,1.227
+x86,system-1,prefill64-NONE-1.pstats,35688,43.056,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1048,_get_node_type,2023,0.651,1.878
+x86,system-1,prefill64-NONE-2.pstats,35688,42.394,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,501,__call__,35,3.861,124.794
+x86,system-1,prefill64-NONE-2.pstats,35688,42.394,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,354,dispatch,48,3.684,10.684
+x86,system-1,prefill64-NONE-2.pstats,35688,42.394,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/jit.py,711,run,152,1.867,8.314
+x86,system-1,prefill64-NONE-2.pstats,35688,42.394,~,0,<method 'contiguous' of 'torch._C.TensorBase' objects>,416,1.64,1.64
+x86,system-1,prefill64-NONE-2.pstats,35688,42.394,~,0,<built-in method torch._ops.fla_npu_stable.npu_causal_conv1d_fn>,24,1.533,1.533
+x86,system-1,prefill64-NONE-2.pstats,35688,42.394,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1462,tree_iter,3991,1.399,4.115
+x86,system-1,prefill64-NONE-2.pstats,35688,42.394,~,0,<built-in method torch._ops.vllm.>,304,1.386,3.155
+x86,system-1,prefill64-NONE-2.pstats,35688,42.394,~,0,<built-in method torch._C._nn.linear>,152,1.356,1.356
+x86,system-1,prefill64-NONE-2.pstats,35688,42.394,~,0,<built-in method torch._ops.fla_npu_stable.npu_chunk_gated_delta_rule_fwd>,24,1.29,1.29
+x86,system-1,prefill64-NONE-2.pstats,35688,42.394,/data/kp1207/original/vllm_ascend/ops/gdn.py,452,_forward_core,24,1.046,19.024
+x86,system-1,prefill64-NONE-2.pstats,35688,42.394,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,694,is_namedtuple_class,2023,0.763,1.227
+x86,system-1,prefill64-NONE-2.pstats,35688,42.394,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1048,_get_node_type,2023,0.644,1.871
+x86,system-1,prefill64-NONE-3.pstats,35688,42.253,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,501,__call__,35,3.797,123.453
+x86,system-1,prefill64-NONE-3.pstats,35688,42.253,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py,354,dispatch,48,3.663,10.62
+x86,system-1,prefill64-NONE-3.pstats,35688,42.253,/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/jit.py,711,run,152,1.867,8.307
+x86,system-1,prefill64-NONE-3.pstats,35688,42.253,~,0,<method 'contiguous' of 'torch._C.TensorBase' objects>,416,1.604,1.604
+x86,system-1,prefill64-NONE-3.pstats,35688,42.253,~,0,<built-in method torch._ops.fla_npu_stable.npu_causal_conv1d_fn>,24,1.554,1.554
+x86,system-1,prefill64-NONE-3.pstats,35688,42.253,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1462,tree_iter,3991,1.381,4.088
+x86,system-1,prefill64-NONE-3.pstats,35688,42.253,~,0,<built-in method torch._ops.vllm.>,304,1.375,3.144
+x86,system-1,prefill64-NONE-3.pstats,35688,42.253,~,0,<built-in method torch._C._nn.linear>,152,1.354,1.354
+x86,system-1,prefill64-NONE-3.pstats,35688,42.253,~,0,<built-in method torch._ops.fla_npu_stable.npu_chunk_gated_delta_rule_fwd>,24,1.297,1.297
+x86,system-1,prefill64-NONE-3.pstats,35688,42.253,/data/kp1207/original/vllm_ascend/ops/gdn.py,452,_forward_core,24,1.052,19.019
+x86,system-1,prefill64-NONE-3.pstats,35688,42.253,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,694,is_namedtuple_class,2023,0.759,1.222
+x86,system-1,prefill64-NONE-3.pstats,35688,42.253,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_pytree.py,1048,_get_node_type,2023,0.648,1.87

@@ -1,0 +1,178 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>鲲鹏与 Xeon 的 CPython 构建实测</title><style>body{max-width:57rem;margin:auto;padding:2rem 1.3rem 4rem;font:16px/1.75 system-ui,sans-serif;color:#212b32}h1{font-size:1.7rem}h2{font-size:1.28rem;margin-top:2.2rem;border-bottom:1px solid #ced7db}a{color:#155675}li{margin-bottom:.7em}strong{color:#163f51}table{width:100%;border-collapse:collapse;font-size:.88rem}td,th{padding:.4em;border-bottom:1px solid #ddd;text-align:left}main{overflow-x:auto}</style><main><h1>OpenCode 的 ARM 指令优化方案 · 实机评估</h1>
+<h2>决策</h2>
+<p><strong>优先保留同源码 CPython 的 PGO+LTO 构建。</strong> 预定的六对独立服务中，鲲鹏与 Xeon 的首 token 分别改善 9.38% 和 4.25%，两端均 6/6 对更快。鲲鹏服务 CPU/token 改善 5.06%（5/6），TPOT 改善 3.39%（6/6）；Xeon 分别改善 2.99% 和 0.42%。引擎记录的 torch.compile 时间中位数分别从 39.36 到 32.07 秒、从 14.95 到 14.56 秒。此对照的两端首 token 绝对差从 87.87 降到 77.82 ms，缩小约 10.05 ms。CPU 架构、卡型、驱动与宿主机环境共同决定跨机绝对差。<a href="../evidence/live-20261208/isa/initial-medians.csv">首轮六对的指标</a> · <a href="../evidence/live-20261208/isa/initial-pairs.csv">首轮配对改善</a></p>
+<p>和用户实际使用的镜像解释器比较，鲲鹏原版三次首 token 中位数为 127.28 ms，同源码普通构建为 123.10 ms，首轮 PGO+LTO 为 111.55 ms。PGO+LTO 相对镜像的首 token 改善 12.36%，Xeon 为 2.71%。分发构建的具体编译历史以及可选扩展有差异，机制归因采用同源码对照。每端使用相同的 NPU 二进制包、模型与工作负载。编译耗时来自引擎日志，HTTP 首 token 包含主机和设备工作，单次 ACL launch 的耗时未单独测量。</p>
+<p><strong>额外加入 -mtune=tsv110</strong> 的首轮 CPU/token 改善 2.10%，按预案再做六对。全部十二对结果为 TTFT -0.62%（6/12 对更快），CPU/token +0.57%（7/12 对更快），TPOT -0.03%（5/12 对更快）。本轮没有测出达到 3% 门槛的稳定增量，优先使用通用 PGO+LTO。 每台各用一张卡，两端合计 48 次独立启动，384 条固定请求均逐 token 一致。验收中的 384 条是同一组 8 个输入在不同进程的重复。<a href="../evidence/live-20261208/isa/pairs.csv">配对明细</a> · <a href="../evidence/live-20261208/isa/extend.sh">扩展轮运行脚本</a></p>
+<h2>哪些判断可以据此开测</h2>
+<p>实机现网解释器为 CPython 3.12.16，共享 libpython，configure 参数未显式开启 PGO 或 LTO。这足以支持重编对照。原方案将 prefill 中约 70 ms 的 Python 函数范围视作解释器自身开销，证据不足。cProfile 的 Python 函数可以调用 ATen、Triton 与 CANN；即使函数归属 Python，也不能据此按 70 ms 乘上解释器加速比来预报首 token 收益。同理，二进制含某条原子指令只能说明该代码存在，采样或干预前无法知道它占请求时间多少。</p>
+<p>本轮没有改动 vLLM 调度器、模型或图划分。A/B 改动落在私有 CPython 构建产物，服务通过绝对路径切换解释器。</p>
+<p>本轮比较同一官方源码的普通构建、PGO+LTO、PGO+LTO 再加 -mtune=tsv110；Xeon 另做普通构建和 PGO+LTO 对照，区分通用编译优化与鲲鹏增量。PGO 使用 CPython 默认测试训练集，PGO 与 LTO 的单独贡献没有拆分。-mtune 只改变调度与代价模型，不能代替使能 LSE 的 -march；基线 ISA 下单加 -mno-outline-atomics 也不等同于生成直接 LSE 指令。<a href="https://docs.python.org/3.12/using/configure.html#performance-options">CPython 构建选项</a> · <a href="https://gcc.gnu.org/onlinedocs/gcc/AArch64-Options.html">GCC AArch64 选项</a> · <a href="../../../ARM%E6%8C%87%E4%BB%A4%E5%B1%82%E4%BC%98%E5%8C%96_%E7%AD%9B%E9%80%89%E4%B8%8E%E7%8E%B0%E5%9C%BA%E6%89%A7%E8%A1%8C%E6%96%B9%E6%A1%88.md">OpenCode 方案</a> · <a href="../../../tools/isa/kp_isa_audit.sh">原始审计脚本</a></p>
+<p>历史 batch 32 的 69 → 23 → 0 对应 _prepare_inputs 中 req_indices、query_pos、num_scheduled_tokens 三份小张量的目标拷贝计数。该段占同期进程 CPU 0.82%，全局 CPU 收益在重启后换号。保留为缩减下发次数的对照；这轮针对整个解释器的重编，主指标改看 TTFT、CPU/token 和编译时间。<a href="design.md">历史路径与范围</a></p>
+<h2>审计与组件核查</h2>
+<p>鲲鹏 HWCAP 为 0x10917fff，包含 ATOMICS 和 SHA2。原脚本的 find 默认不跟随工具链 lib64 目录符号链接，因此漏扫了本机实际加载的几个 CANN DSO；用导入 torch_npu 后的 /proc/self/maps 补齐。扫描的 libpython3.12 未见所计的 LSE、独占读改写和 outline 调用点；libtorch_npu 有 12 处 LSE、24 处 LL/SC，libascendcl 有 34 处 LL/SC，libhccl 有 5608 处。计数只覆盖所列指令族和可识别的直接分支，不包括所有同步原语。单卡负载没有 HCCL 竞争热点证据，因此这些数字不足以支持重编 PyTorch 或更改分布式锁。</p>
+<p>hashlib 实际使用系统 libcrypto.so.3.5.6。原审计为 1586 MiB/s；单核重复对照时，默认能力 1606 MiB/s，屏蔽 OpenSSL ARM 能力后 317 MiB/s，两条路径的 SHA-256 摘要相同。屏蔽影响整组 CPU 能力，这个实验不单独归因给某条指令。共享机的另一次对照落在 597/114 MiB/s，说明固定速率阈值也不能独立判定硬件分派。该推理负载禁用 prefix cache，哈希微基准不能兑换为 TTFT 收益。<a href="../evidence/live-20261208/isa/mapped.py">补充审计</a> · <a href="../evidence/live-20261208/isa/sha.py">哈希 A/B</a></p>
+<p>对 P2，按已安装版本实际生成的 host tiling flags 独立编译 grouped_matmul_swiglu_quant_tiling.cpp，同一编译器仅改变 -mtune=tsv110。目标文件从 269440 到 268928 字节，反汇编码摘要不同，证明选项可以改变主机侧代码。未将该对象挂入服务，不能宣称 tiling 或 TTFT 已提速。此树的 setup.py 对 ACLNN 还单独调用 csrc/build_aclnn.sh；顶层 CMake 的开关需明确透传到子构建，方案举例的 source_dir 插入点与本机实际 ext.cmake_lists_dir 有差异。<a href="../evidence/live-20261208/isa/tiling.py">真实目标的构建复核</a></p>
+<h2>推理测量口径</h2>
+<p>官方 CPython 源码包 SHA-256 为 710c3e75dac8b2f258d9cd0f76e5c4c2e9175fac9e249c98901552f7cf33b7dd。解释器均安装于实验私有前缀。复用镜像的 torch、torch_npu 和 vLLM 二进制包，两端的可选标准库扩展按需回落到同一补丁版本的现网 lib-dynload。鲲鹏普通构建缺少 14 个可选模块的开发头，已有 import 与服务冒烟负责覆盖所需依赖。记录每次服务进程树的 /proc/exe、libpython 映射和实际 CPU 掩码。HTTP 端固定使用现网解释器，避免把客户端本身的提速算入服务。所有正式推理试次均在本机编译任务结束之后进行。</p>
+<p>每端单张卡，Qwen3.5-4B，TP1，从初始化起限定为 8 个近端物理核（非宿主机排他预留）；一请求并发，八个固定提示，每条 64 输入 → 16 输出 token。FULL_DECODE_ONLY，关闭异步调度、prefix cache 与框架角色绑核。这是容易暴露主机开销的诊断配置，不能外推到线上异步、多并发或完整 prefill 图。各次启动独立、每个请求窗前预热；共享 vLLM 缓存允许后端自行命中或重编。首轮各变体的无探针请求窗结束后，另采三次首次 prefill cProfile。主要比较请求 TTFT、服务进程树 CPU 毫秒/输出 token、TPOT 与生成 token。聚合先取每进程中位数，再跨进程比较；CPU/token 来源于 /proc 时钟采样。cgroup 限流计数包含启动和关闭阶段，且属于整个容器。原方案的 3% / 5-of-6 门槛和 TPOT 回退最多 2% 作为判断依据。<a href="../evidence/live-20261208/isa/build.sh">构建脚本</a> · <a href="../evidence/live-20261208/isa/series.sh">实验序列</a> · <a href="../evidence/live-20261208/isa/serve.sh">服务端启动</a> · <a href="../evidence/live-20261208/isa/measured.py">进程与 profile 验证</a></p>
+<h2>独立进程实测</h2>
+<p>TTFT 为首 token 时间，TPOT 为后续每个 token 的平均间隔。每次独立启动后固定发 8 个请求。下表列跨进程中位数，输出一致按整条 16-token 序列计。编译列来自引擎的 torch.compile 计时。</p>
+<table>
+<thead>
+<tr>
+<th>主机</th>
+<th>CPython</th>
+<th style="text-align:right">独立启动</th>
+<th style="text-align:right">TTFT ms</th>
+<th style="text-align:right">TPOT ms</th>
+<th style="text-align:right">服务 CPU ms/token</th>
+<th style="text-align:right">输出 token/s</th>
+<th style="text-align:right">编译 s</th>
+<th style="text-align:right">HTTP 就绪 s</th>
+<th style="text-align:right">输出一致</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>鲲鹏</td>
+<td>镜像原版</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">127.28</td>
+<td style="text-align:right">15.56</td>
+<td style="text-align:right">21.41</td>
+<td style="text-align:right">44.57</td>
+<td style="text-align:right">38.92</td>
+<td style="text-align:right">128.21</td>
+<td style="text-align:right">24/24</td>
+</tr>
+<tr>
+<td>鲲鹏</td>
+<td>同源码普通构建</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">123.10</td>
+<td style="text-align:right">15.36</td>
+<td style="text-align:right">21.60</td>
+<td style="text-align:right">45.06</td>
+<td style="text-align:right">39.36</td>
+<td style="text-align:right">124.70</td>
+<td style="text-align:right">48/48</td>
+</tr>
+<tr>
+<td>鲲鹏</td>
+<td>PGO+LTO</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">110.93</td>
+<td style="text-align:right">14.86</td>
+<td style="text-align:right">20.43</td>
+<td style="text-align:right">47.84</td>
+<td style="text-align:right">31.80</td>
+<td style="text-align:right">101.19</td>
+<td style="text-align:right">96/96</td>
+</tr>
+<tr>
+<td>鲲鹏</td>
+<td>PGO+LTO 加 tsv110</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">111.62</td>
+<td style="text-align:right">14.87</td>
+<td style="text-align:right">20.31</td>
+<td style="text-align:right">47.63</td>
+<td style="text-align:right">31.84</td>
+<td style="text-align:right">100.69</td>
+<td style="text-align:right">96/96</td>
+</tr>
+<tr>
+<td>Xeon</td>
+<td>镜像原版</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">34.67</td>
+<td style="text-align:right">11.53</td>
+<td style="text-align:right">9.06</td>
+<td style="text-align:right">76.84</td>
+<td style="text-align:right">14.93</td>
+<td style="text-align:right">56.81</td>
+<td style="text-align:right">24/24</td>
+</tr>
+<tr>
+<td>Xeon</td>
+<td>同源码普通构建</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">35.23</td>
+<td style="text-align:right">11.54</td>
+<td style="text-align:right">9.14</td>
+<td style="text-align:right">76.55</td>
+<td style="text-align:right">14.95</td>
+<td style="text-align:right">56.56</td>
+<td style="text-align:right">48/48</td>
+</tr>
+<tr>
+<td>Xeon</td>
+<td>PGO+LTO</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">33.73</td>
+<td style="text-align:right">11.49</td>
+<td style="text-align:right">8.87</td>
+<td style="text-align:right">77.18</td>
+<td style="text-align:right">14.55</td>
+<td style="text-align:right">55.56</td>
+<td style="text-align:right">48/48</td>
+</tr>
+</tbody>
+</table>
+<p>同一轮内按试次编号配对。改善率为两组进程中位数的降幅，正值表示更快。括号内为候选更快的试次对数。</p>
+<table>
+<thead>
+<tr>
+<th>主机</th>
+<th>路径</th>
+<th style="text-align:right">TTFT 改善</th>
+<th style="text-align:right">CPU/token 改善</th>
+<th style="text-align:right">TPOT 改善</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>鲲鹏</td>
+<td>同源码普通构建 → PGO+LTO</td>
+<td style="text-align:right">9.38%（6/6）</td>
+<td style="text-align:right">5.06%（5/6）</td>
+<td style="text-align:right">3.38%（6/6）</td>
+</tr>
+<tr>
+<td>鲲鹏</td>
+<td>PGO+LTO → PGO+LTO 加 tsv110</td>
+<td style="text-align:right">-0.62%（6/12）</td>
+<td style="text-align:right">0.57%（7/12）</td>
+<td style="text-align:right">-0.03%（5/12）</td>
+</tr>
+<tr>
+<td>鲲鹏</td>
+<td>同源码普通构建 → PGO+LTO 加 tsv110</td>
+<td style="text-align:right">9.32%（6/6）</td>
+<td style="text-align:right">7.05%（6/6）</td>
+<td style="text-align:right">3.40%（6/6）</td>
+</tr>
+<tr>
+<td>Xeon</td>
+<td>同源码普通构建 → PGO+LTO</td>
+<td style="text-align:right">4.25%（6/6）</td>
+<td style="text-align:right">2.99%（5/6）</td>
+<td style="text-align:right">0.42%（5/6）</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../evidence/live-20261208/isa/processes.csv">逐进程指标</a> · <a href="../evidence/live-20261208/isa/pairs.csv">方向与配对改善率</a> · <a href="../evidence/live-20261208/isa/startup.csv">编译、捕获和缓存日志计数</a> · <a href="../evidence/live-20261208/isa/profiles.csv">prefill 函数 profile</a></p>
+<h3>Profile 与缓存</h3>
+<p>鲲鹏在 33 次独立启动中，有 32 次出现后端缓存未命中，有 33 次记录了 Triton 子图跳过缓存。首次 prefill 单独三个 profile 的耗时中位数为镜像原版 112.79 ms、同源码普通构建 123.96 ms、PGO+LTO 106.42 ms、PGO+LTO 加 tsv110 107.29 ms。</p>
+<p>Xeon在 15 次独立启动中，有 14 次出现后端缓存未命中，有 15 次记录了 Triton 子图跳过缓存。首次 prefill 单独三个 profile 的耗时中位数为镜像原版 42.39 ms、同源码普通构建 40.07 ms、PGO+LTO 38.83 ms。</p>
+<p>profile 只覆盖首次 prefill 的 forward，包含其调用的原生算子，并引入计时开销。用于定位，不能从中直接推算 Python 字节码耗时或设备下发时延。</p>
+<p><a href="../collected/isa1208/arm/isa-results.tgz">鲲鹏原始日志、请求与 profile</a> · <a href="../collected/isa1208/x86/isa-results.tgz">Xeon 原始日志、请求与 profile</a></p>
+<h2>边界与后续投入</h2>
+<ul>
+<li>完整基线的首次 prefill profile 中，鲲鹏在 torch/_ops.py 的 <strong>call</strong> 与 dispatch 上分别记到 10.50 和 8.12 ms 自耗时（第 1 个样本）；torch 的 linear 和 contiguous 原生入口也在前列。通用解释器构建与这个热路径相符，尚不能将全部收益摊到某个 Python 函数或一条 ARM 指令。禁用 prefix cache 的这组请求也没有检验硬件 SHA 对线上推理的收益。</li>
+<li>CPU 配额在启动前生效。cpu.stat 覆盖整个服务生命周期。鲲鹏有配额限流的试次为 pgo-1（+2）、tuned-1（+2）。首轮单列排除第 1 对后，普通与 PGO 的 TTFT 中位数仍为 122.43 / 111.93 ms，结论方向相同。8 个请求的逐进程 p90 按最近秩等于窗口最大值，不能代表在线尾延迟。</li>
+<li>工程应用先用归档的私有 PGO 解释器在相同镜像验证正常异步调度、真实并发分布与长输入。图捕获、输出、尾延迟和吞吐要重新验收。该构建没有改变子图切分、每步提交次数或核间工作分配。前一轮的 shape 精确路由可以独立交叉验证；两项收益能否叠加仍待测。</li>
+<li>P2 已完成实际 host tiling 目标的独立编译对照。当前 dense 模型的 profile 未给出该 grouped-matmul tiling 的关键路径证据，整体插件尚未做热路径替换或端到端 A/B。P3 的 jemalloc 在现场系统库目录和 ldconfig 中未找到，本轮没有分配器收益结论。对 PyTorch/torch_npu 原子操作的归因仍需要动态热点证据。</li>
+<li><a href="../collected/isa1208/Python-3.12.16.tgz">源码包</a>和<a href="../collected/isa1208/arm/arm-interpreters.tar.gz">鲲鹏三个私有解释器</a>保存在本机。二进制依赖同镜像的 /usr/local/python3.12.16 与原绝对安装前缀；<a href="../collected/isa1208/arm/arm-interpreters.sha256">SHA-256 清单</a>可用于恢复时核验。</li>
+</ul>
+</main></html>

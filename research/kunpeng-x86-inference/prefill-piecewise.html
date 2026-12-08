@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Prefill 分段图重放 · 鲲鹏与 Xeon 实验报告</title>
+<style>
+:root{color-scheme:light;--ink:#152d35;--blue:#155376;--line:#c8d6da}*{box-sizing:border-box}body{margin:0;background:#f7f8f5;color:var(--ink);font:16px/1.75 "PingFang SC","Microsoft YaHei",sans-serif}main{max-width:1080px;margin:auto;padding:32px 24px 70px}header{background:#163846;color:white;padding:32px;border-radius:10px}h1{font-size:clamp(26px,4vw,43px);line-height:1.24;margin:.25em 0}h2{font-size:26px;margin:1.6em 0 .5em}h3{font-size:18px;margin:.3em 0}p{margin:.55em 0}nav{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0}a{color:var(--blue)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.box{background:white;border-top:4px solid #468393;padding:18px}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:.7em 0}.chips b{font:600 16px monospace;background:#d9e9ec;padding:6px 12px;border-radius:5px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;background:white}td,th{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left}th{background:#dfebeb}pre{background:#183740;color:white;padding:16px;overflow:auto;border-radius:6px;font-size:14px;line-height:1.55}.warn{background:#fff1d9;border-left:4px solid #af761e;padding:12px 16px}small{color:#405960}footer{border-top:1px solid var(--line);margin-top:2em;padding-top:12px}@media(max-width:660px){main{padding:14px}.grid{grid-template-columns:1fr}header{padding:20px}td,th{min-width:105px}}
+figure{margin:15px 0 24px;background:#fff;padding:clamp(14px,3vw,24px);border:1px solid var(--line);border-radius:9px}figcaption{font-weight:700;margin-bottom:14px}.lane{display:grid;grid-template-columns:8em 1fr;align-items:center;border-top:1px solid #dee6e6;padding:14px 0;gap:10px}.lane strong{color:#254c5e}.path{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.step,.segment,.outside,.gate{display:inline-block;padding:5px 10px;border:1px solid #adbdc2;border-radius:5px}.segment{background:#dceff1;border-color:#35747b}.outside{border:1px dashed #837260;background:#faf4e8}.gate{background:#fbefc8;border-color:#96721b}.arrow{color:#52696e}.note{margin:8px 0 0;font-size:.94em}@media(max-width:620px){.lane{grid-template-columns:1fr}.path{gap:5px}}
+</style></head><body><main>
+<header><p>Qwen3.5-4B · 单卡 TP1 · vLLM / vLLM-Ascend 0.30.0</p><h1>评估已有图重放，限定 64-token prefill 的启用条件</h1><p>在受限方案的双种子对照中，单请求 64-token 首轮 prefill 使鲲鹏首 token 延迟从 123.51 降到 75.10 ms，Xeon 从 32.73 降到 27.39 ms。收益来自整套配置及分派选择；多核并行编译没有参与这项实验。</p></header>
+<nav aria-label="目录"><a href="#capture">六档与三档</a><a href="#memory">图的份数与内存</a><a href="#change">项目改动</a><a href="#results">结果与采用边界</a></nav>
+<h2 id="capture">一次启动，准备两种执行场景</h2>
+<figure aria-label="从逐项下发到图段捕获与重放"><figcaption>图一　同一个模型前向，在两个时间点做了什么</figcaption>
+<div class="lane"><strong>原有操作顺序</strong><div class="path"><span class="step">A</span> → <span class="step">B</span> → <span class="outside">X</span> → <span class="step">C</span> → <span class="step">D</span></div></div>
+<div class="lane"><strong>启动 · 捕获 64 档</strong><div class="path"><span class="segment">图段甲〔A → B〕</span> → <span class="outside">X 留在图外</span> → <span class="segment">图段乙〔C → D〕</span></div></div>
+<div class="lane"><strong>请求 1 · 重放</strong><div class="path"><span>输入①</span> → <span class="segment">重放甲</span> → <span class="outside">执行 X</span> → <span class="segment">重放乙</span> → <span>输出①</span></div></div>
+<div class="lane"><strong>请求 2 · 同档重放</strong><div class="path"><span>输入②</span> → <span class="segment">重放同一个甲</span> → <span class="outside">执行 X</span> → <span class="segment">重放同一个乙</span> → <span>输出②</span></div></div>
+<p class="note">A–D 和 X 是示意操作。启动时用符合该档的输入记录设备操作序列；服务期间把新请求的数据放入相应输入缓冲。一次重放可以提交一段已记录的操作，设备仍要对当前输入做计算。图中两个蓝框顺序执行；实际图段数量取决于模型和后端。</p></figure>
+<div class="grid"><section class="box"><h3>第一轮 · PIECEWISE</h3><p>为 prefill 或混合批次准备六种本步 token 容量。每档捕获该模式下可重放的图段。</p><div class="chips"><b>1</b><b>2</b><b>4</b><b>16</b><b>64</b><b>256</b></div><p>一条 64-token 提示词可用 64 档。捕获尺寸表示本步处理的 token 位置数；每一层还有自己的张量维度。</p></section>
+<section class="box"><h3>第二轮 · FULL decode</h3><p>普通 decode 每条活跃序列本步只输入一个 token。本次最多同时调度 4 条序列，因此配置列表中适用的 decode 档只有三个。</p><div class="chips"><b>1</b><b>2</b><b>4</b></div><p>四条请求各推进一个 token 使用 4 档。历史上下文即使各有几千 token，也不改变本步只有四个新位置。</p></section></div>
+<p>日志进度条的 6/6、3/3 统计两组形状准备工作。两轮由实测版本的框架根据配置执行。某次前向只会走它被分派到的路径；输入内容相同与否不决定命中。<a href="evidence/live-20261204/prefill/piecewise.sh">候选启动命令</a> · <a href="collected/live23_piecewise/arm/server.log">鲲鹏捕获日志</a></p>
+<h2 id="memory">同一套模型，多个可重放实例</h2>
+<p>模型权重可以共用。运行时需要区分图段、执行模式和批次描述。实测版本的 ACLGraph 包装器维护“批次描述 → 捕获条目”的字典；同一包装器、同一键再次执行时找到原条目并重放，不同的捕获键对应不同条目。64 档和 256 档可以具有相同的计算逻辑，同时持有不同的捕获实例。</p>
+<pre><code># 实测版本源码节选，省略中间分支
+self.graph_pool = current_platform.get_global_graph_pool()
+self.concrete_aclgraph_entries: dict[BatchDescriptor, ACLGraphEntry] = {}
+# 执行时查当前批次
+entry = self.concrete_aclgraph_entries[batch_descriptor]
+# 已捕获时重放
+entry.aclgraph.replay()</code></pre>
+<p><b>主机内存</b>持有 Python 字典、描述符和图对象的引用。<b>NPU 侧</b>需要可用于重放的设备资源和张量缓冲；捕获传入共享图池，多个实例可以复用部分分配。一个档位可能涉及多段，两个模式的同一数值也有不同语义，所以 6 + 3 不能换算成九份完整模型权重或九个等大的图文件。进程退出后，下次启动仍有运行时捕获阶段；跨进程的磁盘编译缓存是另一层。</p>
+<div class="scroll"><table><thead><tr><th>live23 捕获阶段日志</th><th>原版 · 仅 decode</th><th>六档候选 · 分段 + decode</th></tr></thead><tbody><tr><td>鲲鹏 + 910B2</td><td>0.45 GiB</td><td>0.47 GiB</td></tr><tr><td>Xeon + 910B2C</td><td>0.44 GiB</td><td>0.45 GiB</td></tr></tbody></table></div>
+<p>这是框架对整次图捕获报告的设备内存量，已经取整。没有逐档统计、主机内存增量或精确对象总数。一次 64-token 前向观测到的 33 次 replay 也只是调用次数。<a href="https://github.com/vllm-project/vllm-ascend/blob/c09d3e20/vllm_ascend/compilation/acl_graph.py#L117-L210">固定提交的条目与内存池实现</a> · <a href="collected/live23_control/arm/server.log">鲲鹏原版日志</a> · <a href="collected/live23_control/x86/server.log">Xeon 原版</a> · <a href="collected/live23_piecewise/x86/server.log">Xeon 候选</a></p>
+<h2 id="change">项目具体改了什么</h2>
+<figure aria-label="三种实验路径比较"><figcaption>图二　同一个 prefill 请求，三种版本怎样选路</figcaption>
+<div class="lane"><strong>A · 实验基线</strong><div class="path"><span class="step">仅 decode 开整图</span> → <span class="outside">prefill 走 NONE</span></div></div>
+<div class="lane"><strong>B · 只改配置</strong><div class="path"><span class="step">开启已有混合模式</span> → <span class="step">框架按本步描述选档</span> → <span class="segment">兼容的 prefill 重放图段</span></div></div>
+<div class="lane"><strong>C · 项目补丁</strong><div><div class="path"><span class="gate">单请求 ∧ 首次计算 ∧ 恰好 64 token？</span></div><div class="path" style="margin-top:8px">满足 → <span class="segment">允许进入 B 的既有选路</span></div><div class="path" style="margin-top:6px">其余真实 prefill → <span class="outside">强制走 NONE</span></div></div></div>
+<p class="note">蓝框是框架已有能力；黄色判断是实验项目新增的代码。C 沿用 B 的启动捕获和 decode 路径。即使捕获了某档，真实请求也可能因黄色判断而绕过它。</p></figure>
+<p><b>贡献的边界。</b>在目标 64-token 形状上，B 已具备加速能力，C 让该形状继续使用它。39.2% 是 C 相对 A 的鲲鹏首 token 延迟降幅；现有试验没有给出 C 相对 B 的独立加速。项目新增的价值是发现直接放开 B 时的输出分歧、实现按真实调度步回退的策略，并给出限定策略的正确性与性能数据。额外 CPU 核的贡献没有在这里验证。</p>
+<ol><li><b>配置对照。</b>原版 FULL_DECODE_ONLY，尺寸 1/2/4；候选 FULL_AND_PIECEWISE，尺寸 1/2/4/16/64/256。两端使用同权重、异步调度及相同的具名归一化算子。模式和尺寸同时改变，收益不能归给某一个开关。图分段、捕获、重放都是框架既有能力。</li><li><b>定位收益和错误边界。</b>比较两台整机的首 token 延迟（TTFT），记录 worker 实际命中的模式，再对相同请求逐个输出 token 核验。</li><li><b>增加运行时分派条件。</b>在私有 runner 副本，仅当真实调度步只有一条请求、首次计算且本步恰好 64 token 时，允许 prefill 进入 PIECEWISE。其他 prefill 回到 NONE，decode 仍走原流程。限制作用于收到请求后的选路，启动仍准备配置中的捕获档。</li></ol>
+<pre><code># 分派条件示意，完整实现见下方补丁脚本
+eligible = (num_reqs == 1 and num_tokens == 64
+            and max_num_scheduled_tokens == 64
+            and self.input_batch.num_computed_tokens_cpu[0] == 0)
+# 真实非 uniform-decode 步未命中时走 NONE</code></pre>
+<p><a href="evidence/live-20261204/prefill/limit_graph.py">实验分派代码</a> · <a href="evidence/live-20261204/prefill/control.sh">对照配置</a></p>
+<h2 id="results">收益、代价与正确性</h2>
+<div class="scroll"><table><thead><tr><th>阶段与场景</th><th>鲲鹏</th><th>Xeon</th><th>解释</th></tr></thead><tbody>
+<tr><td>六档首轮，单请求 64，TTFT</td><td>115.30 → 72.57 ms</td><td>32.30 → 27.02 ms</td><td>分别缩短 37.1%、16.3%。</td></tr>
+<tr><td>六档，暖启动 HTTP ready</td><td>92.68 → 96.64 s</td><td>37.54 → 42.04 s</td><td>服务就绪多花约 4 秒。</td></tr>
+<tr><td>扩到八档，单请求 257，TTFT</td><td>128.55 → 77.04 ms</td><td>39.61 → 45.03 ms</td><td>六档与八档对比；两端变化方向不同。</td></tr>
+<tr><td>受限分派，单请求 64，TTFT</td><td>123.51 → 75.10 ms</td><td>32.73 → 27.39 ms</td><td>相对各自原版缩短 39.2%、16.3%。</td></tr>
+<tr><td>受限分派，HTTP 并发 4，每请求 64，TTFT</td><td>261.85 → 219.67 ms</td><td>67.14 → 60.03 ms</td><td>客户端并发数不能替代实际调度批量。</td></tr></tbody></table></div>
+<p><b>为什么需要限制。</b>六档候选在更长输出的边界复测中，每端 60 个请求有 3 个与原版产生 token 分歧，涉及单请求 63、65 和并发 4 的 64-token 输入。扩到八档仍出现 3/60。增加档位并不能保证精确输出。</p>
+<p><b>限制后结果。</b>两个种子、每请求输出 16 token，每端 108 个候选请求均与原版逐 token 一致。单请求 64 的两机 TTFT 差距从 90.78 缩到 47.71 ms；鲲鹏后续逐 token 延迟从 9.77 变为 9.83 ms。其他单请求长度在鲲鹏反而多用 6.32–10.20 ms，原因尚未分离。该轮每端仅一组新进程配对，卡和驱动也不同。</p>
+<p class="warn"><strong>采用判断</strong>　可保留为指定负载的实验选项。当前证据支持受测形状上的整机首 token 收益；不能据此默认打开所有 prefill，也不能归因于鲲鹏多核并行。</p>
+<footer><a href="docs/live-prefill.md">完整实验记录</a> · <a href="evidence/live-20261204/prefill/shape-comparison.csv">首轮数据</a> · <a href="evidence/live-20261204/prefill/edges.csv">边界复测</a> · <a href="evidence/live-20261204/prefill/buckets.csv">八档对照</a> · <a href="evidence/live-20261204/prefill/guard-seeds.csv">受限方案逐请求数据</a> · <a href="result-01-warm-compile.html">另一项研究：暖编译缓存复用</a></footer>
+</main></body></html>

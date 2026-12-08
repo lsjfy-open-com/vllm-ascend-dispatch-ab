@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>昇腾 NPU 实时监控</title><link rel="stylesheet" href="/monitor.css"><script src="/monitor.js" defer></script></head>
+<body><main>
+<header><div><div class="host" id="host">Ascend · 远程服务器</div><h1>NPU 实时监控</h1></div><div class="right"><span id="state" role="status">正在连接</span><small id="stamp">等待首个样本</small></div></header>
+<nav id="fleet" aria-label="选择监控服务器" hidden></nav>
+<p id="warning" role="status" hidden></p>
+<div id="empty" class="empty" hidden>等待这台服务器的首个样本</div>
+<div id="detail" hidden>
+<section id="cards" class="cards" aria-label="各卡状态"></section>
+<section class="panel"><div class="section-head"><label class="trend-mode"><select id="trend-mode" aria-label="趋势指标"><option value="util">AI Core 利用率趋势</option><option value="hbm">HBM 显存占比趋势</option></select></label><div class="ranges" aria-label="时间范围"><button data-window="60">1 分钟</button><button data-window="300" class="active" aria-pressed="true">5 分钟</button><button data-window="600">10 分钟</button></div></div>
+<div id="legend"></div><canvas id="trend" height="184" role="img" aria-label="各卡实时趋势"></canvas><small id="span"></small></section>
+<section class="panel"><div class="section-head"><h2>占卡进程 <em id="pcount"></em></h2><label>设备 <select id="card-filter"><option value="">全部 NPU</option></select></label></div>
+<div class="scroll"><table><thead><tr><th>NPU / 芯片</th><th>进程</th><th>任务用途</th><th>设备报告 PID</th><th>容器内 PID</th><th>占用显存</th><th>容器归属</th></tr></thead><tbody id="procs"></tbody></table></div></section>
+<section class="panel"><div class="section-head"><h2>容器 <em id="ccount"></em></h2></div><p class="note" id="scope">等待容器运行时信息</p><div class="scroll"><table><thead><tr><th>容器名称 / ID</th><th>状态</th><th>关联 NPU</th><th>可见占卡进程数</th></tr></thead><tbody id="containers"></tbody></table></div></section>
+<section class="panel"><div class="section-head"><h2>可见系统进程 <em id="scount"></em></h2><input id="proc-search" type="search" placeholder="搜索名称或 PID" aria-label="搜索系统进程"></div>
+<p class="note">按最近 CPU 使用率排序。100% 对应一个逻辑核。</p><div class="scroll sys"><table><thead><tr><th>PID</th><th>进程</th><th>任务用途</th><th>父进程 PID</th><th>状态</th><th>CPU</th><th>常驻内存</th></tr></thead><tbody id="system"></tbody></table></div></section>
+<details class="panel"><summary>近期占卡记录</summary><p class="note">最近十分钟出现过的 PID。首见和末见为本机收到采样的北京时间。</p><div class="scroll"><table><thead><tr><th>NPU / PID</th><th>进程 / 用途</th><th>首次观测</th><th>最近观测</th><th>峰值显存</th><th>本次采样</th></tr></thead><tbody id="recent"></tbody></table></div></details>
+</div>
+<footer><span>数据源 · npu-smi / Linux procfs / 可见容器运行时</span><span id="poll"></span></footer>
+</main></body></html>

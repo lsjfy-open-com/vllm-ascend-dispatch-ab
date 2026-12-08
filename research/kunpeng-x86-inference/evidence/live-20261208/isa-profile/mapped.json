@@ -1,0 +1,49 @@
+{
+  "hwcap": "0x10917fff",
+  "atomics": true,
+  "sha2": true,
+  "libs": [
+    {
+      "path": "/usr/lib64/libcrypto.so.3.5.6",
+      "lse": 9,
+      "llsc": 19,
+      "outline_branches": 0,
+      "sha256": 57
+    },
+    {
+      "path": "/usr/local/Ascend/cann-9.2.1/aarch64-linux/lib64/libascendcl.so",
+      "lse": 0,
+      "llsc": 34,
+      "outline_branches": 0,
+      "sha256": 0
+    },
+    {
+      "path": "/usr/local/Ascend/cann-9.2.1/aarch64-linux/lib64/libhccl.so",
+      "lse": 0,
+      "llsc": 5608,
+      "outline_branches": 0,
+      "sha256": 0
+    },
+    {
+      "path": "/usr/local/Ascend/driver/lib64/driver/libascend_hal.so",
+      "lse": 0,
+      "llsc": 364,
+      "outline_branches": 0,
+      "sha256": 0
+    },
+    {
+      "path": "/usr/local/python3.12.16/lib/libpython3.12.so.1.0",
+      "lse": 0,
+      "llsc": 0,
+      "outline_branches": 0,
+      "sha256": 0
+    },
+    {
+      "path": "/usr/local/python3.12.16/lib/python3.12/site-packages/torch_npu/lib/libtorch_npu.so",
+      "lse": 12,
+      "llsc": 24,
+      "outline_branches": 0,
+      "sha256": 0
+    }
+  ]
+}

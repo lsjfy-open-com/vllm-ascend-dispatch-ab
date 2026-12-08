@@ -1,0 +1,37 @@
+0000000000400980 <neon(Meta*, long const*, long const*)>:
+  400980:	b9400003 	ldr	w3, [x0]
+  400984:	7100087f 	cmp	w3, #0x2
+  400988:	54000260 	b.eq	4009d4 <neon(Meta*, long const*, long const*)+0x54>  // b.none
+  40098c:	52800024 	mov	w4, #0x1                   	// #1
+  400990:	51000463 	sub	w3, w3, #0x1
+  400994:	d2800025 	mov	x5, #0x1                   	// #1
+  400998:	39001004 	strb	w4, [x0, #4]
+  40099c:	d503201f 	nop
+  4009a0:	f8637824 	ldr	x4, [x1, x3, lsl #3]
+  4009a4:	f100049f 	cmp	x4, #0x1
+  4009a8:	54000080 	b.eq	4009b8 <neon(Meta*, long const*, long const*)+0x38>  // b.none
+  4009ac:	f8637846 	ldr	x6, [x2, x3, lsl #3]
+  4009b0:	eb0500df 	cmp	x6, x5
+  4009b4:	540000c1 	b.ne	4009cc <neon(Meta*, long const*, long const*)+0x4c>  // b.any
+  4009b8:	d1000463 	sub	x3, x3, #0x1
+  4009bc:	9b047ca5 	mul	x5, x5, x4
+  4009c0:	b100047f 	cmn	x3, #0x1
+  4009c4:	54fffee1 	b.ne	4009a0 <neon(Meta*, long const*, long const*)+0x20>  // b.any
+  4009c8:	d65f03c0 	ret
+  4009cc:	3900101f 	strb	wzr, [x0, #4]
+  4009d0:	d65f03c0 	ret
+  4009d4:	3dc00021 	ldr	q1, [x1]
+  4009d8:	90000001 	adrp	x1, 400000 <__abi_tag-0x278>
+  4009dc:	3dc00040 	ldr	q0, [x2]
+  4009e0:	3dc28c22 	ldr	q2, [x1, #2608]
+  4009e4:	6e024023 	ext	v3.16b, v1.16b, v2.16b, #8
+  4009e8:	6ee28c21 	cmeq	v1.2d, v1.2d, v2.2d
+  4009ec:	6ee38c00 	cmeq	v0.2d, v0.2d, v3.2d
+  4009f0:	4ea11c00 	orr	v0.16b, v0.16b, v1.16b
+  4009f4:	6eb1a800 	uminv	s0, v0.4s
+  4009f8:	1e260001 	fmov	w1, s0
+  4009fc:	7100003f 	cmp	w1, #0x0
+  400a00:	1a9f07e1 	cset	w1, ne	// ne = any
+  400a04:	39001001 	strb	w1, [x0, #4]
+  400a08:	d65f03c0 	ret
+

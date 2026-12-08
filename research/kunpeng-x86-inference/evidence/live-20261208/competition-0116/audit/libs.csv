@@ -1,0 +1,10 @@
+lib,path,size_mb,lse_insn,llsc_insn,crypto_insn,outline_calls,note
+ok,/usr/lib64/libcrypto.so.1.1.1m,2,31,231,753,0,
+ok,/usr/lib64/libcrypto.so.3.5.6,5,9,19,8165,0,
+ok,/usr/lib64/libgcc_s-12.so.1,0,0,0,0,0,
+ok,/usr/lib64/libpython3.11.so.1.0,4,0,0,0,0,
+ok,/usr/lib64/libpython3.so,0,0,0,0,0,
+ok,/usr/local/python3.12.16/lib/libpython3.12.so.1.0,29,0,0,0,0,
+ok,/usr/local/python3.12.16/lib/python3.12/site-packages/torch_npu/lib/libtorch_npu.so,81,12,24,0,0,
+ok,/usr/lib64/libc.so.6,1,0,1972,0,0,
+ok,/usr/local/python3.12.16/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so,243,24,66,0,59135,

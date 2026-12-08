@@ -1,0 +1,13 @@
+python_pgo=no (CONFIG_ARGS: '--enable-shared' 'LDFLAGS=-Wl,-rpath /usr/local/python3.12.16/lib' '--prefix=/usr/local/python3.12.16')
+python_shared=yes
+python_atomics=none seen
+sha256_hw=likely (median 1586.2 MiB/s)
+libcrypto.so.1.1.1m: LSE/outline present; lse=31 llsc=231 outline=0 crypto=753
+libcrypto.so.3.5.6: LSE/outline present; lse=9 llsc=19 outline=0 crypto=8165
+libgcc_s-12.so.1: no atomic instructions seen; lse=0 llsc=0 outline=0 crypto=0
+libpython3.11.so.1.0: no atomic instructions seen; lse=0 llsc=0 outline=0 crypto=0
+libpython3.so: no atomic instructions seen; lse=0 llsc=0 outline=0 crypto=0
+libpython3.12.so.1.0: no atomic instructions seen; lse=0 llsc=0 outline=0 crypto=0
+libtorch_npu.so: LSE/outline present; lse=12 llsc=24 outline=0 crypto=0
+libc.so.6: LL/SC only; lse=0 llsc=1972 outline=0 crypto=0
+libtorch_cpu.so: LSE/outline present; lse=24 llsc=66 outline=59135 crypto=0

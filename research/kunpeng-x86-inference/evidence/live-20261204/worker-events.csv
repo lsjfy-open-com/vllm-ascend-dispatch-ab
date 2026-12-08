@@ -1,0 +1,13 @@
+host,trace_event,count,sum_us_not_critical_path,median_us
+arm,AscendCL@aclrtSynchronizeEvent,128,845880.73,7047.76
+arm,Computing,79304,1363199.95,4.82
+arm,Event::synchronize,128,855687.01,7123.24
+arm,Free,79305,1862807.51,0.02
+arm,MEMCPY_ASYNC,21808,18605.43,0.6
+arm,MODEL_EXECUTE,120,368.45,3.04
+x86,AscendCL@aclrtSynchronizeEvent,128,1079230.89,8944.83
+x86,Computing,79303,1358063.39,4.9
+x86,Event::synchronize,128,1081301.89,8961.54
+x86,Free,79304,429297.61,0.02
+x86,MEMCPY_ASYNC,21808,18747.56,0.58
+x86,MODEL_EXECUTE,120,372.72,3.06

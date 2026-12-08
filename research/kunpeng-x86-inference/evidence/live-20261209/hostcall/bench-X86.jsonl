@@ -1,0 +1,12 @@
+{"tag": "X86", "op": "dynamic_quant_x64", "async_us": 10.98, "sync_us": 33.48}
+{"tag": "X86", "op": "dynamic_quant_x1", "async_us": 14.43, "sync_us": 27.42}
+{"tag": "X86", "op": "quant_matmul_x64", "async_us": 41.8, "sync_us": 75.95}
+{"tag": "X86", "op": "quant_matmul_x1", "async_us": 38.78, "sync_us": 70.41}
+{"tag": "X86", "op": "quant_matmul_x64_5120to17408", "error": "npu_quant_matmul:../third_party/op-plugin/op_plugin/ops/opapi/QuantMatmulKernelNpuOpApi.cpp:352 NPU function error: call aclnnQuantMatmulV5 failed, error code i"}
+{"tag": "X86", "op": "bf16_matmul_x64", "async_us": 24.82, "sync_us": 49.24}
+{"tag": "X86", "op": "w8a8_linear_pair_x64", "async_us": 47.22, "sync_us": 90.5}
+{"tag": "X86", "op": "moe_route_topk_x64", "async_us": 60.56, "sync_us": 92.26}
+{"tag": "X86", "op": "moe_grouped_matmul_x64", "error": "Overloaded torch operator invoked from Python failed to match any schema:\nnpu::npu_grouped_matmul() Expected a value of type 'List[Tensor]' for argument 'x' but"}
+{"tag": "X86", "op": "transpose_contiguous_x64", "async_us": 20.06, "sync_us": 51.16}
+{"tag": "X86", "op": "state_transpose_contiguous", "async_us": 15.53, "sync_us": 47.6}
+{"tag": "X86", "op": "to_float32_contiguous_x64", "async_us": 16.27, "sync_us": 26.93}

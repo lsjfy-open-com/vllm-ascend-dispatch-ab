@@ -1,0 +1,7 @@
+model.safetensors-00001-of-00002.safetensors: OK
+model.safetensors-00002-of-00002.safetensors: OK
+config.json: OK
+chat_template.jinja: OK
+tokenizer.json: OK
+tokenizer_config.json: OK
+model.safetensors.index.json: OK

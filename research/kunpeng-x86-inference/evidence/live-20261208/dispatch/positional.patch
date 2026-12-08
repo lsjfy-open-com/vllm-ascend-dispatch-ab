@@ -1,0 +1,29 @@
+--- torch/_ops.py
++++ torch/_ops.py
+@@ -816,6 +816,8 @@
+     # Use positional-only argument to avoid naming collision with aten ops arguments
+     # that are named "self". This way, all the aten ops can be called by kwargs.
+     def __call__(self, /, *args: _P.args, **kwargs: _P.kwargs) -> _T:
++        if not kwargs:
++            return self._op(*args)
+         return self._op(*args, **kwargs)
+ 
+     # Use positional-only argument to avoid naming collision with aten ops arguments
+@@ -1034,6 +1036,8 @@
+             # skip c++ dispatcher and dispatch in python through _get_dispatch of python_dispatcher
+             # because C++ dispatcher will check the schema and cannot recognize FakeScriptObject.
+             return self._dispatch_in_python(self._fallthrough_keys(), *args, **kwargs)
++        if not kwargs:
++            return self._op(*args)
+         return self._op(*args, **kwargs)
+ 
+     def _dispatch_in_python(
+@@ -1206,6 +1210,8 @@
+         if self._has_torchbind_op_overload and _must_dispatch_in_python(args, kwargs):
+             # pyrefly: ignore [bad-argument-type]
+             return _call_overload_packet_from_python(self, *args, **kwargs)
++        if not kwargs:
++            return self._op(*args)
+         return self._op(*args, **kwargs)
+ 
+     # TODO: use this to make a __dir__

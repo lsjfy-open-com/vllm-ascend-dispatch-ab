@@ -1,0 +1,27 @@
+2bba5f1b1ec6f948302fa1ad0be8613a8feef813325fb268f708c9dae05389b9  /usr/local/python3.12.16/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_api/lib/libcust_opapi.so
+  13c6cd:	e8 fe a6 ed ff       	call   16dd0 <NnopbaseAddInput@plt>
+  13c6e8:	e8 e3 a6 ed ff       	call   16dd0 <NnopbaseAddInput@plt>
+  13c703:	e8 c8 a6 ed ff       	call   16dd0 <NnopbaseAddInput@plt>
+  13c71f:	e8 7c a7 ed ff       	call   16ea0 <NnopbaseAddIgnoreContinuesInput@plt>
+  13c73c:	e8 8f a6 ed ff       	call   16dd0 <NnopbaseAddInput@plt>
+  13c759:	e8 72 a6 ed ff       	call   16dd0 <NnopbaseAddInput@plt>
+  13c776:	e8 55 a6 ed ff       	call   16dd0 <NnopbaseAddInput@plt>
+  13c793:	e8 38 a6 ed ff       	call   16dd0 <NnopbaseAddInput@plt>
+  13cb8d:	e8 fe a0 ed ff       	call   16c90 <NnopbaseGetUnContiguousTensors@plt>
+  13cbe2:	e8 79 a6 ed ff       	call   17260 <NnopbaseSetUnContExecutor@plt>
+  13cbef:	e8 dc a5 ed ff       	call   171d0 <NnopbaseRunForWorkspace@plt>
+  13d25d:	e8 6e 9b ed ff       	call   16dd0 <NnopbaseAddInput@plt>
+  13d278:	e8 53 9b ed ff       	call   16dd0 <NnopbaseAddInput@plt>
+  13d293:	e8 38 9b ed ff       	call   16dd0 <NnopbaseAddInput@plt>
+  13d2af:	e8 ec 9b ed ff       	call   16ea0 <NnopbaseAddIgnoreContinuesInput@plt>
+  13d2cc:	e8 ff 9a ed ff       	call   16dd0 <NnopbaseAddInput@plt>
+  13d2e9:	e8 e2 9a ed ff       	call   16dd0 <NnopbaseAddInput@plt>
+  13d306:	e8 c5 9a ed ff       	call   16dd0 <NnopbaseAddInput@plt>
+  13d323:	e8 a8 9a ed ff       	call   16dd0 <NnopbaseAddInput@plt>
+  13d340:	e8 8b 9a ed ff       	call   16dd0 <NnopbaseAddInput@plt>
+  13d35d:	e8 6e 9a ed ff       	call   16dd0 <NnopbaseAddInput@plt>
+  13d37a:	e8 51 9a ed ff       	call   16dd0 <NnopbaseAddInput@plt>
+  13d397:	e8 34 9a ed ff       	call   16dd0 <NnopbaseAddInput@plt>
+  13d71d:	e8 6e 95 ed ff       	call   16c90 <NnopbaseGetUnContiguousTensors@plt>
+  13d772:	e8 e9 9a ed ff       	call   17260 <NnopbaseSetUnContExecutor@plt>
+  13d77f:	e8 4c 9a ed ff       	call   171d0 <NnopbaseRunForWorkspace@plt>

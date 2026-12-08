@@ -1,0 +1,26 @@
+--- a/vllm_ascend/worker/model_runner_v1.py
++++ b/vllm_ascend/worker/model_runner_v1.py
+@@ -3378,6 +3378,15 @@
+ 
+         # ruff: noqa: E731
+         def dispatch_cudagraph(num_tokens, disable_full=False, valid_modes=None):
++            # Experimental TP1/DP1, single-card policy; preserve old dispatch up to 256.
++            policy = _policy_switch[0]
++            if policy and 256 < num_tokens <= 272:
++                first_prompt = (policy == 2 and num_tokens == 257 and num_reqs == 1
++                                and not uniform_decode and not has_lora and not use_cascade_attn
++                                and self.input_batch.num_computed_tokens_cpu[0] == 0
++                                and self.input_batch.num_prompt_tokens[0] == 257)
++                if not first_prompt:
++                    return (CUDAGraphMode.NONE, BatchDescriptor(num_tokens_padded))
+             if force_eager:
+                 return (CUDAGraphMode.NONE, BatchDescriptor(num_tokens_padded))
+ 
+@@ -6800,3 +6809,7 @@
+             print(_sg_json.dumps(dict(padded=num_tokens_padded,mode=ctx.cudagraph_runtime_mode.name,**_sg_counts)),file=f)
+         _sg_counts=None
+ NPUModelRunner._model_forward = _sg_measure
++
++import mmap as _policy_mmap
++with open(_sg_root/"switch","rb") as _policy_fd:
++    _policy_switch=_policy_mmap.mmap(_policy_fd.fileno(),0,access=_policy_mmap.ACCESS_READ)

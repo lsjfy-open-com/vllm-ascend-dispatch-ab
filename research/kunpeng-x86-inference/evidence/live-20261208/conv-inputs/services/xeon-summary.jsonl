@@ -1,0 +1,8 @@
+{"batch": 1, "trial": "1-original", "requests": 8, "ttft_ms": 27.985035500000002, "tpot_ms": 9.937040733333333, "tokens_s": 90.11562272300966, "mismatches_first": 0, "mismatches_last": 0}
+{"batch": 1, "trial": "2-modified", "requests": 8, "ttft_ms": 28.228994, "tpot_ms": 9.955350300000001, "tokens_s": 89.77965500614657, "mismatches_first": 0, "mismatches_last": 0}
+{"batch": 1, "trial": "3-modified", "requests": 8, "ttft_ms": 28.1697015, "tpot_ms": 9.960972766666668, "tokens_s": 89.74972543718418, "mismatches_first": 0, "mismatches_last": 0}
+{"batch": 1, "trial": "4-original", "requests": 8, "ttft_ms": 28.208327500000003, "tpot_ms": 9.963030866666665, "tokens_s": 89.64550705354031, "mismatches_first": 0, "mismatches_last": 0}
+{"batch": 4, "trial": "1-original", "requests": 32, "ttft_ms": 62.4045065, "tpot_ms": 11.323056233333332, "tokens_s": 274.4276551296387, "mismatches_first": 0, "mismatches_last": 1}
+{"batch": 4, "trial": "2-modified", "requests": 32, "ttft_ms": 62.893869, "tpot_ms": 11.399344733333333, "tokens_s": 272.45578099081376, "mismatches_first": 1, "mismatches_last": 0}
+{"batch": 4, "trial": "3-modified", "requests": 32, "ttft_ms": 63.4721995, "tpot_ms": 11.3951624, "tokens_s": 272.1411873497574, "mismatches_first": 1, "mismatches_last": 0}
+{"batch": 4, "trial": "4-original", "requests": 32, "ttft_ms": 63.0190725, "tpot_ms": 11.276053533333332, "tokens_s": 273.79964525608864, "mismatches_first": 1, "mismatches_last": 0}

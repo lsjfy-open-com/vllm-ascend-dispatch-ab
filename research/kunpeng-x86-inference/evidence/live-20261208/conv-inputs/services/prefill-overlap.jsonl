@@ -1,0 +1,4 @@
+{"host": "kunpeng", "variant": "profile-modified", "window_us": 71820.45, "hardware_active_us": 23025.54, "conv_union_us": 1071.63, "conv_overlapping_hw_us": 739.89, "conv_without_labelled_hw_us": 331.74}
+{"host": "kunpeng", "variant": "profile-original", "window_us": 71501.42, "hardware_active_us": 23450.14, "conv_union_us": 3026.32, "conv_overlapping_hw_us": 2436.58, "conv_without_labelled_hw_us": 589.74}
+{"host": "xeon", "variant": "profile-modified", "window_us": 25964.31, "hardware_active_us": 22882.17, "conv_union_us": 810.96, "conv_overlapping_hw_us": 709.0, "conv_without_labelled_hw_us": 101.95}
+{"host": "xeon", "variant": "profile-original", "window_us": 27681.03, "hardware_active_us": 23009.22, "conv_union_us": 1721.63, "conv_overlapping_hw_us": 1412.92, "conv_without_labelled_hw_us": 308.71}

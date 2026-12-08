@@ -1,0 +1,158 @@
+
+## 0. run
+out=audit
+python=python3
+full=0 max_mb=600 max_libs=16 scan_timeout=150
+pid=103553
+
+## 1. host
+2026-12-07T17:11:54+00:00
+Linux f1af1b758b5e 5.10.0-136.108.0.188.31.oe2203sp1.bclinux.aarch64 #1 SMP Mon May 26 17:50:37 CST 2025 aarch64 aarch64 aarch64 GNU/Linux
+nproc=8
+page_size=4096
+uptime= 17:11:54 up 14 days, 23:13,  0 user,  load average: 9.72, 9.98, 10.74
+loadavg=9.72 9.98 10.74 2/3272 103577
+               total        used        free      shared  buff/cache   available
+Mem:           65536        6553       58982           0           0       58982
+Swap:              0           0           0
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/loop22      98G  1.2G   92G   2% /data
+overlay          30G  126M   30G   1% /
+/dev/loop22      98G  1.2G   92G   2% /data
+
+## 2. cpu identity (sysfs; prefer MIDR over /proc/cpuinfo)
+midr_el1=0x00000000481fd010
+revidr_el1=0x0000000000000000
+Architecture:                       aarch64
+CPU(s):                             192
+On-line CPU(s) list:                0-191
+Model name:                         Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz
+Thread(s) per core:                 1
+Core(s) per cluster:                48
+Socket(s):                          -
+BogoMIPS:                           3984.00
+NUMA node(s):                       8
+NUMA node0 CPU(s):                  0-23
+NUMA node1 CPU(s):                  24-47
+NUMA node2 CPU(s):                  48-71
+NUMA node3 CPU(s):                  72-95
+NUMA node4 CPU(s):                  96-119
+NUMA node5 CPU(s):                  120-143
+NUMA node6 CPU(s):                  144-167
+NUMA node7 CPU(s):                  168-191
+
+## 3. hwcap
+AT_HWCAP:             10917fff
+AT_HWCAP2:            0x0
+AT_PLATFORM:          aarch64
+
+## 4. cgroup quota / THP / numa
+cfs_quota_us=1200000
+thp=[always] madvise never
+thp_defrag=always defer defer+madvise [madvise] never
+numa_balancing=1
+swappiness=0
+perf=absent
+
+## 5. python build config
+version: 3.12.16 (main, Oct 28 2026, 14:28:09) [GCC 12.3.1 (openEuler 12.3.1-110.oe2403sp4)]
+executable: /usr/local/python3.12.16/bin/python3
+compiler: GCC 12.3.1 (openEuler 12.3.1-110.oe2403sp4)
+CONFIG_ARGS: '--enable-shared' 'LDFLAGS=-Wl,-rpath /usr/local/python3.12.16/lib' '--prefix=/usr/local/python3.12.16'
+CFLAGS: -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall
+PY_CFLAGS: -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall
+LDFLAGS: -Wl,-rpath /usr/local/python3.12.16/lib
+LDLIBRARY: libpython3.12.so
+LIBDIR: /usr/local/python3.12.16/lib
+MULTIARCH: aarch64-linux-gnu
+CC: gcc
+OPT: -DNDEBUG -g -O3 -Wall
+_hashlib: /usr/local/python3.12.16/lib/python3.12/lib-dynload/_hashlib.cpython-312-aarch64-linux-gnu.so
+_hashlib.openssl: OpenSSL 3.5.6 7 Apr 2026
+hashlib.sha256: <built-in function openssl_sha256>
+
+## 5b. python executable atomics
+python_bin=/usr/local/python3.12.16/bin/python3.12
+python_atomics=0 0 0 0
+
+## 6. sha256 throughput through hashlib (3 rounds, MiB)
+sha256_MiBps median=1586.2 min=1585.2 max=1593.1
+
+## 7. openssl
+OpenSSL 3.5.6 7 Apr 2026 (Library: OpenSSL 3.5.6 7 Apr 2026)
+built on: Mon Nov 30 11:15:26 2026 UTC
+platform: linux-aarch64
+type             16 bytes     64 bytes    256 bytes   1024 bytes   8192 bytes  16384 bytes
+sha256           49230.94k   181722.76k   544031.10k  1096126.46k  1594686.01k  1638064.13k
+
+## 8. glibc / hwcaps / libgcc outline atomics
+ldd (GNU libc) 2.38
+libgcc=/usr/lib/gcc/aarch64-openEuler-linux/12/../../../../lib64/libgcc_s.so.1
+libgcc_outline_ldadd=0
+
+## 9. toolchain
+gcc=gcc (GCC) 12.3.1 (openEuler 12.3.1-110.oe2403sp4)
+g++=g++ (GCC) 12.3.1 (openEuler 12.3.1-110.oe2403sp4)
+make=GNU Make 4.4.1
+cmake=cmake version 4.4.4
+objdump=GNU objdump (GNU Binutils) 2.41
+readelf=GNU readelf (GNU Binutils) 2.41
+git=git version 2.54.1
+mtune_tsv110=ok
+march_v82a_lse=ok
+lse_runtime=ok
+mno_outline_atomics=ok
+  -march=                     		
+  -mcpu=                      		tsv110
+  -mtune=                     		
+
+## 10. npu
++------------------------------------------------------------------------------------------------------------------+
+| npu-smi 26.1.1                              Version: 26.1.1                                                      |
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU   Name                | Health        | Power(W)             Temp(C)                 Hugepages-Usage(page)   |
+| Chip                      | Bus-Id        | AICore(%)            Memory-Usage(MB)        HBM-Usage(MB)           |
++===========================+===============+======================================================================+
+| 2     910B2               | OK            | 93.6                 41                      0    / 0                |
+| 0                         | 0000:C2:00.0  | 0                    0    / 0                3461 / 65536            |
++===========================+===============+======================================================================+
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU     Chip              | Process id    | Process name       | Process memory(MB)    | Process id in container |
++===========================+===============+======================================================================+
+| No running processes found in NPU 2                                                                              |
++===========================+===============+======================================================================+
+crw-rw---- 1 root root 235, 2 Dec  7 16:05 /dev/davinci2
+crw------- 1 root root 236, 0 Dec  7 16:05 /dev/davinci_manager
+
+## 11. runtime processes / port
+
+## 12. library scan
+
+## libraries
+lib  path                                                                                 size_mb  lse_insn  llsc_insn  crypto_insn  outline_calls  note
+ok   /usr/lib64/libcrypto.so.1.1.1m                                                       2        31        231        753          0              
+ok   /usr/lib64/libcrypto.so.3.5.6                                                        5        9         19         8165         0              
+ok   /usr/lib64/libgcc_s-12.so.1                                                          0        0         0          0            0              
+ok   /usr/lib64/libpython3.11.so.1.0                                                      4        0         0          0            0              
+ok   /usr/lib64/libpython3.so                                                             0        0         0          0            0              
+ok   /usr/local/python3.12.16/lib/libpython3.12.so.1.0                                    29       0         0          0            0              
+ok   /usr/local/python3.12.16/lib/python3.12/site-packages/torch_npu/lib/libtorch_npu.so  81       12        24         0            0              
+ok   /usr/lib64/libc.so.6                                                                 1        0         1972       0            0              
+ok   /usr/local/python3.12.16/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so      243      24        66         0            59135          
+
+## 13. conclusions
+python_pgo=no (CONFIG_ARGS: '--enable-shared' 'LDFLAGS=-Wl,-rpath /usr/local/python3.12.16/lib' '--prefix=/usr/local/python3.12.16')
+python_shared=yes
+python_atomics=none seen
+sha256_hw=likely (median 1586.2 MiB/s)
+libcrypto.so.1.1.1m: LSE/outline present; lse=31 llsc=231 outline=0 crypto=753
+libcrypto.so.3.5.6: LSE/outline present; lse=9 llsc=19 outline=0 crypto=8165
+libgcc_s-12.so.1: no atomic instructions seen; lse=0 llsc=0 outline=0 crypto=0
+libpython3.11.so.1.0: no atomic instructions seen; lse=0 llsc=0 outline=0 crypto=0
+libpython3.so: no atomic instructions seen; lse=0 llsc=0 outline=0 crypto=0
+libpython3.12.so.1.0: no atomic instructions seen; lse=0 llsc=0 outline=0 crypto=0
+libtorch_npu.so: LSE/outline present; lse=12 llsc=24 outline=0 crypto=0
+libc.so.6: LL/SC only; lse=0 llsc=1972 outline=0 crypto=0
+libtorch_cpu.so: LSE/outline present; lse=24 llsc=66 outline=59135 crypto=0
+
+wrote: audit

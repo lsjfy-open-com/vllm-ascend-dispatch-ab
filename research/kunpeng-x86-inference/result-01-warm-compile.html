@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>研究成果一 · 鲲鹏暖编译缓存复用</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f5;color:#172e31;font:16px/1.75 "PingFang SC","Microsoft YaHei",sans-serif}main{max-width:1020px;margin:auto;padding:40px 24px 72px}header{background:#123e43;color:white;padding:30px 38px;border-radius:12px}header p{margin:.5em 0}h1{font-size:clamp(25px,4vw,41px);line-height:1.3;margin:.2em 0}h2{margin:1.6em 0 .45em}h3{font-size:1em}a{color:#006a69}section{margin:18px 0}.flow{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:.6em 0}.flow span{background:white;border:1px solid #aabdb7;padding:5px 12px;border-radius:5px}.good span{background:#e2f4ed}.scroll,pre{overflow-x:auto}pre{background:#172f33;color:white;padding:16px;font:14px/1.6 monospace}table{border-collapse:collapse;background:white;font-size:15px;width:100%}td,th{text-align:left;border-bottom:1px solid #d4dfda;padding:8px;white-space:nowrap}thead{background:#deebe6}summary{cursor:pointer;color:#006a69}footer{margin-top:30px} @media print{main{padding:0}pre{white-space:pre-wrap}}.journey{border-left:3px solid #338372;padding-left:20px}.journey article{background:#fff;padding:3px 20px;margin:12px 0}.journey h3,dt{color:#135851;font-weight:700}dt{margin-top:14px}dd{margin:3px 0 0}details{margin:12px 0}</style><main>
+<header><p>研究成果一 · Qwen3.5-4B 单卡推理服务</p><h1>让新进程复用已编译的图</h1><p>两次暖启动均值，鲲鹏服务就绪从 130.29 秒缩短至 84.53 秒，节省 45.76 秒（35.1%）。同一改动在 Xeon 上节省 13.51 秒（26.5%）。</p></header>
+<section aria-labelledby="journey"><h2 id="journey">一次建图，两次启动，中间保留了什么？</h2>
+<p>考虑同一台机器上先后启动的进程 A 和 B。A 第一次运行时建立缓存；A 退出后，其内存中的对象随进程消失，缓存目录中的编译产物可以留下。B 启动时有机会从这些文件恢复可执行的模型子图。操作系统可能从页缓存供给文件内容，本实验没有区分物理 SSD 读取与内存页命中。</p>
+<div class="journey"><article><h3>① 进程 A 首次启动 · 编译模型</h3><p>模型里有一步带门控的 RMS 归一化。原版让编译器沿 <code>LayerNormFn.apply</code> 看到内部 Triton 调用。后端记录的 kernel 索引只在当前进程的表里有意义，因此后端跳过了受影响子图的缓存保存。缓存目录里仍可能有其他产物。</p><p><b>改动后</b>　对满足条件的输入，外层编译图只需记录固定名称的算子和它的输入、输出约定；内部仍由原实现做归一化。候选使用独立目录首次建缓存，支付一次建图成本。</p></article>
+<article><h3>② A 退出，进程 B 启动 · 收益在这里发生</h3><p><b>原版</b>　B 找到缓存目录 → 后端发现指定子图产物缺失 → 重编 → 服务就绪。重编后仍遇到进程局部索引，后端再次跳过保存。</p><p><b>候选</b>　B 加载注册同名算子的代码 → 命中 A 建立的兼容编译产物 → 恢复编译图 → 服务就绪。鲲鹏的两次平均编译阶段从 39.51 秒降到约 3.19 秒；整个启动过程还包含模型及运行时初始化。</p></article>
+<article><h3>③ B 收到新请求 · 每批仍做推理计算</h3><p>每批请求带入自己的激活值和门控输入。命中具名路径时，用本批的数据调用原来的 <code>LayerNormFn.apply</code> 得到新的输出。可复用的是如何执行这段模型的编译产物；不同请求的输出张量、KV 缓存和采样结果不在这次复用范围内。</p></article></div>
+<h3>为什么原版日志里也出现了“加载编译图”？</h3><p>在鲲鹏一次原版暖启动中，外层记录加载用时 <b>26.509 s</b>；同一窗口内，内层 <code>npugraph_ex</code> 明确报告目标子图文件缺失、重新编译并跳过保存。候选的一次暖启动中，同一编译范围的加载用时 <b>0.064 s</b>，随后记录直接加载 AOT 产物。判断命中要同时看外层和后端记录。这两个数是单次日志片段，下面的就绪时间才是完整服务指标。</p>
+</section><h2>补丁改在归一化算子的入口</h2><p>第一处用 <code>custom_op</code> 给编译器一个具名边界，<code>mutates_args=()</code> 声明它不原地修改输入。第二处用 <code>register_fake</code> 描述输出张量，使编译器推导形状和布局时无需执行真实内核。返回 <code>empty_like</code> 的函数只在模拟推导阶段使用，真正的归一化走上面的算子实现。第三处在 <code>forward_oot</code> 检查适用条件；这一步很重要，因为具名实现固定了 epsilon、门控顺序等参数。</p><p>变更位于 vllm_ascend/ops/layernorm.py。以下摘自实际测试补丁。</p><pre><code>@torch.library.custom_op(&quot;kp920research::qwen_rmsnorm_gated_v2&quot;, mutates_args=())
+def _qwen35_gated_rmsnorm_v2(x: torch.Tensor, weight: torch.Tensor, z: torch.Tensor) -&gt; torch.Tensor:
+    return LayerNormFn.apply(x, weight, None, z, 1e-6, None, True, True)
+
+@_qwen35_gated_rmsnorm_v2.register_fake
+def _qwen35_gated_rmsnorm_v2_fake(x, weight, z):
+    return torch.empty_like(x, memory_format=torch.contiguous_format)</code></pre>
+<p>forward_oot 仅在无梯度、NPU 上 BF16、宽度 128、带门、张量连续，且设备、形状与归一化参数符合约定时走具名入口；其他输入回到原调用。</p><details><summary>展开 forward_oot 中的完整分支</summary><pre><code>        if (torch.is_grad_enabled() or self.bias is not None or z is None or self.group_size is not None
+                or self.eps != 1e-6 or not self.norm_before_gate or x.device.type != &quot;npu&quot;
+                or x.dtype != torch.bfloat16 or self.weight.dtype != x.dtype or z.dtype != x.dtype
+                or self.weight.device != x.device or z.device != x.device
+                or x.shape[-1] != 128 or self.weight.shape != (128,) or z.shape != x.shape
+                or not x.is_contiguous() or not z.is_contiguous() or not self.weight.is_contiguous()):
+            return LayerNormFn.apply(x, self.weight, self.bias, z, self.eps, self.group_size, self.norm_before_gate, True)
+        return _qwen35_gated_rmsnorm_v2(x, self.weight, z)</code></pre></details>
+<h2>验证：分别看编译阶段和服务就绪</h2><p>同权重、单卡 TP1、单并发、输入 64 token、输出 16 token。原版与候选各自独立建缓存，暖启动每格两个新进程，实际顺序 A/B/A/B，首次 A 来自前轮同配置基线。HTTP ready 从进程启动计至服务就绪；torch.compile 是其中一个阶段，两列节省时间不能相加。</p>
+<div class="scroll"><table><thead><tr><th>整机</th><th>指标</th><th>原版两次（秒）</th><th>候选两次（秒）</th><th>均值节省</th><th>相对降幅</th></tr></thead><tbody><tr><th>鲲鹏 920 + 910B2</th><td>HTTP 就绪</td><td>127.83 / 132.75</td><td>83.37 / 85.69</td><td>45.76 s</td><td>35.1%</td></tr><tr><th>鲲鹏 920 + 910B2</th><td>torch.compile</td><td>39.88 / 39.14</td><td>3.19 / 3.18</td><td>36.33 s</td><td>91.9%</td></tr><tr><th>Xeon 8462Y+ + 910B2C</th><td>HTTP 就绪</td><td>51.04 / 50.80</td><td>37.28 / 37.54</td><td>13.51 s</td><td>26.5%</td></tr><tr><th>Xeon 8462Y+ + 910B2C</th><td>torch.compile</td><td>13.12 / 13.00</td><td>1.19 / 1.19</td><td>11.87 s</td><td>90.9%</td></tr></tbody></table></div>
+<p>HTTP 就绪均值的鲲鹏／Xeon 比值从 2.56 降到 2.26。原版暖启动每次均记录后端 miss，候选暖启动均直接加载图。两端加总的 12 份服务记录（含冷建）输出 token 摘要一致；另测 9 种算子输入，1 种命中候选、8 种回退，均与原实现逐元素一致。</p>
+<h2>代价与采用判断</h2>
+<p><strong>已有证据支持在匹配配置上缩短暖启动。现有试次不足以认定这是一项零代价优化。</strong></p>
+<dl><dt>首次建缓存仍有成本</dt><dd>鲲鹏空缓存首次 HTTP 就绪为原版 202.19 s、候选 191.29 s，各一次。这只能说明两条路径都实际建过缓存；冷启动加速幅度尚未确立。新机器或新版本需要可访问且兼容的缓存才能获得暖启动收益。</dd>
+<dt>启动成本有没有推到首请求？</dt><dd>鲲鹏首请求 TTFT 原版 289.94–290.76 ms，候选 282.33–295.13 ms。这组数据没有出现数十秒的延后编译。稳态逐 token 延迟均值却从 15.205 升至 15.405 ms，约慢 0.20 ms（1.3%）；两次候选都略高于两次原版。样本太少，无法区分回归和运行波动。</dd>
+<dt>编译器少看了一层，会影响执行吗？</dt><dd>固定名称让外层图更容易跨进程恢复，也把算子内部实现封在边界里。跨此边界的融合或其他图优化机会可能减少；实际 kernel 实现仍被调用。当前没有融合或单算子耗时的对照，不能把上面的 0.20 ms 归因于这个机制。</dd>
+<dt>正确性覆盖到哪里？</dt><dd>9 种算子用例中，1 种命中、8 种按条件回退，均与原实现逐元素一致。服务测试的 12 份记录输出摘要一致。实现必须维护真实输出与 fake 声明的一致性，扩大 dtype、宽度或门控配置时应重新验证。</dd>
+<dt>跨版本和资源占用怎么办？</dt><dd>图只保留具名入口，代码演进后仍用同一名字可能造成旧产物被错误沿用。本实验手动隔离缓存目录；算子语义、输出约定或运行栈变更时要能失效重建。每份缓存的磁盘大小、主机内存和 NPU 显存增量均未测量。</dd>
+</dl><p><b>决策</b>　对经常重启、可保留缓存的匹配实例，已验证的价值是每次鲲鹏暖启动平均少等 45.76 秒。对于长期常驻、重视稳态延迟的服务，是否默认启用取决于复测能否排除上述小幅回退。两种整机的 NPU 与驱动不同，35.1% 与 26.5% 是各自相对基线的收益。</p>
+<footer><strong>核查材料</strong>　<a href="evidence/live-20261204/candidates/qwen35-gated-aot-v2.patch">完整补丁</a>　<a href="evidence/live-20261204/gated-results.csv">逐次测试数据</a>　<a href="evidence/live-20261204/candidates/guard-results.json">算子正确性</a>　<a href="docs/live-optimization.md">实验记录</a>　<a href="docs/live-20261204.md">机器与缓存诊断</a></footer></main></html>

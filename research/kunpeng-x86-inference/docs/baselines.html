@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>鲲鹏与 Xeon 推理基线索引</title><style>body{max-width:57rem;margin:auto;padding:2rem 1.3rem 4rem;font:16px/1.75 system-ui,sans-serif;color:#212b32}h1{font-size:1.7rem}h2{font-size:1.28rem;margin-top:2.2rem;border-bottom:1px solid #ced7db}a{color:#155675}li{margin-bottom:.7em}strong{color:#163f51}table{width:100%;border-collapse:collapse;font-size:.88rem}td,th{padding:.4em;border-bottom:1px solid #ddd;text-align:left}main{overflow-x:auto}</style><main><h1>鲲鹏与 Xeon 推理基线索引</h1>
+<p>后续实验先选与候选对应的一行，复用其负载和采集脚本。历史数值用于估计量级、检查复现；新补丁的收益用同一机器窗口重跑原版与候选计算。表内成对数字按鲲鹏 / Xeon 排列。Qwen3.5-4B 的结果限于语言模型推理，无法替代 27B 的基线。</p>
+<table>
+<thead>
+<tr>
+<th>要比较什么</th>
+<th>可复用的原路径与指标</th>
+<th>数据及复用入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>生产图配置下的 HTTP 服务</td>
+<td>首选基线。PGO+LTO，单卡八核，分段 prefill、完整 decode 图、异步开、prefix cache 关，64 输入、16 输出。单并发 TTFT 72.07 / 28.04 ms，TPOT 9.86 / 9.97 ms；四并发 TTFT 155.73 / 63.17 ms。单次启动，先取无探针窗</td>
+<td><a href="../evidence/live-20261208/boot/trace_trial.sh">启动命令</a> · <a href="../evidence/live-20261208/boot/trace_trial.py">请求窗与独立 trace 窗</a> · <a href="../collected/trace1796713701952/">原始服务目录</a></td>
+</tr>
+<tr>
+<td>源码改动的独立重启对照</td>
+<td>同类生产配置下三对独立启动，基线单并发 TTFT 中位数 71.41 / 28.21 ms，四并发 155.11 / 62.61 ms；使用 base 列。每轮按 1/4/4/1 并发顺序取窗</td>
+<td><a href="../evidence/live-20261208/boot/gdn-pairs.csv">逐对指标和输出</a> · <a href="../evidence/live-20261208/boot/gdn_pairs.sh">试次脚本</a>；Xeon 需用仓内 <a href="../evidence/live-20261208/isa-decomp/serve-default.sh">serve-default.sh</a></td>
+</tr>
+<tr>
+<td>CPython 构建与 ISA</td>
+<td>诊断配置只捕获 decode、异步关。同源码普通构建六次 TTFT 123.10 / 35.23 ms；PGO+LTO 111.55 / 33.73 ms。区分镜像 stock、同源码 base 与 PGO。鲲鹏补充四臂和生产图配置分表</td>
+<td><a href="../evidence/live-20261208/isa/initial-medians.csv">六轮汇总</a> · <a href="isa-20261208.md">构建和负载</a> · <a href="isa-attribution-20261208.md">四臂归因</a></td>
+</tr>
+<tr>
+<td>启动、加载与暖编译</td>
+<td>早期冷启动 HTTP ready 202.19 / 78.07 s，日志编译 45.85 / 14.83 s。比较缓存复用时匹配 cache key、Triton 子图、加载失败和回退次数。编译、捕获和 HTTP 就绪分别计时</td>
+<td><a href="../evidence/live-20261204/service.csv">服务与各缓存状态</a> · <a href="../evidence/warm-compile.csv">逐阶段暖编译</a> · <a href="../evidence/live-20261208/isa/startup.csv">重新启动的编译与缓存日志</a></td>
+</tr>
+<tr>
+<td>核数、NUMA、异步调度</td>
+<td>鲲鹏 2/4/8/12 核对应 Xeon 1/2/4/6 核，初始化前约束；另有双方等八核结果。角色绑核实验须核验实际亲和性。硬锁核数的 seccomp 实现会禁止 worker 二次绑核</td>
+<td><a href="../evidence/live-20261207/screen/fair-pairs.csv">核预算配对</a> · <a href="../evidence/live-20261207/screen/binding-masks.csv">线程掩码</a> · <a href="../evidence/live-20261204/schedule-waves.csv">异步与同步调度</a></td>
+</tr>
+<tr>
+<td>主机下发、prefill 与 decode</td>
+<td>同请求 trace，64→16；33 个 prefill 子图、15 个 decode 步。prefill 从首次提交到末图完成 62.65 / 22.79 ms；decode 提交到首个计算核中位数 22.75 / 22.00 µs。带探针的时间只与同探针结果比较</td>
+<td><a href="../evidence/live-20261208/boot/profiled-request-timeline.csv">请求分段</a> · <a href="../evidence/live-20261208/boot/boundary-ops.csv">GDN 边界</a> · <a href="../evidence/live-20261208/boot/decode-submit.csv">decode</a></td>
+</tr>
+<tr>
+<td>CANN/ACL 与编译器</td>
+<td>原生与 Python 提交、离线 OM 首次加载及驻留重放、独立 shape 编译池。例：一次窗口提交 16 项，原生通用版主机提交 66.21 / 28.68 µs。ATC 为 SiLU 子图、鲲鹏八核 vs Xeon 四核</td>
+<td><a href="../evidence/live-20261208/subgraphs/native-submit.csv">提交与墙钟</a> · <a href="../evidence/live-20261208/subgraphs/om-load.csv">OM</a> · <a href="../evidence/live-20261208/subgraphs/compile-pool.csv">编译池</a></td>
+</tr>
+<tr>
+<td>图覆盖与 shape 边界</td>
+<td>257 是最大档 256 的越界探针；用于验证回退、输出和重放语义。图模式、257 开关与两种架构的真实生产频率分别记录</td>
+<td><a href="../evidence/live-20261208/subgraphs/shapes.csv">shape 扫描</a> · <a href="../evidence/live-20261208/boot/route-restarts.csv">三次独立启动</a></td>
+</tr>
+<tr>
+<td>主机元数据、复制及原生热段</td>
+<td>FIA 36 层主机回放、batch 32 小拷贝、GDN 只读描述符、近端双线程交接。每项使用各自分母：每步、每个窗口或每个任务</td>
+<td><a href="../evidence/live-20261204/h1.csv">FIA 回放</a> · <a href="../evidence/copy-profile.csv">复制诊断</a> · <a href="../evidence/copy-formal.csv">无探针对照</a> · <a href="../evidence/live-20261208/subgraphs/host-plans.csv">元数据</a> · <a href="../evidence/live-20261208/boot/plan-handoff.csv">交接</a></td>
+</tr>
+<tr>
+<td>生成正确性</td>
+<td>在线异步比较与固定批次、固定逐步调度轨迹比较应并列。固定批次原版对 GDN 补丁每端 41/41；在线四并发各 95/96。新输入需保存完整 token ID</td>
+<td><a href="../evidence/live-20261208/boot/gdn-pairs.csv">在线配对</a> · <a href="../evidence/live-20261208/boot/frozen-gdn.csv">固定步序</a></td>
+</tr>
+</tbody>
+</table>
+<p>复用前记录模型分片与 tokenizer 摘要、torch/torch_npu/vLLM/插件版本、CANN 和驱动、卡型、TP、核掩码、PGO 版本、环境变量、缓存状态和请求种子。两端历史卡为 910B2 / 910B2C。主机 CPU、客户端 TTFT、设备 kernel、图捕获和编译日志分别报告。服务初次启动、CPU 饱和、在线调度变化或权重不一致时，应先查原因再归因。<a href="../evidence/live-20261204/model.sha256">权重校验</a> · <a href="boot-validation-plan.md">离线开机检查</a></p>
+<p><strong>torch_npu 与 CANN 运行时专用基线。</strong> 新增真实 NPU 转置复制的队列开关与深度扫描、按 correlation_id 配对的入队与出队，以及双核 C++ 环形队列布局对照。三个实验的单位和作用范围各异，见<a href="torch-npu-runtime-20261208.md">底层运行时实验</a>。</p>
+<h2>FLA 运行时对照</h2><p>Qwen3.5-4B，双机各用一张卡、八个本地 CPU 核，64-token 输入、16-token 输出。每端四个独立服务进程，原版和候选各两次。鲲鹏在原版的两次单请求 TTFT 中位数为 73.28、73.23 ms，并发四吞吐为 197.02、195.81 token/s。Xeon 对应为 27.99、28.21 ms 和 274.43、273.80 token/s。复用时按输入 token、并发和图配置配对。 <a href="../evidence/live-20261208/conv-inputs/README.md">服务试次和 profiler</a> · <a href="../evidence/live-20261208/native-fla/README.md">原生 C++ 构建和变体</a></p>
+<h3>鲲鹏原生 C++ 与 NEON 实测</h3>
+<p>相同编译参数下，二维标量版的两次并发四吞吐为 198.18、195.22 token/s，NEON 版为 195.92、193.99。单请求 NEON 首 token 延迟较低，但算子与多请求吞吐均缺少一致收益。保留原版作为默认。每次试验均从初始化起锁定同一组八个近端 CPU 核，使用相同本地权重，保存工作进程映射和逐请求输出。</p>
+<p><a href="../evidence/live-20261208/native-fla/kunpeng/arm-service-summary.jsonl">鲲鹏标量与 NEON</a> · <a href="../evidence/live-20261208/native-fla/kunpeng/service-summary.jsonl">鲲鹏通用补丁</a> · <a href="../evidence/live-20261208/native-fla/xeon/service-summary.jsonl">Xeon 通用补丁</a> · <a href="../evidence/live-20261208/conv-inputs/services/prefill-overlap.jsonl">主机与设备稳态重叠</a></p>
+<p>固定批次复核完成。通用 C++ 补丁和鲲鹏 NEON 补丁分别与同源原版的 11/11 组调度轨迹一致，41/41 个序列逐 token 匹配。维持部署版。 <a href="../evidence/live-20261208/native-fla/kunpeng/frozen-summary.jsonl">固定调度复核</a></p>
+</main></html>

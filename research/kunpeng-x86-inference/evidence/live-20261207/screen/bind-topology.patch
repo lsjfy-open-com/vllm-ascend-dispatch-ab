@@ -1,0 +1,17 @@
+--- a/vllm_ascend/cpu_binding.py
++++ b/vllm_ascend/cpu_binding.py
+@@ -198,6 +198,14 @@
+                 last_part = parts[-1]
+                 if self.is_cpu_list(last_part):
+                     affinity[int(npu_match.group(1))] = self.expand_cpu_list(last_part)
++        # A single-card container can report the physical board in topo
++        # and a different logical ID in its process table. Only translate
++        # when the management table makes the association unambiguous.
++        if len(affinity) == 1 and len(self.npu_map_info) == 1:
++            board_id, chip_map = next(iter(self.npu_map_info.items()))
++            if board_id.isdigit() and int(board_id) in affinity and len(chip_map) == 1:
++                logical_id = self.resolve_logic_id(board_id, None)
++                return {logical_id: affinity[int(board_id)]}
+         return affinity
+ 
+ 

@@ -1,0 +1,14 @@
+Doing sha256 ops for 2s on 16 size blocks: 6153868 sha256 ops in 2.00s
+Doing sha256 ops for 2s on 64 size blocks: 5650442 sha256 ops in 1.99s
+Doing sha256 ops for 2s on 256 size blocks: 4250243 sha256 ops in 2.00s
+Doing sha256 ops for 2s on 1024 size blocks: 2140872 sha256 ops in 2.00s
+Doing sha256 ops for 2s on 8192 size blocks: 387381 sha256 ops in 1.99s
+Doing sha256 ops for 2s on 16384 size blocks: 199959 sha256 ops in 2.00s
+version: 3.5.6
+built on: Mon Nov 30 11:15:26 2026 UTC
+options: bn(64,64)
+compiler: gcc -fPIC -pthread -Wa,--noexecstack -Wall -O3 -O2 -g -grecord-gcc-switches -pipe -fstack-protector-strong -Wall -Werror=format-security -Wp,-D_FORTIFY_SOURCE=2 -Wp,-D_GLIBCXX_ASSERTIONS -specs=/usr/lib/rpm/generic-hardened-cc1 -fasynchronous-unwind-tables -fstack-clash-protection -Wa,--noexecstack -Wa,--generate-missing-build-notes=yes -specs=/usr/lib/rpm/generic-hardened-ld -DOPENSSL_USE_NODELETE -DOPENSSL_PIC -DOPENSSL_BUILDING_OPENSSL -DZLIB -DNDEBUG -DPURIFY -DDEVRANDOM="\\"/dev/urandom\\""
+CPUINFO: OPENSSL_armcap=0xbd
+The 'numbers' are in 1000s of bytes per second processed.
+type             16 bytes     64 bytes    256 bytes   1024 bytes   8192 bytes  16384 bytes
+sha256           49230.94k   181722.76k   544031.10k  1096126.46k  1594686.01k  1638064.13k

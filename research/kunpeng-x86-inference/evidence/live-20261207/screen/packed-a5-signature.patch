@@ -1,0 +1,10 @@
+--- a/vllm_ascend/device/device_op.py
++++ b/vllm_ascend/device/device_op.py
+@@ -1901,6 +1901,7 @@
+         scale: float,
+         prebuilt_meta,
+         fused_fwd,
++        packed_qk: torch.Tensor | None = None,  # A5 normalizes inside its fused operator.
+     ) -> tuple[torch.Tensor, torch.Tensor]:
+         """Run the A5 arch35 FLA NPU GDN prefill kernel."""
+         # Conv1d head-first output is exposed as BSND views by GDN. Recover

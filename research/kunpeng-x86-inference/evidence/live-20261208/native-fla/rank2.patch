@@ -1,0 +1,16 @@
+--- a/csrc/include/stable/acl_meta.h
++++ b/csrc/include/stable/acl_meta.h
+@@ -180,6 +180,13 @@
+   TORCH_ERROR_CODE_CHECK(
+       aoti_torch_get_device_index(handle, &meta->device_index));
+   // Computed locally rather than via aoti_torch_is_contiguous (2.9-only).
++#if defined(__aarch64__) && defined(__ARM_NEON)
++  if (meta->ndim == 2) {
++    meta->contiguous = (sizes[1] == 1 || strides[1] == 1) &&
++                       (sizes[0] == 1 || strides[0] == sizes[1]);
++    return;
++  }
++#endif
+   int64_t expected = 1;
+   meta->contiguous = true;
+   for (int64_t dim = meta->ndim - 1; dim >= 0; --dim) {

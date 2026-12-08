@@ -1,0 +1,3 @@
+run,workload,arm,reference,blocks,cpu_pct,wall_pct,clean_blocks,clean_cpu_pct,clean_wall_pct
+dispatch-two,32,one-local,installed,6,0.535,0.721,6,0.535,0.721
+dispatch-two,32,resident-local,installed,6,-1.795,0.98,6,-1.795,0.98

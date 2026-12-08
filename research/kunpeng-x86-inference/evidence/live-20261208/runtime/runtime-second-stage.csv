@@ -1,0 +1,10 @@
+host,test,reuse_or_restart,baseline,candidate,unit
+arm,pack,1,75.41,137.89,us/group
+arm,pack,4,120.03,229.16,us/group
+arm,pack,16,273.17,495.63,us/group
+arm,yield,hint-1,53.028,51.542,ns/item
+arm,yield,hint-2,53.172,51.149,ns/item
+arm,yield,hint-3,53.15,51.65,ns/item
+xeon,pack,1,53.83,54.51,us/group
+xeon,pack,4,80.89,56.27,us/group
+xeon,pack,16,201.81,134.85,us/group

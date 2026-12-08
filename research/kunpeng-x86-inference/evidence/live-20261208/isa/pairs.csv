@@ -1,0 +1,13 @@
+host,reference,changed,metric,n,median_improvement_pct,paired_median_improvement_pct,faster_pairs
+arm,base,pgo,ttft_ms,6,9.381,8.722,6
+arm,base,pgo,tpot_ms,6,3.385,3.007,6
+arm,base,pgo,cpu_ms_token,6,5.063,5.968,5
+arm,pgo,tuned,ttft_ms,12,-0.622,-0.519,6
+arm,pgo,tuned,tpot_ms,12,-0.034,-0.344,5
+arm,pgo,tuned,cpu_ms_token,12,0.574,0.386,7
+arm,base,tuned,ttft_ms,6,9.323,9.181,6
+arm,base,tuned,tpot_ms,6,3.402,3.268,6
+arm,base,tuned,cpu_ms_token,6,7.052,8.374,6
+x86,base,pgo,ttft_ms,6,4.25,3.804,6
+x86,base,pgo,tpot_ms,6,0.421,0.458,5
+x86,base,pgo,cpu_ms_token,6,2.991,2.571,5

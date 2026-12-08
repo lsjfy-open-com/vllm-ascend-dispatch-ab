@@ -1,0 +1,17 @@
+host,variant,scope,calls,inclusive_thread_wall_ms
+arm,original,AscendCL@Slice_Tiling,24,0.4097
+arm,original,AscendCL@aclnnContiguous,24,1.8163
+arm,original,AscendCL@aclrtLaunchKernelWithHostArgs,48,0.4537
+arm,original,Dequeue@aclnnCausalConv1d,24,2.9824
+xeon,original,AscendCL@Slice_Tiling,24,0.1486
+xeon,original,AscendCL@aclnnContiguous,24,0.773
+xeon,original,AscendCL@aclrtLaunchKernelWithHostArgs,48,0.4568
+xeon,original,Dequeue@aclnnCausalConv1d,24,1.5398
+arm,layout,AscendCL@Slice_Tiling,24,0.4044
+arm,layout,AscendCL@aclnnContiguous,24,1.8352
+arm,layout,AscendCL@aclrtLaunchKernelWithHostArgs,48,0.4568
+arm,layout,Dequeue@aclnnCausalConv1d,24,2.9542
+xeon,layout,AscendCL@Slice_Tiling,24,0.1526
+xeon,layout,AscendCL@aclnnContiguous,24,0.7541
+xeon,layout,AscendCL@aclrtLaunchKernelWithHostArgs,48,0.4707
+xeon,layout,Dequeue@aclnnCausalConv1d,24,1.5346

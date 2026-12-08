@@ -1,0 +1,7 @@
+host,mode,submissions,windows,submit_us,wall_us
+arm,pyacl,16,24,83.12,181.67
+arm,native_generic,16,24,66.21,185.38
+arm,native_tuned,16,24,66.12,184.19
+x86,pyacl,16,24,34.04,180.04
+x86,native_generic,16,24,28.68,180.53
+x86,native_tuned,16,24,29.4,180.26

@@ -1,0 +1,9 @@
+host,cores,allowed,trace_samples,max_processes,max_threads,ready_s,torch_compile_s,load_weights_s,container_quota
+arm,12,96/97/98/99/100/101/102/103/104/105/106/107,111,6,189,200.37373821996152,35.94,1.20,/sys/fs/cgroup/cpu/cpu.cfs_quota_us 1200000 | /sys/fs/cgroup/cpu/cpu.cfs_period_us 100000
+arm,2,96/97,106,7,179,190.1510906200856,36.28,1.18,/sys/fs/cgroup/cpu/cpu.cfs_quota_us 1200000 | /sys/fs/cgroup/cpu/cpu.cfs_period_us 100000
+arm,4,96/97/98/99,109,6,181,196.88522448018193,35.73,1.18,/sys/fs/cgroup/cpu/cpu.cfs_quota_us 1200000 | /sys/fs/cgroup/cpu/cpu.cfs_period_us 100000
+arm,8,96/97/98/99/100/101/102/103,105,6,185,188.85928942007013,35.84,1.18,/sys/fs/cgroup/cpu/cpu.cfs_quota_us 1200000 | /sys/fs/cgroup/cpu/cpu.cfs_period_us 100000
+x86,1,0,51,6,146,89.39525228203274,15.31,0.71,/sys/fs/cgroup/cpu.max 800000 100000
+x86,2,0/1,48,8,147,83.60423981188796,13.88,0.67,/sys/fs/cgroup/cpu.max 800000 100000
+x86,4,0/1/2/3,48,8,149,83.60772089706734,13.98,0.67,/sys/fs/cgroup/cpu.max 800000 100000
+x86,6,0/1/2/3/4/5,48,6,151,83.34740904299542,13.87,0.67,/sys/fs/cgroup/cpu.max 800000 100000

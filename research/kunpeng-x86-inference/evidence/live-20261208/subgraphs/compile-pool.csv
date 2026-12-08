@@ -1,0 +1,9 @@
+host,wave,total_cores,workers,wall_s
+arm,wave0-workers1,8,1,39.096
+arm,wave1-workers2,8,2,25.352
+arm,wave2-workers2,8,2,25.562
+arm,wave3-workers1,8,1,38.7
+x86,wave0-workers1,4,1,24.71
+x86,wave1-workers2,4,2,19.557
+x86,wave2-workers2,4,2,19.451
+x86,wave3-workers1,4,1,24.604

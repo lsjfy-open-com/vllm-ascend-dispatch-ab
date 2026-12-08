@@ -1,0 +1,27 @@
+6c6bbd60713807e22023037b10c2428683735e8fc162b28336a2c12db4c15e1c  /usr/local/python3.12.16/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_api/lib/libcust_opapi.so
+  1246e4:	97fbc69b 	bl	16150 <NnopbaseAddInput@plt>
+  1246fc:	97fbc695 	bl	16150 <NnopbaseAddInput@plt>
+  124714:	97fbc68f 	bl	16150 <NnopbaseAddInput@plt>
+  12472c:	97fbc6bd 	bl	16220 <NnopbaseAddIgnoreContinuesInput@plt>
+  124744:	97fbc683 	bl	16150 <NnopbaseAddInput@plt>
+  12475c:	97fbc67d 	bl	16150 <NnopbaseAddInput@plt>
+  124774:	97fbc677 	bl	16150 <NnopbaseAddInput@plt>
+  12478c:	97fbc671 	bl	16150 <NnopbaseAddInput@plt>
+  124aec:	97fbc549 	bl	16010 <NnopbaseGetUnContiguousTensors@plt>
+  124b38:	97fbc6ae 	bl	165f0 <NnopbaseSetUnContExecutor@plt>
+  124b44:	97fbc68b 	bl	16570 <NnopbaseRunForWorkspace@plt>
+  1250e8:	97fbc41a 	bl	16150 <NnopbaseAddInput@plt>
+  125100:	97fbc414 	bl	16150 <NnopbaseAddInput@plt>
+  125118:	97fbc40e 	bl	16150 <NnopbaseAddInput@plt>
+  125130:	97fbc43c 	bl	16220 <NnopbaseAddIgnoreContinuesInput@plt>
+  125148:	97fbc402 	bl	16150 <NnopbaseAddInput@plt>
+  125160:	97fbc3fc 	bl	16150 <NnopbaseAddInput@plt>
+  125178:	97fbc3f6 	bl	16150 <NnopbaseAddInput@plt>
+  125190:	97fbc3f0 	bl	16150 <NnopbaseAddInput@plt>
+  1251a8:	97fbc3ea 	bl	16150 <NnopbaseAddInput@plt>
+  1251c0:	97fbc3e4 	bl	16150 <NnopbaseAddInput@plt>
+  1251d8:	97fbc3de 	bl	16150 <NnopbaseAddInput@plt>
+  1251f0:	97fbc3d8 	bl	16150 <NnopbaseAddInput@plt>
+  1254f0:	97fbc2c8 	bl	16010 <NnopbaseGetUnContiguousTensors@plt>
+  12553c:	97fbc42d 	bl	165f0 <NnopbaseSetUnContExecutor@plt>
+  125548:	97fbc40a 	bl	16570 <NnopbaseRunForWorkspace@plt>

@@ -1,0 +1,8 @@
+arm 257 ms 117.18 61.62
+batch4 64 ms 345.58 325.74 equal sequences 8 /8
+batch4 257 ms 600.51 532.16 equal sequences 8 /8
+b1 exact 18 18
+xeon 257 ms 38.14 38.68
+batch4 64 ms 238.89 236.28 equal sequences 8 /8
+batch4 257 ms 302.49 294.57 equal sequences 8 /8
+b1 exact 18 18

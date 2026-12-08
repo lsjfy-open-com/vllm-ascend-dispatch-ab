@@ -1,0 +1,73 @@
+host,trial,sample,fn,calls,self_ms,inclusive_ms
+arm,http-layout,prefill64-PIECEWISE-1,<method 'contiguous' of 'torch._C.TensorBase' objects>,296,2.709,2.709
+arm,http-layout,prefill64-PIECEWISE-1,fla_gdn_prefill,24,0.901,23.66
+arm,http-layout,prefill64-PIECEWISE-1,l2norm_fwd,48,0.854,13.667
+arm,http-layout,prefill64-PIECEWISE-2,<method 'contiguous' of 'torch._C.TensorBase' objects>,296,2.679,2.679
+arm,http-layout,prefill64-PIECEWISE-2,fla_gdn_prefill,24,0.909,23.613
+arm,http-layout,prefill64-PIECEWISE-2,l2norm_fwd,48,0.837,13.646
+arm,http-layout,prefill64-PIECEWISE-3,<method 'contiguous' of 'torch._C.TensorBase' objects>,296,2.639,2.639
+arm,http-layout,prefill64-PIECEWISE-3,fla_gdn_prefill,24,0.924,23.676
+arm,http-layout,prefill64-PIECEWISE-3,l2norm_fwd,48,0.85,13.748
+arm,http-packed,prefill64-PIECEWISE-1,<method 'contiguous' of 'torch._C.TensorBase' objects>,272,2.569,2.569
+arm,http-packed,prefill64-PIECEWISE-1,fla_gdn_prefill,24,0.81,16.771
+arm,http-packed,prefill64-PIECEWISE-1,l2norm_fwd,24,0.399,7.031
+arm,http-packed,prefill64-PIECEWISE-2,<method 'contiguous' of 'torch._C.TensorBase' objects>,272,2.561,2.561
+arm,http-packed,prefill64-PIECEWISE-2,fla_gdn_prefill,24,0.83,16.786
+arm,http-packed,prefill64-PIECEWISE-2,l2norm_fwd,24,0.457,7.088
+arm,http-packed,prefill64-PIECEWISE-3,<method 'contiguous' of 'torch._C.TensorBase' objects>,272,2.647,2.647
+arm,http-packed,prefill64-PIECEWISE-3,fla_gdn_prefill,24,0.897,17.36
+arm,http-packed,prefill64-PIECEWISE-3,l2norm_fwd,24,0.43,7.284
+arm,joint,joint-0-PIECEWISE-1,<method 'contiguous' of 'torch._C.TensorBase' objects>,296,2.866,2.866
+arm,joint,joint-0-PIECEWISE-1,fla_gdn_prefill,24,1.144,26.526
+arm,joint,joint-0-PIECEWISE-1,l2norm_fwd,48,0.847,15.749
+arm,joint,joint-0-PIECEWISE-2,<method 'contiguous' of 'torch._C.TensorBase' objects>,296,3.162,3.162
+arm,joint,joint-0-PIECEWISE-2,fla_gdn_prefill,24,0.851,25.769
+arm,joint,joint-0-PIECEWISE-2,l2norm_fwd,48,0.829,15.237
+arm,joint,joint-0-PIECEWISE-3,<method 'contiguous' of 'torch._C.TensorBase' objects>,296,2.722,2.722
+arm,joint,joint-0-PIECEWISE-3,fla_gdn_prefill,24,0.873,25.744
+arm,joint,joint-0-PIECEWISE-3,l2norm_fwd,48,0.875,15.531
+arm,joint,joint-1-PIECEWISE-1,<method 'contiguous' of 'torch._C.TensorBase' objects>,272,2.716,2.716
+arm,joint,joint-1-PIECEWISE-1,fla_gdn_prefill,24,0.797,18.024
+arm,joint,joint-1-PIECEWISE-1,l2norm_fwd,24,0.419,7.912
+arm,joint,joint-1-PIECEWISE-2,<method 'contiguous' of 'torch._C.TensorBase' objects>,272,2.693,2.693
+arm,joint,joint-1-PIECEWISE-2,fla_gdn_prefill,24,0.831,18.08
+arm,joint,joint-1-PIECEWISE-2,l2norm_fwd,24,0.432,8.034
+arm,joint,joint-1-PIECEWISE-3,<method 'contiguous' of 'torch._C.TensorBase' objects>,272,2.645,2.645
+arm,joint,joint-1-PIECEWISE-3,fla_gdn_prefill,24,0.797,17.663
+arm,joint,joint-1-PIECEWISE-3,l2norm_fwd,24,0.403,7.856
+x86,http-layout,prefill64-PIECEWISE-1,<method 'contiguous' of 'torch._C.TensorBase' objects>,296,0.578,0.578
+x86,http-layout,prefill64-PIECEWISE-1,fla_gdn_prefill,24,0.281,6.347
+x86,http-layout,prefill64-PIECEWISE-1,l2norm_fwd,48,0.308,3.507
+x86,http-layout,prefill64-PIECEWISE-2,<method 'contiguous' of 'torch._C.TensorBase' objects>,296,0.562,0.562
+x86,http-layout,prefill64-PIECEWISE-2,fla_gdn_prefill,24,0.278,6.306
+x86,http-layout,prefill64-PIECEWISE-2,l2norm_fwd,48,0.299,3.509
+x86,http-layout,prefill64-PIECEWISE-3,<method 'contiguous' of 'torch._C.TensorBase' objects>,296,0.578,0.578
+x86,http-layout,prefill64-PIECEWISE-3,fla_gdn_prefill,24,0.28,6.353
+x86,http-layout,prefill64-PIECEWISE-3,l2norm_fwd,48,0.299,3.507
+x86,http-packed,prefill64-PIECEWISE-1,<method 'contiguous' of 'torch._C.TensorBase' objects>,272,0.569,0.569
+x86,http-packed,prefill64-PIECEWISE-1,fla_gdn_prefill,24,0.278,4.94
+x86,http-packed,prefill64-PIECEWISE-1,l2norm_fwd,24,0.181,1.996
+x86,http-packed,prefill64-PIECEWISE-2,<method 'contiguous' of 'torch._C.TensorBase' objects>,272,0.571,0.571
+x86,http-packed,prefill64-PIECEWISE-2,fla_gdn_prefill,24,0.275,4.981
+x86,http-packed,prefill64-PIECEWISE-2,l2norm_fwd,24,0.171,1.985
+x86,http-packed,prefill64-PIECEWISE-3,<method 'contiguous' of 'torch._C.TensorBase' objects>,272,0.612,0.612
+x86,http-packed,prefill64-PIECEWISE-3,fla_gdn_prefill,24,0.282,5.118
+x86,http-packed,prefill64-PIECEWISE-3,l2norm_fwd,24,0.175,2.021
+x86,joint,joint-0-PIECEWISE-1,<method 'contiguous' of 'torch._C.TensorBase' objects>,296,0.636,0.636
+x86,joint,joint-0-PIECEWISE-1,fla_gdn_prefill,24,0.309,7.393
+x86,joint,joint-0-PIECEWISE-1,l2norm_fwd,48,0.34,4.528
+x86,joint,joint-0-PIECEWISE-2,<method 'contiguous' of 'torch._C.TensorBase' objects>,296,0.631,0.631
+x86,joint,joint-0-PIECEWISE-2,fla_gdn_prefill,24,0.309,7.36
+x86,joint,joint-0-PIECEWISE-2,l2norm_fwd,48,0.327,4.487
+x86,joint,joint-0-PIECEWISE-3,<method 'contiguous' of 'torch._C.TensorBase' objects>,296,0.651,0.651
+x86,joint,joint-0-PIECEWISE-3,fla_gdn_prefill,24,0.304,7.435
+x86,joint,joint-0-PIECEWISE-3,l2norm_fwd,48,0.333,4.57
+x86,joint,joint-1-PIECEWISE-1,<method 'contiguous' of 'torch._C.TensorBase' objects>,272,0.573,0.573
+x86,joint,joint-1-PIECEWISE-1,fla_gdn_prefill,24,0.289,5.383
+x86,joint,joint-1-PIECEWISE-1,l2norm_fwd,24,0.179,2.499
+x86,joint,joint-1-PIECEWISE-2,<method 'contiguous' of 'torch._C.TensorBase' objects>,272,0.575,0.575
+x86,joint,joint-1-PIECEWISE-2,fla_gdn_prefill,24,0.291,5.469
+x86,joint,joint-1-PIECEWISE-2,l2norm_fwd,24,0.182,2.471
+x86,joint,joint-1-PIECEWISE-3,<method 'contiguous' of 'torch._C.TensorBase' objects>,272,0.566,0.566
+x86,joint,joint-1-PIECEWISE-3,fla_gdn_prefill,24,0.287,5.392
+x86,joint,joint-1-PIECEWISE-3,l2norm_fwd,24,0.174,2.518

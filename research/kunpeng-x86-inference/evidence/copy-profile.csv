@@ -1,0 +1,4 @@
+run,workload,arm,cpu_ms,wall_ms,outputs,eligible,steps,stage_thread_ms,synchronize_thread_ms,synchronize_wall_ms,replay_thread_ms,replay_wall_ms,stage_pct_process_cpu,sync_wall_less_thread_ms,replay_calls,synchronize_calls,observed_h2d,observed_bytes,mapped_submits,native_sites
+dispatch-two,32,installed,597.0052,774.94486,768,23,24,4.87928,1.462,13.70839,1.11456,1.15252,0.8172927136983061,12.24639,23,23,69,14720,,
+dispatch-two,32,resident-local,588.13797,751.29422,768,23,24,0.21247,0.74478,0.75123,1.07172,1.10837,0.036125877062485864,0.00645,23,23,,,,
+dispatch-two,32,one-local,583.26391,771.50956,768,23,24,1.16538,2.35777,19.81759,1.0792,1.11552,0.19980320743657876,17.45982,23,23,23,14720,,
