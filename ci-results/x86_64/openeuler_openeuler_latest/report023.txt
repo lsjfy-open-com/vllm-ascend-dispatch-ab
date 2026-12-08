@@ -1,13 +1,13 @@
 # 0.23 ⑤ 老路径（vllm-ascend 0.23.0，acl/run_023_ab.py）。µs：update=⑤ update_graph_params step=build+synchronize+replay+update；A=原样 B=patches/v0.23.0 的某个补丁集合（set=）blank=空白对照（补丁目录为空）；sav=B 相对 A 的节省 %；allocA/allocB=每步 Python 堆块净增量，tmpA/tmpB=调用算子时 ⑤ 仍持有的字节数（都只报告、不下结论）
-r023|auto|op=fia|batch=8|layers=36|set=210|A_update=99.9|B_update=85.9|A_step=127.5|B_step=112.5|blank_step=117.3|upd_save=14.1|step_save=11.7|jitter=1.000|n=1|allocA=4|allocB=4.5|tmpA=1720|tmpB=2152
-r023|auto|op=fia|batch=8|layers=36|set=211|A_update=92.3|B_update=81.4|A_step=117.7|B_step=104.1|blank_step=117.3|upd_save=11.9|step_save=11.6|jitter=1.000|n=1|allocA=4|allocB=4|tmpA=1720|tmpB=1752
-r023|auto|op=fia|batch=8|layers=36|set=base|A_update=96.8|B_update=100.8|A_step=120.3|B_step=119.0|blank_step=117.3|upd_save=-4.1|step_save=1.1|jitter=1.000|n=1|allocA=4.5|allocB=4.5|tmpA=1720|tmpB=1720
-r023|auto|op=fia|batch=16|layers=36|set=210|A_update=94.7|B_update=86.4|A_step=120.2|B_step=110.2|blank_step=118.6|upd_save=8.8|step_save=8.3|jitter=1.000|n=1|allocA=3|allocB=3|tmpA=1720|tmpB=2152
-r023|auto|op=fia|batch=16|layers=36|set=211|A_update=93.9|B_update=80.8|A_step=117.7|B_step=104.6|blank_step=118.6|upd_save=14.0|step_save=11.1|jitter=1.000|n=1|allocA=3|allocB=3|tmpA=1720|tmpB=1752
-r023|auto|op=fia|batch=16|layers=36|set=base|A_update=98.5|B_update=94.5|A_step=124.2|B_step=114.7|blank_step=118.6|upd_save=4.1|step_save=7.7|jitter=1.000|n=1|allocA=3|allocB=3|tmpA=1720|tmpB=1720
-r023|auto|op=pa|batch=8|layers=36|set=210|A_update=124.5|B_update=87.9|A_step=146.6|B_step=112.7|blank_step=144.2|upd_save=29.4|step_save=23.1|jitter=1.000|n=1|allocA=4|allocB=2|tmpA=592|tmpB=592
-r023|auto|op=pa|batch=8|layers=36|set=211|A_update=129.4|B_update=91.3|A_step=150.4|B_step=112.1|blank_step=144.2|upd_save=29.4|step_save=25.5|jitter=1.000|n=1|allocA=4|allocB=2.5|tmpA=592|tmpB=592
-r023|auto|op=pa|batch=8|layers=36|set=base|A_update=125.0|B_update=93.2|A_step=146.4|B_step=116.4|blank_step=144.2|upd_save=25.4|step_save=20.5|jitter=1.000|n=1|allocA=4|allocB=3|tmpA=592|tmpB=592
-r023|auto|op=pa|batch=16|layers=36|set=210|A_update=126.5|B_update=92.3|A_step=147.2|B_step=117.7|blank_step=145.9|upd_save=27.1|step_save=20.1|jitter=1.000|n=1|allocA=2|allocB=1|tmpA=592|tmpB=592
-r023|auto|op=pa|batch=16|layers=36|set=211|A_update=123.8|B_update=91.0|A_step=147.6|B_step=110.9|blank_step=145.9|upd_save=26.5|step_save=24.9|jitter=1.000|n=1|allocA=2|allocB=1.5|tmpA=592|tmpB=592
-r023|auto|op=pa|batch=16|layers=36|set=base|A_update=125.5|B_update=90.3|A_step=142.9|B_step=117.1|blank_step=145.9|upd_save=28.0|step_save=18.1|jitter=1.000|n=1|allocA=2|allocB=2|tmpA=592|tmpB=592
+r023|auto|op=fia|batch=8|layers=36|set=210|A_update=72.2|B_update=64.6|A_step=87.0|B_step=78.4|blank_step=86.0|upd_save=10.5|step_save=9.8|jitter=1.000|n=1|allocA=4|allocB=5|tmpA=1720|tmpB=2152
+r023|auto|op=fia|batch=8|layers=36|set=211|A_update=71.3|B_update=61.4|A_step=84.6|B_step=74.9|blank_step=86.0|upd_save=13.9|step_save=11.5|jitter=1.000|n=1|allocA=4|allocB=4.5|tmpA=1720|tmpB=1752
+r023|auto|op=fia|batch=8|layers=36|set=base|A_update=71.6|B_update=72.3|A_step=85.3|B_step=86.0|blank_step=86.0|upd_save=-0.9|step_save=-0.8|jitter=1.000|n=1|allocA=4|allocB=4.5|tmpA=1720|tmpB=1720
+r023|auto|op=fia|batch=16|layers=36|set=210|A_update=71.4|B_update=68.0|A_step=86.2|B_step=79.8|blank_step=86.2|upd_save=4.8|step_save=7.4|jitter=1.000|n=1|allocA=3|allocB=3|tmpA=1720|tmpB=2152
+r023|auto|op=fia|batch=16|layers=36|set=211|A_update=70.6|B_update=62.7|A_step=84.5|B_step=77.8|blank_step=86.2|upd_save=11.1|step_save=7.9|jitter=1.000|n=1|allocA=3|allocB=3|tmpA=1720|tmpB=1752
+r023|auto|op=fia|batch=16|layers=36|set=base|A_update=74.0|B_update=71.5|A_step=88.6|B_step=85.4|blank_step=86.2|upd_save=3.3|step_save=3.7|jitter=1.000|n=1|allocA=3|allocB=3|tmpA=1720|tmpB=1720
+r023|auto|op=pa|batch=8|layers=36|set=210|A_update=93.1|B_update=80.0|A_step=107.2|B_step=79.1|blank_step=107.4|upd_save=14.1|step_save=26.3|jitter=1.000|n=1|allocA=4|allocB=3|tmpA=592|tmpB=592
+r023|auto|op=pa|batch=8|layers=36|set=211|A_update=91.3|B_update=67.7|A_step=104.3|B_step=80.8|blank_step=107.4|upd_save=25.8|step_save=22.5|jitter=1.000|n=1|allocA=4|allocB=3|tmpA=592|tmpB=592
+r023|auto|op=pa|batch=8|layers=36|set=base|A_update=108.3|B_update=67.0|A_step=106.4|B_step=80.2|blank_step=107.4|upd_save=38.1|step_save=24.7|jitter=1.000|n=1|allocA=4|allocB=3|tmpA=592|tmpB=592
+r023|auto|op=pa|batch=16|layers=36|set=210|A_update=95.4|B_update=67.0|A_step=107.0|B_step=80.6|blank_step=105.0|upd_save=29.8|step_save=24.7|jitter=1.000|n=1|allocA=2|allocB=2|tmpA=592|tmpB=592
+r023|auto|op=pa|batch=16|layers=36|set=211|A_update=93.4|B_update=67.8|A_step=104.9|B_step=84.0|blank_step=105.0|upd_save=27.4|step_save=19.9|jitter=1.000|n=1|allocA=2|allocB=1.5|tmpA=592|tmpB=592
+r023|auto|op=pa|batch=16|layers=36|set=base|A_update=92.8|B_update=74.7|A_step=106.5|B_step=90.1|blank_step=105.0|upd_save=19.5|step_save=15.4|jitter=1.000|n=1|allocA=2|allocB=2|tmpA=592|tmpB=592
