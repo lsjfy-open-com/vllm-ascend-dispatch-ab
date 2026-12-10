@@ -1,0 +1,12 @@
+{"tag": "ARM", "arm": "dq_packet_kwargs", "us_median": 9.87, "us_min": 9.83}
+{"tag": "ARM", "arm": "dq_overload_kwargs", "us_median": 9.79, "us_min": 9.76}
+{"tag": "ARM", "arm": "dq_cpp_direct", "us_median": 12.92, "us_min": 12.89}
+{"tag": "ARM", "arm": "qmm_packet_kwargs", "us_median": 13.51, "us_min": 13.48}
+{"tag": "ARM", "arm": "qmm_overload_kwargs", "us_median": 13.43, "us_min": 13.4}
+{"tag": "ARM", "arm": "qmm_cpp_direct", "us_median": 17.08, "us_min": 17.06}
+{"tag": "ARM", "arm": "layer_today", "us_median": 23.58, "us_min": 23.56}
+{"tag": "ARM", "arm": "layer_prebound", "us_median": 23.49, "us_min": 23.37}
+{"tag": "ARM", "arm": "layer_cpp_pair_direct", "us_median": 25.13, "us_min": 25.08}
+{"tag": "ARM", "arm": "floor_pybind_noop_5_args", "us_median": 4.85, "us_min": 4.83}
+{"tag": "ARM", "arm": "floor_pybind_noop_1_arg", "us_median": 3.23, "us_min": 3.23}
+{"tag": "ARM", "arm": "floor_torch_empty0", "us_median": 1.8, "us_min": 1.79}

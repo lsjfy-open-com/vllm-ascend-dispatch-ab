@@ -1,0 +1,5 @@
+/results/
+/collected/
+/analysis/
+__pycache__/
+*.pyc

@@ -1,0 +1,9 @@
+TASK_QUEUE_ENABLE=default dynamic_quant calls 75142 us_per_call 79.9
+TASK_QUEUE_ENABLE=default quant_matmul calls 54067 us_per_call 111.0
+TASK_QUEUE_ENABLE=default transpose_contiguous calls 73404 us_per_call 81.7
+TASK_QUEUE_ENABLE=0 dynamic_quant calls 150061 us_per_call 40.0
+TASK_QUEUE_ENABLE=0 quant_matmul calls 94563 us_per_call 63.5
+TASK_QUEUE_ENABLE=0 transpose_contiguous calls 122174 us_per_call 49.1
+TASK_QUEUE_ENABLE=1 dynamic_quant calls 78722 us_per_call 76.2
+TASK_QUEUE_ENABLE=1 quant_matmul calls 50776 us_per_call 118.2
+TASK_QUEUE_ENABLE=1 transpose_contiguous calls 74977 us_per_call 80.0

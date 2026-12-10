@@ -1,0 +1,7 @@
+usage: ledger_trial.py [-h] [--port PORT] [--model-name MODEL_NAME]
+                       [--batch BATCH] [--input-len INPUT_LEN]
+                       [--output-len OUTPUT_LEN] [--rounds ROUNDS]
+                       [--seed SEED] [--timeout TIMEOUT]
+                       [--startup-timeout STARTUP_TIMEOUT]
+                       ...
+ledger_trial.py: error: This directory already contains a service trial. Use a fresh trial ID.

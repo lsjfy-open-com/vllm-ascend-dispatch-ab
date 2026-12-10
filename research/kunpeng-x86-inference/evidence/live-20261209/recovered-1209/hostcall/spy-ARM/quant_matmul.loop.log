@@ -1,0 +1,2 @@
+[W1208 11:48:34.536640340 NPUCachingAllocator.cpp:204] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+calls 35758 us_per_call 559.3

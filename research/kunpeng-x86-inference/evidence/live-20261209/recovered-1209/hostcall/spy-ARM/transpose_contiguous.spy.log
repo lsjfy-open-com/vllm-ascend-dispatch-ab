@@ -1,0 +1,19 @@
+py-spy> Sampling process 500 times a second for 8 seconds. Press Control-C to exit.
+
+py-spy> 1.00s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 1.47s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 1.98s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 2.45s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 2.96s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 3.44s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 3.87s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 4.36s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 4.85s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 5.31s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 5.81s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 6.29s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 6.82s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 7.36s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 7.84s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> Wrote raw flamegraph data to '/data/kp1207/hostcall/spy-ARM/transpose_contiguous.raw'. Samples: 3999 Errors: 0
+py-spy> You can use the flamegraph.pl script from https://github.com/brendangregg/flamegraph to generate a SVG

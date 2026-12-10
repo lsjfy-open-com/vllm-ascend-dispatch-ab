@@ -1,0 +1,5 @@
+7fb9a8039000-7fb9a8040000 r--p 00000000 07:1b 3049244                    /data/kp1207/native-fla01/original/libfla_npu_stable.so
+7fb9a8040000-7fb9a80b9000 r-xp 00007000 07:1b 3049244                    /data/kp1207/native-fla01/original/libfla_npu_stable.so
+7fb9a80b9000-7fb9a80d1000 r--p 00080000 07:1b 3049244                    /data/kp1207/native-fla01/original/libfla_npu_stable.so
+7fb9a80d1000-7fb9a80d3000 r--p 00097000 07:1b 3049244                    /data/kp1207/native-fla01/original/libfla_npu_stable.so
+7fb9a80d3000-7fb9a80d4000 rw-p 00099000 07:1b 3049244                    /data/kp1207/native-fla01/original/libfla_npu_stable.so

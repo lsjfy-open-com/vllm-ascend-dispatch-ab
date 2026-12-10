@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/data/kp1207/gdn-ledger/ledger_trial.py", line 18, in <module>
+    trial.main()
+  File "/data/kp1207/service_trial.py", line 222, in main
+    measure(args, run_dir, proc, f"http://127.0.0.1:{args.port}", started, profile)
+  File "/data/kp1207/gdn-ledger/ledger_trial.py", line 13, in waves
+    measure(window, sub, proc, url, started, False)
+  File "/data/kp1207/service_trial.py", line 124, in measure
+    raise RuntimeError(f"Server exited with {proc.returncode}; inspect server.log")
+RuntimeError: Server exited with 1; inspect server.log

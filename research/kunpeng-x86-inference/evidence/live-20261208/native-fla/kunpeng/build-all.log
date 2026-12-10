@@ -1,0 +1,8 @@
+SOURCE_HASH = "2475f6a7321ee164f3c211bbe101c3e5"
+3facfac9089e5595c1d4d40bbc9c30c888679ca0ddf02010754728e267ba148f  libfla_npu_stable.so
+patching file csrc/include/stable/exec.h
+SOURCE_HASH = "8b1a5ceaad31b8f3f94443d3e85130b9"
+2b7e92f7b3944be8f9a1e95a49ae8686bc69b6eadfd3b84fe7ccb7c28c0c7ecd  libfla_npu_stable.so
+patching file csrc/include/stable/exec.h
+SOURCE_HASH = "8b1a5ceaad31b8f3f94443d3e85130b9"
+db7e2388bad7be17af9d5f2c82701444f49567bdfa277b453cbc1b7358ba689e  libfla_npu_stable.so

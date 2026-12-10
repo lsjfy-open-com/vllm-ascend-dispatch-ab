@@ -1,0 +1,223 @@
+INFO 12-07 19:41:21 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-07 19:41:21 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-07 19:41:21 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+INFO 12-07 19:41:22 [__init__.py:272] Platform plugin ascend is activated
+INFO 12-07 19:41:23 [platform.py:74] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+INFO 12-07 19:41:36 [patch_indexer_kv_dtype.py:102] Patched AttentionConfig.indexer_kv_dtype to accept 'int8' (DeepSeek V4 Ascend indexer K cache dtype).
+INFO 12-07 19:41:36 [patch_kv_cache_dtype.py:117] Patched CacheConfig.cache_dtype to accept 'int8' and 'mxfp8' (Ascend KV cache dtypes).
+INFO 12-07 19:41:36 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+INFO 12-07 19:41:36 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+WARNING 12-07 19:41:36 [indexer_topk.py:29] Failed to import the DeepSelect extension (vllm._deepselect_C): No module named 'vllm._deepselect_C'
+(APIServer pid=477692) INFO 12-07 19:41:36 [api_utils.py:347] 
+(APIServer pid=477692) INFO 12-07 19:41:36 [api_utils.py:347]        █     █     █▄   ▄█
+(APIServer pid=477692) INFO 12-07 19:41:36 [api_utils.py:347]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.30.0
+(APIServer pid=477692) INFO 12-07 19:41:36 [api_utils.py:347]   █▄█▀ █     █     █     █  model   /mnt/moark-models/Qwen3.5-4B
+(APIServer pid=477692) INFO 12-07 19:41:36 [api_utils.py:347]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=477692) INFO 12-07 19:41:36 [api_utils.py:347] 
+(APIServer pid=477692) INFO 12-07 19:41:37 [api_utils.py:286] non-default args: {'model_tag': '/mnt/moark-models/Qwen3.5-4B', 'host': '127.0.0.1', 'port': 18881, 'model': '/mnt/moark-models/Qwen3.5-4B', 'seed': 42, 'max_model_len': 1024, 'served_model_name': ['research-model'], 'gpu_memory_utilization': 0.5, 'enable_prefix_caching': False, 'language_model_only': True, 'max_num_batched_tokens': 512, 'max_num_seqs': 4, 'async_scheduling': False, 'compilation_config': {'mode': None, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'vllm_ascend.compilation.compiler_interface.AscendCompiler', 'custom_ops': [], 'ir_enable_torch_wrap': None, 'splitting_ops': None, 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': None, 'compile_ranges_endpoints': None, 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_DECODE_ONLY: (2, 0)>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [1, 2, 4], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': None, 'pass_config': {}, 'max_cudagraph_capture_size': None, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': None, 'static_all_moe_layers': []}, 'additional_config': {'enable_cpu_binding': False}}
+(APIServer pid=477692) INFO 12-07 19:41:37 [model.py:692] Resolved architecture: Qwen3_5ForConditionalGeneration
+(APIServer pid=477692) INFO 12-07 19:41:37 [model.py:2030] Using max model len 1024
+(APIServer pid=477692) INFO 12-07 19:41:39 [registry.py:146] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.
+(APIServer pid=477692) INFO 12-07 19:41:39 [model.py:900] Disabled mm_prefix attention mode because multimodal inputs are configuration-disabled. Attention backends without mm_prefix support may now be selected.
+(APIServer pid=477692) INFO 12-07 19:41:39 [scheduler.py:288] Chunked prefill is enabled with max_num_batched_tokens=512.
+(APIServer pid=477692) INFO 12-07 19:41:39 [kernel.py:416] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+(APIServer pid=477692) INFO 12-07 19:41:39 [utils.py:225] No quantization signature detected from model files for "/mnt/moark-models/Qwen3.5-4B". The model will be loaded as float. To force a quantization method, pass "--quantization <method>" explicitly.
+(APIServer pid=477692) WARNING 12-07 19:41:39 [platform.py:731] GPU-specific parameter is not supported on Ascend. parameter=disable_cascade_attn, value=True, action: resetting to False.
+(APIServer pid=477692) INFO 12-07 19:41:39 [platform.py:945] The timeout interval of the HCCL operator is 1836s. Timeout in seconds for execute_model RPC calls in multiprocessing must be greater than 1836s, Set VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3000
+(APIServer pid=477692) INFO 12-07 19:41:39 [ascend_config.py:332] Dynamic EPLB is False
+(APIServer pid=477692) INFO 12-07 19:41:39 [ascend_config.py:333] The number of redundant experts is 0
+(APIServer pid=477692) INFO 12-07 19:41:39 [ascend_config.py:769] FlashComm1 is disabled. Using flashinfer_all2allv as the all2all backend.
+(APIServer pid=477692) INFO 12-07 19:41:39 [platform.py:1464] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+(APIServer pid=477692) INFO 12-07 19:41:39 [compilation.py:336] Enabled custom fusions: norm_quant, act_quant
+INFO 12-07 19:41:49 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-07 19:41:49 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-07 19:41:49 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+INFO 12-07 19:41:50 [__init__.py:272] Platform plugin ascend is activated
+INFO 12-07 19:41:50 [platform.py:74] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+INFO 12-07 19:42:02 [patch_indexer_kv_dtype.py:102] Patched AttentionConfig.indexer_kv_dtype to accept 'int8' (DeepSeek V4 Ascend indexer K cache dtype).
+INFO 12-07 19:42:02 [patch_kv_cache_dtype.py:117] Patched CacheConfig.cache_dtype to accept 'int8' and 'mxfp8' (Ascend KV cache dtypes).
+INFO 12-07 19:42:02 [ascend_config.py:332] Dynamic EPLB is False
+INFO 12-07 19:42:02 [ascend_config.py:333] The number of redundant experts is 0
+INFO 12-07 19:42:02 [ascend_config.py:769] FlashComm1 is disabled. Using flashinfer_all2allv as the all2all backend.
+(EngineCore pid=477752) INFO 12-07 19:42:02 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+(EngineCore pid=477752) INFO 12-07 19:42:02 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+(EngineCore pid=477752) INFO 12-07 19:42:02 [core.py:123] Initializing a V1 LLM engine (v0.30.0) with config: model='/mnt/moark-models/Qwen3.5-4B', speculative_config=None, tokenizer='/mnt/moark-models/Qwen3.5-4B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=1024, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=True, quantization=None, quantization_config=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=npu, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=42, served_model_name=research-model, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'vllm_ascend.compilation.compiler_interface.AscendCompiler', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [512], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_DECODE_ONLY: (2, 0)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 4, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': True, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(EngineCore pid=477752) WARNING 12-07 19:42:02 [indexer_topk.py:29] Failed to import the DeepSelect extension (vllm._deepselect_C): No module named 'vllm._deepselect_C'
+(EngineCore pid=477752) INFO 12-07 19:42:06 [registry.py:146] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.
+(EngineCore pid=477752) WARNING 12-07 19:42:07 [patch_triton.py:332] NPU Triton causal_conv1d_update is unavailable (cannot import name 'causal_conv1d_update_npu' from 'vllm_ascend.ops.triton.mamba.causal_conv1d' (/data/kp1207/original/vllm_ascend/ops/triton/mamba/causal_conv1d.py)); falling back to the PyTorch implementation, which syncs per request and therefore stalls ACL graph capture at decode-FULL.
+(EngineCore pid=477752) INFO 12-07 19:42:08 [parallel_state.py:1827] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_1d07a09e6b124a9087e1ee254fc295b5 backend=hccl
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+(EngineCore pid=477752) INFO 12-07 19:42:08 [parallel_state.py:2267] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[rank0]:[W1207 19:42:08.244926790 NPUCachingAllocator.cpp:204] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+(EngineCore pid=477752) INFO 12-07 19:42:09 [platform.py:1487] FA3 will not be enabled when rl_config.enable_training_consistency is false. Note that Ascend NPU will use its registered plugin backend instead.
+(EngineCore pid=477752) INFO 12-07 19:42:09 [model_runner_v1.py:4389] Starting to load model /mnt/moark-models/Qwen3.5-4B...
+(EngineCore pid=477752) INFO 12-07 19:42:09 [interface.py:414] Using default backend AttentionBackendEnum.TORCH_SDPA for vit attention
+(EngineCore pid=477752) INFO 12-07 19:42:09 [mm_encoder_attention.py:372] Using AttentionBackendEnum.TORCH_SDPA for MMEncoderAttention.
+(EngineCore pid=477752) INFO 12-07 19:42:09 [qwen_gdn_linear_attn.py:176] Using Triton/FLA GDN prefill kernel (requested=auto, head_k_dim=128).
+(EngineCore pid=477752) INFO 12-07 19:42:09 [qwen_gdn_linear_attn.py:528] GDN decode kernel: cuda
+(EngineCore pid=477752) INFO 12-07 19:42:09 [platform.py:1487] FA3 will not be enabled when rl_config.enable_training_consistency is false. Note that Ascend NPU will use its registered plugin backend instead.
+(EngineCore pid=477752) INFO 12-07 19:42:10 [compilation.py:1114] Using OOT custom backend for compilation.
+(EngineCore pid=477752) INFO 12-07 19:42:11 [weight_utils.py:895] Filesystem type for checkpoints: XFS. Checkpoint size: 8.68 GiB. Available RAM: 55.56 GiB.
+(EngineCore pid=477752) INFO 12-07 19:42:11 [weight_utils.py:918] Auto-prefetch is disabled because the filesystem (XFS) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+(EngineCore pid=477752) Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+(EngineCore pid=477752) Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:00<00:00,  1.72it/s]
+(EngineCore pid=477752) Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:01<00:00,  1.53it/s]
+(EngineCore pid=477752) Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:01<00:00,  1.56it/s]
+(EngineCore pid=477752) 
+(EngineCore pid=477752) INFO 12-07 19:42:12 [default_loader.py:430] Loading weights took 1.44 seconds
+(EngineCore pid=477752) INFO 12-07 19:42:13 [model_runner_v1.py:4476] Loading model weights took 7.9605 GB
+(EngineCore pid=477752) INFO 12-07 19:42:13 [model_runner_v1.py:4563] Model runner load_model total time: 4.83 seconds
+(EngineCore pid=477752) INFO 12-07 19:42:13 [interface.py:635] Setting kv cache block size to 128 for CUSTOM backend.
+(EngineCore pid=477752) INFO 12-07 19:42:13 [interface.py:933] Setting attention block size to 640 tokens to ensure that attention page size is >= mamba page size.
+(EngineCore pid=477752) INFO 12-07 19:42:13 [interface.py:957] Padding mamba page size by 22.14% to ensure that mamba page size and attention page size are exactly equal.
+(EngineCore pid=477752) INFO 12-07 19:42:13 [utils.py:320] Using LBNHC KV cache layout.
+(EngineCore pid=477752) INFO 12-07 19:42:15 [compiler_interface.py:279] AscendCompiler hash factors: {'torch_npu_version': '2.10.0.post7', 'enable_npugraph_ex': True, 'enable_static_kernel': False, 'enable_super_kernel': False}
+(EngineCore pid=477752) INFO 12-07 19:42:15 [backends.py:1094] Using cache directory: /data/kp1207/isa-jl/cache/torch_compile_cache/b9d15184e7/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=477752) INFO 12-07 19:42:15 [backends.py:1155] Dynamo bytecode transform time: 1.50 s
+(EngineCore pid=477752) INFO 12-07 19:42:17 [compiler_interface.py:345] npugraph_ex cache miss for key artifact_compile_range_1_512_subgraph_0 (file absent or not saved), recompiling
+(EngineCore pid=477752) WARNING 12-07 19:42:17 [decorators.py:323] Compiling model again due to a load failure from /data/kp1207/isa-jl/cache/torch_compile_cache/torch_aot_compile/e13515379a95335e86d5993d74d4da20a6817b5da0717e25bd0177a727e10d7c/rank_0_0/model, reason: While executing %triton_kernel_wrapper_mutation : [num_users=0] = call_function[target=torch.ops.higher_order.triton_kernel_wrapper_mutation](args = (), kwargs = {kernel_idx: 0, constant_args_idx: 0, grid: [(%floordiv, 1, 1)], tma_descriptor_metadata: {}, kwargs: {X: %reshape_3, Y: %empty_like, W: %contiguous_2, Z: %reshape_4, Rstd: %empty, M: %mul}})
+(EngineCore pid=477752) WARNING 12-07 19:42:17 [decorators.py:323] Original traceback:
+(EngineCore pid=477752) WARNING 12-07 19:42:17 [decorators.py:323]   File "/vllm-workspace/vllm/vllm/model_executor/models/qwen3_next.py", line 716, in forward
+(EngineCore pid=477752) WARNING 12-07 19:42:17 [decorators.py:323]     hidden_states, residual = layer(
+(EngineCore pid=477752) WARNING 12-07 19:42:17 [decorators.py:323]   File "/data/kp1207/original/vllm_ascend/patch/worker/patch_qwen3_5.py", line 158, in forward
+(EngineCore pid=477752) WARNING 12-07 19:42:17 [decorators.py:323]     hidden_states = self.linear_attn(hidden_states=hidden_states)
+(EngineCore pid=477752) WARNING 12-07 19:42:17 [decorators.py:323]   File "/data/kp1207/original/vllm_ascend/ops/gdn.py", line 444, in forward
+(EngineCore pid=477752) WARNING 12-07 19:42:17 [decorators.py:323]     core_attn_out = self.norm(core_attn_out, z)
+(EngineCore pid=477752) WARNING 12-07 19:42:17 [decorators.py:323]   File "/vllm-workspace/vllm/vllm/model_executor/custom_op.py", line 136, in forward
+(EngineCore pid=477752) WARNING 12-07 19:42:17 [decorators.py:323]     return self._forward_method(*args, **kwargs)
+(EngineCore pid=477752) WARNING 12-07 19:42:17 [decorators.py:323]   File "/data/kp1207/original/vllm_ascend/ops/layernorm.py", line 213, in forward_oot
+(EngineCore pid=477752) WARNING 12-07 19:42:17 [decorators.py:323]     return LayerNormFn.apply(x, self.weight, self.bias, z, self.eps, self.group_size, self.norm_before_gate, True)
+(EngineCore pid=477752) WARNING 12-07 19:42:17 [decorators.py:323]   File "/data/kp1207/original/vllm_ascend/ops/layernorm.py", line 155, in forward
+(EngineCore pid=477752) WARNING 12-07 19:42:17 [decorators.py:323]     y, mean, rstd = layer_norm_fwd_npu(
+(EngineCore pid=477752) WARNING 12-07 19:42:17 [decorators.py:323]   File "/data/kp1207/original/vllm_ascend/ops/triton/layernorm_gated.py", line 148, in layer_norm_fwd_npu
+(EngineCore pid=477752) WARNING 12-07 19:42:17 [decorators.py:323]     _layer_norm_fwd_1pass_kernel_npu[grid](
+(EngineCore pid=477752) WARNING 12-07 19:42:17 [decorators.py:323]   File "/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/jit.py", line 370, in <lambda>
+(EngineCore pid=477752) WARNING 12-07 19:42:17 [decorators.py:323]     return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+(EngineCore pid=477752) WARNING 12-07 19:42:17 [decorators.py:323]   File "/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/autotuner.py", line 459, in run
+(EngineCore pid=477752) WARNING 12-07 19:42:17 [decorators.py:323]     return self.fn.run(*args, **kwargs)
+(EngineCore pid=477752) WARNING 12-07 19:42:17 [decorators.py:323]   File "/usr/local/python3.12.16/lib/python3.12/site-packages/triton/runtime/autotuner.py", line 459, in run
+(EngineCore pid=477752) WARNING 12-07 19:42:17 [decorators.py:323]     return self.fn.run(*args, **kwargs)
+(EngineCore pid=477752) WARNING 12-07 19:42:17 [decorators.py:323] 
+(EngineCore pid=477752) WARNING 12-07 19:42:17 [decorators.py:323] Use tlparse to see full graph. (https://github.com/pytorch/tlparse?tab=readme-ov-file#tlparse-parse-structured-pt2-logs)
+(EngineCore pid=477752) INFO 12-07 19:42:24 [compiler_interface.py:279] AscendCompiler hash factors: {'torch_npu_version': '2.10.0.post7', 'enable_npugraph_ex': True, 'enable_static_kernel': False, 'enable_super_kernel': False}
+(EngineCore pid=477752) INFO 12-07 19:42:24 [backends.py:1155] Dynamo bytecode transform time: 7.34 s
+(EngineCore pid=477752) INFO 12-07 19:42:25 [compiler_interface.py:345] npugraph_ex cache miss for key artifact_compile_range_1_512_subgraph_0 (file absent or not saved), recompiling
+(EngineCore pid=477752) INFO 12-07 19:42:47 [compiler_interface.py:220] Skipping npugraph_ex cache for graph containing Triton kernels (kernel_side_table indices are process-local): /data/kp1207/isa-jl/cache/torch_compile_cache/b9d15184e7/rank_0_0/backbone/artifact_compile_range_1_512_subgraph_0
+(EngineCore pid=477752) INFO 12-07 19:42:47 [compiler_interface.py:220] Skipping npugraph_ex cache for graph containing Triton kernels (kernel_side_table indices are process-local): /data/kp1207/isa-jl/cache/torch_compile_cache/b9d15184e7/rank_0_0/backbone/artifact_compile_range_1_512_subgraph_0
+(EngineCore pid=477752) INFO 12-07 19:42:47 [backends.py:292] Directly load the compiled graph(s) for compile range (1, 512) from the cache, took 22.065 s
+(EngineCore pid=477752) INFO 12-07 19:42:49 [decorators.py:719] saved AOT compiled function to /data/kp1207/isa-jl/cache/torch_compile_cache/torch_aot_compile/e13515379a95335e86d5993d74d4da20a6817b5da0717e25bd0177a727e10d7c/rank_0_0/model
+(EngineCore pid=477752) INFO 12-07 19:42:49 [monitor.py:53] torch.compile took 31.75 s in total
+(EngineCore pid=477752) INFO 12-07 19:42:50 [monitor.py:81] Initial profiling/warmup run took 0.68 s
+(EngineCore pid=477752) INFO 12-07 19:42:51 [worker.py:660] Available KV cache memory: 22.44 GiB
+(EngineCore pid=477752) INFO 12-07 19:42:51 [kv_cache_utils.py:2395] NPU KV cache size: 235,315 tokens, Maximum concurrency for 1,024 tokens per request: 229.80x
+(EngineCore pid=477752) INFO 12-07 19:42:52 [kernel_warmup.py:44] Starting Triton kernel warmup.
+(EngineCore pid=477752) INFO 12-07 19:42:52 [kernel_warmup.py:36] rejection_sampler Triton warmup complete in 0.000s.
+(EngineCore pid=477752) INFO 12-07 19:42:52 [kernel_warmup.py:36] penalties Triton warmup complete in 0.035s.
+(EngineCore pid=477752) INFO 12-07 19:42:52 [kernel_warmup.py:36] rms Triton warmup complete in 0.000s.
+(EngineCore pid=477752) INFO 12-07 19:42:52 [kernel_warmup.py:36] indexer Triton warmup complete in 0.000s.
+(EngineCore pid=477752) INFO 12-07 19:42:52 [kernel_warmup.py:53] Triton kernel warmup finished in 0.036s.
+(EngineCore pid=477752) INFO 12-07 19:42:52 [gpu_model_runner.py:6883] Rank 0: Torch profiler disabled for CUDA graph capture
+(EngineCore pid=477752) Capturing CUDA graphs (decode, FULL):   0%|          | 0/3 [00:00<?, ?it/s]Capturing CUDA graphs (decode, FULL):  33%|███▎      | 1/3 [00:00<00:00,  2.81it/s]Capturing CUDA graphs (decode, FULL):  67%|██████▋   | 2/3 [00:00<00:00,  3.79it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 3/3 [00:00<00:00,  4.32it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 3/3 [00:00<00:00,  4.01it/s]
+(EngineCore pid=477752) INFO 12-07 19:42:54 [gpu_model_runner.py:6929] Graph capturing finished in 2 secs, took 0.45 GiB
+(EngineCore pid=477752) INFO 12-07 19:42:54 [worker.py:950] Free memory on device (60.51/60.96 GiB) on startup. Desired GPU memory utilization is (0.5, 30.48 GiB). Actual usage: 7.96 GiB for weights, 0.04 GiB for peak activation, 0.03 GiB for non-torch memory, 0.45 GiB for NPU graph memory. Replace gpu_memory_utilization with `--kv-cache-memory=23459555328` (21.85 GiB) to fit into requested memory, or `--kv-cache-memory=55701690368` (51.88 GiB) to fully utilize NPU free memory. Current KV cache memory: 22.44 GiB. After warmup: torch reserved memory 30.84 GiB, torch allocated memory 30.41 GiB.
+(EngineCore pid=477752) INFO 12-07 19:42:54 [core.py:372] init engine (profile, create kv cache, warmup model) took 40.45 s (compilation: 31.75 s)
+(EngineCore pid=477752) INFO 12-07 19:42:54 [kv_cache_utils.py:748] kv cache group sizes [640, 1024, 1024, 1024]
+(EngineCore pid=477752) INFO 12-07 19:42:54 [kv_cache_utils.py:749] kv lcm block sizes 5120
+(EngineCore pid=477752) INFO 12-07 19:42:54 [kernel.py:416] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+(EngineCore pid=477752) INFO 12-07 19:42:54 [utils.py:225] No quantization signature detected from model files for "/mnt/moark-models/Qwen3.5-4B". The model will be loaded as float. To force a quantization method, pass "--quantization <method>" explicitly.
+(EngineCore pid=477752) INFO 12-07 19:42:54 [platform.py:945] The timeout interval of the HCCL operator is 1836s. Timeout in seconds for execute_model RPC calls in multiprocessing must be greater than 1836s, Set VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3000
+(EngineCore pid=477752) INFO 12-07 19:42:54 [platform.py:1464] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+(EngineCore pid=477752) INFO 12-07 19:42:54 [compilation.py:336] Enabled custom fusions: norm_quant, act_quant
+(APIServer pid=477692) INFO 12-07 19:42:54 [entry.py:135] Supported tasks: ['generate']
+(APIServer pid=477692) INFO 12-07 19:42:55 [factories.py:76] Scale-out endpoints are disabled. Set --enable-scale-out to enable them.
+(APIServer pid=477692) INFO 12-07 19:42:56 [hf.py:642] Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=477692) INFO 12-07 19:42:56 [entry.py:139] Starting vLLM server on http://127.0.0.1:18881
+(APIServer pid=477692) INFO 12-07 19:42:56 [launcher.py:61] Available routes are:
+(APIServer pid=477692) INFO 12-07 19:42:56 [launcher.py:70] Route: /openapi.json, Methods: GET, HEAD
+(APIServer pid=477692) INFO 12-07 19:42:56 [launcher.py:70] Route: /docs, Methods: GET, HEAD
+(APIServer pid=477692) INFO 12-07 19:42:56 [launcher.py:70] Route: /docs/oauth2-redirect, Methods: GET, HEAD
+(APIServer pid=477692) INFO 12-07 19:42:56 [launcher.py:70] Route: /redoc, Methods: GET, HEAD
+(APIServer pid=477692) INFO 12-07 19:42:56 [launcher.py:70] Route: /load, Methods: GET
+(APIServer pid=477692) INFO 12-07 19:42:56 [launcher.py:70] Route: /version, Methods: GET
+(APIServer pid=477692) INFO 12-07 19:42:56 [launcher.py:70] Route: /health, Methods: GET
+(APIServer pid=477692) INFO 12-07 19:42:56 [launcher.py:70] Route: /metrics, Methods: GET
+(APIServer pid=477692) INFO 12-07 19:42:56 [launcher.py:70] Route: /tokenize, Methods: POST
+(APIServer pid=477692) INFO 12-07 19:42:56 [launcher.py:70] Route: /detokenize, Methods: POST
+(APIServer pid=477692) INFO 12-07 19:42:56 [launcher.py:70] Route: /v1/models, Methods: GET
+(APIServer pid=477692) INFO 12-07 19:42:56 [launcher.py:70] Route: /ping, Methods: GET
+(APIServer pid=477692) INFO 12-07 19:42:56 [launcher.py:70] Route: /ping, Methods: POST
+(APIServer pid=477692) INFO 12-07 19:42:56 [launcher.py:70] Route: /invocations, Methods: POST
+(APIServer pid=477692) INFO 12-07 19:42:56 [launcher.py:70] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=477692) INFO 12-07 19:42:56 [launcher.py:70] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=477692) INFO 12-07 19:42:56 [launcher.py:70] Route: /v1/responses, Methods: POST
+(APIServer pid=477692) INFO 12-07 19:42:56 [launcher.py:70] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=477692) INFO 12-07 19:42:56 [launcher.py:70] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=477692) INFO 12-07 19:42:56 [launcher.py:70] Route: /v1/completions, Methods: POST
+(APIServer pid=477692) INFO 12-07 19:42:56 [launcher.py:70] Route: /v1/messages, Methods: POST
+(APIServer pid=477692) INFO 12-07 19:42:56 [launcher.py:70] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=477692) INFO 12-07 19:42:56 [launcher.py:70] Route: /generative_scoring, Methods: POST
+(APIServer pid=477692) INFO 12-07 19:42:56 [launcher.py:70] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=477692) INFO 12-07 19:42:56 [launcher.py:70] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=477692) INFO:     Started server process [477692]
+(APIServer pid=477692) INFO:     Waiting for application startup.
+(APIServer pid=477692) INFO:     Application startup complete.
+(APIServer pid=477692) INFO:     127.0.0.1:50488 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=477692) INFO:     127.0.0.1:50502 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=477692) INFO:     127.0.0.1:50512 - "POST /v1/completions HTTP/1.1" 200 OK
+(EngineCore pid=477752) INFO 12-07 19:42:57 [acl_graph.py:301] ACL graph replay is active (logged once).
+(APIServer pid=477692) INFO:     127.0.0.1:50522 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=477692) INFO:     127.0.0.1:50524 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=477692) INFO:     127.0.0.1:50528 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=477692) INFO:     127.0.0.1:50538 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=477692) INFO:     127.0.0.1:50542 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=477692) INFO:     127.0.0.1:50546 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=477692) INFO:     127.0.0.1:50550 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=477692) INFO:     127.0.0.1:50554 - "POST /v1/completions HTTP/1.1" 200 OK
+(EngineCore pid=477752) INFO 12-07 19:43:00 [core.py:1342] [shutdown] EngineCore: trigger received signal=SIGTERM
+(APIServer pid=477692) INFO 12-07 19:43:00 [launcher.py:129] [shutdown] API server: shutdown triggered
+(APIServer pid=477692) INFO 12-07 19:43:00 [launcher.py:145] [shutdown] API server: stopping engine client mode=abort timeout=0s
+(EngineCore pid=477752) INFO 12-07 19:43:00 [core.py:1493] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=477752) INFO 12-07 19:43:00 [core.py:1524] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=477752) INFO 12-07 19:43:00 [core.py:1355] [shutdown] EngineCore: exiting busy loop
+(APIServer pid=477692) INFO 12-07 19:43:00 [core_client.py:744] [shutdown] MPClient: start timeout=0s
+(APIServer pid=477692) INFO 12-07 19:43:00 [core_client.py:746] [shutdown] MPClient: stopping engine manager
+(APIServer pid=477692) INFO 12-07 19:43:00 [utils.py:632] [shutdown] Process manager: send sigterm to process EngineCore
+(APIServer pid=477692) WARNING 12-07 19:43:00 [utils.py:652] [shutdown] Process manager: force killing remaining processes count=1
+(APIServer pid=477692) WARNING 12-07 19:43:00 [utils.py:657] [shutdown] Process manager: force killing remaining process EngineCore pid 477752
+(APIServer pid=477692) INFO 12-07 19:43:00 [core_client.py:748] [shutdown] MPClient: engine manager stopped
+(APIServer pid=477692) INFO 12-07 19:43:00 [core_client.py:749] [shutdown] MPClient: cleaning up background resources
+(APIServer pid=477692) INFO 12-07 19:43:00 [core_client.py:751] [shutdown] MPClient: complete
+(APIServer pid=477692) ERROR 12-07 19:43:00 [async_llm.py:843] AsyncLLM output_handler failed.
+(APIServer pid=477692) ERROR 12-07 19:43:00 [async_llm.py:843] Traceback (most recent call last):
+(APIServer pid=477692) ERROR 12-07 19:43:00 [async_llm.py:843]   File "/vllm-workspace/vllm/vllm/v1/engine/async_llm.py", line 789, in output_handler
+(APIServer pid=477692) ERROR 12-07 19:43:00 [async_llm.py:843]     outputs = await engine_core.get_output_async()
+(APIServer pid=477692) ERROR 12-07 19:43:00 [async_llm.py:843]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=477692) ERROR 12-07 19:43:00 [async_llm.py:843]   File "/vllm-workspace/vllm/vllm/v1/engine/core_client.py", line 1175, in get_output_async
+(APIServer pid=477692) ERROR 12-07 19:43:00 [async_llm.py:843]     raise self._format_exception(outputs) from None
+(APIServer pid=477692) ERROR 12-07 19:43:00 [async_llm.py:843] vllm.v1.engine.exceptions.EngineDeadError: EngineCore encountered an issue. See stack trace (above) for the root cause.
+(APIServer pid=477692) INFO 12-07 19:43:00 [launcher.py:154] [shutdown] API server: engine client stopped
+(APIServer pid=477692) INFO 12-07 19:43:00 [launcher.py:157] [shutdown] API server: signalling HTTP server shutdown
+(APIServer pid=477692) INFO 12-07 19:43:00 [launcher.py:179] [shutdown] API server: shutting down FastAPI HTTP server
+(APIServer pid=477692) INFO:     Shutting down
+(APIServer pid=477692) INFO:     Waiting for application shutdown.
+(APIServer pid=477692) INFO:     Application shutdown complete.
+/data/kp1207/isa-jl/py-pgo/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

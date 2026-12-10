@@ -1,0 +1,168 @@
+In file included from /vllm-workspace/vllm-ascend/csrc/common/include/tiling_base/tiling_base.h:22,
+                 from /vllm-workspace/vllm-ascend/csrc/gmm/grouped_matmul_swiglu_quant/op_host/grouped_matmul_swiglu_quant_tiling.cpp:20:
+/vllm-workspace/vllm-ascend/csrc/common/include/tiling_base/error_log.h:10: warning: "OP_LOGI" redefined
+   10 | #define OP_LOGI(opname, ...)
+      | 
+In file included from /vllm-workspace/vllm-ascend/csrc/gmm/grouped_matmul_swiglu_quant/op_host/grouped_matmul_swiglu_quant_tiling.cpp:18:
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/include/op_common/log/log.h:1073: note: this is the location of the previous definition
+ 1073 | #define OP_LOGI(opName, ...) D_OP_LOGI(Ops::Base::GetOpInfo(opName), __VA_ARGS__)
+      | 
+/vllm-workspace/vllm-ascend/csrc/common/include/tiling_base/error_log.h:11: warning: "OP_LOGD" redefined
+   11 | #define OP_LOGD(opname, ...)
+      | 
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/include/op_common/log/log.h:1081: note: this is the location of the previous definition
+ 1081 | #define OP_LOGD(opName, ...) D_OP_LOGD(Ops::Base::GetOpInfo(opName), __VA_ARGS__)
+      | 
+/vllm-workspace/vllm-ascend/csrc/common/include/tiling_base/error_log.h:13: warning: "OP_LOGW" redefined
+   13 | #define OP_LOGW(opname, ...)       \
+      | 
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/include/op_common/log/log.h:1074: note: this is the location of the previous definition
+ 1074 | #define OP_LOGW(opName, ...) D_OP_LOGW(Ops::Base::GetOpInfo(opName), __VA_ARGS__)
+      | 
+/vllm-workspace/vllm-ascend/csrc/common/include/tiling_base/error_log.h:21: warning: "OP_LOGE_WITHOUT_REPORT" redefined
+   21 | #define OP_LOGE_WITHOUT_REPORT(opname, ...) \
+      | 
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/include/op_common/log/log.h:1075: note: this is the location of the previous definition
+ 1075 | #define OP_LOGE_WITHOUT_REPORT(opName, ...) OP_LOGE_LIBOPAPI_REPORT(opName, __VA_ARGS__)
+      | 
+/vllm-workspace/vllm-ascend/csrc/common/include/tiling_base/error_log.h:29: warning: "OP_LOGE" redefined
+   29 | #define OP_LOGE(opname, ...)       \
+      | 
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/include/op_common/log/log.h:1076: note: this is the location of the previous definition
+ 1076 | #define OP_LOGE(opName, ...)                            \
+      | 
+/vllm-workspace/vllm-ascend/csrc/common/include/tiling_base/error_log.h:44: warning: "OP_CHECK_IF" redefined
+   44 | #define OP_CHECK_IF(cond, log_func, expr) \
+      | 
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/include/op_common/log/log.h:1082: note: this is the location of the previous definition
+ 1082 | #define OP_CHECK_IF(condition, log, return_expr) \
+      | 
+/vllm-workspace/vllm-ascend/csrc/common/include/tiling_base/error_log.h:60: warning: "OP_CHECK_NULL_WITH_CONTEXT" redefined
+   60 | #define OP_CHECK_NULL_WITH_CONTEXT(context, ptr)                 \
+      | 
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/include/op_common/log/log.h:1089: note: this is the location of the previous definition
+ 1089 | #define OP_CHECK_NULL_WITH_CONTEXT(context, ptr)                                                            \
+      | 
+In file included from /vllm-workspace/vllm-ascend/csrc/common/include/graph/error_codes.h:9,
+                 from /usr/local/Ascend/cann-9.2.1/include/exe_graph/runtime/runtime_tensor.h:16,
+                 from /usr/local/Ascend/cann-9.2.1/include/exe_graph/runtime/infer_shape_context.h:15,
+                 from /usr/local/Ascend/cann-9.2.1/include/register/op_impl_registry.h:19,
+                 from /vllm-workspace/vllm-ascend/csrc/gmm/grouped_matmul_swiglu_quant/op_host/grouped_matmul_swiglu_quant_tiling.cpp:17:
+/usr/local/Ascend/cann-9.2.1/include/graph/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /usr/local/Ascend/cann-9.2.1/include/external/ge_common/api_error_codes.h:16,
+                 from /usr/local/Ascend/cann-9.2.1/include/exe_graph/runtime/continuous_vector.h:20,
+                 from /usr/local/Ascend/cann-9.2.1/include/exe_graph/runtime/runtime_attrs.h:16,
+                 from /usr/local/Ascend/cann-9.2.1/include/exe_graph/runtime/infer_shape_context.h:16:
+/usr/local/Ascend/cann-9.2.1/include/external/ge_common/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /usr/local/Ascend/cann-9.2.1/include/external/ge_common/api_error_codes.h:17:
+/usr/local/Ascend/cann-9.2.1/include/external/ge_common/ge_api_types.h:15:122: note: ‘#pragma message: Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include "ge_common_api_types.h" instead.’
+   15 |     "Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include \"ge_common_api_types.h\" instead.")
+      |                                                                                                                          ^
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/include/op_common/log/log.h:45:9: warning: redundant redeclaration of ‘int32_t CheckLogLevel(int32_t, int32_t)’ in same scope [-Wredundant-decls]
+   45 | int32_t CheckLogLevel(int32_t moduleId, int32_t logLevel);
+      |         ^~~~~~~~~~~~~
+In file included from <command-line>:
+/vllm-workspace/vllm-ascend/csrc/common/include/cann_compat.h:24:9: note: previous declaration of ‘int32_t CheckLogLevel(int32_t, int32_t)’
+   24 | int32_t CheckLogLevel(int32_t moduleId, int32_t logLevel);
+      |         ^~~~~~~~~~~~~
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/include/op_common/log/log.h:46:6: warning: redundant redeclaration of ‘void DlogRecord(int32_t, int32_t, const char*, ...)’ in same scope [-Wredundant-decls]
+   46 | void DlogRecord(int32_t moduleId, int32_t level, const char* fmt, ...);
+      |      ^~~~~~~~~~
+/vllm-workspace/vllm-ascend/csrc/common/include/cann_compat.h:25:6: note: previous declaration of ‘void DlogRecord(int32_t, int32_t, const char*, ...)’
+   25 | void DlogRecord(int32_t moduleId, int32_t level, const char *fmt, ...);
+      |      ^~~~~~~~~~
+/vllm-workspace/vllm-ascend/csrc/gmm/grouped_matmul_swiglu_quant/op_host/grouped_matmul_swiglu_quant_tiling.cpp: In function ‘ge::graphStatus optiling::TilingGMMSwigluQuant(gert::TilingContext*)’:
+/vllm-workspace/vllm-ascend/csrc/gmm/grouped_matmul_swiglu_quant/op_host/grouped_matmul_swiglu_quant_tiling.cpp:145:34: warning: declaration of ‘limitedPtr’ shadows a previous local [-Wshadow]
+  145 |         } else if (const double *limitedPtr = attrs->GetAttrPointer<double>(ATTR_INDEX_LIMITED)) {
+      |                                  ^~~~~~~~~~
+/vllm-workspace/vllm-ascend/csrc/gmm/grouped_matmul_swiglu_quant/op_host/grouped_matmul_swiglu_quant_tiling.cpp:143:26: note: shadowed declaration is here
+  143 |         if (const float *limitedPtr = attrs->GetAttrPointer<float>(ATTR_INDEX_LIMITED)) {
+      |                          ^~~~~~~~~~
+In file included from /vllm-workspace/vllm-ascend/csrc/common/include/tiling_base/tiling_base.h:22,
+                 from /vllm-workspace/vllm-ascend/csrc/gmm/grouped_matmul_swiglu_quant/op_host/grouped_matmul_swiglu_quant_tiling.cpp:20:
+/vllm-workspace/vllm-ascend/csrc/common/include/tiling_base/error_log.h:10: warning: "OP_LOGI" redefined
+   10 | #define OP_LOGI(opname, ...)
+      | 
+In file included from /vllm-workspace/vllm-ascend/csrc/gmm/grouped_matmul_swiglu_quant/op_host/grouped_matmul_swiglu_quant_tiling.cpp:18:
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/include/op_common/log/log.h:1073: note: this is the location of the previous definition
+ 1073 | #define OP_LOGI(opName, ...) D_OP_LOGI(Ops::Base::GetOpInfo(opName), __VA_ARGS__)
+      | 
+/vllm-workspace/vllm-ascend/csrc/common/include/tiling_base/error_log.h:11: warning: "OP_LOGD" redefined
+   11 | #define OP_LOGD(opname, ...)
+      | 
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/include/op_common/log/log.h:1081: note: this is the location of the previous definition
+ 1081 | #define OP_LOGD(opName, ...) D_OP_LOGD(Ops::Base::GetOpInfo(opName), __VA_ARGS__)
+      | 
+/vllm-workspace/vllm-ascend/csrc/common/include/tiling_base/error_log.h:13: warning: "OP_LOGW" redefined
+   13 | #define OP_LOGW(opname, ...)       \
+      | 
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/include/op_common/log/log.h:1074: note: this is the location of the previous definition
+ 1074 | #define OP_LOGW(opName, ...) D_OP_LOGW(Ops::Base::GetOpInfo(opName), __VA_ARGS__)
+      | 
+/vllm-workspace/vllm-ascend/csrc/common/include/tiling_base/error_log.h:21: warning: "OP_LOGE_WITHOUT_REPORT" redefined
+   21 | #define OP_LOGE_WITHOUT_REPORT(opname, ...) \
+      | 
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/include/op_common/log/log.h:1075: note: this is the location of the previous definition
+ 1075 | #define OP_LOGE_WITHOUT_REPORT(opName, ...) OP_LOGE_LIBOPAPI_REPORT(opName, __VA_ARGS__)
+      | 
+/vllm-workspace/vllm-ascend/csrc/common/include/tiling_base/error_log.h:29: warning: "OP_LOGE" redefined
+   29 | #define OP_LOGE(opname, ...)       \
+      | 
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/include/op_common/log/log.h:1076: note: this is the location of the previous definition
+ 1076 | #define OP_LOGE(opName, ...)                            \
+      | 
+/vllm-workspace/vllm-ascend/csrc/common/include/tiling_base/error_log.h:44: warning: "OP_CHECK_IF" redefined
+   44 | #define OP_CHECK_IF(cond, log_func, expr) \
+      | 
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/include/op_common/log/log.h:1082: note: this is the location of the previous definition
+ 1082 | #define OP_CHECK_IF(condition, log, return_expr) \
+      | 
+/vllm-workspace/vllm-ascend/csrc/common/include/tiling_base/error_log.h:60: warning: "OP_CHECK_NULL_WITH_CONTEXT" redefined
+   60 | #define OP_CHECK_NULL_WITH_CONTEXT(context, ptr)                 \
+      | 
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/include/op_common/log/log.h:1089: note: this is the location of the previous definition
+ 1089 | #define OP_CHECK_NULL_WITH_CONTEXT(context, ptr)                                                            \
+      | 
+In file included from /vllm-workspace/vllm-ascend/csrc/common/include/graph/error_codes.h:9,
+                 from /usr/local/Ascend/cann-9.2.1/include/exe_graph/runtime/runtime_tensor.h:16,
+                 from /usr/local/Ascend/cann-9.2.1/include/exe_graph/runtime/infer_shape_context.h:15,
+                 from /usr/local/Ascend/cann-9.2.1/include/register/op_impl_registry.h:19,
+                 from /vllm-workspace/vllm-ascend/csrc/gmm/grouped_matmul_swiglu_quant/op_host/grouped_matmul_swiglu_quant_tiling.cpp:17:
+/usr/local/Ascend/cann-9.2.1/include/graph/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /usr/local/Ascend/cann-9.2.1/include/external/ge_common/api_error_codes.h:16,
+                 from /usr/local/Ascend/cann-9.2.1/include/exe_graph/runtime/continuous_vector.h:20,
+                 from /usr/local/Ascend/cann-9.2.1/include/exe_graph/runtime/runtime_attrs.h:16,
+                 from /usr/local/Ascend/cann-9.2.1/include/exe_graph/runtime/infer_shape_context.h:16:
+/usr/local/Ascend/cann-9.2.1/include/external/ge_common/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /usr/local/Ascend/cann-9.2.1/include/external/ge_common/api_error_codes.h:17:
+/usr/local/Ascend/cann-9.2.1/include/external/ge_common/ge_api_types.h:15:122: note: ‘#pragma message: Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include "ge_common_api_types.h" instead.’
+   15 |     "Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include \"ge_common_api_types.h\" instead.")
+      |                                                                                                                          ^
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/include/op_common/log/log.h:45:9: warning: redundant redeclaration of ‘int32_t CheckLogLevel(int32_t, int32_t)’ in same scope [-Wredundant-decls]
+   45 | int32_t CheckLogLevel(int32_t moduleId, int32_t logLevel);
+      |         ^~~~~~~~~~~~~
+In file included from <command-line>:
+/vllm-workspace/vllm-ascend/csrc/common/include/cann_compat.h:24:9: note: previous declaration of ‘int32_t CheckLogLevel(int32_t, int32_t)’
+   24 | int32_t CheckLogLevel(int32_t moduleId, int32_t logLevel);
+      |         ^~~~~~~~~~~~~
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/include/op_common/log/log.h:46:6: warning: redundant redeclaration of ‘void DlogRecord(int32_t, int32_t, const char*, ...)’ in same scope [-Wredundant-decls]
+   46 | void DlogRecord(int32_t moduleId, int32_t level, const char* fmt, ...);
+      |      ^~~~~~~~~~
+/vllm-workspace/vllm-ascend/csrc/common/include/cann_compat.h:25:6: note: previous declaration of ‘void DlogRecord(int32_t, int32_t, const char*, ...)’
+   25 | void DlogRecord(int32_t moduleId, int32_t level, const char *fmt, ...);
+      |      ^~~~~~~~~~
+/vllm-workspace/vllm-ascend/csrc/gmm/grouped_matmul_swiglu_quant/op_host/grouped_matmul_swiglu_quant_tiling.cpp: In function ‘ge::graphStatus optiling::TilingGMMSwigluQuant(gert::TilingContext*)’:
+/vllm-workspace/vllm-ascend/csrc/gmm/grouped_matmul_swiglu_quant/op_host/grouped_matmul_swiglu_quant_tiling.cpp:145:34: warning: declaration of ‘limitedPtr’ shadows a previous local [-Wshadow]
+  145 |         } else if (const double *limitedPtr = attrs->GetAttrPointer<double>(ATTR_INDEX_LIMITED)) {
+      |                                  ^~~~~~~~~~
+/vllm-workspace/vllm-ascend/csrc/gmm/grouped_matmul_swiglu_quant/op_host/grouped_matmul_swiglu_quant_tiling.cpp:143:26: note: shadowed declaration is here
+  143 |         if (const float *limitedPtr = attrs->GetAttrPointer<float>(ATTR_INDEX_LIMITED)) {
+      |                          ^~~~~~~~~~

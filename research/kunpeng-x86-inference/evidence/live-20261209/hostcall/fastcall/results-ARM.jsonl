@@ -1,0 +1,7 @@
+{"tag": "fake", "check": "2d_same_args", "ok": true, "generic": ["dynamic_quant x=2933328510976 dst=1 mode=pertoken max=0.000000", "quant_matmul x1=2933330280448 x2=2933362065408 scale=2933329571840 offset=none pertoken=2933331329280 bias=none out=15 x1d=none x2d=none psd=none sd=none groups=none yscale=none"], "fast": ["dynamic_quant x=2933328510976 dst=1 mode=pertoken max=0.000000", "quant_matmu
+{"tag": "fake", "check": "3d_same_args", "ok": true, "generic": ["dynamic_quant x=2933330083840 dst=1 mode=pertoken max=0.000000", "quant_matmul x1=2933330280448 x2=2933362065408 scale=2933329571840 offset=none pertoken=2933331329536 bias=none out=15 x1d=none x2d=none psd=none sd=none groups=none yscale=none"], "fast": ["dynamic_quant x=2933330083840 dst=1 mode=pertoken max=0.000000", "quant_matmu
+{"tag": "fake", "check": "split_same_args", "ok": true, "generic": ["dynamic_quant x=2933328510976 dst=1 mode=pertoken max=0.000000", "quant_matmul x1=2933330280448 x2=2933362065408 scale=2933329571840 offset=none pertoken=2933331329280 bias=none out=15 x1d=none x2d=none psd=none sd=none groups=none yscale=none"], "fast": ["dynamic_quant x=2933328510976 dst=1 mode=pertoken max=0.000000", "quant_ma
+{"tag": "fake", "check": "output_shapes", "generic_2d": [64, 5120], "fast_2d": [64, 5120], "generic_3d": [64, 1, 5120], "fast_3d": [64, 1, 5120]}
+{"tag": "fake", "arm": "layer_generic", "us_median": 23.96, "us_min": 23.86}
+{"tag": "fake", "arm": "layer_fast", "us_median": 4.68, "us_min": 4.67}
+{"tag": "real", "check": "real_handles_resolved", "ok": true}

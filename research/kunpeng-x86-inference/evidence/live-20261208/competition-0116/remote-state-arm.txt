@@ -1,0 +1,57 @@
+<鲲鹏主机>'s password: 
+2026-12-07T17:16:19+00:00
+ 17:16:19 up 14 days, 23:17,  0 user,  load average: 18.78, 13.60, 11.94
+18.78 13.60 11.94 14/3400 134728
+--- top ---
+    PID    PPID     ELAPSED %CPU STAT COMMAND
+ 134385  134384       00:05 99.4 R    /usr/libexec/gcc/aarch64-openEuler-linux/12/lto1 -quiet -dumpbase Modules/_pickle.cpython-312-aarch64-linux-gnu.so.lto.o -mlittle-endian -mabi=lp64 -mlittle-endian -mabi=lp64 -g -g -O3 -fno-openmp -fno-openacc -fcf-protection=none -fPIC -fno-semantic-interposition -fuse-linker-plugin -ffat-lto-objects -flto-partition=none -fprofile-generate -fresolution=/tmp/ccTmPfWF.res -flinker-output=dyn @/tmp/ccP1jO9h -o /tmp/ccoF8qBq.s
+ 134532  134531       00:02 99.2 R    /usr/libexec/gcc/aarch64-openEuler-linux/12/lto1 -quiet -dumpbase Modules/cmath.cpython-312-aarch64-linux-gnu.so.lto.o -mlittle-endian -mabi=lp64 -mlittle-endian -mabi=lp64 -g -g -O3 -fno-openmp -fno-openacc -fcf-protection=none -fPIC -fno-semantic-interposition -fuse-linker-plugin -ffat-lto-objects -flto-partition=none -fprofile-generate -fresolution=/tmp/ccCRDRQ5.res -flinker-output=dyn @/tmp/ccIdn6C6 -o /tmp/ccry0sHh.s
+ 134598  134597       00:01  100 R    /usr/libexec/gcc/aarch64-openEuler-linux/12/lto1 -quiet -dumpdir Modules/_sha3.cpython-312-aarch64-linux-gnu.so.lto.o- -dumpbase cclGGDU3.lto.o -dumpbase-ext .o -mlittle-endian -mabi=lp64 -mlittle-endian -mabi=lp64 -g -g -O3 -fno-openmp -fno-openacc -fcf-protection=none -fPIC -fno-semantic-interposition -fuse-linker-plugin -ffat-lto-objects -flto-partition=none -fprofile-generate -fresolution=/tmp/ccb8P1sM.res -flinker-output=dyn @/tmp/ccji6Kfh -o /tmp/ccncRPlb.s
+ 134559  134558       00:02 99.0 R    /usr/libexec/gcc/aarch64-openEuler-linux/12/lto1 -quiet -dumpbase Modules/_datetime.cpython-312-aarch64-linux-gnu.so.lto.o -mlittle-endian -mabi=lp64 -mlittle-endian -mabi=lp64 -g -g -O3 -fno-openmp -fno-openacc -fcf-protection=none -fPIC -fno-semantic-interposition -fuse-linker-plugin -ffat-lto-objects -flto-partition=none -fprofile-generate -fresolution=/tmp/ccTx1w8H.res -flinker-output=dyn @/tmp/ccnM2LkA -o /tmp/ccymmbzf.s
+ 134443  134442       00:03 99.0 R    /usr/libexec/gcc/aarch64-openEuler-linux/12/lto1 -quiet -dumpbase Modules/math.cpython-312-aarch64-linux-gnu.so.lto.o -mlittle-endian -mabi=lp64 -mlittle-endian -mabi=lp64 -g -g -O3 -fno-openmp -fno-openacc -fcf-protection=none -fPIC -fno-semantic-interposition -fuse-linker-plugin -ffat-lto-objects -flto-partition=none -fprofile-generate -fresolution=/tmp/cceAbfwN.res -flinker-output=dyn @/tmp/cc5bJQAg -o /tmp/ccq0MIv3.s
+ 134576  134574       00:02 98.5 R    /usr/libexec/gcc/aarch64-openEuler-linux/12/lto1 -quiet -dumpbase Modules/zlib.cpython-312-aarch64-linux-gnu.so.lto.o -mlittle-endian -mabi=lp64 -mlittle-endian -mabi=lp64 -g -g -O3 -fno-openmp -fno-openacc -fcf-protection=none -fPIC -fno-semantic-interposition -fuse-linker-plugin -ffat-lto-objects -flto-partition=none -fprofile-generate -fresolution=/tmp/cchLAwwL.res -flinker-output=dyn @/tmp/ccSpGnaE -o /tmp/cc1fKD2N.s
+ 134628  134627       00:00 98.3 R    /usr/libexec/gcc/aarch64-openEuler-linux/12/lto1 -quiet -dumpbase Modules/_codecs_iso2022.cpython-312-aarch64-linux-gnu.so.lto.o -mlittle-endian -mabi=lp64 -mlittle-endian -mabi=lp64 -g -g -O3 -fno-openmp -fno-openacc -fcf-protection=none -fPIC -fno-semantic-interposition -fuse-linker-plugin -ffat-lto-objects -flto-partition=none -fprofile-generate -fresolution=/tmp/cc95RWc3.res -flinker-output=dyn @/tmp/ccgxZd7O -o /tmp/ccfBzDP9.s
+ 134605  134604       00:01 99.1 R    /usr/libexec/gcc/aarch64-openEuler-linux/12/lto1 -quiet -dumpdir Modules/_blake2.cpython-312-aarch64-linux-gnu.so.lto.o- -dumpbase cc35mis8.lto.o -dumpbase-ext .o -mlittle-endian -mabi=lp64 -mlittle-endian -mabi=lp64 -g -g -O3 -fno-openmp -fno-openacc -fcf-protection=none -fPIC -fno-semantic-interposition -fuse-linker-plugin -ffat-lto-objects -flto-partition=none -fprofile-generate -fresolution=/tmp/ccPgH5mT.res -flinker-output=dyn @/tmp/cctTyBUR -o /tmp/ccrHCDnk.s
+ 134638  134637       00:00 94.1 R    /usr/libexec/gcc/aarch64-openEuler-linux/12/lto1 -quiet -dumpbase Modules/_codecs_jp.cpython-312-aarch64-linux-gnu.so.lto.o -mlittle-endian -mabi=lp64 -mlittle-endian -mabi=lp64 -g -g -O3 -fno-openmp -fno-openacc -fcf-protection=none -fPIC -fno-semantic-interposition -fuse-linker-plugin -ffat-lto-objects -flto-partition=none -fprofile-generate -fresolution=/tmp/cc1q6Tk7.res -flinker-output=dyn @/tmp/cclNt2mS -o /tmp/cc1aPavw.s
+ 134714  134705       00:00 66.6 R    /usr/libexec/gcc/aarch64-openEuler-linux/12/lto1 -quiet -dumpbase Modules/_codecs_kr.cpython-312-aarch64-linux-gnu.so.lto.o -mlittle-endian -mabi=lp64 -mlittle-endian -mabi=lp64 -g -g -O3 -fno-openmp -fno-openacc -fcf-protection=none -fPIC -fno-semantic-interposition -fuse-linker-plugin -ffat-lto-objects -flto-partition=none -fprofile-generate -fresolution=/tmp/ccicJWRT.res -flinker-output=dyn @/tmp/cc0Tonky -o /tmp/ccz5S54I.s
+ 132820  131370       00:29 46.1 R    objdump -d --no-show-raw-insn /usr/local/python3.12.16/lib/python3.12/site-packages/torch_npu/lib/libtorch_npu.so
+--- isa1208 ---
+total 26772
+drwxr-xr-x  8 root root      4096 Dec  7 17:15 .
+drwxr-xr-x 22 root root      4096 Dec  7 17:11 ..
+drwxr-xr-x 18 root root      4096 Oct 25 18:24 Python-3.12.16
+-rw-r--r--  1 root root  27310261 Dec  7 17:13 Python.tgz
+drwxr-xr-x  2 root root      4096 Dec  7 17:12 audit
+-rw-r--r--  1 root root      8203 Dec  7 17:14 audit.log
+-rw-r--r--  1 root root     14115 Dec  7 17:11 audit.sh
+-rw-r--r--  1 root root        91 Dec  7 17:14 base.ready
+drwxr-xr-x  9 root root      4096 Dec  7 17:14 build-base
+drwxr-xr-x  9 root root      4096 Dec  7 17:16 build-pgo
+-rw-r--r--  1 root root       619 Dec  7 17:13 build.sh
+-rw-r--r--  1 root root         0 Dec  7 17:15 mapped.log
+-rw-r--r--  1 root root      1568 Dec  7 17:15 mapped.py
+-rw-r--r--  1  501 games     1391 Dec  7 17:14 measured.py
+drwxr-xr-x  6 root root      4096 Dec  7 17:14 py-base
+-rw-r--r--  1  501 games     2095 Dec  7 17:14 series.sh
+-rw-r--r--  1  501 games      599 Dec  7 17:14 serve.sh
+-rw-r--r--  1 root root       750 Dec  7 17:16 sha-ab.json
+-rw-r--r--  1 root root       772 Dec  7 17:15 sha.py
+-rw-r--r--  1 root root      1720 Dec  7 17:15 smoke-base.log
+-rw-r--r--  1 root root        77 Dec  7 17:13 source.sha256
+drwxr-xr-x  2 root root      4096 Dec  7 17:15 tiling
+--- results ---
+--- ready ---
+Python 3.12.16 (main, Dec  7 2026, 17:14:19) [GCC 12.3.1 (openEuler 12.3.1-110.oe2403sp4)]
+--- npu ---
++------------------------------------------------------------------------------------------------------------------+
+| npu-smi 26.1.1                              Version: 26.1.1                                                      |
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU   Name                | Health        | Power(W)             Temp(C)                 Hugepages-Usage(page)   |
+| Chip                      | Bus-Id        | AICore(%)            Memory-Usage(MB)        HBM-Usage(MB)           |
++===========================+===============+======================================================================+
+| 2     910B2               | OK            | 93.3                 41                      0    / 0                |
+| 0                         | 0000:C2:00.0  | 0                    0    / 0                3461 / 65536            |
++===========================+===============+======================================================================+
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU     Chip              | Process id    | Process name       | Process memory(MB)    | Process id in container |
++===========================+===============+======================================================================+

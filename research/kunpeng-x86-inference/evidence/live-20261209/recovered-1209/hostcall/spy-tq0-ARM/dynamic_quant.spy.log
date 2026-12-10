@@ -1,0 +1,21 @@
+py-spy> Sampling process 500 times a second for 8 seconds. Press Control-C to exit.
+
+py-spy> 1.00s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 1.48s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 2.07s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 2.63s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 3.17s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 3.70s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 4.27s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 4.86s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 5.43s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 5.95s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 6.51s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 7.09s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 7.66s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 8.21s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 8.76s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 9.29s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 9.81s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> Wrote raw flamegraph data to '/data/kp1207/hostcall/spy-tq0-ARM/dynamic_quant.raw'. Samples: 3999 Errors: 0
+py-spy> You can use the flamegraph.pl script from https://github.com/brendangregg/flamegraph to generate a SVG

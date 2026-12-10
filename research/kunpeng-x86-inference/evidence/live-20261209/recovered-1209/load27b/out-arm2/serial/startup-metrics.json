@@ -1,0 +1,8 @@
+{
+  "ready_s": 155.27354795997962,
+  "ready_scope": "spawn_to_http_health",
+  "warmup_ttft_ms": [
+    260.77495
+  ],
+  "polling_interval_s": 0.25
+}

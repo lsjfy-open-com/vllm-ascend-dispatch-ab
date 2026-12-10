@@ -1,0 +1,48 @@
+10:07:48 1-plain exit=0
+1
+10:09:33 2-probe exit=0
+1
+10:11:18 3-plain exit=0
+1
+10:12:59 4-probe exit=0
+1
+10:14:01 1-plain exit=0
+0
+10:14:24 2-probe exit=0
+0
+10:14:24 3-plain exit=0
+0
+10:14:30 5-plain exit=0
+1
+10:15:09 6-probe exit=0
+1
+10:16:52 2-probe exit=0 Completed 24 requests, 384 output tokens; ready 98.314 s
+10:18:45 4-probe exit=0 Completed 24 requests, 384 output tokens; ready 107.167 s
+10:19:28 6-probe exit=0 
+CHAIN_DONE
+10:19:31 5-plain exit=0 ledger_trial.py: error: This directory already contains a service tria
+10:21:26 2-probe exit=0 Completed 24 requests, 384 output tokens; ready 109.876 s
+10:23:10 4-probe exit=0 Completed 24 requests, 384 output tokens; ready 99.119 s
+10:25:05 6-probe exit=0 Completed 24 requests, 384 output tokens; ready 109.396 s
+CHAIN_DONE
+10:33:45 5-plain exit=0 Completed 24 requests, 384 output tokens; ready 106.737 s
+10:35:38 7-probe exit=0 Completed 24 requests, 384 output tokens; ready 107.876 s
+10:37:33 8-plain exit=0 Completed 24 requests, 384 output tokens; ready 109.258 s
+10:39:28 9-probe exit=0 Completed 24 requests, 384 output tokens; ready 109.697 s
+CHAIN_DONE
+10:42:53 10-probe-noclock exit=0 Completed 24 requests, 384 output tokens; ready 109.114 s
+10:44:37 11-probe-noflush exit=0 Completed 24 requests, 384 output tokens; ready 99.164 s
+10:46:29 12-probe-noclock exit=0 Completed 24 requests, 384 output tokens; ready 106.148 s
+10:48:21 13-probe-noflush exit=0 Completed 24 requests, 384 output tokens; ready 105.173 s
+CHAIN_DONE
+10:51:38 14-probe-noreplica exit=0 Completed 24 requests, 384 output tokens; ready 99.583 s
+10:53:32 15-probe-noreplica exit=0 Completed 24 requests, 384 output tokens; ready 109.113 s
+CHAIN_DONE
+11:26:16 u1-upstream exit=0 RuntimeError: Server exited with 1; inspect server.log
+11:26:16 u2-upstream exit=0 RuntimeError: Server exited with 1; inspect server.log
+11:26:17 u3-upstream exit=0 RuntimeError: Server exited with 1; inspect server.log
+CHAIN_DONE
+11:59:24 t1-tq0 exit=0 Completed 24 requests, 384 output tokens; ready 109.568 s
+12:01:15 t2-tq0 exit=0 Completed 24 requests, 384 output tokens; ready 104.714 s
+12:03:06 t3-tq0 exit=0 Completed 24 requests, 384 output tokens; ready 104.905 s
+CHAIN_DONE

@@ -18,7 +18,7 @@
 | 逐环节代码行号与社区证据 | `鲲鹏920_图下发全环节拆解与优化方案.md`、`.research/vllm-ascend_host侧PR证据表_20261130.md` |
 | 社区里报告过的性能劣化问题，以及由此启发的优化点子 | `.research/vllm-ascend_性能劣化issue筛选_20261203.md`（31 条，归成 6 类） |
 | **暖启动：编译缓存为什么没命中、补丁怎么打、省了多少** | `warm-start/README.md`（v0.30.0，鲲鹏 45.76 s / x86 13.51 s） |
-| **鲲鹏 920 与 Xeon 双机对照（v0.30.0，Qwen3.5-4B）** | `research/kunpeng-x86-inference/README.md`（入口）、`docs/baselines.md`（基线索引）、`docs/live-prefill.md`、`docs/live-optimization.md`；根目录的 `鲲鹏920_主机开销研究与实机验证.md`、`鲲鹏920_图编译优化与全局验证.md` 等方案文档 |
+| **鲲鹏 920 与 Xeon 双机对照（v0.30.0，Qwen3.5-4B）** | `research/kunpeng-x86-inference/README.md`（入口）、`docs/report-20261208.html`（总报告）、`docs/interpreter-pgo.html`（重编解释器专题）、`docs/quant-precision.html`（8 位量化精度转换专题）、`docs/baselines.md`（基线索引）、`docs/live-prefill.md`、`docs/live-optimization.md`；根目录的 `鲲鹏920_主机开销研究与实机验证.md`、`鲲鹏920_图编译优化与全局验证.md` 等方案文档 |
 | 公开基线、官方 benchmark 套件、profiler | `公开测试资源与baseline对比方案.md` |
 | GitHub Actions 在 openEuler 容器里跑出的 x86_64 / aarch64 结果 | `ci-results/` |
 
@@ -100,7 +100,7 @@ real/                  真机完整测试（暂停）：AGENT_TASK.md、survey_n
 ci/ci_run.sh           GitHub Actions 用：docker 拉镜像 → 跑 → 结果落 ci-results/
 ci/host_selftest.sh     GitHub Actions 的主机侧自检步骤（正文 ci/host_selftest_body.sh）；失败时把末尾日志写进步骤摘要
 .github/workflows/     openEuler 容器内运行的工作流
-research/kunpeng-x86-inference/  鲲鹏 920 / Xeon 双机对照研究的文档、脚本和文本摘要（2026-12-04 至 12-09）；不含 trace、db、pstats 和二进制，原始数据留在本地工作区
+research/kunpeng-x86-inference/  鲲鹏 920 / Xeon 双机对照研究的文档、脚本和文本摘要（2026-12-04 至 12-10）；不含 trace、db、pstats、原始采样文件和二进制，evidence 下只收小于 200 KB 的数据摘要，原始数据留在本地工作区
   docs/                基线、测量方法、prefill/暖启动/ISA 各专题文档与 html 报告
   evidence/            每轮实验的 README、脚本和小于 200 KB 的 csv/json/jsonl 摘要
   tools/ tests/        分析、试次、报告脚本与单元测试

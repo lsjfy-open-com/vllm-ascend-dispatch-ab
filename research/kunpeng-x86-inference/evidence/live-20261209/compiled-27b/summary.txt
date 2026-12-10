@@ -1,0 +1,4 @@
+27B compiled graph (run 51aec9820a): what the top-level forward calls directly
+top-level call sites: 129
+     129  submod_N
+npu_dynamic_quant sites: 608 | npu_quant_matmul: 608

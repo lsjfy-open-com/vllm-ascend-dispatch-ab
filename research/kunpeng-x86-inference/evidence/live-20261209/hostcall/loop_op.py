@@ -1,8 +1,14 @@
 """Run one operator back-to-back for SECONDS so a sampler can profile the host side.
 Run: python3 loop_op.py OP SECONDS
 """
+import ctypes
+import os
 import sys
 import time
+
+if os.environ.get("KP_ALLOW_PTRACE"):  # let a non-parent profiler attach (Yama ptrace_scope=1): PR_SET_PTRACER, ANY
+    libc = ctypes.CDLL(None, use_errno=True)
+    libc.prctl(0x59616D50, ctypes.c_ulong(-1), 0, 0, 0)
 
 import torch
 import torch_npu  # noqa: F401

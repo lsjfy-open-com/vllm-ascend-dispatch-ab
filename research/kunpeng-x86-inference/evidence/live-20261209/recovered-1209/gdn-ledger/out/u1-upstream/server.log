@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 189, in _run_module_as_main
+  File "<frozen runpy>", line 112, in _get_module_details
+  File "/vllm-workspace/vllm/vllm/__init__.py", line 14, in <module>
+    import vllm.env_override  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/vllm-workspace/vllm/vllm/env_override.py", line 150, in <module>
+    import torch
+  File "/usr/local/python3.12.16/lib/python3.12/site-packages/torch/__init__.py", line 21, in <module>
+    import platform
+  File "/data/kp1207/upstream-gdn/vllm_ascend/platform.py", line 24, in <module>
+    from uuid import uuid4
+  File "/data/kp1207/isa1208/py-pgo/lib/python3.12/uuid.py", line 60, in <module>
+    _platform_system = platform.system()
+                       ^^^^^^^^^^^^^^^
+AttributeError: partially initialized module 'platform' has no attribute 'system' (most likely due to a circular import)

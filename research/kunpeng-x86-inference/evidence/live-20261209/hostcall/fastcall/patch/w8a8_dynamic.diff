@@ -1,0 +1,28 @@
+--- a/vllm_ascend/quantization/methods/w8a8/w8a8_dynamic.py
++++ b/vllm_ascend/quantization/methods/w8a8/w8a8_dynamic.py
+@@ -37,6 +37,8 @@
+ from vllm_ascend.ops.fused_moe.routed_experts import AscendRoutedExperts  # noqa: F401
+ from vllm_ascend.utils import ACL_FORMAT_FRACTAL_NZ, dispose_tensor, maybe_trans_nz
+ 
++from . import fastcall as _fastcall
++
+ from ..base import (
+     AscendLinearScheme,
+     AscendMoEScheme,
+@@ -108,6 +110,16 @@
+         bias: torch.Tensor | None = None,
+         tp_rank: int | None = 0,
+     ) -> torch.Tensor:
++        if _fastcall._ext is not None and not isinstance(x, PreparedLinearInput) and torch.is_inference_mode_enabled():
++            # The same two operators with the same arguments; only the per-call schema parsing is skipped.
++            return _fastcall._ext.dynamic_quant_matmul(
++                x,
++                layer.weight,
++                layer.weight_scale,
++                bias if self.act_quant_type == torch.int8 else None,
++                self.act_quant_type,
++                x.dtype,
++            )
+         if isinstance(x, PreparedLinearInput):
+             quantized_x = x.quantized
+             assert x.scale is not None

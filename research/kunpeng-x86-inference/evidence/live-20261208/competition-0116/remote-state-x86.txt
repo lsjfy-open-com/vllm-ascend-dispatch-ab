@@ -1,0 +1,44 @@
+<x86主机>'s password: 
+2026-12-07T17:16:51+00:00
+ 17:16:51 up 16 days,  8:30,  0 user,  load average: 17.22, 17.42, 17.78
+17.22 17.42 17.78 2/4270 107715
+--- top ---
+    PID    PPID     ELAPSED %CPU STAT COMMAND
+ 107339  107338       00:08 99.5 Rsl  /usr/local/python3.12.16/bin/python3.12 -m vllm.entrypoints.cli.main serve /data/kp1207/model --served-model-name research-model --host 127.0.0.1 --port 18881 --tensor-parallel-size 1 --seed 42 --max-model-len 1024 --max-num-seqs 4 --max-num-batched-tokens 512 --gpu-memory-utilization 0.5 --language-model-only --no-enable-prefix-caching --no-async-scheduling --additional-config {"enable_cpu_binding":false} --compilation-config {"cudagraph_mode":"FULL_DECODE_ONLY","cudagraph_capture_sizes":[1,2,4]}
+ 107338  101970       00:08  0.6 S    /usr/local/python3.12.16/bin/python3.12 measured.py --port 18881 --batch 1 --input-len 64 --output-len 16 --rounds 8 -- bash serve.sh
+    222     183    01:10:19  0.0 S    /usr/local/python3.12.16/bin/python3.12 /usr/local/python3.12.16/bin/jupyter-lab --notebook-dir=/data/ --allow-root --port 3000 --ip 0.0.0.0 --NotebookApp.base_url=/<x86主机账号> --NotebookApp.allow_origin=*
+   1892    1890       48:58  0.0 S    sshd: root@notty
+     75       1    01:10:24  0.0 S    bash /tmp/container_init_ascend910b.sh
+    177      75    01:10:21  0.0 S    /usr/bin/python3 /usr/bin/supervisord -n
+   1890     184       48:58  0.0 Ss   sshd: root [priv]
+      1       0    01:10:24  0.0 Ss   /bin/bash /usr/local/bin/entrypoint.sh
+    183     177    01:10:20  0.0 S    /bin/bash /usr/local/bin/start_jupyter.sh
+--- isa1208 ---
+total 28
+drwxr-xr-x  4 root root  4096 Dec  7 17:14 .
+drwxr-xr-x 23 root root  4096 Dec  7 17:14 ..
+drwxr-xr-x  4 root root  4096 Dec  7 17:15 cache
+-rw-r--r--  1  501 games 1391 Dec  7 17:14 measured.py
+drwxr-xr-x  5 root root  4096 Dec  7 17:16 results
+-rw-r--r--  1  501 games 2095 Dec  7 17:14 series.sh
+-rw-r--r--  1  501 games  599 Dec  7 17:14 serve.sh
+--- results ---
+total 20
+drwxr-xr-x 5 root root 4096 Dec  7 17:16 .
+drwxr-xr-x 4 root root 4096 Dec  7 17:14 ..
+drwxr-xr-x 2 root root 4096 Dec  7 17:15 system-1
+drwxr-xr-x 2 root root 4096 Dec  7 17:16 system-2
+drwxr-xr-x 2 root root 4096 Dec  7 17:16 system-3
+--- npu ---
++------------------------------------------------------------------------------------------------------------------+
+| npu-smi 26.0.rc1                            Version: 26.0.rc1                                                    |
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU   Name                | Health        | Power(W)             Temp(C)                 Hugepages-Usage(page)   |
+| Chip                      | Bus-Id        | AICore(%)            Memory-Usage(MB)        HBM-Usage(MB)           |
++===========================+===============+======================================================================+
+| 1     910B2C              | OK            | 89.0                 31                      0    / 0                |
+| 0                         | 0000:19:00.0  | 0                    0    / 0                3464 / 65536            |
++===========================+===============+======================================================================+
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU     Chip              | Process id    | Process name       | Process memory(MB)    | Process id in container |
++===========================+===============+======================================================================+
