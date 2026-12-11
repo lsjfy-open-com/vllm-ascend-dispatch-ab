@@ -1,0 +1,4 @@
+b'Start profiling.\n'
+[9707, 11, 9707, 11]
+b'Stop profiling. This will take some time.\n'
+trace/7b92b56d9c7b_40979_20261210182806802_ascend_pt/ASCEND_PROFILER_OUTPUT/trace_view.json 5227103

@@ -1,0 +1,92 @@
+PID 92523
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff839c0000-3fff83db4000 r-xp 00000000 07:11 660788                     /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 92733
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff946d0000-3fff94ac4000 r-xp 00000000 07:11 660788                     /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 92734
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffb6e50000-3fffb7244000 r-xp 00000000 07:11 660788                     /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 92735
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffaf6a0000-3fffafa94000 r-xp 00000000 07:11 660788                     /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 93039
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff956b0000-3fff95aa4000 r-xp 00000000 07:11 660788                     /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 93158
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffafb30000-3fffaff24000 r-xp 00000000 07:11 660788                     /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 93190
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffafb30000-3fffaff24000 r-xp 00000000 07:11 660788                     /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 93191
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffafb30000-3fffaff24000 r-xp 00000000 07:11 660788                     /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 93192
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffafb30000-3fffaff24000 r-xp 00000000 07:11 660788                     /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 93193
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffafb30000-3fffaff24000 r-xp 00000000 07:11 660788                     /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 93194
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffafb30000-3fffaff24000 r-xp 00000000 07:11 660788                     /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 93195
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffafb30000-3fffaff24000 r-xp 00000000 07:11 660788                     /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 93196
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffafb30000-3fffaff24000 r-xp 00000000 07:11 660788                     /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 93197
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffafb30000-3fffaff24000 r-xp 00000000 07:11 660788                     /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 93198
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffafb30000-3fffaff24000 r-xp 00000000 07:11 660788                     /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 93199
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffafb30000-3fffaff24000 r-xp 00000000 07:11 660788                     /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 93200
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffafb30000-3fffaff24000 r-xp 00000000 07:11 660788                     /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 93201
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffafb30000-3fffaff24000 r-xp 00000000 07:11 660788                     /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 93202
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffafb30000-3fffaff24000 r-xp 00000000 07:11 660788                     /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 93203
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffafb30000-3fffaff24000 r-xp 00000000 07:11 660788                     /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 93204
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffafb30000-3fffaff24000 r-xp 00000000 07:11 660788                     /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 93205
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffafb30000-3fffaff24000 r-xp 00000000 07:11 660788                     /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 93206
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffafb30000-3fffaff24000 r-xp 00000000 07:11 660788                     /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0

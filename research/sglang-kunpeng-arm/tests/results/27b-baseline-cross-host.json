@@ -1,0 +1,36 @@
+[
+  {
+    "concurrency": 1,
+    "intel": {
+      "requests": 8,
+      "ttft_ms": 90.715,
+      "estimated_output_tps": 32.260340951478426,
+      "mean_gap_ms_median": 26.97833333333333
+    },
+    "kunpeng": {
+      "requests": 8,
+      "ttft_ms": 270.5,
+      "estimated_output_tps": 23.54967140849113,
+      "mean_gap_ms_median": 27.08533333333333
+    },
+    "kunpeng_intel_ttft_ratio": 2.981866284517445,
+    "output_matches_by_prompt": true
+  },
+  {
+    "concurrency": 4,
+    "intel": {
+      "requests": 32,
+      "ttft_ms": 205.09500000000003,
+      "estimated_output_tps": 99.15581988500249,
+      "mean_gap_ms_median": 29.32933333333333
+    },
+    "kunpeng": {
+      "requests": 32,
+      "ttft_ms": 547.34,
+      "estimated_output_tps": 64.36551567212307,
+      "mean_gap_ms_median": 29.311
+    },
+    "kunpeng_intel_ttft_ratio": 2.6687144981593893,
+    "output_matches_by_prompt": true
+  }
+]

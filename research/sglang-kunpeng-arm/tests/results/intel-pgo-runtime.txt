@@ -1,0 +1,2 @@
+7f4a18a08000-7f4a18af8000 r--p 00000000 07:08 3413548                    /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+Cpus_allowed_list:	1-8

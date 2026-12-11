@@ -1,0 +1,8 @@
+{"host": "intel", "run": "1-pgo", "added_throttles": 0, "prefill_ms": 131.89460699999998, "device_compute_ms": 112.4072215, "prefill_batch_counts_by_width": {"1": {"1": 10}, "2": {"1": 10, "3": 10}}}
+{"host": "kunpeng", "run": "1-pgo", "added_throttles": 0, "prefill_ms": 314.83109, "device_compute_ms": 113.95474, "prefill_batch_counts_by_width": {"1": {"1": 10}, "2": {"1": 10, "3": 10}}}
+{"host": "intel", "run": "2-pgo_vectorcall", "added_throttles": 0, "prefill_ms": 132.808356, "device_compute_ms": 113.08270075, "prefill_batch_counts_by_width": {"1": {"1": 10}, "2": {"1": 10, "3": 10}}}
+{"host": "kunpeng", "run": "2-pgo_vectorcall", "added_throttles": 0, "prefill_ms": 332.76838, "device_compute_ms": 113.70553, "prefill_batch_counts_by_width": {"1": {"1": 10}, "2": {"1": 10, "3": 10}}}
+{"host": "intel", "run": "3-pgo_vectorcall", "added_throttles": 0, "prefill_ms": 132.78495800000002, "device_compute_ms": 113.29787424999999, "prefill_batch_counts_by_width": {"1": {"1": 10}, "2": {"1": 10, "3": 10}}}
+{"host": "kunpeng", "run": "3-pgo_vectorcall", "added_throttles": 0, "prefill_ms": 318.17379, "device_compute_ms": 113.365345, "prefill_batch_counts_by_width": {"1": {"1": 10}, "2": {"1": 10, "3": 10}}}
+{"host": "intel", "run": "4-pgo", "added_throttles": 0, "prefill_ms": 132.428783, "device_compute_ms": 112.87744749999999, "prefill_batch_counts_by_width": {"1": {"1": 10}, "2": {"1": 10, "3": 10}}}
+{"host": "kunpeng", "run": "4-pgo", "added_throttles": 0, "prefill_ms": 313.98301000000004, "device_compute_ms": 113.785985, "prefill_batch_counts_by_width": {"1": {"1": 10}, "2": {"1": 10, "3": 10}}}

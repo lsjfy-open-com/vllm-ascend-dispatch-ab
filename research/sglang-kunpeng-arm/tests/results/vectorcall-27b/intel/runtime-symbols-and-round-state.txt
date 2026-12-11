@@ -1,0 +1,11 @@
+0000000000214840 t stack_unpack_dict
+000000000011c635 t stack_unpack_dict.cold
+00000000002a4580 t stack_unpack_dict_free
+000000000011c6ee t stack_unpack_dict_free.cold
+00000000002142b0 t vectorcall_dict_keywords
+000000000011c44b t vectorcall_dict_keywords.cold
+MICROBENCH_COMPLETE
+Completed /data/gdn-cpython-study/vectorcall.V0l4NI/results/1-pgo
+/data/gdn-cpython-study/vectorcall.V0l4NI/run_27b_service_ab.sh: line 16: 25758 Killed                  setsid taskset -c "$cpus" "$py" "$LAUNCHER" --model-path "$MODEL" --device npu --port "$port" --host 127.0.0.1 "${admin_args[@]}" > "$round/server.log" 2>&1 < /dev/null
+Completed /data/gdn-cpython-study/vectorcall.V0l4NI/results/2-pgo_vectorcall
+/data/gdn-cpython-study/vectorcall.V0l4NI/run_27b_service_ab.sh: line 16: 27455 Killed                  setsid taskset -c "$cpus" "$py" "$LAUNCHER" --model-path "$MODEL" --device npu --port "$port" --host 127.0.0.1 "${admin_args[@]}" > "$round/server.log" 2>&1 < /dev/null

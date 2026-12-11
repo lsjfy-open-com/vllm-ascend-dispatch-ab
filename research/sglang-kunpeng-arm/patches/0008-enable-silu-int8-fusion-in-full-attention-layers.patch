@@ -1,0 +1,15 @@
+diff --git a/python/sglang/srt/models/qwen3_5.py b/python/sglang/srt/models/qwen3_5.py
+index 7b017815fd..0c970a2f07 100644
+--- a/python/sglang/srt/models/qwen3_5.py
++++ b/python/sglang/srt/models/qwen3_5.py
+@@ -1452,6 +1452,10 @@ class Qwen3_5AttentionDecoderLayer(nn.Module):
+         else:
+             raise ValueError(f"Invalid model type: {config.model_type}")
+ 
++        # Ascend: the dense MLP's activation and the quantization of its output
++        # run as one operator call when both projections quantize their input.
++        maybe_enable_silu_int8_quant_fusion(self.mlp)
++
+         self.input_layernorm = GemmaRMSNorm(config.hidden_size, eps=config.rms_norm_eps)
+         self.post_attention_layernorm = GemmaRMSNorm(
+             config.hidden_size, eps=config.rms_norm_eps

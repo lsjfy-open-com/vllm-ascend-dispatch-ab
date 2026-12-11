@@ -1,0 +1,29 @@
+CPUSTAT-BEFORE nr_throttled 17 throttled_time 49869144730 
+[W1210 10:35:28.465152830 NPUCachingAllocator.cpp:204] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+HOSTCARD {'tag': 'conv_fill_bench2', 'method': 'index_fill_ dim1 int64 (sglang today)', 'median_ms': 14.998, 'min_ms': 14.983, 'max_ms': 15.036}
+HOSTCARD {'tag': 'conv_fill_bench2', 'method': 'index_fill_ dim1 int32', 'median_ms': 15.024, 'min_ms': 14.992, 'max_ms': 15.03}
+HOSTCARD {'tag': 'conv_fill_bench2', 'method': 'index_put_ via conv[:, idx64] = 0', 'median_ms': 4.082, 'min_ms': 4.034, 'max_ms': 4.166}
+HOSTCARD {'tag': 'conv_fill_bench2', 'method': 'scatter_ dim1, index expanded to full shape, value', 'median_ms': 83.072, 'min_ms': 82.976, 'max_ms': 83.348}
+HOSTCARD {'tag': 'conv_fill_bench2', 'method': 'scatter_ dim1, index shape [48,1,48,128,128] (no expand), value', 'error': 'RuntimeError("shape \'[48, 1, 48, 128, 128]\' is invalid for input of size 1")'}
+HOSTCARD {'tag': 'conv_fill_bench2', 'method': 'scatter_ dim1, 40 slots, value', 'median_ms': 590.238, 'min_ms': 590.01, 'max_ms': 590.433}
+HOSTCARD {'tag': 'conv_fill_bench2', 'method': 'scatter_ dim1 reduce=multiply, include_self=False, value 0', 'error': 'TypeError("scatter_() received an invalid combination of arguments - got (int, Tensor, int, include_self=bool, reduce=str), but expected one of:\\n * (int dim, T'}
+HOSTCARD {'tag': 'conv_fill_bench2', 'method': 'index_fill_ dim1, 40 slots', 'median_ms': 10.423, 'min_ms': 10.368, 'max_ms': 10.489}
+Traceback (most recent call last):
+  File "/data/kp1207/sglang/tests/conv_slot_fill_bench2.py", line 71, in <module>
+    "scatter_reduce_multiply": check(lambda: conv.scatter_(1, idx_small, 0, reduce="multiply", include_self=False)),
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/kp1207/sglang/tests/conv_slot_fill_bench2.py", line 51, in check
+    fn()
+  File "/data/kp1207/sglang/tests/conv_slot_fill_bench2.py", line 71, in <lambda>
+    "scatter_reduce_multiply": check(lambda: conv.scatter_(1, idx_small, 0, reduce="multiply", include_self=False)),
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: scatter_() received an invalid combination of arguments - got (int, Tensor, int, include_self=bool, reduce=str), but expected one of:
+ * (int dim, Tensor index, Tensor src)
+ * (int dim, Tensor index, Tensor src, *, str reduce)
+      didn't match because some of the keywords were incorrect: include_self
+ * (int dim, Tensor index, Number value)
+ * (int dim, Tensor index, Number value, *, str reduce)
+      didn't match because some of the keywords were incorrect: include_self
+
+[ERROR] 2026-12-10-10:35:39 (PID:222635, Device:0, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+CPUSTAT-AFTER nr_throttled 17 throttled_time 49869144730 

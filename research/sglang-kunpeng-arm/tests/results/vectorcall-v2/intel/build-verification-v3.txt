@@ -1,0 +1,10 @@
+x86_64
+gcc (GCC) 12.3.1 (openEuler 12.3.1-99.oe2403sp2)
+d4367ec2372a985c4810a03e472f61d219d140efa338b3322605dc379dc86323  Objects/call.c
+a138a93d4669d0dc57c55270097c87c22c158b84c920e2a02fcd3a720805bb52  Objects/typeobject.c
+e2c66752515b397fc56db6c0a79b983754bbb19cbc3c595b45c38eb6b9a71ca1  Include/internal/pycore_call.h
+All 4 tests OK.
+Total tests: run=571 skipped=3
+Result: SUCCESS
+MICROBENCH_COMPLETE
+{"python": "3.11.15 (main, Dec 11 2026, 04:57:51) [GCC 12.3.1 (openEuler 12.3.1-99.oe2403sp2)]"}

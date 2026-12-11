@@ -1,0 +1,12 @@
+      |               ~~~~~~^~~~~~~~~~~~~~~~~~
+      |                     |
+      |                     void*
+-- array 16 MB, cpu on node 4
+memory on node 4 (same) : 
+memory on node 5 (same socket, other cluster): numactl: This system does not support NUMA policy
+memory on node 0 (other socket): numactl: This system does not support NUMA policy
+numactl: This system does not support NUMA policy-- array 256 MB, cpu on node 4
+memory on node 4 (same) : 
+memory on node 5 (same socket, other cluster): 
+memory on node 0 (other socket): 
+numactl: This system does not support NUMA policynumactl: This system does not support NUMA policynumactl: This system does not support NUMA policy

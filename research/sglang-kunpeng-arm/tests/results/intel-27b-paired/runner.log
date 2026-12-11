@@ -1,0 +1,20 @@
+Completed /data/sglang/paired-study/run.MlriFJ/1-base
+/data/sglang/paired-study/run_27b_service_ab.sh: line 14: 32068 Killed                  setsid taskset -c "$cpus" "$py" "$LAUNCHER" --model-path "$MODEL" --device npu --port "$port" --host 127.0.0.1 > "$round/server.log" 2>&1 < /dev/null
+Completed /data/sglang/paired-study/run.MlriFJ/2-pgo
+/data/sglang/paired-study/run_27b_service_ab.sh: line 14: 32804 Killed                  setsid taskset -c "$cpus" "$py" "$LAUNCHER" --model-path "$MODEL" --device npu --port "$port" --host 127.0.0.1 > "$round/server.log" 2>&1 < /dev/null
+Completed /data/sglang/paired-study/run.MlriFJ/3-pgo
+/data/sglang/paired-study/run_27b_service_ab.sh: line 14: 33620 Killed                  setsid taskset -c "$cpus" "$py" "$LAUNCHER" --model-path "$MODEL" --device npu --port "$port" --host 127.0.0.1 > "$round/server.log" 2>&1 < /dev/null
+Completed /data/sglang/paired-study/run.MlriFJ/4-base
+/data/sglang/paired-study/run_27b_service_ab.sh: line 14: 34346 Killed                  setsid taskset -c "$cpus" "$py" "$LAUNCHER" --model-path "$MODEL" --device npu --port "$port" --host 127.0.0.1 > "$round/server.log" 2>&1 < /dev/null
+Completed /data/sglang/paired-study/run.MlriFJ/5-gdn
+/data/sglang/paired-study/run_27b_service_ab.sh: line 14: 34999 Killed                  setsid taskset -c "$cpus" "$py" "$LAUNCHER" --model-path "$MODEL" --device npu --port "$port" --host 127.0.0.1 > "$round/server.log" 2>&1 < /dev/null
+Completed /data/sglang/paired-study/run.MlriFJ/6-base
+/data/sglang/paired-study/run_27b_service_ab.sh: line 14: 35737 Killed                  setsid taskset -c "$cpus" "$py" "$LAUNCHER" --model-path "$MODEL" --device npu --port "$port" --host 127.0.0.1 > "$round/server.log" 2>&1 < /dev/null
+Completed /data/sglang/paired-study/run.MlriFJ/7-w8a8
+/data/sglang/paired-study/run_27b_service_ab.sh: line 14: 36550 Killed                  setsid taskset -c "$cpus" "$py" "$LAUNCHER" --model-path "$MODEL" --device npu --port "$port" --host 127.0.0.1 > "$round/server.log" 2>&1 < /dev/null
+Completed /data/sglang/paired-study/run.MlriFJ/8-w8a8
+/data/sglang/paired-study/run_27b_service_ab.sh: line 14: 37364 Killed                  setsid taskset -c "$cpus" "$py" "$LAUNCHER" --model-path "$MODEL" --device npu --port "$port" --host 127.0.0.1 > "$round/server.log" 2>&1 < /dev/null
+Completed /data/sglang/paired-study/run.MlriFJ/9-base
+/data/sglang/paired-study/run_27b_service_ab.sh: line 14: 38176 Killed                  setsid taskset -c "$cpus" "$py" "$LAUNCHER" --model-path "$MODEL" --device npu --port "$port" --host 127.0.0.1 > "$round/server.log" 2>&1 < /dev/null
+Completed /data/sglang/paired-study/run.MlriFJ/10-gdn
+/data/sglang/paired-study/run_27b_service_ab.sh: line 14: 38992 Killed                  setsid taskset -c "$cpus" "$py" "$LAUNCHER" --model-path "$MODEL" --device npu --port "$port" --host 127.0.0.1 > "$round/server.log" 2>&1 < /dev/null

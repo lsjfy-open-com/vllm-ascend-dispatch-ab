@@ -1,0 +1,14 @@
+== patched
+GDNTAIL patched {"tag": "load", "tensors": 15, "failures": []}
+GDNTAIL patched {"tag": "compare", "merged": "in_proj_qkvz.weight", "checkpoint_shapes": [[10240, 5120], [6144, 5120]], "checkpoint_dtype": "torch.int8", "equals_concatenated": true, "max_abs_diff": 0.0}
+GDNTAIL patched {"tag": "compare", "merged": "in_proj_ba.weight", "checkpoint_shapes": [[48, 5120], [48, 5120]], "equals_concatenated": true, "max_abs_diff": 0.0}
+GDNTAIL patched {"tag": "compare", "merged": "in_proj_qkvz.weight_scale", "checkpoint_shapes": [[10240, 1], [6144, 1]], "checkpoint_dtype": "torch.float32", "equals_concatenated": false, "max_abs_diff": 0.0}
+GDNTAIL patched {"tag": "compare", "merged": "in_proj_ba.weight_scale", "checkpoint_shapes": [[48, 1], [48, 1]], "equals_concatenated": false, "max_abs_diff": 0.0}
+GDNTAIL patched {"tag": "compare", "merged": "in_proj_qkvz.weight_offset", "checkpoint_shapes": [[10240, 1], [6144, 1]], "checkpoint_dtype": "torch.float32", "equals_concatenated": false, "max_abs_diff": 0.0}
+GDNTAIL patched {"tag": "compare", "merged": "in_proj_ba.weight_offset", "checkpoint_shapes": [[48, 1], [48, 1]], "equals_concatenated": false, "max_abs_diff": 0.0}
+GDNTAIL patched {"tag": "shapes", "value_heads": 48, "head_dim": 128, "value_dim": 6144}
+GDNTAIL patched {"tag": "piece", "rows": 1, "out": [1, 5120], "card_calls": 2, "card_by_step": "dynamic_quant,quant_matmul", "other_tensor_calls": 3, "other_by_step": "reshape,reshape,flatten", "replay_us": 94.1}
+GDNTAIL patched {"tag": "piece", "rows": 4, "out": [4, 5120], "card_calls": 2, "card_by_step": "dynamic_quant,quant_matmul", "other_tensor_calls": 3, "other_by_step": "reshape,reshape,flatten", "replay_us": 93.5}
+GDNTAIL patched {"tag": "done"}
+== main
+GDNTAIL main {"tag": "crashed"}

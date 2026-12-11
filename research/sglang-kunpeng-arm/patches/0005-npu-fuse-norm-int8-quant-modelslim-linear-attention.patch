@@ -1,0 +1,53 @@
+diff --git a/python/sglang/srt/models/qwen3_5.py b/python/sglang/srt/models/qwen3_5.py
+index 3f0e4445ce..805c87fbfd 100644
+--- a/python/sglang/srt/models/qwen3_5.py
++++ b/python/sglang/srt/models/qwen3_5.py
+@@ -312,13 +312,25 @@ def _npu_int8_dynamic_quant_format(linear: Optional[nn.Module]) -> str:
+     """Ascend: a projection with w8a8 dynamic INT8 quantization can take the
+     norm's output already quantized, so the norm, its residual add and the
+     quantization run as one operator call. Anything else keeps the plain read.
+-    The class is compared by name to avoid importing the NPU backend here."""
++    The class is compared by name to avoid importing the NPU backend here.
++    A ModelSlim-quantized layer (the offline w8a8 weights) keeps the method on
++    its scheme's `kernel`, so that is looked at as well."""
++    return NPU_INT8_DYNAMIC_QUANT_FORMAT if _is_npu_int8_dynamic_quant(linear) else ""
++
++
++def _is_npu_int8_dynamic_quant(linear: Optional[nn.Module]) -> bool:
+     if not _is_npu or linear is None:
+-        return ""
+-    quant_method = getattr(linear, "quant_method", None)
+-    if type(quant_method).__name__ != "NPUW8A8Int8DynamicLinearMethod":
+-        return ""
+-    return NPU_INT8_DYNAMIC_QUANT_FORMAT
++        return False
++    method = getattr(linear, "quant_method", None)
++    candidates = (
++        method,
++        getattr(method, "kernel", None),
++        getattr(getattr(linear, "scheme", None), "kernel", None),
++    )
++    return any(
++        c is not None and type(c).__name__ == "NPUW8A8Int8DynamicLinearMethod"
++        for c in candidates
++    )
+ 
+ 
+ def _linear_accepts_fp8_tuple(linear: nn.Module) -> bool:
+@@ -1220,8 +1232,14 @@ class Qwen3_5LinearDecoderLayer(nn.Module):
+             # Ascend: fuse each input norm with the quantization of the
+             # projection that reads it, when that projection quantizes itself.
+             # The GatedDeltaNet read feeds two projections (qkvz and the small
+-            # ba gate), so it stays plain; only the FFN read is fused here.
+-            self.attn_quant_format = ""
++            # ba gate); both take the same (quantized, scale) pair, so the read
++            # is fused only when both of them quantize their input themselves.
++            self.attn_quant_format = (
++                NPU_INT8_DYNAMIC_QUANT_FORMAT
++                if _is_npu_int8_dynamic_quant(self.linear_attn.in_proj_qkvz)
++                and _is_npu_int8_dynamic_quant(self.linear_attn.in_proj_ba)
++                else ""
++            )
+             self.ffn_quant_format = _npu_int8_dynamic_quant_format(
+                 getattr(self.mlp, "gate_up_proj", None)
+             )

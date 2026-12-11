@@ -1,0 +1,9 @@
+FULLATT {"tag": "load", "tensors": 25, "loaded": 25, "failures": []}
+FULLATT {"tag": "piece", "rows": 1, "piece": "C norm before MLP + MLP", "shapes": [[1, 5120]], "card_calls": 4, "card_by_step": "add_rms_norm_dynamic_quant,quant_matmul,dequant_swiglu_quant,quant_matmul", "other_tensor_calls": 2, "other_by_step": "flatten,flatten", "replay_us": 128.4}
+FULLATT {"tag": "equal", "rows": 1, "piece": "A entrance + query/key/value projection", "equal": true, "max_abs_diff": 0.0}
+FULLATT {"tag": "equal", "rows": 1, "piece": "C norm before MLP + MLP", "equal": true, "max_abs_diff": 0.0}
+FULLATT {"tag": "split", "rows": 1, "gate_up_dtype": "torch.bfloat16", "act_dtype": "torch.bfloat16", "int8_values": 17408, "int8_differing": 0, "int8_max_abs_diff": 0, "scale_max_rel_diff": 0.0, "dequantized_max_rel_diff": 0.0}
+FULLATT {"tag": "piece", "rows": 64, "piece": "C norm before MLP + MLP", "shapes": [[64, 5120]], "card_calls": 4, "card_by_step": "add_rms_norm_dynamic_quant,quant_matmul,dequant_swiglu_quant,quant_matmul", "other_tensor_calls": 2, "other_by_step": "flatten,flatten", "replay_us": 131.4}
+FULLATT {"tag": "equal", "rows": 64, "piece": "A entrance + query/key/value projection", "equal": true, "max_abs_diff": 0.0}
+FULLATT {"tag": "equal", "rows": 64, "piece": "C norm before MLP + MLP", "equal": true, "max_abs_diff": 0.0}
+FULLATT {"tag": "split", "rows": 64, "gate_up_dtype": "torch.bfloat16", "act_dtype": "torch.bfloat16", "int8_values": 1114112, "int8_differing": 0, "int8_max_abs_diff": 0, "scale_max_rel_diff": 0.0, "dequantized_max_rel_diff": 0.0}

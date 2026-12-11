@@ -1,0 +1,11 @@
+exit=0
+main code=original dispatch=forward
+main rows=1 card_calls=3 card_by_step=add_rms_norm,dynamic_quant,quant_matmul other_tensor_calls=2 other_by_step=to,flatten steps=5 forward_us_with_measuring_mode=107.0
+main rows=4 card_calls=3 card_by_step=add_rms_norm,dynamic_quant,quant_matmul other_tensor_calls=2 other_by_step=to,flatten steps=5 forward_us_with_measuring_mode=107.4
+main rows=64 card_calls=3 card_by_step=add_rms_norm,dynamic_quant,quant_matmul other_tensor_calls=2 other_by_step=to,flatten steps=5 forward_us_with_measuring_mode=109.8
+main code=done
+patched code=patched dispatch=forward
+patched rows=1 card_calls=2 card_by_step=add_rms_norm_dynamic_quant,quant_matmul other_tensor_calls=2 other_by_step=to,flatten steps=4 forward_us_with_measuring_mode=79.6
+patched rows=4 card_calls=2 card_by_step=add_rms_norm_dynamic_quant,quant_matmul other_tensor_calls=2 other_by_step=to,flatten steps=4 forward_us_with_measuring_mode=79.9
+patched rows=64 card_calls=2 card_by_step=add_rms_norm_dynamic_quant,quant_matmul other_tensor_calls=2 other_by_step=to,flatten steps=4 forward_us_with_measuring_mode=81.0
+patched code=done

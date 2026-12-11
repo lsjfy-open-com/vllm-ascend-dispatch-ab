@@ -1,0 +1,92 @@
+PID 93925
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffa4d50000-3fffa5147000 r-xp 00000000 07:11 2228308                    /data/gdn-cpython-study/install-tsv110/lib/libpython3.11.so.1.0
+PID 94219
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffa3b00000-3fffa3ef7000 r-xp 00000000 07:11 2228308                    /data/gdn-cpython-study/install-tsv110/lib/libpython3.11.so.1.0
+PID 94220
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffa7670000-3fffa7a67000 r-xp 00000000 07:11 2228308                    /data/gdn-cpython-study/install-tsv110/lib/libpython3.11.so.1.0
+PID 94221
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffab1d0000-3fffab5c7000 r-xp 00000000 07:11 2228308                    /data/gdn-cpython-study/install-tsv110/lib/libpython3.11.so.1.0
+PID 94362
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffbacb0000-3fffbb0a7000 r-xp 00000000 07:11 2228308                    /data/gdn-cpython-study/install-tsv110/lib/libpython3.11.so.1.0
+PID 94431
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff828c0000-3fff82cb7000 r-xp 00000000 07:11 2228308                    /data/gdn-cpython-study/install-tsv110/lib/libpython3.11.so.1.0
+PID 94432
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff828c0000-3fff82cb7000 r-xp 00000000 07:11 2228308                    /data/gdn-cpython-study/install-tsv110/lib/libpython3.11.so.1.0
+PID 94433
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff828c0000-3fff82cb7000 r-xp 00000000 07:11 2228308                    /data/gdn-cpython-study/install-tsv110/lib/libpython3.11.so.1.0
+PID 94434
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff828c0000-3fff82cb7000 r-xp 00000000 07:11 2228308                    /data/gdn-cpython-study/install-tsv110/lib/libpython3.11.so.1.0
+PID 94435
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff828c0000-3fff82cb7000 r-xp 00000000 07:11 2228308                    /data/gdn-cpython-study/install-tsv110/lib/libpython3.11.so.1.0
+PID 94436
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff828c0000-3fff82cb7000 r-xp 00000000 07:11 2228308                    /data/gdn-cpython-study/install-tsv110/lib/libpython3.11.so.1.0
+PID 94437
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff828c0000-3fff82cb7000 r-xp 00000000 07:11 2228308                    /data/gdn-cpython-study/install-tsv110/lib/libpython3.11.so.1.0
+PID 94438
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff828c0000-3fff82cb7000 r-xp 00000000 07:11 2228308                    /data/gdn-cpython-study/install-tsv110/lib/libpython3.11.so.1.0
+PID 94439
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff828c0000-3fff82cb7000 r-xp 00000000 07:11 2228308                    /data/gdn-cpython-study/install-tsv110/lib/libpython3.11.so.1.0
+PID 94440
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff828c0000-3fff82cb7000 r-xp 00000000 07:11 2228308                    /data/gdn-cpython-study/install-tsv110/lib/libpython3.11.so.1.0
+PID 94443
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff828c0000-3fff82cb7000 r-xp 00000000 07:11 2228308                    /data/gdn-cpython-study/install-tsv110/lib/libpython3.11.so.1.0
+PID 94444
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff828c0000-3fff82cb7000 r-xp 00000000 07:11 2228308                    /data/gdn-cpython-study/install-tsv110/lib/libpython3.11.so.1.0
+PID 94445
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff828c0000-3fff82cb7000 r-xp 00000000 07:11 2228308                    /data/gdn-cpython-study/install-tsv110/lib/libpython3.11.so.1.0
+PID 94446
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff828c0000-3fff82cb7000 r-xp 00000000 07:11 2228308                    /data/gdn-cpython-study/install-tsv110/lib/libpython3.11.so.1.0
+PID 94447
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff828c0000-3fff82cb7000 r-xp 00000000 07:11 2228308                    /data/gdn-cpython-study/install-tsv110/lib/libpython3.11.so.1.0
+PID 94448
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff828c0000-3fff82cb7000 r-xp 00000000 07:11 2228308                    /data/gdn-cpython-study/install-tsv110/lib/libpython3.11.so.1.0
+PID 94449
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff828c0000-3fff82cb7000 r-xp 00000000 07:11 2228308                    /data/gdn-cpython-study/install-tsv110/lib/libpython3.11.so.1.0
+PID 94450
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff828c0000-3fff82cb7000 r-xp 00000000 07:11 2228308                    /data/gdn-cpython-study/install-tsv110/lib/libpython3.11.so.1.0

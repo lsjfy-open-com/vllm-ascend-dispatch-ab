@@ -1,0 +1,2 @@
+{"tag": "tree_core", "page_size": 1, "tokens_per_request": 64, "step_us_median_bs1": 530.3, "per_request_us_median_bs1": 530.3, "step_us_median_bs8": 3095.6, "per_request_us_median_bs8": 387.0, "step_us_median_bs32": 12620.5, "per_request_us_median_bs32": 394.4}
+{"tag": "tree_core", "page_size": 128, "tokens_per_request": 64, "step_us_median_bs1": 51.1, "per_request_us_median_bs1": 51.1, "step_us_median_bs8": 395.4, "per_request_us_median_bs8": 49.4, "step_us_median_bs32": 1562.8, "per_request_us_median_bs32": 48.8}

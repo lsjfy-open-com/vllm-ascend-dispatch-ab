@@ -1,0 +1,27 @@
+server date 2026-12-10T10:08:26
+===== src-main, 带模型的合并规则
+MODEL_MAPPING applied: ['gate_up_proj', 'in_proj_ba', 'in_proj_qkvz', 'qkv_proj']
+LAYER model.layers.0.linear_attn.in_proj_qkvz -> ['model.language_model.layers.0.linear_attn.in_proj_qkv', 'model.language_model.layers.0.linear_attn.in_proj_z'] scheme=ModelSlimW8A8Int8 kernel=NPUW8A8Int8DynamicLinearMethod dynamic=True patched_dete
+LAYER model.layers.0.linear_attn.in_proj_ba -> ['model.language_model.layers.0.linear_attn.in_proj_b', 'model.language_model.layers.0.linear_attn.in_proj_a'] scheme=ModelSlimW8A8Int8 kernel=NPUW8A8Int8DynamicLinearMethod dynamic=True patched_detectio
+LAYER model.layers.3.linear_attn.in_proj_qkvz -> ['model.layers.3.linear_attn.in_proj_qkvz'] scheme=None kernel=NoneType dynamic=None patched_detection=
+LAYER model.layers.3.linear_attn.in_proj_ba -> ['model.layers.3.linear_attn.in_proj_ba'] scheme=None kernel=NoneType dynamic=None patched_detection=
+OTHER lm_head -> ['lm_head'] description=FLOAT
+OTHER model.language_model.embed_tokens -> ['model.language_model.embed_tokens'] description=FLOAT
+===== src-main, 不带模型的合并规则
+LAYER model.layers.0.linear_attn.in_proj_qkvz -> ['model.layers.0.linear_attn.in_proj_qkvz'] scheme=None kernel=NoneType dynamic=None patched_detection=
+LAYER model.layers.0.linear_attn.in_proj_ba -> ['model.layers.0.linear_attn.in_proj_ba'] scheme=None kernel=NoneType dynamic=None patched_detection=
+LAYER model.layers.3.linear_attn.in_proj_qkvz -> ['model.layers.3.linear_attn.in_proj_qkvz'] scheme=None kernel=NoneType dynamic=None patched_detection=
+LAYER model.layers.3.linear_attn.in_proj_ba -> ['model.layers.3.linear_attn.in_proj_ba'] scheme=None kernel=NoneType dynamic=None patched_detection=
+===== src-patched, 带模型的合并规则
+MODEL_MAPPING applied: ['gate_up_proj', 'in_proj_ba', 'in_proj_qkvz', 'qkv_proj']
+LAYER model.layers.0.linear_attn.in_proj_qkvz -> ['model.language_model.layers.0.linear_attn.in_proj_qkv', 'model.language_model.layers.0.linear_attn.in_proj_z'] scheme=ModelSlimW8A8Int8 kernel=NPUW8A8Int8DynamicLinearMethod dynamic=True patched_dete
+LAYER model.layers.0.linear_attn.in_proj_ba -> ['model.language_model.layers.0.linear_attn.in_proj_b', 'model.language_model.layers.0.linear_attn.in_proj_a'] scheme=ModelSlimW8A8Int8 kernel=NPUW8A8Int8DynamicLinearMethod dynamic=True patched_detectio
+LAYER model.layers.3.linear_attn.in_proj_qkvz -> ['model.layers.3.linear_attn.in_proj_qkvz'] scheme=None kernel=NoneType dynamic=None patched_detection=
+LAYER model.layers.3.linear_attn.in_proj_ba -> ['model.layers.3.linear_attn.in_proj_ba'] scheme=None kernel=NoneType dynamic=None patched_detection=
+OTHER lm_head -> ['lm_head'] description=FLOAT
+OTHER model.language_model.embed_tokens -> ['model.language_model.embed_tokens'] description=FLOAT
+===== src-patched, 不带模型的合并规则
+LAYER model.layers.0.linear_attn.in_proj_qkvz -> ['model.language_model.layers.0.linear_attn.in_proj_qkv', 'model.language_model.layers.0.linear_attn.in_proj_z'] scheme=ModelSlimW8A8Int8 kernel=NPUW8A8Int8DynamicLinearMethod dynamic=True patched_dete
+LAYER model.layers.0.linear_attn.in_proj_ba -> ['model.language_model.layers.0.linear_attn.in_proj_b', 'model.language_model.layers.0.linear_attn.in_proj_a'] scheme=ModelSlimW8A8Int8 kernel=NPUW8A8Int8DynamicLinearMethod dynamic=True patched_detectio
+LAYER model.layers.3.linear_attn.in_proj_qkvz -> ['model.layers.3.linear_attn.in_proj_qkvz'] scheme=None kernel=NoneType dynamic=None patched_detection=
+LAYER model.layers.3.linear_attn.in_proj_ba -> ['model.layers.3.linear_attn.in_proj_ba'] scheme=None kernel=NoneType dynamic=None patched_detection=

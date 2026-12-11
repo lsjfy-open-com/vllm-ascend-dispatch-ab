@@ -1,0 +1,12 @@
+gcc (GCC) 12.3.1 (openEuler 12.3.1-99.oe2403sp2)
+f4de1b10bd6c70cbb9fa1cd71fc5038b832747a74ee59d599c69ce4846defb50  /data/gdn-cpython-study/Python-3.11.15.tgz
+ef43cf82e7e81f90c0bf52ef4481a51fcaa42a5399985a74d1b65da6b6d07833  /data/gdn-cpython-study/vectorcall-v2.AmAONa/src/Objects/call.c
+b65001a88ca1947493cdf34bc26f83bce9833296bd4120a56a9dc099d442dd64  /data/gdn-cpython-study/vectorcall-v2.AmAONa/call.v1.c
+be89927e3f3d4d60bf1a1b76e41ee9bf85b5b3c6386e20e4d483853f3c57a20f  /data/gdn-cpython-study/vectorcall-v2.AmAONa/call.v2.c
+All 4 tests OK.
+Total tests: run=571 skipped=3
+Result: SUCCESS
+All 4 tests OK.
+Total tests: run=571 skipped=3
+Result: SUCCESS
+MICROBENCH_COMPLETE

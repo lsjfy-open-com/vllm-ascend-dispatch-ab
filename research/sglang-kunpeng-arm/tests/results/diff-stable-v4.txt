@@ -1,0 +1,50 @@
+DIAG BEGIN 14:39:57 tag=27b-diff-orig-v4 extra_args=[]
+SERVER BEGIN 14:39:57 CPUSTAT-BEFORE nr_throttled 23 throttled_time 68423254820 
+SERVER CMD PYTHONPATH=/data/kp1207/sglang/kernel-dist/site-plus:/data/kp1207/sglang/src-v1/python /data/kp1207/sglang/venv/bin/python -m sglang.launch_server --model-path /data/models/Qwen3.8-27B-w8a8 --device npu --port 30000
+SERVER HEALTH OK after 100s
+SERVERPID 407641
+SERVER END 14:41:38 CPUSTAT-AFTER nr_throttled 23 throttled_time 68423254820 
+[2026-12-10 14:41:34] The server is fired up and ready to roll!
+[2026-12-10 14:41:38 PID407717] Prefill batch, #new-seq: 1, #new-token: 1, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: Fa
+[2026-12-10 14:41:38] INFO:     127.0.0.1:49054 - "GET /health HTTP/1.1" 200 OK
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+== 回答是否稳定 27b-diff-orig-v4
+  提示语第 2 条, 「Passage number 3. The city of」后面: ' Kunming' 的概率 0.9988  ' Dali' 的概率 0.7427  ' Beijing' 的概率 0.0170
+  提示语第 3 条, 「Passage number 4. The city of」后面: ' Kunming' 的概率 0.9990  ' Dali' 的概率 0.6428  ' Beijing' 的概率 0.0117
+  四条一起发, 第 1 条: 6 次里出现 1 种回答 -> 'mber 3. The city of Kunming sits on a high' ×6
+  四条一起发, 第 2 条: 6 次里出现 1 种回答 -> 'mber 4. The city of Kunming sits on a high' ×6
+  四条一起发, 第 3 条: 6 次里出现 1 种回答 -> 'mber 5. The city of Kunming sits on a high' ×6
+  四条一起发, 第 4 条: 6 次里出现 1 种回答 -> 'mber 6. The city of Kunming sits on a high' ×6
+  同样四条逐条单独发: 'mber 3. The city of Kunming sits on a high' ; 'mber 4. The city of Kunming sits on a high' ; 'mber 5. The city of Kunming sits on a high' ; 'mber 6. The city of Kunming sits on a high'
+  读取生成词编号用的请求写法: {'return_logprob': True}
+DIAG END 14:42:33 leftover=0
+DIAG BEGIN 14:42:33 tag=27b-diff-0009-v4 extra_args=[]
+SERVER BEGIN 14:42:33 CPUSTAT-BEFORE nr_throttled 23 throttled_time 68423254820 
+SERVER CMD PYTHONPATH=/data/kp1207/sglang/kernel-dist/site-plus:/data/kp1207/sglang/src-v1-patched/python /data/kp1207/sglang/venv/bin/python -m sglang.launch_server --model-path /data/models/Qwen3.8-27B-w8a8 --device npu --port 30000
+SERVER HEALTH OK after 95s
+SERVERPID 408473
+SERVER END 14:44:10 CPUSTAT-AFTER nr_throttled 23 throttled_time 68423254820 
+[2026-12-10 14:44:09] The server is fired up and ready to roll!
+[2026-12-10 14:44:09 PID408547] Prefill batch, #new-seq: 1, #new-token: 1, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: Fa
+[2026-12-10 14:44:10] INFO:     127.0.0.1:53122 - "GET /health HTTP/1.1" 200 OK
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+== 回答是否稳定 27b-diff-0009-v4
+  提示语第 2 条, 「Passage number 3. The city of」后面: ' Kunming' 的概率 0.9988  ' Dali' 的概率 0.7427  ' Beijing' 的概率 0.0170
+  提示语第 3 条, 「Passage number 4. The city of」后面: ' Kunming' 的概率 0.9990  ' Dali' 的概率 0.6428  ' Beijing' 的概率 0.0117
+  四条一起发, 第 1 条: 6 次里出现 1 种回答 -> 'mber 3. The city of Kunming sits on a high' ×6
+  四条一起发, 第 2 条: 6 次里出现 1 种回答 -> 'mber 4. The city of Kunming sits on a high' ×6
+  四条一起发, 第 3 条: 6 次里出现 1 种回答 -> 'mber 5. The city of Kunming sits on a high' ×6
+  四条一起发, 第 4 条: 6 次里出现 1 种回答 -> 'mber 6. The city of Kunming sits on a high' ×6
+  同样四条逐条单独发: 'mber 3. The city of Kunming sits on a high' ; 'mber 4. The city of Kunming sits on a high' ; 'mber 5. The city of Kunming sits on a high' ; 'mber 6. The city of Kunming sits on a high'
+  读取生成词编号用的请求写法: {'return_logprob': True}
+DIAG END 14:45:04 leftover=0

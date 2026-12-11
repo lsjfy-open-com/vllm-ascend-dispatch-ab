@@ -1,0 +1,92 @@
+PID 30878
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffaf9a0000-3fffafd95000 r-xp 00000000 07:11 2372771                    /data/gdn-cpython-study/vectorcall.X7xmpZ/install/lib/libpython3.11.so.1.0
+PID 31015
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffad330000-3fffad725000 r-xp 00000000 07:11 2372771                    /data/gdn-cpython-study/vectorcall.X7xmpZ/install/lib/libpython3.11.so.1.0
+PID 31016
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffacaf0000-3fffacee5000 r-xp 00000000 07:11 2372771                    /data/gdn-cpython-study/vectorcall.X7xmpZ/install/lib/libpython3.11.so.1.0
+PID 31017
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffa5620000-3fffa5a15000 r-xp 00000000 07:11 2372771                    /data/gdn-cpython-study/vectorcall.X7xmpZ/install/lib/libpython3.11.so.1.0
+PID 31316
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff8b6b0000-3fff8baa5000 r-xp 00000000 07:11 2372771                    /data/gdn-cpython-study/vectorcall.X7xmpZ/install/lib/libpython3.11.so.1.0
+PID 31387
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff841c0000-3fff845b5000 r-xp 00000000 07:11 2372771                    /data/gdn-cpython-study/vectorcall.X7xmpZ/install/lib/libpython3.11.so.1.0
+PID 31388
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff841c0000-3fff845b5000 r-xp 00000000 07:11 2372771                    /data/gdn-cpython-study/vectorcall.X7xmpZ/install/lib/libpython3.11.so.1.0
+PID 31389
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff841c0000-3fff845b5000 r-xp 00000000 07:11 2372771                    /data/gdn-cpython-study/vectorcall.X7xmpZ/install/lib/libpython3.11.so.1.0
+PID 31390
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff841c0000-3fff845b5000 r-xp 00000000 07:11 2372771                    /data/gdn-cpython-study/vectorcall.X7xmpZ/install/lib/libpython3.11.so.1.0
+PID 31391
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff841c0000-3fff845b5000 r-xp 00000000 07:11 2372771                    /data/gdn-cpython-study/vectorcall.X7xmpZ/install/lib/libpython3.11.so.1.0
+PID 31392
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff841c0000-3fff845b5000 r-xp 00000000 07:11 2372771                    /data/gdn-cpython-study/vectorcall.X7xmpZ/install/lib/libpython3.11.so.1.0
+PID 31393
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff841c0000-3fff845b5000 r-xp 00000000 07:11 2372771                    /data/gdn-cpython-study/vectorcall.X7xmpZ/install/lib/libpython3.11.so.1.0
+PID 31394
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff841c0000-3fff845b5000 r-xp 00000000 07:11 2372771                    /data/gdn-cpython-study/vectorcall.X7xmpZ/install/lib/libpython3.11.so.1.0
+PID 31395
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff841c0000-3fff845b5000 r-xp 00000000 07:11 2372771                    /data/gdn-cpython-study/vectorcall.X7xmpZ/install/lib/libpython3.11.so.1.0
+PID 31396
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff841c0000-3fff845b5000 r-xp 00000000 07:11 2372771                    /data/gdn-cpython-study/vectorcall.X7xmpZ/install/lib/libpython3.11.so.1.0
+PID 31397
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff841c0000-3fff845b5000 r-xp 00000000 07:11 2372771                    /data/gdn-cpython-study/vectorcall.X7xmpZ/install/lib/libpython3.11.so.1.0
+PID 31398
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff841c0000-3fff845b5000 r-xp 00000000 07:11 2372771                    /data/gdn-cpython-study/vectorcall.X7xmpZ/install/lib/libpython3.11.so.1.0
+PID 31399
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff841c0000-3fff845b5000 r-xp 00000000 07:11 2372771                    /data/gdn-cpython-study/vectorcall.X7xmpZ/install/lib/libpython3.11.so.1.0
+PID 31400
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff841c0000-3fff845b5000 r-xp 00000000 07:11 2372771                    /data/gdn-cpython-study/vectorcall.X7xmpZ/install/lib/libpython3.11.so.1.0
+PID 31401
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff841c0000-3fff845b5000 r-xp 00000000 07:11 2372771                    /data/gdn-cpython-study/vectorcall.X7xmpZ/install/lib/libpython3.11.so.1.0
+PID 31402
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff841c0000-3fff845b5000 r-xp 00000000 07:11 2372771                    /data/gdn-cpython-study/vectorcall.X7xmpZ/install/lib/libpython3.11.so.1.0
+PID 31403
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff841c0000-3fff845b5000 r-xp 00000000 07:11 2372771                    /data/gdn-cpython-study/vectorcall.X7xmpZ/install/lib/libpython3.11.so.1.0
+PID 31404
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff841c0000-3fff845b5000 r-xp 00000000 07:11 2372771                    /data/gdn-cpython-study/vectorcall.X7xmpZ/install/lib/libpython3.11.so.1.0

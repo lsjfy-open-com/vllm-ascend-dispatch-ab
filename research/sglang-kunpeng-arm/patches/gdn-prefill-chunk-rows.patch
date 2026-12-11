@@ -1,0 +1,29 @@
+--- a/python/sglang/srt/hardware_backend/npu/attention/ascend_gdn_backend.py
++++ b/python/sglang/srt/hardware_backend/npu/attention/ascend_gdn_backend.py
+@@ -54,6 +54,7 @@
+         forward_mode: ForwardMode,
+         spec_info: Optional[Union[EagleDraftInput, EagleVerifyInput]],
+     ):
++        self._gdn_chunk_rows = None
+         cache_indices = self.forward_metadata.mamba_cache_indices
+         self.num_accept_tokens = torch.ones(
+             [bs], dtype=torch.int32, device=cache_indices.device
+@@ -346,14 +347,11 @@
+         g = g.to(torch.float32)  # [T, Nv]
+         scale = k.shape[-1] ** -0.5
+ 
+-        chunk_size = 64
+-        chunk_indices = (
+-            prepare_chunk_indices(cu_seqlens, chunk_size)
+-            if cu_seqlens is not None
+-            else None
+-        )
++        # All GDN layers in this forward share query_start_loc.
++        if self._gdn_chunk_rows is None:
++            self._gdn_chunk_rows = len(prepare_chunk_indices(cu_seqlens, 64))
+         h = k.new_empty(
+-            len(chunk_indices), v.shape[-2], v.shape[-1], k.shape[-1]
++            self._gdn_chunk_rows, v.shape[-2], v.shape[-1], k.shape[-1]
+         )  # [NT, NH, DV, Dk]
+ 
+         core_attn_out, last_recurrent_state = torch.ops.npu.chunk_gated_delta_rule(

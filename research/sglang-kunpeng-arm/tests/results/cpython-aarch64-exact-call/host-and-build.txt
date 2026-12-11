@@ -1,0 +1,13 @@
+f4de1b10bd6c70cbb9fa1cd71fc5038b832747a74ee59d599c69ce4846defb50  /data/gdn-cpython-study/Python-3.11.15.tgz
+31dd8b2513b07b23fec80f7c06771994f1c20beba68960799f3d0a60a12e9ebf  /data/gdn-cpython-study/aarch64-exact-call.E95zqr/aarch64-exact-call-arg-copy-cpython311.patch
+Linux 730527b5ceb4 5.10.0-136.108.0.188.31.oe2203sp1.bclinux.aarch64 #1 SMP Mon May 26 17:50:37 CST 2025 aarch64 aarch64 aarch64 GNU/Linux
+gcc (GCC) 12.3.1 (openEuler 12.3.1-99.oe2403sp2)
+Copyright (C) 2022 Free Software Foundation, Inc.
+build/python-base: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=1c0dc29733daaf4904beed18f059edbb4a7fa1e9, for GNU/Linux 3.7.0, with debug_info, not stripped
+build/python-arm:  ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=6cf30d91456bcfa858012b4abdfca6fcedee7d1f, for GNU/Linux 3.7.0, with debug_info, not stripped
+0x00000000481fd010
+148
+gcc -c  -DNDEBUG -g -fwrapv -O3 -Wall -O3 -g -march=armv8.2-a -mtune=tsv110   -std=c11 -Werror=implicit-function-declaration -fvisibility=hidden  -I/data/gdn-cpython-study/aarch64-exact-call.E95zqr/src/Include/internal -IObjects -IInclude -IPython -I. -I/data/gdn-cpython-study/aarch64-exact-call.E95zqr/src/Include    -DPy_BUILD_CORE -o Python/ceval.o /data/gdn-cpython-study/aarch64-exact-call.E95zqr/src/Python/ceval.c
+pid 99540's current affinity list: 148
+9bc1b137d87eb2569a3a2252f81c89785b5fdea2e8756406e1d70f2878f6d6d7  build/python-base
+a378390ff5f6aba2a5072517b9b939c97c69e6128e68e4a4769543d468c1fed4  build/python-arm

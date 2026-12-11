@@ -1,0 +1,22 @@
+exit=0
+TREE with patch 0005
+QUANT METHODS quantized={'gate_up_proj': 'ModelSlimLinearMethod', 'down_proj': 'ModelSlimLinearMethod'} unquantized={'gate_up_proj': 'UnquantizedLinearMethod', 'down_proj': 'UnquantizedLinearMethod'}
+DETECT modelslim_int8='npu_int8_dynamic' unquantized=''
+PASS  a ModelSlim-wrapped INT8 dynamic-quantized projection is recognised (patch 0001 needs this)  'npu_int8_dynamic'
+PASS  an unquantized projection is not recognised  ''
+PASS  rows=1: plain read sends 5 calls  ['add_rms_norm', 'dynamic_quant', 'quant_matmul', 'dynamic_quant', 'quant_matmul']
+PASS  rows=1: fused read sends 3 calls  ['add_rms_norm_dynamic_quant', 'quant_matmul', 'quant_matmul']
+DIFF rows=1 qkvz=2.2500 ba=2.2500 residual=0.0000; norm output max abs difference 0.03125; int8 values that differ 420 of 2560; scale max rel difference 0.00699
+FAIL  rows=1: both projections' outputs and the residual are the same  max abs difference 2.250000
+TIME rows=1 plain 5433.5 us, fused 4545.7 us (one read plus two projections, nothing computed, includes the measuring mode)
+PASS  rows=4: plain read sends 5 calls  ['add_rms_norm', 'dynamic_quant', 'quant_matmul', 'dynamic_quant', 'quant_matmul']
+PASS  rows=4: fused read sends 3 calls  ['add_rms_norm_dynamic_quant', 'quant_matmul', 'quant_matmul']
+DIFF rows=4 qkvz=2.2500 ba=2.2500 residual=0.0000; norm output max abs difference 0.03125; int8 values that differ 982 of 10240; scale max rel difference 0.00435
+FAIL  rows=4: both projections' outputs and the residual are the same  max abs difference 2.250000
+TIME rows=4 plain 7894.6 us, fused 7027.3 us (one read plus two projections, nothing computed, includes the measuring mode)
+PASS  rows=64: plain read sends 5 calls  ['add_rms_norm', 'dynamic_quant', 'quant_matmul', 'dynamic_quant', 'quant_matmul']
+PASS  rows=64: fused read sends 3 calls  ['add_rms_norm_dynamic_quant', 'quant_matmul', 'quant_matmul']
+DIFF rows=64 qkvz=2.7500 ba=2.7500 residual=0.0000; norm output max abs difference 0.03125; int8 values that differ 15683 of 163840; scale max rel difference 0.00833
+FAIL  rows=64: both projections' outputs and the residual are the same  max abs difference 2.750000
+TIME rows=64 plain 65207.6 us, fused 63096.4 us (one read plus two projections, nothing computed, includes the measuring mode)
+SUMMARY 8 of 11 checks passed; failed: ["rows=1: both projections' outputs and the residual are the same", "rows=4: both projections' outputs and the residual are the same", "rows=64: both projections' outputs and the residual are the same"]

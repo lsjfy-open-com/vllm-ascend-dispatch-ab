@@ -1,0 +1,42 @@
+{"tag": "env", "torch": "2.10.0+cpu", "arch": "aarch64", "width": 5120, "nz": true, "nz_mode": "format_cast_29", "pagesize": 4096, "affinity": [145, 146, 147, 148, 149, 150, 151, 152]}
+{"tag": "ref", "item": "Python 空函数调用", "median": 0.19, "mean": 0.18922999999999998, "min": 0.17, "p90": 0.2, "mean_total": 0.5030686274509804, "mean_total_incl_sync": 0.5895588235294118}
+{"tag": "ref", "item": "1 个数的 CPU 张量加法（调度器，不下发）", "median": 17.155, "mean": 17.5829, "min": 14.85, "p90": 19.65}
+{"tag": "ref", "item": "1 个数的 NPU 张量加法（调度器 + 下发，卡上几乎不算）", "median": 36.75, "mean": 38.111533333333334, "min": 33.3, "p90": 46.07}
+{"tag": "ref", "item": "NPU 上建一个空张量（调度器 + 设备内存分配）", "median": 15.805, "mean": 15.868333333333334, "min": 14.18, "p90": 16.62}
+{"tag": "ref", "item": "scales.flatten()（只做视图，不下发）", "median": 2.32, "mean": 2.3129, "min": 1.92, "p90": 2.5}
+{"tag": "op", "op": "npu_dynamic_quant", "tokens": 1, "mode": "isolated", "median": 47.625, "mean": 48.9963, "min": 44.1, "p90": 56.57}
+{"tag": "op", "op": "npu_dynamic_quant", "tokens": 1, "mode": "back_to_back", "median": 31.735, "mean": 32.6113, "min": 28.94, "p90": 38.68, "mean_total": 33.83775, "mean_total_incl_sync": 34.37483333333333}
+{"tag": "op", "op": "npu_quant_matmul", "tokens": 1, "mode": "isolated", "median": 64.815, "mean": 66.6576, "min": 60.43, "p90": 76.11}
+{"tag": "op", "op": "npu_quant_matmul", "tokens": 1, "mode": "back_to_back", "median": 49.415000000000006, "mean": 51.199799999999996, "min": 45.95, "p90": 60.31, "mean_total": 52.751666666666665, "mean_total_incl_sync": 53.63708333333333}
+{"tag": "op", "op": "npu_dynamic_quant", "tokens": 64, "mode": "isolated", "median": 48.295, "mean": 50.81100000000001, "min": 45.13, "p90": 62.97}
+{"tag": "op", "op": "npu_dynamic_quant", "tokens": 64, "mode": "back_to_back", "median": 31.67, "mean": 32.7765, "min": 28.86, "p90": 39.75, "mean_total": 34.01508333333333, "mean_total_incl_sync": 34.94783333333333}
+{"tag": "op", "op": "npu_quant_matmul", "tokens": 64, "mode": "isolated", "median": 67.945, "mean": 70.0529, "min": 63.43, "p90": 82.19}
+{"tag": "op", "op": "npu_quant_matmul", "tokens": 64, "mode": "back_to_back", "median": 47.995000000000005, "mean": 49.26, "min": 44.7, "p90": 55.75, "mean_total": 50.98775, "mean_total_incl_sync": 51.67541666666667}
+{"tag": "op", "op": "npu_dynamic_quant", "tokens": 256, "mode": "isolated", "median": 48.004999999999995, "mean": 49.4105, "min": 44.31, "p90": 58.05}
+{"tag": "op", "op": "npu_dynamic_quant", "tokens": 256, "mode": "back_to_back", "median": 31.42, "mean": 32.655300000000004, "min": 29.29, "p90": 39.88, "mean_total": 33.97241666666667, "mean_total_incl_sync": 34.7085}
+{"tag": "op", "op": "npu_quant_matmul", "tokens": 256, "mode": "isolated", "median": 67.115, "mean": 68.5974, "min": 63.71, "p90": 76.37}
+{"tag": "op", "op": "npu_quant_matmul", "tokens": 256, "mode": "back_to_back", "median": 47.980000000000004, "mean": 49.367200000000004, "min": 45.05, "p90": 56.56, "mean_total": 50.88691666666667, "mean_total_incl_sync": 51.54408333333333}
+{"tag": "op", "op": "npu_dynamic_quant", "tokens": 1024, "mode": "isolated", "median": 48.95, "mean": 50.5498, "min": 45.89, "p90": 58.28}
+{"tag": "op", "op": "npu_dynamic_quant", "tokens": 1024, "mode": "back_to_back", "median": 32.435, "mean": 33.7471, "min": 29.59, "p90": 40.09, "mean_total": 35.89225, "mean_total_incl_sync": 36.5295}
+{"tag": "op", "op": "npu_quant_matmul", "tokens": 1024, "mode": "isolated", "median": 68.83, "mean": 70.1337, "min": 64.92, "p90": 77.9}
+{"tag": "op", "op": "npu_quant_matmul", "tokens": 1024, "mode": "back_to_back", "median": 49.84, "mean": 51.154700000000005, "min": 46.22, "p90": 56.65, "mean_total": 53.60516666666667, "mean_total_incl_sync": 110.02175000000001}
+{"tag": "pair", "tokens": 64, "mode": "isolated", "keep": false, "median": 110.32, "mean": 112.75299999999999, "min": 104.3, "p90": 122.57}
+{"tag": "pair", "tokens": 64, "mode": "isolated", "keep": true, "median": 124.715, "mean": 148.0668, "min": 110.79, "p90": 203.4}
+{"tag": "pair", "tokens": 64, "mode": "back_to_back", "keep": false, "median": 84.22, "mean": 85.91, "min": 79.2, "p90": 93.52, "mean_total": 88.43033333333332, "mean_total_incl_sync": 89.06508333333333}
+{"tag": "pair", "tokens": 64, "mode": "back_to_back", "keep": true, "median": 85.425, "mean": 88.1027, "min": 80.3, "p90": 97.3, "mean_total": 89.88158333333334, "mean_total_incl_sync": 90.491}
+{"tag": "pair", "tokens": 256, "mode": "isolated", "keep": false, "median": 106.30000000000001, "mean": 108.6514, "min": 101.83, "p90": 118.17}
+{"tag": "pair", "tokens": 256, "mode": "isolated", "keep": true, "median": 112.22, "mean": 149.2542, "min": 106.15, "p90": 194.12}
+{"tag": "pair", "tokens": 256, "mode": "back_to_back", "keep": false, "median": 84.825, "mean": 86.7658, "min": 79.83, "p90": 94.99, "mean_total": 89.25133333333333, "mean_total_incl_sync": 89.89533333333334}
+{"tag": "pair", "tokens": 256, "mode": "back_to_back", "keep": true, "median": 85.17, "mean": 86.5581, "min": 78.58, "p90": 95.09, "mean_total": 88.89408333333334, "mean_total_incl_sync": 89.46325}
+{"tag": "busy", "item": "卡上已排 120 个任务时，再发一组量化 + 矩阵乘", "median": 81.94, "min": 77.25}
+{"tag": "graph", "item": "录入 + 重放", "supported": true, "tokens": 64, "output_same": true}
+{"tag": "graph", "item": "一组量化 + 矩阵乘的图重放", "mode": "isolated", "median": 21.57, "mean": 22.1688, "min": 18.94, "p90": 23.93}
+{"tag": "graph", "item": "一组量化 + 矩阵乘的图重放", "mode": "back_to_back", "median": 11.59, "mean": 11.8991, "min": 10.49, "p90": 13.33, "mean_total": 12.788666666666668, "mean_total_incl_sync": 40.22141666666666}
+{"tag": "graph", "item": "10 组连成一张图的重放", "per_group_back_to_back": null, "median": 11.41, "mean": 11.7654, "min": 10.57, "p90": 13.21, "mean_total": 16.312, "mean_total_incl_sync": 318.9551666666667}
+{"tag": "graph", "item": "20 组连成一张图的重放", "median": 11.36, "mean": 11.6593, "min": 10.39, "p90": 12.91, "mean_total": 16.368916666666667, "mean_total_incl_sync": 623.3359166666667}
+{"tag": "entry", "arch": "aarch64", "tokens": 64, "mode": "isolated", "entry": "generic", "median": 96.88, "mean": 99.5419}
+{"tag": "entry", "arch": "aarch64", "tokens": 64, "mode": "isolated", "entry": "cached_overload", "median": 103.91, "mean": 106.06825}
+{"tag": "entry", "arch": "aarch64", "tokens": 64, "mode": "isolated", "entry": "native", "median": 69.64500000000001, "mean": 72.0857}
+{"tag": "entry", "arch": "aarch64", "tokens": 64, "mode": "back_to_back", "entry": "generic", "median": 76.83, "mean": 78.7042}
+{"tag": "entry", "arch": "aarch64", "tokens": 64, "mode": "back_to_back", "entry": "cached_overload", "median": 83.07, "mean": 84.69165000000001}
+{"tag": "entry", "arch": "aarch64", "tokens": 64, "mode": "back_to_back", "entry": "native", "median": 52.755, "mean": 54.63825}

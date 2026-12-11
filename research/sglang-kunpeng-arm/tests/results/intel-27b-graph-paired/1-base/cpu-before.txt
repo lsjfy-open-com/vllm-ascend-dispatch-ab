@@ -1,0 +1,6 @@
+usage_usec 3273569910
+user_usec 2851548723
+system_usec 422021187
+nr_periods 32215
+nr_throttled 234
+throttled_usec 29633781

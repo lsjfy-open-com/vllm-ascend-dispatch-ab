@@ -1,0 +1,9 @@
+CPUSTAT-BEFORE nr_throttled 19 throttled_time 55244656880 
+[W1210 10:56:17.331322830 NPUCachingAllocator.cpp:204] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+HOSTCARD {'tag': 'conv_fill_bench3', 'method': 'index_fill_ dim1 (sglang today)', 'median_ms': 15.018, 'min_ms': 14.993, 'max_ms': 15.058, 'only_chosen_slot_cleared': True}
+HOSTCARD {'tag': 'conv_fill_bench3', 'method': 'index_put_ with a scalar: conv[:, idx64] = 0', 'median_ms': 4.097, 'min_ms': 4.072, 'max_ms': 4.126, 'only_chosen_slot_cleared': True}
+HOSTCARD {'tag': 'conv_fill_bench3', 'method': 'index_put_ with a zeros tensor: conv[:, idx64] = zeros', 'error': "RuntimeError('shape mismatch: value tensor of shape [48, 48, 128, 128] cannot be broadcast to indexing result of shape [48, 1, 48, 128, 128]\\n[ERROR] 2026-12-10-10:56:19 (PID:237432, Device:0, RankID:"}
+HOSTCARD {'tag': 'conv_fill_bench3', 'method': 'npu_scatter_nd_update_ with (layer, slot) pairs', 'median_ms': 0.112, 'min_ms': 0.109, 'max_ms': 0.121, 'only_chosen_slot_cleared': True}
+HOSTCARD {'tag': 'conv_fill_bench3', 'method': 'npu_scatter_list_ dim1', 'error': "RuntimeError('npu::npu_scatter_list_() Expected a value of type \\'List[Tensor]\\' for argument \\'input\\' but instead found type \\'Tensor\\'.\\nPosition: 0\\nValue: tensor([[[[[1., 1., 1.,  ..., 1., 1., 1."}
+HOSTCARD {'tag': 'conv_fill_bench3', 'method': 'torch_npu.scatter_update_ dim1', 'median_ms': 0.862, 'min_ms': 0.855, 'max_ms': 0.872, 'only_chosen_slot_cleared': False}
+CPUSTAT-AFTER nr_throttled 19 throttled_time 55244656880 

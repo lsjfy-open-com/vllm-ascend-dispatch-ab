@@ -1,0 +1,52 @@
+##### A: 4B 默认设置（逐词生成用图回放）
+DIAG BEGIN 13:36:20 tag=4b-graph-v1 extra_args=[]
+SERVER BEGIN 13:36:20 CPUSTAT-BEFORE nr_throttled 23 throttled_time 68423254820 
+SERVER CMD PYTHONPATH=/data/kp1207/sglang/kernel-dist/site-plus:/data/kp1207/sglang/src-v1/python /data/kp1207/sglang/venv/bin/python -m sglang.launch_server --model-path /mnt/moark-models/Qwen3.5-4B --device npu --port 30000
+SERVER HEALTH OK after 75s
+SERVERPID 394040
+SERVER END 13:37:36 CPUSTAT-AFTER nr_throttled 23 throttled_time 68423254820 
+[2026-12-10 13:37:34] The server is fired up and ready to roll!
+[2026-12-10 13:37:35 PID394111] Prefill batch, #new-seq: 1, #new-token: 1, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: Fa
+[2026-12-10 13:37:36] INFO:     127.0.0.1:53586 - "GET /health HTTP/1.1" 200 OK
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+Traceback (most recent call last):
+  File "/data/kp1207/sglang/tests/diag_client.py", line 98, in <module>
+    lp, _ = call(ids)
+            ^^^^^^^^^
+  File "/data/kp1207/sglang/tests/diag_client.py", line 73, in call
+    lp_in = [0.0] + [float(e[0]) for e in inp]
+                     ^^^^^^^^^^^
+TypeError: float() argument must be a string or a real number, not 'NoneType'
+[ERROR] 2026-12-10-13:37:48 (PID:394577, Device:-1, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+DIAG END 13:38:06 leftover=0
+##### B: 4B 关掉逐词生成的图回放
+DIAG BEGIN 13:38:06 tag=4b-nograph-v1 extra_args=[--disable-decode-cuda-graph]
+SERVER BEGIN 13:38:06 CPUSTAT-BEFORE nr_throttled 23 throttled_time 68423254820 
+SERVER CMD PYTHONPATH=/data/kp1207/sglang/kernel-dist/site-plus:/data/kp1207/sglang/src-v1/python /data/kp1207/sglang/venv/bin/python -m sglang.launch_server --model-path /mnt/moark-models/Qwen3.5-4B --device npu --port 30000
+SERVER HEALTH OK after 70s
+SERVERPID 394644
+SERVER END 13:39:17 CPUSTAT-AFTER nr_throttled 23 throttled_time 68423254820 
+[2026-12-10 13:39:14] The server is fired up and ready to roll!
+[2026-12-10 13:39:17 PID394716] Prefill batch, #new-seq: 1, #new-token: 1, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: Fa
+[2026-12-10 13:39:17] INFO:     127.0.0.1:42368 - "GET /health HTTP/1.1" 200 OK
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+Traceback (most recent call last):
+  File "/data/kp1207/sglang/tests/diag_client.py", line 98, in <module>
+    lp, _ = call(ids)
+            ^^^^^^^^^
+  File "/data/kp1207/sglang/tests/diag_client.py", line 73, in call
+    lp_in = [0.0] + [float(e[0]) for e in inp]
+                     ^^^^^^^^^^^
+TypeError: float() argument must be a string or a real number, not 'NoneType'
+[ERROR] 2026-12-10-13:39:30 (PID:394914, Device:-1, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+DIAG END 13:39:48 leftover=0

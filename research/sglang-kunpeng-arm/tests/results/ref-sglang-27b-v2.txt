@@ -1,0 +1,320 @@
+CPUSTAT-BEFORE nr_throttled 23 throttled_time 68423254820 
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+INFO 12-10 13:08:17 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-10 13:08:17 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-10 13:08:17 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-10 13:08:17 [__init__.py:272] Platform plugin ascend is activated
+INFO 12-10 13:08:17 [platform.py:74] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+[2026-12-10 13:08:25] Ignore import error when loading sglang.srt.multimodal.processors.bailing_mm: No module named 'acl'
+[2026-12-10 13:08:25] Ignore import error when loading sglang.srt.multimodal.processors.deepseek_ocr: No module named 'acl'
+[2026-12-10 13:08:25] Ignore import error when loading sglang.srt.multimodal.processors.deepseek_v41: No module named 'acl'
+[2026-12-10 13:08:25] Ignore import error when loading sglang.srt.multimodal.processors.deepseek_vl_v2: No module named 'acl'
+[2026-12-10 13:08:25] Ignore import error when loading sglang.srt.multimodal.processors.dots_vlm: No module named 'acl'
+[2026-12-10 13:08:25] Ignore import error when loading sglang.srt.multimodal.processors.ernie45_vl: No module named 'acl'
+[2026-12-10 13:08:25] Ignore import error when loading sglang.srt.multimodal.processors.glm4v: No module named 'acl'
+[2026-12-10 13:08:25] Ignore import error when loading sglang.srt.multimodal.processors.kimi_k25: No module named 'acl'
+[2026-12-10 13:08:26] Ignore import error when loading sglang.srt.multimodal.processors.kimi_k3: No module named 'acl'
+[2026-12-10 13:08:26] Ignore import error when loading sglang.srt.multimodal.processors.kimi_vl: No module named 'acl'
+[2026-12-10 13:08:26] Ignore import error when loading sglang.srt.multimodal.processors.lightonocr: No module named 'acl'
+[2026-12-10 13:08:26] torchcodec is unavailable; video audio-track detection and audio decoding via AudioDecoder are disabled: No module named 'torchcodec'
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch_npu/contrib/transfer_to_npu.py:429: ImportWarning: 
+    *************************************************************************************************************
+    The torch.Tensor.cuda and torch.nn.Module.cuda are replaced with torch.Tensor.npu and torch.nn.Module.npu now..
+    The torch.cuda.DoubleTensor is replaced with torch.npu.FloatTensor cause the double type is not supported now..
+    The backend in torch.distributed.init_process_group set to hccl now..
+    The torch.cuda.* and torch.cuda.amp.* are replaced with torch.npu.* and torch.npu.amp.* now..
+    The device parameters have been replaced with npu in the function below:
+    torch.logspace, torch.randint, torch.hann_window, torch.rand, torch.full_like, torch.ones_like, torch.rand_like, torch.randperm, torch.arange, torch.frombuffer, torch.normal, torch._empty_per_channel_affine_quantized, torch.empty_strided, torch.empty_like, torch.scalar_tensor, torch.tril_indices, torch.bartlett_window, torch.ones, torch.sparse_coo_tensor, torch.randn, torch.kaiser_window, torch.tensor, torch.triu_indices, torch.as_tensor, torch.zeros, torch.randint_like, torch.full, torch.eye, torch._sparse_csr_tensor_unsafe, torch.empty, torch._sparse_coo_tensor_unsafe, torch.blackman_window, torch.zeros_like, torch.range, torch.sparse_csr_tensor, torch.randn_like, torch.from_file, torch._cudnn_init_dropout_state, torch._empty_affine_quantized, torch.linspace, torch.hamming_window, torch.empty_quantized, torch._pin_memory, torch.load, torch.set_default_device, torch.get_device_module, torch.sparse_compressed_tensor, torch.Tensor.new_empty, torch.Tensor.new_empty_strided, torch.Tensor.new_full, torch.Tensor.new_ones, torch.Tensor.new_tensor, torch.Tensor.new_zeros, torch.Tensor.to, torch.Tensor.pin_memory, torch.nn.Module.to, torch.nn.Module.to_empty
+    *************************************************************************************************************
+    
+  warnings.warn(msg, ImportWarning)
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch_npu/contrib/transfer_to_npu.py:340: RuntimeWarning: torch.jit.script and torch.jit.script_method will be disabled by transfer_to_npu, which currently does not support them. If you need to enable them, please do not use transfer_to_npu.
+  warnings.warn(msg, RuntimeWarning)
+[2026-12-10 13:08:27] Ignore import error when loading sglang.srt.multimodal.processors.paddleocr_vlm: No module named 'acl'
+[2026-12-10 13:08:27] Ignore import error when loading sglang.srt.multimodal.processors.pixtral: No module named 'acl'
+[2026-12-10 13:08:27] Ignore import error when loading sglang.srt.multimodal.processors.unlimited_ocr: No module named 'acl'
+[2026-12-10 13:08:27] Ignore import error when loading sglang.srt.multimodal.processors.unlimited_ocr_v2: No module named 'acl'
+[2026-12-10 13:08:28] Ignore import error when loading sglang.srt.models.bailing_mm_v3: No module named 'acl'
+[2026-12-10 13:08:28] Ignore import error when loading sglang.srt.models.bailing_moe_linear: No module named 'acl'
+[2026-12-10 13:08:28] Ignore import error when loading sglang.srt.models.bailing_moe_nextn: No module named 'acl'
+[2026-12-10 13:08:28] Ignore import error when loading sglang.srt.models.bailing_moe_v3: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.deepseek_nextn: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.deepseek_ocr: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.deepseek_v2: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.deepseek_v4: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.deepseek_v4_boundary: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.deepseek_v4_dspark: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.deepseek_v4_mhc: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.deepseek_v4_nextn: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.deepseek_v4_platform_stage: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.deepseek_v4_replay_tail: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.deepseek_vl2: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.dflash: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.dots_vlm: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.dspark: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.dspark_minimax: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.ernie4: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.ernie45_moe_vl: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.ernie45_vl: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.ernie4_eagle: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.ernie55: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.ernie55_dspark: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.ernie55_nextn: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.falcon_mamba: cannot import name 'causal_conv1d_fn_triton' from 'sglang.srt.layers.attention.mamba.mamba' (/data/kp1207/sglang/src-v1/python/sglang/srt/layers/attention/mamba/mamba.py)
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.gigachat35: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.gigachat35_mtp: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.glm4_moe: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.glm4_moe_lite: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.glm4_moe_lite_nextn: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.glm4_moe_nextn: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.glm4v_moe: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.glm5_next: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.glm5_next_nextn: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.hunyuan_v4: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.hunyuan_v4_nextn: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.kimi_k25: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.kimi_k25_eagle3: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.kimi_k3: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.kimi_linear: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.kimi_vl: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.lfm2_dspark: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.lightonocr: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.lilicorr: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.longcat_flash: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.longcat_flash_nextn: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.mamba: cannot import name 'causal_conv1d_fn_triton' from 'sglang.srt.layers.attention.mamba.mamba' (/data/kp1207/sglang/src-v1/python/sglang/srt/layers/attention/mamba/mamba.py)
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.mindspore: No module named 'mindspore'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.mistral_large_3: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.mistral_large_3_eagle: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.paddleocr_vl: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.pixtral: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.unlimited_ocr: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.unlimited_ocr_v2: No module named 'acl'
+[2026-12-10 13:08:29] Ignore import error when loading sglang.srt.models.xing4_0: No module named 'acl'
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+INFO 12-10 13:08:42 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-10 13:08:42 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-10 13:08:42 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-10 13:08:42 [__init__.py:272] Platform plugin ascend is activated
+INFO 12-10 13:08:42 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-10 13:08:42 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-10 13:08:42 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-10 13:08:42 [__init__.py:272] Platform plugin ascend is activated
+INFO 12-10 13:08:42 [platform.py:74] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+INFO 12-10 13:08:42 [platform.py:74] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+Error in sys.excepthook:
+Traceback (most recent call last):
+  File "/usr/local/python3.12.16/lib/python3.12/site-packages/torch_npu/utils/_error_code.py", line 121, in _excepthook
+    self._origin_excepthook(exc_type, exc, *args)
+  File "/usr/local/python3.12.16/lib/python3.12/site-packages/torch_npu/utils/_error_code.py", line 121, in _excepthook
+    self._origin_excepthook(exc_type, exc, *args)
+  File "/usr/local/python3.12.16/lib/python3.12/site-packages/torch_npu/utils/_error_code.py", line 121, in _excepthook
+    self._origin_excepthook(exc_type, exc, *args)
+  [Previous line repeated 997 more times]
+RecursionError: maximum recursion depth exceeded
+
+Original exception was:
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/local/python3.12.16/lib/python3.12/multiprocessing/spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.16/lib/python3.12/multiprocessing/spawn.py", line 131, in _main
+    prepare(preparation_data)
+  File "/usr/local/python3.12.16/lib/python3.12/multiprocessing/spawn.py", line 246, in prepare
+    _fixup_main_from_path(data['init_main_from_path'])
+  File "/usr/local/python3.12.16/lib/python3.12/multiprocessing/spawn.py", line 297, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/data/kp1207/sglang/tests/ref_sglang.py", line 24, in <module>
+    eng = Engine(model_path=model, device="npu", dtype="bfloat16", mem_fraction_static=0.85, max_running_requests=4,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/kp1207/sglang/src-v1/python/sglang/srt/entrypoints/engine.py", line 359, in __init__
+    ) = self._launch_subprocesses(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/kp1207/sglang/src-v1/python/sglang/srt/entrypoints/engine.py", line 1292, in _launch_subprocesses
+    scheduler_init_result, scheduler_procs = cls._launch_scheduler_processes(
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/kp1207/sglang/src-v1/python/sglang/srt/entrypoints/engine.py", line 980, in _launch_scheduler_processes
+    proc.start()
+  File "/usr/local/python3.12.16/lib/python3.12/multiprocessing/process.py", line 121, in start
+    self._popen = self._Popen(self)
+                  ^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.16/lib/python3.12/multiprocessing/context.py", line 224, in _Popen
+    return _default_context.get_context().Process._Popen(process_obj)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.16/lib/python3.12/multiprocessing/context.py", line 289, in _Popen
+    return Popen(process_obj)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.16/lib/python3.12/multiprocessing/popen_spawn_posix.py", line 32, in __init__
+    super().__init__(process_obj)
+  File "/usr/local/python3.12.16/lib/python3.12/multiprocessing/popen_fork.py", line 19, in __init__
+    self._launch(process_obj)
+  File "/usr/local/python3.12.16/lib/python3.12/multiprocessing/popen_spawn_posix.py", line 42, in _launch
+    prep_data = spawn.get_preparation_data(process_obj._name)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.16/lib/python3.12/multiprocessing/spawn.py", line 164, in get_preparation_data
+    _check_not_importing_main()
+  File "/usr/local/python3.12.16/lib/python3.12/multiprocessing/spawn.py", line 140, in _check_not_importing_main
+    raise RuntimeError('''
+RuntimeError: 
+        An attempt has been made to start a new process before the
+        current process has finished its bootstrapping phase.
+
+        This probably means that you are not using fork to start your
+        child processes and you have forgotten to use the proper idiom
+        in the main module:
+
+            if __name__ == '__main__':
+                freeze_support()
+                ...
+
+        The "freeze_support()" line can be omitted if the program
+        is not going to be frozen to produce an executable.
+
+        To fix this issue, refer to the "Safe importing of main module"
+        section in https://docs.python.org/3/library/multiprocessing.html
+        
+Error in sys.excepthook:
+Traceback (most recent call last):
+  File "/usr/local/python3.12.16/lib/python3.12/site-packages/torch_npu/utils/_error_code.py", line 121, in _excepthook
+    self._origin_excepthook(exc_type, exc, *args)
+  File "/usr/local/python3.12.16/lib/python3.12/site-packages/torch_npu/utils/_error_code.py", line 121, in _excepthook
+    self._origin_excepthook(exc_type, exc, *args)
+  File "/usr/local/python3.12.16/lib/python3.12/site-packages/torch_npu/utils/_error_code.py", line 121, in _excepthook
+    self._origin_excepthook(exc_type, exc, *args)
+  [Previous line repeated 997 more times]
+RecursionError: maximum recursion depth exceeded
+
+Original exception was:
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/local/python3.12.16/lib/python3.12/multiprocessing/spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.16/lib/python3.12/multiprocessing/spawn.py", line 131, in _main
+    prepare(preparation_data)
+  File "/usr/local/python3.12.16/lib/python3.12/multiprocessing/spawn.py", line 246, in prepare
+    _fixup_main_from_path(data['init_main_from_path'])
+  File "/usr/local/python3.12.16/lib/python3.12/multiprocessing/spawn.py", line 297, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/data/kp1207/sglang/tests/ref_sglang.py", line 24, in <module>
+    eng = Engine(model_path=model, device="npu", dtype="bfloat16", mem_fraction_static=0.85, max_running_requests=4,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/kp1207/sglang/src-v1/python/sglang/srt/entrypoints/engine.py", line 359, in __init__
+    ) = self._launch_subprocesses(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/kp1207/sglang/src-v1/python/sglang/srt/entrypoints/engine.py", line 1292, in _launch_subprocesses
+    scheduler_init_result, scheduler_procs = cls._launch_scheduler_processes(
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/kp1207/sglang/src-v1/python/sglang/srt/entrypoints/engine.py", line 980, in _launch_scheduler_processes
+    proc.start()
+  File "/usr/local/python3.12.16/lib/python3.12/multiprocessing/process.py", line 121, in start
+    self._popen = self._Popen(self)
+                  ^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.16/lib/python3.12/multiprocessing/context.py", line 224, in _Popen
+    return _default_context.get_context().Process._Popen(process_obj)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.16/lib/python3.12/multiprocessing/context.py", line 289, in _Popen
+    return Popen(process_obj)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.16/lib/python3.12/multiprocessing/popen_spawn_posix.py", line 32, in __init__
+    super().__init__(process_obj)
+  File "/usr/local/python3.12.16/lib/python3.12/multiprocessing/popen_fork.py", line 19, in __init__
+    self._launch(process_obj)
+  File "/usr/local/python3.12.16/lib/python3.12/multiprocessing/popen_spawn_posix.py", line 42, in _launch
+    prep_data = spawn.get_preparation_data(process_obj._name)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.16/lib/python3.12/multiprocessing/spawn.py", line 164, in get_preparation_data
+    _check_not_importing_main()
+  File "/usr/local/python3.12.16/lib/python3.12/multiprocessing/spawn.py", line 140, in _check_not_importing_main
+    raise RuntimeError('''
+RuntimeError: 
+        An attempt has been made to start a new process before the
+        current process has finished its bootstrapping phase.
+
+        This probably means that you are not using fork to start your
+        child processes and you have forgotten to use the proper idiom
+        in the main module:
+
+            if __name__ == '__main__':
+                freeze_support()
+                ...
+
+        The "freeze_support()" line can be omitted if the program
+        is not going to be frozen to produce an executable.
+
+        To fix this issue, refer to the "Safe importing of main module"
+        section in https://docs.python.org/3/library/multiprocessing.html
+        
+[ERROR] 2026-12-10-13:08:50 (PID:385591, Device:-1, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+[ERROR] 2026-12-10-13:08:50 (PID:385590, Device:-1, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+Error in sys.excepthook:
+Traceback (most recent call last):
+  File "/usr/local/python3.12.16/lib/python3.12/site-packages/torch_npu/utils/_error_code.py", line 121, in _excepthook
+    self._origin_excepthook(exc_type, exc, *args)
+  File "/usr/local/python3.12.16/lib/python3.12/site-packages/torch_npu/utils/_error_code.py", line 121, in _excepthook
+    self._origin_excepthook(exc_type, exc, *args)
+  File "/usr/local/python3.12.16/lib/python3.12/site-packages/torch_npu/utils/_error_code.py", line 121, in _excepthook
+    self._origin_excepthook(exc_type, exc, *args)
+  [Previous line repeated 997 more times]
+RecursionError: maximum recursion depth exceeded
+
+Original exception was:
+Traceback (most recent call last):
+  File "/data/kp1207/sglang/src-v1/python/sglang/srt/entrypoints/engine.py", line 2089, in _wait_for_scheduler_ready
+    data = scheduler_pipe_readers[i].recv()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.16/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.16/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/usr/local/python3.12.16/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/data/kp1207/sglang/tests/ref_sglang.py", line 24, in <module>
+    eng = Engine(model_path=model, device="npu", dtype="bfloat16", mem_fraction_static=0.85, max_running_requests=4,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/kp1207/sglang/src-v1/python/sglang/srt/entrypoints/engine.py", line 359, in __init__
+    ) = self._launch_subprocesses(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/kp1207/sglang/src-v1/python/sglang/srt/entrypoints/engine.py", line 1426, in _launch_subprocesses
+    scheduler_init_result.wait_for_ready()
+  File "/data/kp1207/sglang/src-v1/python/sglang/srt/entrypoints/engine.py", line 1019, in wait_for_ready
+    infos = _wait_for_scheduler_ready(scheduler_pipe_readers, scheduler_procs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/kp1207/sglang/src-v1/python/sglang/srt/entrypoints/engine.py", line 2091, in _wait_for_scheduler_ready
+    raise _scheduler_died_error(i, scheduler_procs[i])
+RuntimeError: Rank 0 scheduler died during initialization (exit code: 1). If exit code is -9 (SIGKILL), a common cause is the OS OOM killer. Run `dmesg -T | grep -i oom` to check.
+[ERROR] 2026-12-10-13:08:55 (PID:385280, Device:-1, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+CPUSTAT-AFTER nr_throttled 23 throttled_time 68423254820 

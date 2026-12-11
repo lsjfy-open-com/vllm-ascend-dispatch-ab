@@ -1,0 +1,20 @@
+== patched exit=0
+FULLATT {"tag": "load", "tensors": 25, "loaded": 25, "failures": []}
+FULLATT {"tag": "formats", "attn": "npu_int8_dynamic", "ffn": "npu_int8_dynamic", "has_patch": true, "gate": true, "refreshes_rope": true}
+FULLATT {"tag": "piece", "rows": 1, "piece": "A entrance + query/key/value projection", "shapes": [[1, 14336]], "card_calls": 2, "card_by_step": "add_rms_norm_dynamic_quant,quant_matmul", "other_tensor_calls": 1, "other_by_step": "flatten", "replay_us": 65.2}
+FULLATT {"tag": "piece", "rows": 1, "piece": "B output projection (the output-gate multiply before it is not recordable here)", "shapes": [[1, 5120]], "card_calls": 2, "card_by_step": "dynamic_quant,quant_matmul", "other_tensor_calls": 1, "other_by_step": "flatten", "replay_us": 61.3}
+FULLATT {"tag": "piece", "rows": 1, "piece": "C norm before MLP + MLP", "shapes": [[1, 5120]], "card_calls": 4, "card_by_step": "add_rms_norm_dynamic_quant,quant_matmul,dequant_swiglu_quant,quant_matmul", "other_tensor_calls": 2, "other_by_step": "flatten,flatten", "replay_us": 126.3}
+FULLATT {"tag": "piece", "rows": 4, "piece": "A entrance + query/key/value projection", "shapes": [[4, 14336]], "card_calls": 2, "card_by_step": "add_rms_norm_dynamic_quant,quant_matmul", "other_tensor_calls": 1, "other_by_step": "flatten", "replay_us": 65.5}
+FULLATT {"tag": "piece", "rows": 4, "piece": "B output projection (the output-gate multiply before it is not recordable here)", "shapes": [[4, 5120]], "card_calls": 2, "card_by_step": "dynamic_quant,quant_matmul", "other_tensor_calls": 1, "other_by_step": "flatten", "replay_us": 61.3}
+FULLATT {"tag": "piece", "rows": 4, "piece": "C norm before MLP + MLP", "shapes": [[4, 5120]], "card_calls": 4, "card_by_step": "add_rms_norm_dynamic_quant,quant_matmul,dequant_swiglu_quant,quant_matmul", "other_tensor_calls": 2, "other_by_step": "flatten,flatten", "replay_us": 127.1}
+FULLATT {"tag": "done"}
+== main exit=0
+FULLATT {"tag": "load", "tensors": 25, "loaded": 25, "failures": []}
+FULLATT {"tag": "formats", "attn": "", "ffn": "", "has_patch": false, "gate": true, "refreshes_rope": true}
+FULLATT {"tag": "piece", "rows": 1, "piece": "A entrance + query/key/value projection", "shapes": [[1, 14336]], "card_calls": 3, "card_by_step": "add_rms_norm,dynamic_quant,quant_matmul", "other_tensor_calls": 2, "other_by_step": "to,flatten", "replay_us": 116.1}
+FULLATT {"tag": "piece", "rows": 1, "piece": "B output projection (the output-gate multiply before it is not recordable here)", "shapes": [[1, 5120]], "card_calls": 2, "card_by_step": "dynamic_quant,quant_matmul", "other_tensor_calls": 1, "other_by_step": "flatten", "replay_us": 61.2}
+FULLATT {"tag": "piece", "rows": 1, "piece": "C norm before MLP + MLP", "shapes": [[1, 5120]], "card_calls": 6, "card_by_step": "add_rms_norm,dynamic_quant,quant_matmul,swiglu,dynamic_quant,quant_matmul", "other_tensor_calls": 3, "other_by_step": "to,flatten,flatten", "replay_us": 180.1}
+FULLATT {"tag": "piece", "rows": 4, "piece": "A entrance + query/key/value projection", "shapes": [[4, 14336]], "card_calls": 3, "card_by_step": "add_rms_norm,dynamic_quant,quant_matmul", "other_tensor_calls": 2, "other_by_step": "to,flatten", "replay_us": 116.2}
+FULLATT {"tag": "piece", "rows": 4, "piece": "B output projection (the output-gate multiply before it is not recordable here)", "shapes": [[4, 5120]], "card_calls": 2, "card_by_step": "dynamic_quant,quant_matmul", "other_tensor_calls": 1, "other_by_step": "flatten", "replay_us": 61.2}
+FULLATT {"tag": "piece", "rows": 4, "piece": "C norm before MLP + MLP", "shapes": [[4, 5120]], "card_calls": 6, "card_by_step": "add_rms_norm,dynamic_quant,quant_matmul,swiglu,dynamic_quant,quant_matmul", "other_tensor_calls": 3, "other_by_step": "to,flatten,flatten", "replay_us": 181.4}
+FULLATT {"tag": "done"}

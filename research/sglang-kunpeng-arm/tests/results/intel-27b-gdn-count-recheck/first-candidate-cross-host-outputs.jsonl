@@ -1,0 +1,4 @@
+{"intel_run": "1-gdn", "kunpeng_run": "5-gdn", "concurrency": 1, "requests": 8, "output_matches_by_prompt": true}
+{"intel_run": "1-gdn", "kunpeng_run": "5-gdn", "concurrency": 4, "requests": 32, "output_matches_by_prompt": true}
+{"intel_run": "1-gdn", "kunpeng_run": "10-gdn", "concurrency": 1, "requests": 8, "output_matches_by_prompt": true}
+{"intel_run": "1-gdn", "kunpeng_run": "10-gdn", "concurrency": 4, "requests": 32, "output_matches_by_prompt": true}

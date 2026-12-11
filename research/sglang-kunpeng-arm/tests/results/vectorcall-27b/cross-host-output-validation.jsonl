@@ -1,0 +1,8 @@
+{"run": "1-pgo", "concurrency": 1, "requests": 8, "matches": true}
+{"run": "1-pgo", "concurrency": 4, "requests": 32, "matches": true}
+{"run": "2-pgo_vectorcall", "concurrency": 1, "requests": 8, "matches": true}
+{"run": "2-pgo_vectorcall", "concurrency": 4, "requests": 32, "matches": true}
+{"run": "3-pgo_vectorcall", "concurrency": 1, "requests": 8, "matches": true}
+{"run": "3-pgo_vectorcall", "concurrency": 4, "requests": 32, "matches": true}
+{"run": "4-pgo", "concurrency": 1, "requests": 8, "matches": true}
+{"run": "4-pgo", "concurrency": 4, "requests": 32, "matches": true}

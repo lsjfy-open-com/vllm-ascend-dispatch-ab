@@ -1,0 +1,92 @@
+PID 35996
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f6bc9ccc000-7f6bc9dbc000 r--p 00000000 07:08 3413548                    /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 36028
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f53134c6000-7f53135b6000 r--p 00000000 07:08 3413548                    /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 36029
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f7d1e352000-7f7d1e442000 r--p 00000000 07:08 3413548                    /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 36030
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f8d3f4c9000-7f8d3f5b9000 r--p 00000000 07:08 3413548                    /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 36222
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7efd9988d000-7efd9997d000 r--p 00000000 07:08 3413548                    /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 36288
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f1380978000-7f1380a68000 r--p 00000000 07:08 3413548                    /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 36289
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f1380978000-7f1380a68000 r--p 00000000 07:08 3413548                    /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 36290
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f1380978000-7f1380a68000 r--p 00000000 07:08 3413548                    /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 36291
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f1380978000-7f1380a68000 r--p 00000000 07:08 3413548                    /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 36292
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f1380978000-7f1380a68000 r--p 00000000 07:08 3413548                    /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 36293
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f1380978000-7f1380a68000 r--p 00000000 07:08 3413548                    /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 36294
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f1380978000-7f1380a68000 r--p 00000000 07:08 3413548                    /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 36295
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f1380978000-7f1380a68000 r--p 00000000 07:08 3413548                    /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 36296
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f1380978000-7f1380a68000 r--p 00000000 07:08 3413548                    /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 36297
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f1380978000-7f1380a68000 r--p 00000000 07:08 3413548                    /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 36298
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f1380978000-7f1380a68000 r--p 00000000 07:08 3413548                    /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 36299
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f1380978000-7f1380a68000 r--p 00000000 07:08 3413548                    /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 36300
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f1380978000-7f1380a68000 r--p 00000000 07:08 3413548                    /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 36301
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f1380978000-7f1380a68000 r--p 00000000 07:08 3413548                    /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 36302
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f1380978000-7f1380a68000 r--p 00000000 07:08 3413548                    /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 36303
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f1380978000-7f1380a68000 r--p 00000000 07:08 3413548                    /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 36304
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f1380978000-7f1380a68000 r--p 00000000 07:08 3413548                    /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0
+PID 36305
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f1380978000-7f1380a68000 r--p 00000000 07:08 3413548                    /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0

@@ -1,0 +1,18 @@
+--- a/python/sglang/srt/hardware_backend/npu/attention/ascend_gdn_backend.py
++++ b/python/sglang/srt/hardware_backend/npu/attention/ascend_gdn_backend.py
+@@ -43,9 +43,12 @@
+ 
+     def _prepare_mamba_track_metadata(self, forward_batch: ForwardBatch):
+         if self.forward_metadata.has_mamba_track_mask:
+-            mamba_track_mask_indices = forward_batch.mamba_track_mask.nonzero(
+-                as_tuple=True
+-            )[0]
++            # Reuse the rows already selected from the scheduler's host mask.
++            mamba_track_mask_indices = self.forward_metadata.mamba_track_mask_indices
++            if mamba_track_mask_indices is None:
++                mamba_track_mask_indices = forward_batch.mamba_track_mask.nonzero(
++                    as_tuple=True
++                )[0]
+             self.forward_metadata.conv_states_mask_indices = (
+                 forward_batch.mamba_track_indices[mamba_track_mask_indices]
+             )

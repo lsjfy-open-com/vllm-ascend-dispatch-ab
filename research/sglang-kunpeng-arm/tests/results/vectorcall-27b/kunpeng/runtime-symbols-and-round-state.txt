@@ -1,0 +1,4 @@
+00000000001a9ed0 t stack_unpack_dict
+000000000025bf90 t stack_unpack_dict_free
+00000000001a97a0 t vectorcall_dict_keywords
+MICROBENCH_COMPLETE

@@ -1,0 +1,14 @@
+applied
+exit=0
+PASS  activate_left=True reproduces the activation used now (up to INT8 rounding)  largest difference relative to the largest value: 0.00497
+PASS  the default (SiLU on the right half) is a different function  
+PASS  unfused quantized MLP sends 5 calls  {'dynamic_quant': 2, 'quant_matmul': 2, 'swiglu': 1}
+PASS  switch turns on for an INT8 dynamic-quantized MLP  {'gate_up_proj': 'UnquantizedLinearMethod', 'down_proj': 'UnquantizedLinearMethod'}
+PASS  switch is skipped for a 3-D input  
+PASS  switch is skipped for an empty input  
+PASS  fused quantized MLP sends 4 calls  {'dynamic_quant': 1, 'quant_matmul': 2, 'dequant_swiglu_quant': 1}
+PASS  fused output equals the unfused output  max abs difference 0.000000
+PASS  switch stays off for an unquantized MLP  quant methods {'gate_up_proj': 'UnquantizedLinearMethod', 'down_proj': 'UnquantizedLinearMethod'}
+TIME unfused quantized MLP, one forward with nothing computed: 115.8 us
+TIME fused quantized MLP, one forward with nothing computed: 118.4 us
+SUMMARY 9 of 9 checks passed

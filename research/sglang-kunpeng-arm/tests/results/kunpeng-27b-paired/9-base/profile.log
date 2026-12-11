@@ -1,0 +1,8 @@
+Start profiling.
+{"output_ids": [9707, 11, 9707, 11]}
+Stop profiling. This will take some time.
+/data/gdn-study/paired-local.AEG0Bg/9-base/trace/aa4e8c0a0bf1_82078_20261210191332379_ascend_pt/ASCEND_PROFILER_OUTPUT/trace_view.json 5270715
+Start profiling.
+{"output_ids": [9707, 11, 9707, 11]}
+Stop profiling. This will take some time.
+/data/gdn-study/paired-local.AEG0Bg/9-base/trace-device/aa4e8c0a0bf1_82078_20261210191336374_ascend_pt/ASCEND_PROFILER_OUTPUT/trace_view.json 14855328

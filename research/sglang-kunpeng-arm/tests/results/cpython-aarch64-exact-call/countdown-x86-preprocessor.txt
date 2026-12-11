@@ -1,0 +1,2 @@
+CPython 3.11.15, Apple Clang 14 x86_64 preprocessor, -DNDEBUG -DPy_BUILD_CORE -E -P.
+All four AArch64 countdown patches produce exactly the baseline preprocessed C.

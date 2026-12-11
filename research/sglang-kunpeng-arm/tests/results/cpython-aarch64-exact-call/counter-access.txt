@@ -1,0 +1,5 @@
+hardware cycles: Operation not permitted (1)
+hardware instructions: Operation not permitted (1)
+hardware branch misses: Operation not permitted (1)
+software task clock: Operation not permitted (1)
+MIDR 0x00000000481fd010

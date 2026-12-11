@@ -1,0 +1,30 @@
+exit=0
+INFO 12-10 04:58:47 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-10 04:58:47 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-10 04:58:47 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-10 04:58:47 [__init__.py:272] Platform plugin ascend is activated
+INFO 12-10 04:58:47 [platform.py:74] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+TREE with patch 0005
+QUANT METHODS quantized={'gate_up_proj': 'ModelSlimLinearMethod', 'down_proj': 'ModelSlimLinearMethod'} unquantized={'gate_up_proj': 'UnquantizedLinearMethod', 'down_proj': 'UnquantizedLinearMethod'}
+DETECT modelslim_int8='npu_int8_dynamic' unquantized=''
+PASS  a ModelSlim-wrapped INT8 dynamic-quantized projection is recognised (patch 0001 needs this)  'npu_int8_dynamic'
+PASS  an unquantized projection is not recognised  ''
+PASS  rows=1: plain read sends 5 calls  ['add_rms_norm', 'dynamic_quant', 'quant_matmul', 'dynamic_quant', 'quant_matmul']
+PASS  rows=1: fused read sends 3 calls  ['add_rms_norm_dynamic_quant', 'quant_matmul', 'quant_matmul']
+DIFF rows=1 qkvz=0.0000 ba=0.0000 residual=0.0000
+INFO rows=1 an independently written formula for the norm changes 434 of 2560 INT8 values, by at most 1; scale max rel difference 0.00699
+PASS  rows=1: both projections' outputs and the residual are the same  max abs difference 0.000000
+TIME rows=1 plain 139.2 us, fused 104.2 us (one read plus two projections, nothing computed, includes the measuring mode)
+PASS  rows=4: plain read sends 5 calls  ['add_rms_norm', 'dynamic_quant', 'quant_matmul', 'dynamic_quant', 'quant_matmul']
+PASS  rows=4: fused read sends 3 calls  ['add_rms_norm_dynamic_quant', 'quant_matmul', 'quant_matmul']
+DIFF rows=4 qkvz=0.0000 ba=0.0000 residual=0.0000
+INFO rows=4 an independently written formula for the norm changes 806 of 10240 INT8 values, by at most 1; scale max rel difference 0.00418
+PASS  rows=4: both projections' outputs and the residual are the same  max abs difference 0.000000
+TIME rows=4 plain 140.8 us, fused 104.8 us (one read plus two projections, nothing computed, includes the measuring mode)
+PASS  rows=64: plain read sends 5 calls  ['add_rms_norm', 'dynamic_quant', 'quant_matmul', 'dynamic_quant', 'quant_matmul']
+PASS  rows=64: fused read sends 3 calls  ['add_rms_norm_dynamic_quant', 'quant_matmul', 'quant_matmul']
+DIFF rows=64 qkvz=0.0000 ba=0.0000 residual=0.0000
+INFO rows=64 an independently written formula for the norm changes 15098 of 163840 INT8 values, by at most 2; scale max rel difference 0.005
+PASS  rows=64: both projections' outputs and the residual are the same  max abs difference 0.000000
+TIME rows=64 plain 140.2 us, fused 102.5 us (one read plus two projections, nothing computed, includes the measuring mode)
+SUMMARY 11 of 11 checks passed

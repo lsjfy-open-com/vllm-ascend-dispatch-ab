@@ -1,0 +1,13 @@
+{"bs": 1, "case": "new requests", "tokens": 64, "pages_needed": 1, "tensor_calls": 72, "scalar_reads_on_cpu": 1, "copies_back_from_device": 0, "same_as_reference": true, "free_pages_left_ok": true}
+{"bs": 1, "case": "cached prefix, unaligned", "tokens": 64, "pages_needed": 0, "tensor_calls": 72, "scalar_reads_on_cpu": 1, "copies_back_from_device": 0, "same_as_reference": true, "free_pages_left_ok": true}
+{"bs": 1, "case": "nothing new", "tokens": 5, "pages_needed": 0, "tensor_calls": 72, "scalar_reads_on_cpu": 1, "copies_back_from_device": 0, "same_as_reference": true, "free_pages_left_ok": true}
+{"bs": 4, "case": "new requests", "tokens": 298, "pages_needed": 4, "tensor_calls": 72, "scalar_reads_on_cpu": 1, "copies_back_from_device": 0, "same_as_reference": true, "free_pages_left_ok": true}
+{"bs": 4, "case": "cached prefix, unaligned", "tokens": 298, "pages_needed": 2, "tensor_calls": 72, "scalar_reads_on_cpu": 1, "copies_back_from_device": 0, "same_as_reference": true, "free_pages_left_ok": true}
+{"bs": 4, "case": "nothing new", "tokens": 20, "pages_needed": 0, "tensor_calls": 72, "scalar_reads_on_cpu": 1, "copies_back_from_device": 0, "same_as_reference": true, "free_pages_left_ok": true}
+{"bs": 16, "case": "new requests", "tokens": 1864, "pages_needed": 22, "tensor_calls": 72, "scalar_reads_on_cpu": 1, "copies_back_from_device": 0, "same_as_reference": true, "free_pages_left_ok": true}
+{"bs": 16, "case": "cached prefix, unaligned", "tokens": 1864, "pages_needed": 13, "tensor_calls": 72, "scalar_reads_on_cpu": 1, "copies_back_from_device": 0, "same_as_reference": true, "free_pages_left_ok": true}
+{"bs": 16, "case": "nothing new", "tokens": 80, "pages_needed": 0, "tensor_calls": 72, "scalar_reads_on_cpu": 1, "copies_back_from_device": 0, "same_as_reference": true, "free_pages_left_ok": true}
+{"bs": 64, "case": "new requests", "tokens": 18208, "pages_needed": 172, "tensor_calls": 72, "scalar_reads_on_cpu": 1, "copies_back_from_device": 0, "same_as_reference": true, "free_pages_left_ok": true}
+{"bs": 64, "case": "cached prefix, unaligned", "tokens": 18208, "pages_needed": 142, "tensor_calls": 72, "scalar_reads_on_cpu": 1, "copies_back_from_device": 0, "same_as_reference": true, "free_pages_left_ok": true}
+{"bs": 64, "case": "nothing new", "tokens": 320, "pages_needed": 0, "tensor_calls": 72, "scalar_reads_on_cpu": 1, "copies_back_from_device": 0, "same_as_reference": true, "free_pages_left_ok": true}
+{"tag": "summary", "total": 12, "passed": 12}

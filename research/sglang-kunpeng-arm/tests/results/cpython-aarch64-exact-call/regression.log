@@ -1,0 +1,36 @@
+{"python": "3.11.15 (main, Dec 11 2026, 06:13:58) [GCC 12.3.1 (openEuler 12.3.1-99.oe2403sp2)]", "variant": "base", "cases": {"exact_0": {"opcode": "CALL_PY_EXACT_ARGS", "samples_ns": [], "median_ns": null}, "exact_1": {"opcode": "CALL_PY_EXACT_ARGS", "samples_ns": [], "median_ns": null}, "exact_2": {"opcode": "CALL_PY_EXACT_ARGS", "samples_ns": [], "median_ns": null}, "exact_3": {"opcode": "CALL_PY_EXACT_ARGS", "samples_ns": [], "median_ns": null}, "exact_4": {"opcode": "CALL_PY_EXACT_ARGS", "samples_ns": [], "median_ns": null}, "exact_6": {"opcode": "CALL_PY_EXACT_ARGS", "samples_ns": [], "median_ns": null}, "exact_9": {"opcode": "CALL_PY_EXACT_ARGS", "samples_ns": [], "median_ns": null}, "defaults_4": {"opcode": "CALL_PY_WITH_DEFAULTS", "samples_ns": [], "median_ns": null}}}
+Using random seed: 478441529
+0:00:00 load avg: 15.09 Run 6 tests sequentially
+0:00:00 load avg: 15.09 [1/6] test_call
+0:00:00 load avg: 15.09 [2/6] test_extcall
+0:00:00 load avg: 15.09 [3/6] test_descr
+0:00:00 load avg: 15.09 [4/6] test_functools
+0:00:01 load avg: 15.09 [5/6] test_frame
+0:00:01 load avg: 15.09 [6/6] test_sys_settrace
+
+== Tests result: SUCCESS ==
+
+All 6 tests OK.
+
+Total duration: 1.4 sec
+Total tests: run=889 skipped=4
+Total test files: run=6/6
+Result: SUCCESS
+{"python": "3.11.15 (main, Dec 11 2026, 06:15:00) [GCC 12.3.1 (openEuler 12.3.1-99.oe2403sp2)]", "variant": "arm", "cases": {"exact_0": {"opcode": "CALL_PY_EXACT_ARGS", "samples_ns": [], "median_ns": null}, "exact_1": {"opcode": "CALL_PY_EXACT_ARGS", "samples_ns": [], "median_ns": null}, "exact_2": {"opcode": "CALL_PY_EXACT_ARGS", "samples_ns": [], "median_ns": null}, "exact_3": {"opcode": "CALL_PY_EXACT_ARGS", "samples_ns": [], "median_ns": null}, "exact_4": {"opcode": "CALL_PY_EXACT_ARGS", "samples_ns": [], "median_ns": null}, "exact_6": {"opcode": "CALL_PY_EXACT_ARGS", "samples_ns": [], "median_ns": null}, "exact_9": {"opcode": "CALL_PY_EXACT_ARGS", "samples_ns": [], "median_ns": null}, "defaults_4": {"opcode": "CALL_PY_WITH_DEFAULTS", "samples_ns": [], "median_ns": null}}}
+Using random seed: 3031033585
+0:00:00 load avg: 15.09 Run 6 tests sequentially
+0:00:00 load avg: 15.09 [1/6] test_call
+0:00:00 load avg: 15.09 [2/6] test_extcall
+0:00:00 load avg: 15.09 [3/6] test_descr
+0:00:00 load avg: 15.09 [4/6] test_functools
+0:00:00 load avg: 15.09 [5/6] test_frame
+0:00:00 load avg: 15.09 [6/6] test_sys_settrace
+
+== Tests result: SUCCESS ==
+
+All 6 tests OK.
+
+Total duration: 1.1 sec
+Total tests: run=889 skipped=4
+Total test files: run=6/6
+Result: SUCCESS

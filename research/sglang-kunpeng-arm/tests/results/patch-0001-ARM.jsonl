@@ -1,0 +1,29 @@
+{"check": "gemma: one operator call", "ok": true}
+{"check": "gemma: first argument is the layer input, second is the residual", "ok": true}
+{"check": "gemma: norm weight passed, in the input's data type", "ok": true}
+{"check": "gemma: epsilon passed", "ok": true}
+{"check": "gemma: only the first quantization output is requested", "ok": true}
+{"check": "gemma: unpack order (quantized, scale), sum", "ok": true}
+{"check": "gemma: scale is float32, one per row, equal to the unpatched path", "ok": true}
+{"check": "gemma: quantized equals quantizing the unpatched norm output", "ok": true}
+{"check": "gemma: residual handed on is the sum", "ok": true}
+{"check": "gemma: extra addition folded into the residual first", "ok": true}
+{"check": "plain: one operator call", "ok": true}
+{"check": "plain: first argument is the layer input, second is the residual", "ok": true}
+{"check": "plain: norm weight passed, in the input's data type", "ok": true}
+{"check": "plain: epsilon passed", "ok": true}
+{"check": "plain: only the first quantization output is requested", "ok": true}
+{"check": "plain: unpack order (quantized, scale), sum", "ok": true}
+{"check": "plain: scale is float32, one per row, equal to the unpatched path", "ok": true}
+{"check": "plain: quantized equals quantizing the unpatched norm output", "ok": true}
+{"check": "plain: residual handed on is the sum", "ok": true}
+{"check": "plain: extra addition folded into the residual first", "ok": true}
+{"check": "format '': not routed to the NPU kernel", "ok": true}
+{"check": "format 'fp8': not routed to the NPU kernel", "ok": true}
+{"check": "format 'fp8_per_token': not routed to the NPU kernel", "ok": true}
+{"check": "format 'mxfp4': not routed to the NPU kernel", "ok": true}
+{"check": "NPU format: routed to the NPU kernel", "ok": true}
+{"check": "detection: unquantized projection is not fused", "ok": true}
+{"check": "detection: w8a8 dynamic projection is fused on NPU", "ok": true}
+{"check": "detection: missing projection is not fused", "ok": true}
+{"tag": "summary", "total": 28, "passed": 28}

@@ -1,0 +1,134 @@
+diff --git a/python/sglang/srt/layers/quantization/silu_int8_quant_fusion_npu.py b/python/sglang/srt/layers/quantization/silu_int8_quant_fusion_npu.py
+new file mode 100644
+index 0000000000..3bfff18236
+--- /dev/null
++++ b/python/sglang/srt/layers/quantization/silu_int8_quant_fusion_npu.py
+@@ -0,0 +1,72 @@
++# Copyright 2023-2025 SGLang Team
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#     http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++# ==============================================================================
++"""Fuse SiLU+mul with the INT8 dynamic quantization of the dense MLP's down_proj input on Ascend.
++
++The Ascend path of a W8A8 dynamic-quantized dense MLP issues npu_swiglu and then npu_dynamic_quant before
++down_proj's npu_quant_matmul. torch_npu's npu_dequant_swiglu_quant does the activation and the quantization in
++one launch and returns the (int8 tensor, per-token scale) pair that NPUW8A8Int8DynamicLinearMethod already accepts.
++"""
++from __future__ import annotations
++
++from typing import Tuple
++
++import torch
++
++from sglang.srt.runtime_context import get_forward
++from sglang.srt.utils import print_info_once
++
++_DYNAMIC_INT8_METHOD = "NPUW8A8Int8DynamicLinearMethod"
++
++
++def _is_dynamic_int8(layer: torch.nn.Module) -> bool:
++    """The Ascend method is used directly by some quant configs; ModelSlim wraps it in its own linear method and
++    keeps it on the layer's scheme."""
++    candidates = (
++        layer.quant_method,
++        getattr(layer.quant_method, "kernel", None),
++        getattr(getattr(layer, "scheme", None), "kernel", None),
++    )
++    return any(c is not None and type(c).__name__ == _DYNAMIC_INT8_METHOD for c in candidates)
++
++
++def maybe_enable_silu_int8_quant_fusion(mlp: torch.nn.Module) -> None:
++    """Call after the dense MLP is built. No-op unless both projections are INT8 dynamic-quantized."""
++    if _is_dynamic_int8(mlp.gate_up_proj) and _is_dynamic_int8(mlp.down_proj):
++        mlp._enable_silu_int8_quant_fusion = True
++        print_info_once("Enabled fused SiLU+mul+INT8-quant for dense MLP down_proj input.")
++
++
++def can_run_silu_int8_quant_fusion(
++    mlp: torch.nn.Module, gate_up: torch.Tensor | tuple
++) -> bool:
++    return (
++        getattr(mlp, "_enable_silu_int8_quant_fusion", False)
++        # A prequantized input has no activation to fuse with.
++        and not isinstance(gate_up, tuple)
++        and gate_up.is_npu
++        # The fused operator takes a 2-D [tokens, 2 * intermediate] tensor and no empty input.
++        and gate_up.dim() == 2
++        and gate_up.shape[0] > 0
++        and gate_up.dtype in (torch.bfloat16, torch.float16)
++        and not get_forward().sp_active  # the SP g-bar matmul needs a tensor
++        and not hasattr(mlp.down_proj, "base_layer")  # LoRA reads the activation
++    )
++
++
++def silu_and_mul_int8_quant(gate_up: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
++    """SiLU(left half) * right half, quantized to INT8 per token."""
++    import torch_npu
++
++    # activate_left=True matches npu_swiglu: SiLU(left) * right. The default applies SiLU to the right half.
++    return torch_npu.npu_dequant_swiglu_quant(gate_up, activate_left=True, quant_mode=1)
+diff --git a/python/sglang/srt/models/qwen2_moe.py b/python/sglang/srt/models/qwen2_moe.py
+index cd6b4c2382..e7fff61283 100644
+--- a/python/sglang/srt/models/qwen2_moe.py
++++ b/python/sglang/srt/models/qwen2_moe.py
+@@ -89,6 +89,10 @@ from sglang.srt.layers.quantization.silu_fp4_quant_fusion import (
+     can_run_silu_fp4_quant_fusion,
+     silu_and_mul_fp4_quant,
+ )
++from sglang.srt.layers.quantization.silu_int8_quant_fusion_npu import (
++    can_run_silu_int8_quant_fusion,
++    silu_and_mul_int8_quant,
++)
+ from sglang.srt.layers.radix_attention import RadixAttention
+ from sglang.srt.layers.rotary_embedding import get_rope
+ from sglang.srt.layers.utils import PPMissingLayer, get_layer_id
+@@ -266,6 +270,8 @@ class Qwen2MoeMLP(nn.Module):
+         # fused path replaces act_fn + the down_proj input quantization with a
+         # single kernel and hands down_proj a prequantized (fp4, scale) tuple.
+         self._enable_silu_fp4_quant_fusion = False
++        # Same idea for the INT8 dynamic-quantized dense MLP on Ascend (see qwen3_5.py).
++        self._enable_silu_int8_quant_fusion = False
+         self._masked_m_cache: dict = {}
+         # Lazily derived after weight load (input_scale_inv does not exist yet
+         # at construction time); the fused kernel requires a 1-D global scale.
+@@ -279,6 +285,9 @@ class Qwen2MoeMLP(nn.Module):
+         if can_run_silu_fp4_quant_fusion(self, gate_up):
+             x, _ = self.down_proj(silu_and_mul_fp4_quant(self, gate_up))
+             return x
++        if can_run_silu_int8_quant_fusion(self, gate_up):
++            x, _ = self.down_proj(silu_and_mul_int8_quant(gate_up))
++            return x
+         x = self.act_fn(gate_up)
+         x, _ = self.down_proj(x)
+         return x
+diff --git a/python/sglang/srt/models/qwen3_5.py b/python/sglang/srt/models/qwen3_5.py
+index b34f53588e..3f0e4445ce 100644
+--- a/python/sglang/srt/models/qwen3_5.py
++++ b/python/sglang/srt/models/qwen3_5.py
+@@ -103,6 +103,9 @@ from sglang.srt.layers.quantization.base_config import QuantizationConfig
+ from sglang.srt.layers.quantization.silu_fp4_quant_fusion import (
+     maybe_enable_silu_fp4_quant_fusion,
+ )
++from sglang.srt.layers.quantization.silu_int8_quant_fusion_npu import (
++    maybe_enable_silu_int8_quant_fusion,
++)
+ from sglang.srt.layers.quantization.unquant import (
+     UnquantizedLinearMethod,
+     bf16_gemm_dispatch,
+@@ -1188,6 +1191,7 @@ class Qwen3_5LinearDecoderLayer(nn.Module):
+                 reduce_results=False,
+             )
+             maybe_enable_silu_fp4_quant_fusion(self.mlp)
++            maybe_enable_silu_int8_quant_fusion(self.mlp)
+         else:
+             raise ValueError(f"Invalid model type: {config.model_type}")
+ 

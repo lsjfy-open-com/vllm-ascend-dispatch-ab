@@ -1,0 +1,14 @@
+GDN_HOST_CHUNK_SHADOW_OK batch=1 rows=2
+[2026-12-10 17:59:53 PID16813] Prefill batch, #new-seq: 1, #new-token: 122, #cached-token: 0, full token usage: 0.00, mamba usage: 0.03, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 37.79
+GDN_HOST_CHUNK_SHADOW_OK batch=1 rows=1
+[2026-12-10 17:59:55 PID16813] Prefill batch, #new-seq: 1, #new-token: 1, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 0.57
+GDN_HOST_CHUNK_SHADOW_OK batch=1 rows=9
+[2026-12-10 17:59:56 PID16813] Prefill batch, #new-seq: 1, #new-token: 513, #cached-token: 0, full token usage: 0.00, mamba usage: 0.03, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 476.99
+GDN_HOST_CHUNK_SHADOW_OK batch=1 rows=2
+[2026-12-10 17:59:56 PID16813] Prefill batch, #new-seq: 1, #new-token: 65, #cached-token: 512, full token usage: 0.00, mamba usage: 0.04, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 380.78
+GDN_HOST_CHUNK_SHADOW_OK batch=1 rows=47
+[2026-12-10 17:59:58 PID16813] Prefill batch, #new-seq: 1, #new-token: 3001, #cached-token: 0, full token usage: 0.02, mamba usage: 0.03, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 1402.76
+GDN_HOST_CHUNK_SHADOW_OK batch=1 rows=1
+GDN_HOST_CHUNK_SHADOW_OK batch=3 rows=5
+[2026-12-10 18:00:00 PID16813] Prefill batch, #new-seq: 1, #new-token: 31, #cached-token: 0, full token usage: 0.00, mamba usage: 0.12, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 17.04
+[2026-12-10 18:00:00 PID16813] Prefill batch, #new-seq: 3, #new-token: 256, #cached-token: 0, full token usage: 0.00, mamba usage: 0.12, #running-req: 1, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 52114.66

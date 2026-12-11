@@ -1,0 +1,3 @@
+/data/gdn-study/venv/bin/python
+/data/gdn-study/src-v1/python
+145-152

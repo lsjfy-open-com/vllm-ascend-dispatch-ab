@@ -1,0 +1,16 @@
+{"host": "intel", "case": "no_keywords", "pair": 1, "pgo_ns": 75.49751223996282, "patch_ns": 70.2485479414463, "reduction_pct": 6.952499682152569}
+{"host": "intel", "case": "no_keywords", "pair": 2, "pgo_ns": 72.0569440163672, "patch_ns": 72.43427634239197, "reduction_pct": -0.5236585192109455}
+{"host": "intel", "case": "three_keywords", "pair": 1, "pgo_ns": 192.90781999006867, "patch_ns": 188.09978757053614, "reduction_pct": 2.4923989187063844}
+{"host": "intel", "case": "three_keywords", "pair": 2, "pgo_ns": 193.069854285568, "patch_ns": 197.24250212311745, "reduction_pct": -2.161211470837765}
+{"host": "intel", "case": "three_kwargs_with_forwarding", "pair": 1, "pgo_ns": 259.58357797935605, "patch_ns": 262.2421560809016, "reduction_pct": -1.0241703740430763}
+{"host": "intel", "case": "three_kwargs_with_forwarding", "pair": 2, "pgo_ns": 259.6093378961086, "patch_ns": 286.3017856143415, "reduction_pct": -10.28177489089963}
+{"host": "intel", "case": "heap_fallback", "pair": 1, "pgo_ns": 337.55703177303076, "patch_ns": 346.8801942653954, "reduction_pct": -2.761951793270123}
+{"host": "intel", "case": "heap_fallback", "pair": 2, "pgo_ns": 337.2123818844557, "patch_ns": 342.76459412649274, "reduction_pct": -1.6465030764912791}
+{"host": "kunpeng", "case": "no_keywords", "pair": 1, "pgo_ns": 170.02606019377708, "patch_ns": 188.83648002520204, "reduction_pct": -11.063256897199691}
+{"host": "kunpeng", "case": "no_keywords", "pair": 2, "pgo_ns": 193.27838020399213, "patch_ns": 188.76821966841817, "reduction_pct": 2.3335049325298507}
+{"host": "kunpeng", "case": "three_keywords", "pair": 1, "pgo_ns": 459.4016196206212, "patch_ns": 441.69488037005067, "reduction_pct": 3.8543049250006844}
+{"host": "kunpeng", "case": "three_keywords", "pair": 2, "pgo_ns": 462.47664000838995, "patch_ns": 456.46172016859055, "reduction_pct": 1.300588898866395}
+{"host": "kunpeng", "case": "three_kwargs_with_forwarding", "pair": 1, "pgo_ns": 577.0575399510562, "patch_ns": 567.2633401118219, "reduction_pct": 1.6972657250202583}
+{"host": "kunpeng", "case": "three_kwargs_with_forwarding", "pair": 2, "pgo_ns": 580.6882600300014, "patch_ns": 572.5467796437442, "reduction_pct": 1.402039777046038}
+{"host": "kunpeng", "case": "heap_fallback", "pair": 1, "pgo_ns": 817.4775000661612, "patch_ns": 798.2639600522816, "reduction_pct": 2.3503448122210724}
+{"host": "kunpeng", "case": "heap_fallback", "pair": 2, "pgo_ns": 805.2849802188575, "patch_ns": 809.5964998938143, "reduction_pct": -0.5354029667590465}

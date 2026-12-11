@@ -1,0 +1,7 @@
+{"tag": "replay_host", "item": "env", "torch": "2.10.0+cpu", "note": "CPU only; a lower bound on the host cost, the device work is not included"}
+{"tag": "replay_host", "item": "direct call of an empty function", "us_min": 0.2, "us_median": 0.2}
+{"tag": "replay_host", "item": "thread-pool round trip of an empty function (what the replay does per step)", "us_min": 33.4, "us_median": 38.1}
+{"tag": "replay_host", "item": "direct call: add 1 to a 64-element tensor", "us_min": 8.8, "us_median": 8.8}
+{"tag": "replay_host", "item": "thread-pool round trip: same add", "us_min": 64.1, "us_median": 64.1}
+{"tag": "replay_host", "item": "create a device event", "us_min": 2.4, "us_median": 2.4, "created": "yes"}
+{"tag": "replay_host", "item": "create a device event", "error": "RuntimeError('Initialize:../torch_npu/csrc/core/npu/sys_ctrl/npu_sys_ctrl.cpp:198 NPU function error: aclInit, error code is 507008\\n[ERROR] 2026-12-10-02:22:24"}

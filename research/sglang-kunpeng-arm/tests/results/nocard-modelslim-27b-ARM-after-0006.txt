@@ -1,0 +1,24 @@
+exit=0
+Ignore <module 'acl'> reports ImportError with:
+DESCRIPTION entries 2432
+LAYER model.layers.0.linear_attn.in_proj_qkvz -> ['model.language_model.layers.0.linear_attn.in_proj_qkv', 'model.language_model.layers.0.linear_attn.in_proj_z'] scheme=ModelSlimW8A8Int8 kernel=NPUW8A8Int8DynamicLinearMethod dynamic=True patched_detection=
+LAYER model.layers.0.linear_attn.in_proj_ba -> ['model.language_model.layers.0.linear_attn.in_proj_b', 'model.language_model.layers.0.linear_attn.in_proj_a'] scheme=ModelSlimW8A8Int8 kernel=NPUW8A8Int8DynamicLinearMethod dynamic=True patched_detection=
+LAYER model.layers.0.linear_attn.out_proj -> ['model.language_model.layers.0.linear_attn.out_proj'] scheme=ModelSlimW8A8Int8 kernel=NPUW8A8Int8DynamicLinearMethod dynamic=True patched_detection=
+No ModelSlim description for layer model.layers.0.self_attn.qkv_proj; using unquantized weights. Tried: ['model.layers.0.self_attn.qkv_proj.weight', 'model.language_model.layers.0.self_attn.qkv_proj.weight', 'language_model.model.layers.0.self_attn.qkv_proj.weight']
+LAYER model.layers.0.self_attn.qkv_proj -> ['model.layers.0.self_attn.qkv_proj'] scheme=None kernel=NoneType dynamic=None patched_detection=
+No ModelSlim description for layer model.layers.0.self_attn.o_proj; using unquantized weights. Tried: ['model.layers.0.self_attn.o_proj.weight', 'model.language_model.layers.0.self_attn.o_proj.weight', 'language_model.model.layers.0.self_attn.o_proj.weight']
+LAYER model.layers.0.self_attn.o_proj -> ['model.layers.0.self_attn.o_proj'] scheme=None kernel=NoneType dynamic=None patched_detection=
+LAYER model.layers.0.mlp.gate_up_proj -> ['model.language_model.layers.0.mlp.gate_proj', 'model.language_model.layers.0.mlp.up_proj'] scheme=ModelSlimW8A8Int8 kernel=NPUW8A8Int8DynamicLinearMethod dynamic=True patched_detection=
+LAYER model.layers.0.mlp.down_proj -> ['model.language_model.layers.0.mlp.down_proj'] scheme=ModelSlimW8A8Int8 kernel=NPUW8A8Int8DynamicLinearMethod dynamic=True patched_detection=
+No ModelSlim description for layer model.layers.3.linear_attn.in_proj_qkvz; using unquantized weights. Tried: ['model.layers.3.linear_attn.in_proj_qkvz.weight', 'model.language_model.layers.3.linear_attn.in_proj_qkvz.weight', 'language_model.model.layers.3.linear_attn.in_proj_qkvz.weight']
+LAYER model.layers.3.linear_attn.in_proj_qkvz -> ['model.layers.3.linear_attn.in_proj_qkvz'] scheme=None kernel=NoneType dynamic=None patched_detection=
+No ModelSlim description for layer model.layers.3.linear_attn.in_proj_ba; using unquantized weights. Tried: ['model.layers.3.linear_attn.in_proj_ba.weight', 'model.language_model.layers.3.linear_attn.in_proj_ba.weight', 'language_model.model.layers.3.linear_attn.in_proj_ba.weight']
+LAYER model.layers.3.linear_attn.in_proj_ba -> ['model.layers.3.linear_attn.in_proj_ba'] scheme=None kernel=NoneType dynamic=None patched_detection=
+No ModelSlim description for layer model.layers.3.linear_attn.out_proj; using unquantized weights. Tried: ['model.layers.3.linear_attn.out_proj.weight', 'model.language_model.layers.3.linear_attn.out_proj.weight', 'language_model.model.layers.3.linear_attn.out_proj.weight']
+LAYER model.layers.3.linear_attn.out_proj -> ['model.layers.3.linear_attn.out_proj'] scheme=None kernel=NoneType dynamic=None patched_detection=
+LAYER model.layers.3.self_attn.qkv_proj -> ['model.language_model.layers.3.self_attn.q_proj', 'model.language_model.layers.3.self_attn.k_proj', 'model.language_model.layers.3.self_attn.v_proj'] scheme=ModelSlimW8A8Int8 kernel=NPUW8A8Int8DynamicLinearMethod dynamic=True patched_detection=
+LAYER model.layers.3.self_attn.o_proj -> ['model.language_model.layers.3.self_attn.o_proj'] scheme=ModelSlimW8A8Int8 kernel=NPUW8A8Int8DynamicLinearMethod dynamic=True patched_detection=
+LAYER model.layers.3.mlp.gate_up_proj -> ['model.language_model.layers.3.mlp.gate_proj', 'model.language_model.layers.3.mlp.up_proj'] scheme=ModelSlimW8A8Int8 kernel=NPUW8A8Int8DynamicLinearMethod dynamic=True patched_detection=
+LAYER model.layers.3.mlp.down_proj -> ['model.language_model.layers.3.mlp.down_proj'] scheme=ModelSlimW8A8Int8 kernel=NPUW8A8Int8DynamicLinearMethod dynamic=True patched_detection=
+OTHER lm_head -> ['lm_head'] description=FLOAT
+OTHER model.language_model.embed_tokens -> ['model.language_model.embed_tokens'] description=FLOAT

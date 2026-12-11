@@ -1,0 +1,167 @@
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+INFO 12-10 08:15:15 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-10 08:15:15 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-10 08:15:15 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-10 08:15:15 [__init__.py:272] Platform plugin ascend is activated
+INFO 12-10 08:15:15 [platform.py:74] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch_npu/contrib/transfer_to_npu.py:429: ImportWarning: 
+    *************************************************************************************************************
+    The torch.Tensor.cuda and torch.nn.Module.cuda are replaced with torch.Tensor.npu and torch.nn.Module.npu now..
+    The torch.cuda.DoubleTensor is replaced with torch.npu.FloatTensor cause the double type is not supported now..
+    The backend in torch.distributed.init_process_group set to hccl now..
+    The torch.cuda.* and torch.cuda.amp.* are replaced with torch.npu.* and torch.npu.amp.* now..
+    The device parameters have been replaced with npu in the function below:
+    torch.logspace, torch.randint, torch.hann_window, torch.rand, torch.full_like, torch.ones_like, torch.rand_like, torch.randperm, torch.arange, torch.frombuffer, torch.normal, torch._empty_per_channel_affine_quantized, torch.empty_strided, torch.empty_like, torch.scalar_tensor, torch.tril_indices, torch.bartlett_window, torch.ones, torch.sparse_coo_tensor, torch.randn, torch.kaiser_window, torch.tensor, torch.triu_indices, torch.as_tensor, torch.zeros, torch.randint_like, torch.full, torch.eye, torch._sparse_csr_tensor_unsafe, torch.empty, torch._sparse_coo_tensor_unsafe, torch.blackman_window, torch.zeros_like, torch.range, torch.sparse_csr_tensor, torch.randn_like, torch.from_file, torch._cudnn_init_dropout_state, torch._empty_affine_quantized, torch.linspace, torch.hamming_window, torch.empty_quantized, torch._pin_memory, torch.load, torch.set_default_device, torch.get_device_module, torch.sparse_compressed_tensor, torch.Tensor.new_empty, torch.Tensor.new_empty_strided, torch.Tensor.new_full, torch.Tensor.new_ones, torch.Tensor.new_tensor, torch.Tensor.new_zeros, torch.Tensor.to, torch.Tensor.pin_memory, torch.nn.Module.to, torch.nn.Module.to_empty
+    *************************************************************************************************************
+    
+  warnings.warn(msg, ImportWarning)
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch_npu/contrib/transfer_to_npu.py:340: RuntimeWarning: torch.jit.script and torch.jit.script_method will be disabled by transfer_to_npu, which currently does not support them. If you need to enable them, please do not use transfer_to_npu.
+  warnings.warn(msg, RuntimeWarning)
+[2026-12-10 08:15:21 TP0] Init parallel begin.
+[rank0]:[W1210 08:15:21.302630600 NPUCachingAllocator.cpp:204] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[2026-12-10 08:15:22 TP0] Init parallel ends. elapsed=0.44 s
+[2026-12-10 08:15:22 TP0] Linear attention kernel backend: decode=triton, prefill=triton, verify=triton
+<frozen abc>:106: DeprecationWarning: MultiPlatformOp is deprecated; subclass sglang.kernels.fused_op.BaseFusedOp instead (RFC #29630).
+[2026-12-10 08:15:24 TP0] Ignore import error when loading sglang.srt.models.falcon_mamba: cannot import name 'causal_conv1d_fn_triton' from 'sglang.srt.layers.attention.mamba.mamba' (/data/kp1207/sglang/src-main/python/sglang/srt/layers/attention/mamba/mamba.py)
+[2026-12-10 08:15:27 TP0] Ignore import error when loading sglang.srt.models.mamba: cannot import name 'causal_conv1d_fn_triton' from 'sglang.srt.layers.attention.mamba.mamba' (/data/kp1207/sglang/src-main/python/sglang/srt/layers/attention/mamba/mamba.py)
+[2026-12-10 08:15:27 TP0] Ignore import error when loading sglang.srt.models.mindspore: No module named 'mindspore'
+[2026-12-10 08:15:28 TP0] Memory baseline taken. mem usage=0.00 GB
+[2026-12-10 08:15:28 TP0] Load weight begin. avail mem=60.55 GB
+[2026-12-10 08:15:28 TP0] Multimodal attention backend not set. Use ascend_attn.
+[2026-12-10 08:15:28 TP0] Using ascend_attn as multimodal attention backend.
+[2026-12-10 08:15:28 TP0] using attn output gate!
+Multi-thread loading shards:   0% Completed | 0/2 [00:00<?, ?it/s]Multi-thread loading shards:  50% Completed | 1/2 [00:00<00:00,  1.08it/s]Multi-thread loading shards: 100% Completed | 2/2 [00:02<00:00,  1.36s/it]Multi-thread loading shards: 100% Completed | 2/2 [00:02<00:00,  1.30s/it]
+[2026-12-10 08:15:31 TP0] Load weight end. elapsed=3.47 s, type=Qwen3_5ForConditionalGeneration, avail mem=51.64 GB, mem usage=8.90 GB.
+[2026-12-10 08:15:32 TP0] Reserving 0.10 GB of the KV budget for post-sizing multimodal allocations (feature-transport pools + embedding cache).
+[2026-12-10 08:15:32 TP0] max_running_requests is capped to 71 by the mamba state cache (max_mamba_cache_size=359, 5 state slots per request). To raise it: increase --mamba-full-memory-ratio or --max-mamba-cache-size, or halve the state size with --mamba-ssm-dtype bfloat16.
+[2026-12-10 08:15:33 TP0] Mamba Cache is allocated. max_mamba_cache_size: 359, conv_state size: 0.40GB, ssm_state size: 16.88GB 
+[2026-12-10 08:15:33 TP0] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 630016, K size: 9.62 GB, V size: 9.62 GB
+[2026-12-10 08:15:33 TP0] Memory pool end. avail mem=14.95 GB
+[2026-12-10 08:15:34 TP0] Using hybrid linear attention backend for hybrid GDN models.
+[2026-12-10 08:15:34 TP0] GDN kernel dispatcher: decode=TritonGDNKernel, extend=TritonGDNKernel, verify=TritonGDNKernel packed_decode=False
+[2026-12-10 08:15:34 TP0] Disable prefill CUDA graph because cuda_graph_config resolved prefill.backend='disabled' (e.g. via --cuda-graph-backend-prefill=disabled or auto-disable rules).
+[2026-12-10 08:15:36 TP0] Reset HybridReqToTokenPool
+max_total_num_tokens=630016
+Warmup ...
+HOSTCARD {"tag": "count", "torch_npu_calls": 1, "torch_npu_by_operator": [["npu_gemma_rms_norm", 1]], "triton_launches": 1559, "triton_by_kernel": [["fused_qkvzba_split_reshape_cat_contiguous_kernel", 1553], ["l2norm_fwd_kernel_opt", 2], ["alloc_extend_kernel", 1], ["write_req_to_token_pool_triton", 1], ["compute_position_kernel", 1], ["fused_gdn_gating_kernel", 1]], "npu_ops_seen_by_dispatch": 2, "dispatch_by_operator": [["npu.npu_gemma_rms_norm.default", 1], ["npu.causal_conv1d.default", 1]], "note": "one untimed step; the three counts overlap (a torch_npu function calls the operator of the same name through the dispatcher), so do not add them up; ordinary operators on device tensors (copies, concatenations, elementwise) are not counted", "step": "input_processing", "dispatch_mode": "ok"}
+HOSTCARD {"tag": "summary", "error": "no decode step was timed"}
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/data/kp1207/sglang/tests/card_host_or_device.py", line 213, in <module>
+[rank0]:     ob.cli_main()
+[rank0]:   File "/data/kp1207/sglang/src-main/python/sglang/benchmark/one_batch.py", line 1139, in cli_main
+[rank0]:     main(server_args, bench_args)
+[rank0]:   File "/data/kp1207/sglang/src-main/python/sglang/benchmark/one_batch.py", line 1103, in main
+[rank0]:     work_func(server_args, port_args, bench_args, 0, 0)
+[rank0]:   File "/data/kp1207/sglang/src-main/python/sglang/benchmark/one_batch.py", line 966, in latency_test
+[rank0]:     latency_test_run_once(
+[rank0]:   File "/data/kp1207/sglang/src-main/python/sglang/benchmark/one_batch.py", line 834, in latency_test_run_once
+[rank0]:     next_token_ids, _, batch = model_runner.extend(reqs)
+[rank0]:                                ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/data/kp1207/sglang/tests/card_host_or_device.py", line 137, in extend
+[rank0]:     out = _orig_extend(self, reqs)
+[rank0]:           ^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/data/kp1207/sglang/src-main/python/sglang/benchmark/one_batch.py", line 599, in extend
+[rank0]:     return extend(reqs, self.torch_runner)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+[rank0]:     return func(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/data/kp1207/sglang/src-main/python/sglang/benchmark/one_batch.py", line 544, in extend
+[rank0]:     logits_output = model_runner.forward(forward_batch).logits_output
+[rank0]:                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/data/kp1207/sglang/src-main/python/sglang/srt/model_executor/model_runner.py", line 2158, in forward
+[rank0]:     output = self._forward_raw(forward_batch, pp_proxy_tensors)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/data/kp1207/sglang/src-main/python/sglang/srt/model_executor/model_runner.py", line 365, in wrapper
+[rank0]:     return method(self, *args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/data/kp1207/sglang/src-main/python/sglang/srt/model_executor/model_runner.py", line 2379, in _forward_raw
+[rank0]:     ret = self.eager_runner.execute(
+[rank0]:           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/data/kp1207/sglang/src-main/python/sglang/srt/model_executor/runner/eager_runner.py", line 223, in execute
+[rank0]:     return self._execute_extend(
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/data/kp1207/sglang/src-main/python/sglang/srt/model_executor/runner/eager_runner.py", line 351, in _execute_extend
+[rank0]:     ret = model_runner.model.forward(
+[rank0]:           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+[rank0]:     return func(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/data/kp1207/sglang/src-main/python/sglang/srt/models/qwen3_vl.py", line 1635, in forward
+[rank0]:     hidden_states = general_mm_embed_routine(
+[rank0]:                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/data/kp1207/sglang/src-main/python/sglang/srt/managers/mm_utils.py", line 854, in general_mm_embed_routine
+[rank0]:     hidden_states = language_model(
+[rank0]:                     ^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/python3.12.16/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/python3.12.16/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/python3.12.16/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+[rank0]:     return func(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/data/kp1207/sglang/src-main/python/sglang/srt/models/qwen3_5.py", line 1969, in forward
+[rank0]:     hidden_states = layer(
+[rank0]:                     ^^^^^^
+[rank0]:   File "/usr/local/python3.12.16/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/python3.12.16/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/data/kp1207/sglang/src-main/python/sglang/srt/models/qwen3_5.py", line 1219, in forward
+[rank0]:     hidden_states = self.linear_attn(
+[rank0]:                     ^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/python3.12.16/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/python3.12.16/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/data/kp1207/sglang/src-main/python/sglang/srt/models/qwen3_5.py", line 1070, in forward
+[rank0]:     attn_result = self.attn(
+[rank0]:                   ^^^^^^^^^^
+[rank0]:   File "/usr/local/python3.12.16/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/python3.12.16/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/data/kp1207/sglang/src-main/python/sglang/srt/layers/radix_linear_attention.py", line 151, in forward
+[rank0]:     return get_attn_backend().forward(
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/data/kp1207/sglang/src-main/python/sglang/srt/layers/attention/hybrid_linear_attn_backend.py", line 1857, in forward
+[rank0]:     return self.forward_extend(
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/data/kp1207/sglang/src-main/python/sglang/srt/layers/attention/hybrid_linear_attn_backend.py", line 1801, in forward_extend
+[rank0]:     return self.linear_attn_backend.forward_extend(
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/data/kp1207/sglang/src-main/python/sglang/srt/hardware_backend/npu/attention/ascend_gdn_backend.py", line 315, in forward_extend
+[rank0]:     core_attn_out, last_recurrent_state, h = self.chunk_gdn(
+[rank0]:                                              ^^^^^^^^^^^^^^^
+[rank0]:   File "/data/kp1207/sglang/src-main/python/sglang/srt/hardware_backend/npu/attention/ascend_gdn_backend.py", line 356, in chunk_gdn
+[rank0]:     core_attn_out, last_recurrent_state = chunk_gated_delta_rule(
+[rank0]:                                           ^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/data/kp1207/sglang/kernel-dist/hybrid/sgl_kernel_npu/operators/attention/gdn/chunk_gated_delta_rule.py", line 76, in chunk_gated_delta_rule
+[rank0]:     return get_impl_by_name("attention.gdn.chunk_gated_delta_rule", impl)(
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/data/kp1207/sglang/kernel-dist/hybrid/sgl_kernel_npu/operators/attention/gdn/chunk_gated_delta_rule.py", line 17, in _ascendc_impl
+[rank0]:     return torch.ops.npu.chunk_gated_delta_rule(
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/python3.12.16/lib/python3.12/site-packages/torch/_ops.py", line 1209, in __call__
+[rank0]:     return self._op(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: RuntimeError: npu::chunk_gated_delta_rule() takes 3 positional argument(s) but 9 was/were given.  Declaration: npu::chunk_gated_delta_rule(Tensor query, Tensor key, Tensor value, *, Tensor? beta=None, Tensor? initial_state=None, Tensor? actual_seq_lengths=None, float? scale=None, Tensor? g=None, Tensor(c!)? chunk_state=None) -> (Tensor, Tensor)
+[ERROR] 2026-12-10-08:16:21 (PID:17854, Device:0, RankID:-1) ERR99999 UNKNOWN applicaiton exception

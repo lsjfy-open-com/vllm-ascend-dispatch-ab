@@ -1,0 +1,13 @@
+exit=0
+GDNLOAD {"tag": "method", "layer": "in_proj_qkvz", "method": "ModelSlimLinearMethod", "kernel": "NPUW8A8Int8DynamicLinearMethod", "shapes": {"weight": [16384, 5120, "torch.int8"], "weight_scale": [16384, 1, "torch.bfloat16"], "weight_offset": [16384, 1, "torch.bfloat16"]}}
+GDNLOAD {"tag": "method", "layer": "in_proj_ba", "method": "ModelSlimLinearMethod", "kernel": "NPUW8A8Int8DynamicLinearMethod", "shapes": {"weight": [96, 5120, "torch.int8"], "weight_scale": [96, 1, "torch.bfloat16"], "weight_offset": [96, 1, "torch.bfloat16"]}}
+GDNLOAD {"tag": "method", "layer": "out_proj", "method": "ModelSlimLinearMethod", "kernel": "NPUW8A8Int8DynamicLinearMethod", "shapes": {"weight": [5120, 6144, "torch.int8"], "weight_scale": [5120, 1, "torch.bfloat16"], "weight_offset": [5120, 1, "torch.bfloat16"]}}
+GDNLOAD {"tag": "load", "tensors": 15, "failures": []}
+GDNLOAD {"tag": "compare", "merged": "in_proj_qkvz.weight", "checkpoint_shapes": [[10240, 5120], [6144, 5120]], "checkpoint_dtype": "torch.int8", "equals_concatenated": true, "max_abs_diff": 0.0}
+GDNLOAD {"tag": "compare", "merged": "in_proj_ba.weight", "checkpoint_shapes": [[48, 5120], [48, 5120]], "equals_concatenated": true, "max_abs_diff": 0.0}
+GDNLOAD {"tag": "compare", "merged": "in_proj_qkvz.weight_scale", "checkpoint_shapes": [[10240, 1], [6144, 1]], "checkpoint_dtype": "torch.float32", "equals_concatenated": false, "max_abs_diff": 0.0}
+GDNLOAD {"tag": "compare", "merged": "in_proj_ba.weight_scale", "checkpoint_shapes": [[48, 1], [48, 1]], "equals_concatenated": false, "max_abs_diff": 0.0}
+GDNLOAD {"tag": "compare", "merged": "in_proj_qkvz.weight_offset", "checkpoint_shapes": [[10240, 1], [6144, 1]], "checkpoint_dtype": "torch.float32", "equals_concatenated": false, "max_abs_diff": 0.0}
+GDNLOAD {"tag": "compare", "merged": "in_proj_ba.weight_offset", "checkpoint_shapes": [[48, 1], [48, 1]], "equals_concatenated": false, "max_abs_diff": 0.0}
+GDNLOAD {"tag": "forward", "qkvz": [2, 16384], "ba": [2, 96], "card_calls": 78, "steps": ["card:npu_dynamic_quant", "aten:detach", "aten:to", "aten:to", "aten:abs", "aten:amax", "aten:div", "aten:eq"]}
+GDNLOAD {"tag": "done"}

@@ -1,0 +1,5 @@
+	libpython3.11.so.1.0 => /data/gdn-cpython-study/install-tsv110/lib/libpython3.11.so.1.0 (0x00003fff91ec0000)
+{145, 146, 147, 148, 149, 150, 151, 152}
+'--prefix=/data/gdn-cpython-study/install-tsv110' '--enable-shared' '--enable-optimizations' '--with-lto' '--with-ensurepip=no' 'LDFLAGS=-Wl,-rpath,/data/gdn-cpython-study/install-tsv110/lib' 'CFLAGS=-mtune=tsv110'
+-DNDEBUG -g -fwrapv -O3 -Wall -mtune=tsv110
+2.10.0+cpu 2.10.0 /data/gdn-study/src-v1/python/sglang/__init__.py

@@ -1,0 +1,24 @@
+
+/data/gdn-cpython-study/install/bin/python3.11
+	libpython3.11.so.1.0 => /data/gdn-cpython-study/install/lib/libpython3.11.so.1.0 (0x00003fffb8800000)
+/data/gdn-study/venv/lib/python3.11/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/data/gdn-study/venv/lib/python3.11/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/data/gdn-study/venv/lib/python3.11/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+'--prefix=/data/gdn-cpython-study/install' '--enable-shared' '--enable-optimizations' '--with-lto' 'LDFLAGS=-Wl,-rpath,/data/gdn-cpython-study/install/lib'
+2.10.0+cpu 2.10.0 0.0.0.dev0
+{"python": "3.11.15 (main, Dec 10 2026, 18:16:04) [GCC 12.3.1 (openEuler 12.3.1-99.oe2403sp2)]"}
+
+/data/gdn-cpython-study/vectorcall.X7xmpZ/install/bin/python3.11
+	libpython3.11.so.1.0 => /data/gdn-cpython-study/vectorcall.X7xmpZ/install/lib/libpython3.11.so.1.0 (0x00003fffb6670000)
+/data/gdn-study/venv/lib/python3.11/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/data/gdn-study/venv/lib/python3.11/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/data/gdn-study/venv/lib/python3.11/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+'--prefix=/data/gdn-cpython-study/vectorcall.X7xmpZ/install' '--enable-shared' '--enable-optimizations' '--with-lto' 'LDFLAGS=-Wl,-rpath,/data/gdn-cpython-study/vectorcall.X7xmpZ/install/lib'
+2.10.0+cpu 2.10.0 0.0.0.dev0
+{"python": "3.11.15 (main, Dec 11 2026, 02:35:21) [GCC 12.3.1 (openEuler 12.3.1-99.oe2403sp2)]"}

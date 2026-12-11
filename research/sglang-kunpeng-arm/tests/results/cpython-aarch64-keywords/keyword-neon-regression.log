@@ -1,0 +1,36 @@
+{"python": "3.11.15 (main, Dec 11 2026, 06:13:58) [GCC 12.3.1 (openEuler 12.3.1-99.oe2403sp2)]", "variant": "base", "cases": {}}
+Using random seed: 2481622200
+0:00:00 load avg: 12.76 Run 6 tests sequentially
+0:00:00 load avg: 12.76 [1/6] test_call
+0:00:00 load avg: 12.76 [2/6] test_extcall
+0:00:00 load avg: 12.76 [3/6] test_keyword
+0:00:00 load avg: 12.76 [4/6] test_inspect.test_inspect
+0:00:00 load avg: 12.76 [5/6] test_positional_only_arg
+0:00:00 load avg: 12.76 [6/6] test_keywordonlyarg
+
+== Tests result: SUCCESS ==
+
+All 6 tests OK.
+
+Total duration: 974 ms
+Total tests: run=488
+Total test files: run=6/6
+Result: SUCCESS
+{"python": "3.11.15 (main, Dec 11 2026, 07:46:37) [GCC 12.3.1 (openEuler 12.3.1-99.oe2403sp2)]", "variant": "arm-keyword-neon", "cases": {}}
+Using random seed: 2746644095
+0:00:00 load avg: 12.76 Run 6 tests sequentially
+0:00:00 load avg: 12.76 [1/6] test_call
+0:00:00 load avg: 12.76 [2/6] test_extcall
+0:00:00 load avg: 12.76 [3/6] test_keyword
+0:00:00 load avg: 12.76 [4/6] test_inspect.test_inspect
+0:00:00 load avg: 12.76 [5/6] test_positional_only_arg
+0:00:00 load avg: 12.76 [6/6] test_keywordonlyarg
+
+== Tests result: SUCCESS ==
+
+All 6 tests OK.
+
+Total duration: 996 ms
+Total tests: run=488
+Total test files: run=6/6
+Result: SUCCESS

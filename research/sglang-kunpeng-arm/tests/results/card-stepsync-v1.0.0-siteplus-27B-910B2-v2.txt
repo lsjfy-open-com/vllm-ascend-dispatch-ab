@@ -1,0 +1,788 @@
+STEPSYNC src-v1 BEGIN 11:34:16 CPUSTAT-BEFORE nr_throttled 19 throttled_time 55244656880 
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+INFO 12-10 11:34:33 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-10 11:34:33 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-10 11:34:33 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-10 11:34:33 [__init__.py:272] Platform plugin ascend is activated
+INFO 12-10 11:34:33 [platform.py:74] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch_npu/contrib/transfer_to_npu.py:429: ImportWarning: 
+    *************************************************************************************************************
+    The torch.Tensor.cuda and torch.nn.Module.cuda are replaced with torch.Tensor.npu and torch.nn.Module.npu now..
+    The torch.cuda.DoubleTensor is replaced with torch.npu.FloatTensor cause the double type is not supported now..
+    The backend in torch.distributed.init_process_group set to hccl now..
+    The torch.cuda.* and torch.cuda.amp.* are replaced with torch.npu.* and torch.npu.amp.* now..
+    The device parameters have been replaced with npu in the function below:
+    torch.logspace, torch.randint, torch.hann_window, torch.rand, torch.full_like, torch.ones_like, torch.rand_like, torch.randperm, torch.arange, torch.frombuffer, torch.normal, torch._empty_per_channel_affine_quantized, torch.empty_strided, torch.empty_like, torch.scalar_tensor, torch.tril_indices, torch.bartlett_window, torch.ones, torch.sparse_coo_tensor, torch.randn, torch.kaiser_window, torch.tensor, torch.triu_indices, torch.as_tensor, torch.zeros, torch.randint_like, torch.full, torch.eye, torch._sparse_csr_tensor_unsafe, torch.empty, torch._sparse_coo_tensor_unsafe, torch.blackman_window, torch.zeros_like, torch.range, torch.sparse_csr_tensor, torch.randn_like, torch.from_file, torch._cudnn_init_dropout_state, torch._empty_affine_quantized, torch.linspace, torch.hamming_window, torch.empty_quantized, torch._pin_memory, torch.load, torch.set_default_device, torch.get_device_module, torch.sparse_compressed_tensor, torch.Tensor.new_empty, torch.Tensor.new_empty_strided, torch.Tensor.new_full, torch.Tensor.new_ones, torch.Tensor.new_tensor, torch.Tensor.new_zeros, torch.Tensor.to, torch.Tensor.pin_memory, torch.nn.Module.to, torch.nn.Module.to_empty
+    *************************************************************************************************************
+    
+  warnings.warn(msg, ImportWarning)
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch_npu/contrib/transfer_to_npu.py:340: RuntimeWarning: torch.jit.script and torch.jit.script_method will be disabled by transfer_to_npu, which currently does not support them. If you need to enable them, please do not use transfer_to_npu.
+  warnings.warn(msg, RuntimeWarning)
+HOSTCARD {"tag": "note", "note": "row_argmax uses the operator package's torch-native implementation (HOSTCARD_ARGMAX_TORCH_NATIVE=1): its Triton launcher does not match the installed triton"}
+[2026-12-10 11:34:41 TP0] Init parallel begin.
+[rank0]:[W1210 11:34:41.714189530 NPUCachingAllocator.cpp:204] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[2026-12-10 11:34:41 TP0] Init parallel ends. elapsed=0.35 s
+[2026-12-10 11:34:41 TP0] Memory baseline taken. mem usage=0.00 GB
+<frozen abc>:106: DeprecationWarning: MultiPlatformOp is deprecated; subclass sglang.kernels.fused_op.BaseFusedOp instead (RFC #29630).
+[2026-12-10 11:34:41 TP0] Ignore import error when loading sglang.srt.models.bailing_mm_v3: No module named 'acl'
+[2026-12-10 11:34:41 TP0] Ignore import error when loading sglang.srt.models.bailing_moe_linear: No module named 'acl'
+[2026-12-10 11:34:41 TP0] Ignore import error when loading sglang.srt.models.bailing_moe_nextn: No module named 'acl'
+[2026-12-10 11:34:41 TP0] Ignore import error when loading sglang.srt.models.bailing_moe_v3: No module named 'acl'
+[2026-12-10 11:34:41 TP0] Ignore import error when loading sglang.srt.models.deepseek_nextn: No module named 'acl'
+[2026-12-10 11:34:41 TP0] Ignore import error when loading sglang.srt.models.deepseek_ocr: No module named 'acl'
+[2026-12-10 11:34:41 TP0] Ignore import error when loading sglang.srt.models.deepseek_v2: No module named 'acl'
+[2026-12-10 11:34:41 TP0] Ignore import error when loading sglang.srt.models.deepseek_v4: No module named 'acl'
+[2026-12-10 11:34:41 TP0] Ignore import error when loading sglang.srt.models.deepseek_v4_boundary: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.deepseek_v4_dspark: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.deepseek_v4_mhc: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.deepseek_v4_nextn: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.deepseek_v4_platform_stage: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.deepseek_v4_replay_tail: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.deepseek_vl2: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.dflash: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.dots_vlm: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.dspark: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.dspark_minimax: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.ernie4: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.ernie45_moe_vl: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.ernie45_vl: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.ernie4_eagle: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.ernie55: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.ernie55_dspark: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.ernie55_nextn: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.falcon_mamba: cannot import name 'causal_conv1d_fn_triton' from 'sglang.srt.layers.attention.mamba.mamba' (/data/kp1207/sglang/src-v1/python/sglang/srt/layers/attention/mamba/mamba.py)
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.gigachat35: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.gigachat35_mtp: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.glm4_moe: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.glm4_moe_lite: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.glm4_moe_lite_nextn: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.glm4_moe_nextn: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.glm4v_moe: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.glm5_next: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.glm5_next_nextn: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.hunyuan_v4: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.hunyuan_v4_nextn: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.kimi_k25: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.kimi_k25_eagle3: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.kimi_k3: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.kimi_linear: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.kimi_vl: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.lfm2_dspark: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.lightonocr: No module named 'acl'
+[2026-12-10 11:34:42 TP0] Ignore import error when loading sglang.srt.models.lilicorr: No module named 'acl'
+[2026-12-10 11:34:43 TP0] Ignore import error when loading sglang.srt.models.longcat_flash: No module named 'acl'
+[2026-12-10 11:34:43 TP0] Ignore import error when loading sglang.srt.models.longcat_flash_nextn: No module named 'acl'
+[2026-12-10 11:34:43 TP0] Ignore import error when loading sglang.srt.models.mamba: cannot import name 'causal_conv1d_fn_triton' from 'sglang.srt.layers.attention.mamba.mamba' (/data/kp1207/sglang/src-v1/python/sglang/srt/layers/attention/mamba/mamba.py)
+[2026-12-10 11:34:43 TP0] Ignore import error when loading sglang.srt.models.mindspore: No module named 'mindspore'
+[2026-12-10 11:34:43 TP0] Ignore import error when loading sglang.srt.models.mistral_large_3: No module named 'acl'
+[2026-12-10 11:34:43 TP0] Ignore import error when loading sglang.srt.models.mistral_large_3_eagle: No module named 'acl'
+[2026-12-10 11:34:43 TP0] Ignore import error when loading sglang.srt.models.paddleocr_vl: No module named 'acl'
+[2026-12-10 11:34:43 TP0] Ignore import error when loading sglang.srt.models.pixtral: No module named 'acl'
+[2026-12-10 11:34:43 TP0] Ignore import error when loading sglang.srt.models.unlimited_ocr: No module named 'acl'
+[2026-12-10 11:34:43 TP0] Ignore import error when loading sglang.srt.models.unlimited_ocr_v2: No module named 'acl'
+[2026-12-10 11:34:43 TP0] Ignore import error when loading sglang.srt.models.xing4_0: No module named 'acl'
+[2026-12-10 11:34:43 TP0] Load weight begin. avail mem=60.55 GB
+[2026-12-10 11:34:45 TP0] Multimodal attention backend not set. Use ascend_attn.
+[2026-12-10 11:34:45 TP0] Using ascend_attn as multimodal attention backend.
+[2026-12-10 11:34:45 TP0] Using ModelSlimW8A8Int8
+[2026-12-10 11:34:45 TP0] using attn output gate!
+Multi-thread loading shards:   0% Completed | 0/10 [00:00<?, ?it/s][2026-12-10 11:34:50 TP0] Parameter visual.blocks.1.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:34:50 TP0] Parameter visual.blocks.1.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:34:50 TP0] Parameter visual.blocks.11.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:34:50 TP0] Parameter visual.blocks.11.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:34:50 TP0] Parameter visual.blocks.13.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:34:50 TP0] Parameter visual.blocks.13.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:34:50 TP0] Parameter visual.blocks.16.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:34:50 TP0] Parameter visual.blocks.16.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:34:50 TP0] Parameter visual.blocks.17.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:34:50 TP0] Parameter visual.blocks.17.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:34:50 TP0] Parameter visual.blocks.18.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:34:50 TP0] Parameter visual.blocks.18.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:34:50 TP0] Parameter visual.blocks.19.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:34:50 TP0] Parameter visual.blocks.19.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:34:50 TP0] Parameter visual.blocks.21.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:34:50 TP0] Parameter visual.blocks.21.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:34:50 TP0] Parameter visual.blocks.23.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:34:50 TP0] Parameter visual.blocks.23.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:34:50 TP0] Parameter visual.blocks.26.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:34:50 TP0] Parameter visual.blocks.26.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:34:50 TP0] Parameter visual.blocks.4.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:34:50 TP0] Parameter visual.blocks.4.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:34:50 TP0] Parameter visual.blocks.5.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:34:50 TP0] Parameter visual.blocks.5.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:34:50 TP0] Parameter visual.blocks.7.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:34:50 TP0] Parameter visual.blocks.7.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:34:50 TP0] Parameter visual.blocks.9.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:34:50 TP0] Parameter visual.blocks.9.mlp.linear_fc1.weight_scale not found in params_dict
+Multi-thread loading shards:  10% Completed | 1/10 [00:03<00:34,  3.88s/it][2026-12-10 11:34:54 TP0] Parameter visual.blocks.1.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:34:54 TP0] Parameter visual.blocks.1.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:34:54 TP0] Parameter visual.blocks.10.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:34:54 TP0] Parameter visual.blocks.10.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:34:54 TP0] Parameter visual.blocks.12.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:34:54 TP0] Parameter visual.blocks.12.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:34:54 TP0] Parameter visual.blocks.13.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:34:54 TP0] Parameter visual.blocks.13.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:34:54 TP0] Parameter visual.blocks.15.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:34:54 TP0] Parameter visual.blocks.15.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:34:54 TP0] Parameter visual.blocks.18.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:34:54 TP0] Parameter visual.blocks.18.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:34:54 TP0] Parameter visual.blocks.2.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:34:54 TP0] Parameter visual.blocks.2.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:34:54 TP0] Parameter visual.blocks.20.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:34:54 TP0] Parameter visual.blocks.20.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:34:54 TP0] Parameter visual.blocks.22.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:34:54 TP0] Parameter visual.blocks.22.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:34:54 TP0] Parameter visual.blocks.23.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:34:54 TP0] Parameter visual.blocks.23.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:34:54 TP0] Parameter visual.blocks.25.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:34:54 TP0] Parameter visual.blocks.25.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:34:54 TP0] Parameter visual.blocks.25.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:34:54 TP0] Parameter visual.blocks.25.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:34:54 TP0] Parameter visual.blocks.5.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:34:54 TP0] Parameter visual.blocks.5.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:34:54 TP0] Parameter visual.blocks.8.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:34:54 TP0] Parameter visual.blocks.8.attn.qkv_proj.weight_scale not found in params_dict
+Multi-thread loading shards:  20% Completed | 2/10 [00:07<00:31,  3.94s/it]Multi-thread loading shards:  30% Completed | 3/10 [00:11<00:26,  3.79s/it][2026-12-10 11:35:02 TP0] Parameter visual.blocks.0.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:35:02 TP0] Parameter visual.blocks.0.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:35:02 TP0] Parameter visual.blocks.10.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:35:02 TP0] Parameter visual.blocks.10.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:35:02 TP0] Parameter visual.blocks.12.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:35:02 TP0] Parameter visual.blocks.12.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:35:02 TP0] Parameter visual.blocks.14.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:35:02 TP0] Parameter visual.blocks.14.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:35:02 TP0] Parameter visual.blocks.17.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:35:02 TP0] Parameter visual.blocks.17.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:35:02 TP0] Parameter visual.blocks.19.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:35:02 TP0] Parameter visual.blocks.19.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:35:02 TP0] Parameter visual.blocks.22.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:35:02 TP0] Parameter visual.blocks.22.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:35:02 TP0] Parameter visual.blocks.24.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:35:02 TP0] Parameter visual.blocks.24.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:35:02 TP0] Parameter visual.blocks.3.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:35:02 TP0] Parameter visual.blocks.3.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:35:02 TP0] Parameter visual.blocks.4.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:35:02 TP0] Parameter visual.blocks.4.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:35:02 TP0] Parameter visual.blocks.7.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:35:02 TP0] Parameter visual.blocks.7.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:35:02 TP0] Parameter visual.merger.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:35:02 TP0] Parameter visual.merger.linear_fc1.weight_scale not found in params_dict
+Multi-thread loading shards:  40% Completed | 4/10 [00:15<00:23,  3.89s/it]Multi-thread loading shards:  50% Completed | 5/10 [00:18<00:17,  3.60s/it][2026-12-10 11:35:08 TP0] Parameter visual.blocks.0.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:35:08 TP0] Parameter visual.blocks.0.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:35:08 TP0] Parameter visual.blocks.10.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:35:08 TP0] Parameter visual.blocks.10.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:35:08 TP0] Parameter visual.blocks.11.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:35:08 TP0] Parameter visual.blocks.11.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:35:08 TP0] Parameter visual.blocks.14.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:35:08 TP0] Parameter visual.blocks.14.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:35:08 TP0] Parameter visual.blocks.16.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:35:08 TP0] Parameter visual.blocks.16.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:35:08 TP0] Parameter visual.blocks.17.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:35:08 TP0] Parameter visual.blocks.17.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:35:08 TP0] Parameter visual.blocks.20.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:35:08 TP0] Parameter visual.blocks.20.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:35:08 TP0] Parameter visual.blocks.22.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:35:08 TP0] Parameter visual.blocks.22.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:35:08 TP0] Parameter visual.blocks.25.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:35:08 TP0] Parameter visual.blocks.25.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:35:08 TP0] Parameter visual.blocks.3.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:35:08 TP0] Parameter visual.blocks.3.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:35:08 TP0] Parameter visual.blocks.5.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:35:08 TP0] Parameter visual.blocks.5.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:35:08 TP0] Parameter visual.blocks.7.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:35:08 TP0] Parameter visual.blocks.7.mlp.linear_fc2.weight_scale not found in params_dict
+Multi-thread loading shards:  60% Completed | 6/10 [00:21<00:13,  3.35s/it][2026-12-10 11:35:12 TP0] Parameter visual.blocks.0.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:35:12 TP0] Parameter visual.blocks.0.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:35:12 TP0] Parameter visual.blocks.11.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:35:12 TP0] Parameter visual.blocks.11.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:35:12 TP0] Parameter visual.blocks.12.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:35:12 TP0] Parameter visual.blocks.12.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:35:12 TP0] Parameter visual.blocks.14.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:35:12 TP0] Parameter visual.blocks.14.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:35:12 TP0] Parameter visual.blocks.17.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:35:12 TP0] Parameter visual.blocks.17.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:35:12 TP0] Parameter visual.blocks.19.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:35:12 TP0] Parameter visual.blocks.19.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:35:12 TP0] Parameter visual.blocks.2.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:35:12 TP0] Parameter visual.blocks.2.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:35:12 TP0] Parameter visual.blocks.2.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:35:12 TP0] Parameter visual.blocks.2.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:35:12 TP0] Parameter visual.blocks.20.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:35:12 TP0] Parameter visual.blocks.20.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:35:12 TP0] Parameter visual.blocks.21.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:35:12 TP0] Parameter visual.blocks.21.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:35:12 TP0] Parameter visual.blocks.22.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:35:12 TP0] Parameter visual.blocks.22.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:35:12 TP0] Parameter visual.blocks.24.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:35:12 TP0] Parameter visual.blocks.24.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:35:12 TP0] Parameter visual.blocks.25.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:35:12 TP0] Parameter visual.blocks.25.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:35:12 TP0] Parameter visual.blocks.5.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:35:12 TP0] Parameter visual.blocks.5.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:35:12 TP0] Parameter visual.blocks.6.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:35:12 TP0] Parameter visual.blocks.6.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:35:12 TP0] Parameter visual.blocks.8.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:35:12 TP0] Parameter visual.blocks.8.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:35:12 TP0] Parameter visual.merger.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:35:12 TP0] Parameter visual.merger.linear_fc2.weight_scale not found in params_dict
+Multi-thread loading shards:  70% Completed | 7/10 [00:25<00:10,  3.63s/it][2026-12-10 11:35:16 TP0] Parameter visual.blocks.1.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:35:16 TP0] Parameter visual.blocks.1.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:35:16 TP0] Parameter visual.blocks.11.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:35:16 TP0] Parameter visual.blocks.11.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:35:16 TP0] Parameter visual.blocks.13.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:35:16 TP0] Parameter visual.blocks.13.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:35:16 TP0] Parameter visual.blocks.14.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:35:16 TP0] Parameter visual.blocks.14.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:35:16 TP0] Parameter visual.blocks.15.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:35:16 TP0] Parameter visual.blocks.15.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:35:16 TP0] Parameter visual.blocks.16.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:35:16 TP0] Parameter visual.blocks.16.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:35:16 TP0] Parameter visual.blocks.18.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:35:16 TP0] Parameter visual.blocks.18.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:35:16 TP0] Parameter visual.blocks.21.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:35:16 TP0] Parameter visual.blocks.21.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:35:16 TP0] Parameter visual.blocks.23.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:35:16 TP0] Parameter visual.blocks.23.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:35:16 TP0] Parameter visual.blocks.24.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:35:16 TP0] Parameter visual.blocks.24.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:35:16 TP0] Parameter visual.blocks.26.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:35:16 TP0] Parameter visual.blocks.26.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:35:16 TP0] Parameter visual.blocks.3.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:35:16 TP0] Parameter visual.blocks.3.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:35:16 TP0] Parameter visual.blocks.6.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:35:16 TP0] Parameter visual.blocks.6.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:35:16 TP0] Parameter visual.blocks.7.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:35:16 TP0] Parameter visual.blocks.7.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:35:16 TP0] Parameter visual.blocks.8.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:35:16 TP0] Parameter visual.blocks.8.mlp.linear_fc1.weight_scale not found in params_dict
+Multi-thread loading shards:  80% Completed | 8/10 [00:29<00:07,  3.72s/it][2026-12-10 11:35:20 TP0] Parameter visual.blocks.0.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:35:20 TP0] Parameter visual.blocks.0.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:35:20 TP0] Parameter visual.blocks.10.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:35:20 TP0] Parameter visual.blocks.10.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:35:20 TP0] Parameter visual.blocks.13.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:35:20 TP0] Parameter visual.blocks.13.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:35:20 TP0] Parameter visual.blocks.15.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:35:20 TP0] Parameter visual.blocks.15.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:35:20 TP0] Parameter visual.blocks.18.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:35:20 TP0] Parameter visual.blocks.18.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:35:20 TP0] Parameter visual.blocks.20.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:35:20 TP0] Parameter visual.blocks.20.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:35:20 TP0] Parameter visual.blocks.23.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:35:20 TP0] Parameter visual.blocks.23.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:35:20 TP0] Parameter visual.blocks.26.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:35:20 TP0] Parameter visual.blocks.26.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:35:20 TP0] Parameter visual.blocks.3.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:35:20 TP0] Parameter visual.blocks.3.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:35:20 TP0] Parameter visual.blocks.4.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:35:20 TP0] Parameter visual.blocks.4.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:35:20 TP0] Parameter visual.blocks.6.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:35:20 TP0] Parameter visual.blocks.6.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:35:21 TP0] Parameter visual.blocks.9.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:35:21 TP0] Parameter visual.blocks.9.attn.qkv_proj.weight_scale not found in params_dict
+Multi-thread loading shards:  90% Completed | 9/10 [00:33<00:03,  3.92s/it][2026-12-10 11:35:23 TP0] Parameter visual.blocks.1.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:35:23 TP0] Parameter visual.blocks.1.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:35:23 TP0] Parameter visual.blocks.12.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:35:23 TP0] Parameter visual.blocks.12.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:35:23 TP0] Parameter visual.blocks.15.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:35:23 TP0] Parameter visual.blocks.15.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:35:23 TP0] Parameter visual.blocks.16.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:35:23 TP0] Parameter visual.blocks.16.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:35:23 TP0] Parameter visual.blocks.19.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:35:23 TP0] Parameter visual.blocks.19.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:35:23 TP0] Parameter visual.blocks.2.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:35:23 TP0] Parameter visual.blocks.2.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:35:23 TP0] Parameter visual.blocks.21.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:35:23 TP0] Parameter visual.blocks.21.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:35:23 TP0] Parameter visual.blocks.24.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:35:23 TP0] Parameter visual.blocks.24.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:35:23 TP0] Parameter visual.blocks.26.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:35:23 TP0] Parameter visual.blocks.26.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:35:23 TP0] Parameter visual.blocks.4.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:35:23 TP0] Parameter visual.blocks.4.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:35:23 TP0] Parameter visual.blocks.6.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:35:23 TP0] Parameter visual.blocks.6.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:35:23 TP0] Parameter visual.blocks.8.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:35:23 TP0] Parameter visual.blocks.8.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:35:23 TP0] Parameter visual.blocks.9.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:35:23 TP0] Parameter visual.blocks.9.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:35:23 TP0] Parameter visual.blocks.9.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:35:23 TP0] Parameter visual.blocks.9.mlp.linear_fc2.weight_scale not found in params_dict
+Multi-thread loading shards: 100% Completed | 10/10 [00:36<00:00,  3.57s/it]Multi-thread loading shards: 100% Completed | 10/10 [00:36<00:00,  3.67s/it]
+[2026-12-10 11:35:24 TP0] Load weight end. elapsed=40.78 s, type=Qwen3_5ForConditionalGeneration, avail mem=31.55 GB, mem usage=29.00 GB.
+[2026-12-10 11:35:24 TP0] Reserving 0.10 GB of the KV budget for post-sizing multimodal allocations (feature-transport pools + embedding cache).
+[2026-12-10 11:35:24 TP0] max_running_requests is capped to 19 by the mamba state cache (max_mamba_cache_size=98, 5 state slots per request). To raise it: increase --mamba-full-memory-ratio or --max-mamba-cache-size, or halve the state size with --mamba-ssm-dtype bfloat16.
+[2026-12-10 11:35:25 TP0] Mamba Cache is allocated. max_mamba_cache_size: 98, conv_state size: 0.27GB, ssm_state size: 6.96GB 
+[2026-12-10 11:35:25 TP0] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 132096, K size: 4.04 GB, V size: 4.04 GB
+[2026-12-10 11:35:25 TP0] Memory pool end. avail mem=16.24 GB
+[2026-12-10 11:35:25 TP0] Linear attention kernel backend: decode=triton, prefill=triton, verify=triton
+[2026-12-10 11:35:25 TP0] Using hybrid linear attention backend for hybrid GDN models.
+[2026-12-10 11:35:25 TP0] GDN kernel dispatcher: decode=TritonGDNKernel, extend=TritonGDNKernel, verify=TritonGDNKernel packed_decode=False
+[2026-12-10 11:35:25 TP0] Disable prefill CUDA graph because cuda_graph_config resolved prefill.backend='disabled' (e.g. via --cuda-graph-backend-prefill=disabled or auto-disable rules).
+[2026-12-10 11:35:25 TP0] Capture target decode NPU graph begin. backend=full, num_tokens_per_req=1, avail mem=16.24 GB
+  0%|          | 0/1 [00:00<?, ?it/s]Capturing batches (bs=1 avail_mem=16.24 GB):   0%|          | 0/1 [00:00<?, ?it/s]Capturing batches (bs=1 avail_mem=16.24 GB): 100%|██████████| 1/1 [00:02<00:00,  2.51s/it]Capturing batches (bs=1 avail_mem=16.24 GB): 100%|██████████| 1/1 [00:02<00:00,  2.51s/it]
+[2026-12-10 11:35:29 TP0] Capture target decode NPU graph end. bs=[1], elapsed=3.57 s, mem usage=0.47 GB, avail mem=15.77 GB.
+[2026-12-10 11:35:30 TP0] Reset HybridReqToTokenPool
+max_total_num_tokens=132096
+Warmup ...
+HOSTCARD {"tag": "presync", "mode": "stepsync", "since_step_start_ms": 185.628, "explicit_wait_ms": 0.001, "init_forward_metadata_ms": 81.583}
+HOSTCARD {"tag": "step_ops", "issue_ms": 1426.891, "n_ops": 4047, "n_waits": 4274, "card_ms": 566.284, "by_operator_ms": [["npu_fusion_attention_v3", 16, 163.18], ["index", 101, 77.07], ["view", 1061, 59.97], ["npu_quant_matmul", 304, 29.65], ["npu_dynamic_quant", 304, 20.82], ["clone", 288, 18.55], ["index_fill_", 2, 15.75], ["select", 259, 14.41], ["index_put_", 51, 13.69], ["empty", 212, 12.32], ["empty_like", 176, 9.86], ["chunk_gated_delta_rule", 48, 9.03], ["npu_add_rms_norm", 128, 8.97], ["split_with_sizes", 144, 8.66], ["slice", 142, 8.16], ["triton:l2norm_fwd_kernel_opt", 96, 6.0], ["gt", 48, 5.3], ["copy_", 84, 5.21], ["_local_scalar_dense", 82, 4.68], ["npu_swiglu", 64, 4.39], ["add", 4, 4.37], ["sub", 7, 4.37], ["max", 2, 4.11], ["_to_copy", 43, 3.92], ["permute", 65, 3.67], ["causal_conv1d", 48, 3.65], ["cat", 52, 3.4], ["triton:_layer_norm_fwd_1pass_kernel_npu", 48, 3.09], ["triton:fused_gdn_gating_kernel", 48, 3.05], ["clamp", 1, 2.85], ["where", 1, 2.79], ["new_empty", 48, 2.77], ["_unsafe_view", 48, 2.66], ["unsqueeze", 50, 2.65], ["floor_divide", 4, 2.58], ["ge", 1, 2.31], ["matmul", 1, 2.16], ["_npu_reshape_and_cache", 16, 1.93], ["alias", 32, 1.77], ["triu", 16, 1.46]], "waits": [["npu_fusion_attention_v3", [[1, 24, 64, 256], [1, 4, 64, 256], [1, 4, 64, 256]], 162.067], ["index", [[262400, 64]], 34.359], ["index", [[20, 64]], 33.067], ["index_fill_", [[48, 99, 48, 128, 128], [1]], 14.997], ["max", [[1]], 3.96], ["clamp", [[1]], 2.848], ["where", [[1], [1], []], 2.786], ["add", [[1]], 2.37], ["sub", [[1], [1]], 2.323], ["ge", [[1]], 2.308], ["index_put_", [[20, 2], [2]], 2.254], ["floor_divide", [[1]], 2.239], ["index_put_", [[20], []], 2.216], ["matmul", [[1, 5120], [5120, 248320]], 2.162], ["index_put_", [[99, 48, 128, 128], [48, 128, 128]], 2.046], ["gt", [[1]], 1.998], ["add", [[], []], 1.805], ["sub", [[1], [1]], 1.593], ["cumsum", [[1]], 1.039], ["index_fill_", [[48, 99, 3, 10240], [1]], 0.749], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.646], ["_foreach_copy_", [], 0.593], ["argmax", [[1, 248320]], 0.5], ["_to_copy", [[1]], 0.48], ["index", [[99, 48, 128, 128]], 0.439], ["triu", [[2048, 2048]], 0.392], ["_to_copy", [[1, 248320]], 0.383], ["_foreach_copy_", [], 0.326], ["index", [[20, 2]], 0.294], ["_npu_reshape_and_cache", [[64, 4, 256], [64, 4, 256], [1033, 128, 4, 256]], 0.275], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.25], ["causal_conv1d", [[64, 10240], [4, 10240], [99, 3, 10240]], 0.214], ["view", [[64, 6144]], 0.209], ["gt", [[1]], 0.202], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.192], ["_npu_reshape_and_cache", [[64, 4, 256], [64, 4, 256], [1033, 128, 4, 256]], 0.191], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.19], ["new_full", [[2]], 0.187], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.184], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.184]]}
+HOSTCARD {"tag": "step", "step": "input_processing", "batch_size": null, "issue_ms": 1428.695, "wait_ms": 0.099, "total_ms": 1428.794, "counted": false}
+Prefill. latency: 1.42904 s, throughput:     44.79 token/s
+HOSTCARD {"tag": "count", "torch_npu_calls": 0, "torch_npu_by_operator": [], "triton_launches": 0, "triton_by_kernel": [], "npu_ops_seen_by_dispatch": 0, "dispatch_by_operator": [], "note": "one untimed step; the three counts overlap (a torch_npu function calls the operator of the same name through the dispatcher), so do not add them up; ordinary operators on device tensors (copies, concatenations, elementwise) are not counted", "batch_size": 1, "dispatch_mode": "ok"}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 50.217, "wait_ms": 0.105, "total_ms": 50.322, "counted": true}
+Decode 0. Batch size: 1, latency: 0.07265 s, throughput:     13.76 token/s
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 12.572, "wait_ms": 0.096, "total_ms": 12.668, "counted": false}
+Decode 1. Batch size: 1, latency: 0.03179 s, throughput:     31.46 token/s
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 11.915, "wait_ms": 0.095, "total_ms": 12.01, "counted": false}
+Decode 2. Batch size: 1, latency: 0.03111 s, throughput:     32.14 token/s
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 11.849, "wait_ms": 0.094, "total_ms": 11.943, "counted": false}
+Decode 3. Batch size: 1, latency: 0.03106 s, throughput:     32.19 token/s
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 12.761, "wait_ms": 0.098, "total_ms": 12.859, "counted": false}
+Decode 4. Batch size: 1, latency: 0.03109 s, throughput:     32.16 token/s
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 12.87, "wait_ms": 0.093, "total_ms": 12.963, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 12.681, "wait_ms": 0.096, "total_ms": 12.777, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 12.665, "wait_ms": 0.095, "total_ms": 12.76, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 12.507, "wait_ms": 0.093, "total_ms": 12.6, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 12.728, "wait_ms": 0.093, "total_ms": 12.821, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 12.628, "wait_ms": 0.093, "total_ms": 12.721, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 12.695, "wait_ms": 0.092, "total_ms": 12.788, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 12.597, "wait_ms": 0.096, "total_ms": 12.693, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 12.563, "wait_ms": 0.093, "total_ms": 12.656, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 12.637, "wait_ms": 0.096, "total_ms": 12.732, "counted": false}
+[2026-12-10 11:35:32 TP0] Reset HybridReqToTokenPool
+Decode.  median latency: 0.03101 s, median throughput:     32.25 token/s
+Total. latency:  1.937 s, throughput:     41.31 token/s
+Benchmark ...
+HOSTCARD {"tag": "presync", "mode": "stepsync", "since_step_start_ms": 37.027, "explicit_wait_ms": 0.001, "init_forward_metadata_ms": 1.892}
+HOSTCARD {"tag": "presync", "mode": "stepsync", "since_step_start_ms": 37.022, "explicit_wait_ms": 0.001, "init_forward_metadata_ms": 1.974}
+HOSTCARD {"tag": "step_ops", "issue_ms": 881.459, "n_ops": 4047, "n_waits": 4274, "card_ms": 344.141, "by_operator_ms": [["view", 1061, 65.79], ["chunk_gated_delta_rule", 48, 34.95], ["npu_quant_matmul", 304, 30.25], ["npu_dynamic_quant", 304, 22.99], ["clone", 288, 19.88], ["index_fill_", 2, 15.5], ["select", 259, 15.28], ["empty", 212, 13.18], ["empty_like", 176, 10.41], ["npu_add_rms_norm", 128, 9.76], ["split_with_sizes", 144, 9.27], ["slice", 142, 8.76], ["index_put_", 51, 7.71], ["index", 101, 7.09], ["triton:l2norm_fwd_kernel_opt", 96, 6.36], ["copy_", 84, 5.78], ["_local_scalar_dense", 82, 5.25], ["npu_swiglu", 64, 4.72], ["permute", 65, 3.85], ["causal_conv1d", 48, 3.82], ["cat", 52, 3.55], ["gt", 48, 3.3], ["triton:_layer_norm_fwd_1pass_kernel_npu", 48, 3.3], ["triton:fused_gdn_gating_kernel", 48, 3.23], ["_to_copy", 43, 3.06], ["new_empty", 48, 2.99], ["_unsafe_view", 48, 2.96], ["unsqueeze", 50, 2.79], ["matmul", 1, 2.14], ["alias", 32, 1.91], ["_npu_reshape_and_cache", 16, 1.73], ["lift_fresh", 20, 1.29], ["ones", 18, 1.26], ["npu_fusion_attention_v3", 16, 1.21], ["zeros", 16, 1.11], ["triton:split_qkv_rmsnorm_mrope_kernel", 16, 1.1], ["triton:_fused_sigmoid_mul_kernel", 16, 1.06], ["triu", 16, 1.04], ["squeeze", 16, 0.99], ["sub", 7, 0.49]], "waits": [["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 26.65], ["index_fill_", [[48, 99, 48, 128, 128], [1]], 14.994], ["matmul", [[1, 5120], [5120, 248320]], 2.143], ["view", [[1033, 128, 4, 256]], 1.742], ["npu_quant_matmul", [[64, 17408], [17408, 5120], [5120]], 0.524], ["index_fill_", [[48, 99, 3, 10240], [1]], 0.506], ["index_put_", [[99, 48, 128, 128], [48, 128, 128]], 0.281], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.248], ["npu_dynamic_quant", [[64, 17408]], 0.232], ["npu_dynamic_quant", [[64, 17408]], 0.232], ["npu_dynamic_quant", [[64, 17408]], 0.226], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.204], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.204], ["npu_quant_matmul", [[64, 5120], [5120, 34816], [34816]], 0.195], ["index_put_", [[99, 48, 128, 128], [48, 128, 128]], 0.193], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.192], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.192], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.191], ["_npu_reshape_and_cache", [[64, 4, 256], [64, 4, 256], [1033, 128, 4, 256]], 0.187], ["view", [[1024, 128]], 0.187], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.183], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.182], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.181], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.181], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.179], ["_unsafe_view", [[64, 48, 128]], 0.179], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.179], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.178], ["view", [[64, 2048]], 0.177], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.177], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.176], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.176], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.176], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.175], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.174], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.174], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.174], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.174], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.174], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.174]]}
+HOSTCARD {"tag": "step", "step": "input_processing", "batch_size": 1, "issue_ms": 883.262, "wait_ms": 0.096, "total_ms": 883.357, "counted": false}
+Prefill. latency: 0.88544 s, throughput:     72.28 token/s
+HOSTCARD {"tag": "count", "torch_npu_calls": 0, "torch_npu_by_operator": [], "triton_launches": 0, "triton_by_kernel": [], "npu_ops_seen_by_dispatch": 0, "dispatch_by_operator": [], "note": "one untimed step; the three counts overlap (a torch_npu function calls the operator of the same name through the dispatcher), so do not add them up; ordinary operators on device tensors (copies, concatenations, elementwise) are not counted", "batch_size": 1, "dispatch_mode": "ok"}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 13.633, "wait_ms": 0.097, "total_ms": 13.729, "counted": true}
+Decode 0. Batch size: 1, latency: 0.03779 s, throughput:     26.46 token/s
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 7.092, "wait_ms": 0.096, "total_ms": 7.189, "counted": false}
+Decode 1. Batch size: 1, latency: 0.03103 s, throughput:     32.23 token/s
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 6.95, "wait_ms": 0.094, "total_ms": 7.044, "counted": false}
+Decode 2. Batch size: 1, latency: 0.03101 s, throughput:     32.25 token/s
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 6.906, "wait_ms": 0.094, "total_ms": 7.0, "counted": false}
+Decode 3. Batch size: 1, latency: 0.03089 s, throughput:     32.37 token/s
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 6.959, "wait_ms": 0.095, "total_ms": 7.055, "counted": false}
+Decode 4. Batch size: 1, latency: 0.03087 s, throughput:     32.40 token/s
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 6.901, "wait_ms": 0.093, "total_ms": 6.994, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 6.977, "wait_ms": 0.092, "total_ms": 7.069, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 6.906, "wait_ms": 0.095, "total_ms": 7.002, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 6.957, "wait_ms": 0.091, "total_ms": 7.047, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 6.897, "wait_ms": 0.093, "total_ms": 6.99, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 6.882, "wait_ms": 0.094, "total_ms": 6.975, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 6.887, "wait_ms": 0.095, "total_ms": 6.983, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 6.87, "wait_ms": 0.093, "total_ms": 6.964, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 6.846, "wait_ms": 0.096, "total_ms": 6.942, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 6.875, "wait_ms": 0.118, "total_ms": 6.993, "counted": false}
+Decode.  median latency: 0.03090 s, median throughput:     32.36 token/s
+Total. latency:  1.356 s, throughput:     58.99 token/s
+HOSTCARD {"tag": "summary", "timed_decode_steps": 28, "issue_ms": 9.471, "wait_ms": 0.094, "step_ms": 9.565, "host_share_of_step": 0.99, "verdict": "host-bound: most of the step is the host issuing work", "output_token_ids": [[220], [144], [98], [144], [98], [144], [98], [144], [98], [144], [98], [144], [98], [144], [220], [144], [98], [144], [98], [144], [98], [144], [98], [144], [98], [144], [98], [144]], "note": "issue is an upper bound on host work when the launch queue is full; medians over steps except the counted one"}
+STEPSYNC src-v1 END 11:35:37 CPUSTAT-AFTER nr_throttled 19 throttled_time 55244656880 
+STEPSYNC src-v1-patched BEGIN 11:35:37 CPUSTAT-BEFORE nr_throttled 19 throttled_time 55244656880 
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+INFO 12-10 11:35:54 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-10 11:35:54 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-10 11:35:54 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-10 11:35:54 [__init__.py:272] Platform plugin ascend is activated
+INFO 12-10 11:35:54 [platform.py:74] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch_npu/contrib/transfer_to_npu.py:429: ImportWarning: 
+    *************************************************************************************************************
+    The torch.Tensor.cuda and torch.nn.Module.cuda are replaced with torch.Tensor.npu and torch.nn.Module.npu now..
+    The torch.cuda.DoubleTensor is replaced with torch.npu.FloatTensor cause the double type is not supported now..
+    The backend in torch.distributed.init_process_group set to hccl now..
+    The torch.cuda.* and torch.cuda.amp.* are replaced with torch.npu.* and torch.npu.amp.* now..
+    The device parameters have been replaced with npu in the function below:
+    torch.logspace, torch.randint, torch.hann_window, torch.rand, torch.full_like, torch.ones_like, torch.rand_like, torch.randperm, torch.arange, torch.frombuffer, torch.normal, torch._empty_per_channel_affine_quantized, torch.empty_strided, torch.empty_like, torch.scalar_tensor, torch.tril_indices, torch.bartlett_window, torch.ones, torch.sparse_coo_tensor, torch.randn, torch.kaiser_window, torch.tensor, torch.triu_indices, torch.as_tensor, torch.zeros, torch.randint_like, torch.full, torch.eye, torch._sparse_csr_tensor_unsafe, torch.empty, torch._sparse_coo_tensor_unsafe, torch.blackman_window, torch.zeros_like, torch.range, torch.sparse_csr_tensor, torch.randn_like, torch.from_file, torch._cudnn_init_dropout_state, torch._empty_affine_quantized, torch.linspace, torch.hamming_window, torch.empty_quantized, torch._pin_memory, torch.load, torch.set_default_device, torch.get_device_module, torch.sparse_compressed_tensor, torch.Tensor.new_empty, torch.Tensor.new_empty_strided, torch.Tensor.new_full, torch.Tensor.new_ones, torch.Tensor.new_tensor, torch.Tensor.new_zeros, torch.Tensor.to, torch.Tensor.pin_memory, torch.nn.Module.to, torch.nn.Module.to_empty
+    *************************************************************************************************************
+    
+  warnings.warn(msg, ImportWarning)
+/usr/local/python3.12.16/lib/python3.12/site-packages/torch_npu/contrib/transfer_to_npu.py:340: RuntimeWarning: torch.jit.script and torch.jit.script_method will be disabled by transfer_to_npu, which currently does not support them. If you need to enable them, please do not use transfer_to_npu.
+  warnings.warn(msg, RuntimeWarning)
+HOSTCARD {"tag": "note", "note": "row_argmax uses the operator package's torch-native implementation (HOSTCARD_ARGMAX_TORCH_NATIVE=1): its Triton launcher does not match the installed triton"}
+[2026-12-10 11:36:01 TP0] Init parallel begin.
+[rank0]:[W1210 11:36:01.468187880 NPUCachingAllocator.cpp:204] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[2026-12-10 11:36:02 TP0] Init parallel ends. elapsed=0.35 s
+[2026-12-10 11:36:02 TP0] Memory baseline taken. mem usage=0.00 GB
+<frozen abc>:106: DeprecationWarning: MultiPlatformOp is deprecated; subclass sglang.kernels.fused_op.BaseFusedOp instead (RFC #29630).
+[2026-12-10 11:36:02 TP0] Ignore import error when loading sglang.srt.models.bailing_mm_v3: No module named 'acl'
+[2026-12-10 11:36:02 TP0] Ignore import error when loading sglang.srt.models.bailing_moe_linear: No module named 'acl'
+[2026-12-10 11:36:02 TP0] Ignore import error when loading sglang.srt.models.bailing_moe_nextn: No module named 'acl'
+[2026-12-10 11:36:02 TP0] Ignore import error when loading sglang.srt.models.bailing_moe_v3: No module named 'acl'
+[2026-12-10 11:36:02 TP0] Ignore import error when loading sglang.srt.models.deepseek_nextn: No module named 'acl'
+[2026-12-10 11:36:02 TP0] Ignore import error when loading sglang.srt.models.deepseek_ocr: No module named 'acl'
+[2026-12-10 11:36:02 TP0] Ignore import error when loading sglang.srt.models.deepseek_v2: No module named 'acl'
+[2026-12-10 11:36:02 TP0] Ignore import error when loading sglang.srt.models.deepseek_v4: No module named 'acl'
+[2026-12-10 11:36:02 TP0] Ignore import error when loading sglang.srt.models.deepseek_v4_boundary: No module named 'acl'
+[2026-12-10 11:36:02 TP0] Ignore import error when loading sglang.srt.models.deepseek_v4_dspark: No module named 'acl'
+[2026-12-10 11:36:02 TP0] Ignore import error when loading sglang.srt.models.deepseek_v4_mhc: No module named 'acl'
+[2026-12-10 11:36:02 TP0] Ignore import error when loading sglang.srt.models.deepseek_v4_nextn: No module named 'acl'
+[2026-12-10 11:36:02 TP0] Ignore import error when loading sglang.srt.models.deepseek_v4_platform_stage: No module named 'acl'
+[2026-12-10 11:36:02 TP0] Ignore import error when loading sglang.srt.models.deepseek_v4_replay_tail: No module named 'acl'
+[2026-12-10 11:36:02 TP0] Ignore import error when loading sglang.srt.models.deepseek_vl2: No module named 'acl'
+[2026-12-10 11:36:02 TP0] Ignore import error when loading sglang.srt.models.dflash: No module named 'acl'
+[2026-12-10 11:36:02 TP0] Ignore import error when loading sglang.srt.models.dots_vlm: No module named 'acl'
+[2026-12-10 11:36:02 TP0] Ignore import error when loading sglang.srt.models.dspark: No module named 'acl'
+[2026-12-10 11:36:02 TP0] Ignore import error when loading sglang.srt.models.dspark_minimax: No module named 'acl'
+[2026-12-10 11:36:02 TP0] Ignore import error when loading sglang.srt.models.ernie4: No module named 'acl'
+[2026-12-10 11:36:02 TP0] Ignore import error when loading sglang.srt.models.ernie45_moe_vl: No module named 'acl'
+[2026-12-10 11:36:02 TP0] Ignore import error when loading sglang.srt.models.ernie45_vl: No module named 'acl'
+[2026-12-10 11:36:02 TP0] Ignore import error when loading sglang.srt.models.ernie4_eagle: No module named 'acl'
+[2026-12-10 11:36:02 TP0] Ignore import error when loading sglang.srt.models.ernie55: No module named 'acl'
+[2026-12-10 11:36:02 TP0] Ignore import error when loading sglang.srt.models.ernie55_dspark: No module named 'acl'
+[2026-12-10 11:36:02 TP0] Ignore import error when loading sglang.srt.models.ernie55_nextn: No module named 'acl'
+[2026-12-10 11:36:02 TP0] Ignore import error when loading sglang.srt.models.falcon_mamba: cannot import name 'causal_conv1d_fn_triton' from 'sglang.srt.layers.attention.mamba.mamba' (/data/kp1207/sglang/src-v1-patched/python/sglang/srt/layers/attention/mamba/mamba.py)
+[2026-12-10 11:36:03 TP0] Ignore import error when loading sglang.srt.models.gigachat35: No module named 'acl'
+[2026-12-10 11:36:03 TP0] Ignore import error when loading sglang.srt.models.gigachat35_mtp: No module named 'acl'
+[2026-12-10 11:36:03 TP0] Ignore import error when loading sglang.srt.models.glm4_moe: No module named 'acl'
+[2026-12-10 11:36:03 TP0] Ignore import error when loading sglang.srt.models.glm4_moe_lite: No module named 'acl'
+[2026-12-10 11:36:03 TP0] Ignore import error when loading sglang.srt.models.glm4_moe_lite_nextn: No module named 'acl'
+[2026-12-10 11:36:03 TP0] Ignore import error when loading sglang.srt.models.glm4_moe_nextn: No module named 'acl'
+[2026-12-10 11:36:03 TP0] Ignore import error when loading sglang.srt.models.glm4v_moe: No module named 'acl'
+[2026-12-10 11:36:03 TP0] Ignore import error when loading sglang.srt.models.glm5_next: No module named 'acl'
+[2026-12-10 11:36:03 TP0] Ignore import error when loading sglang.srt.models.glm5_next_nextn: No module named 'acl'
+[2026-12-10 11:36:03 TP0] Ignore import error when loading sglang.srt.models.hunyuan_v4: No module named 'acl'
+[2026-12-10 11:36:03 TP0] Ignore import error when loading sglang.srt.models.hunyuan_v4_nextn: No module named 'acl'
+[2026-12-10 11:36:03 TP0] Ignore import error when loading sglang.srt.models.kimi_k25: No module named 'acl'
+[2026-12-10 11:36:03 TP0] Ignore import error when loading sglang.srt.models.kimi_k25_eagle3: No module named 'acl'
+[2026-12-10 11:36:03 TP0] Ignore import error when loading sglang.srt.models.kimi_k3: No module named 'acl'
+[2026-12-10 11:36:03 TP0] Ignore import error when loading sglang.srt.models.kimi_linear: No module named 'acl'
+[2026-12-10 11:36:03 TP0] Ignore import error when loading sglang.srt.models.kimi_vl: No module named 'acl'
+[2026-12-10 11:36:03 TP0] Ignore import error when loading sglang.srt.models.lfm2_dspark: No module named 'acl'
+[2026-12-10 11:36:03 TP0] Ignore import error when loading sglang.srt.models.lightonocr: No module named 'acl'
+[2026-12-10 11:36:03 TP0] Ignore import error when loading sglang.srt.models.lilicorr: No module named 'acl'
+[2026-12-10 11:36:03 TP0] Ignore import error when loading sglang.srt.models.longcat_flash: No module named 'acl'
+[2026-12-10 11:36:03 TP0] Ignore import error when loading sglang.srt.models.longcat_flash_nextn: No module named 'acl'
+[2026-12-10 11:36:03 TP0] Ignore import error when loading sglang.srt.models.mamba: cannot import name 'causal_conv1d_fn_triton' from 'sglang.srt.layers.attention.mamba.mamba' (/data/kp1207/sglang/src-v1-patched/python/sglang/srt/layers/attention/mamba/mamba.py)
+[2026-12-10 11:36:03 TP0] Ignore import error when loading sglang.srt.models.mindspore: No module named 'mindspore'
+[2026-12-10 11:36:03 TP0] Ignore import error when loading sglang.srt.models.mistral_large_3: No module named 'acl'
+[2026-12-10 11:36:03 TP0] Ignore import error when loading sglang.srt.models.mistral_large_3_eagle: No module named 'acl'
+[2026-12-10 11:36:04 TP0] Ignore import error when loading sglang.srt.models.paddleocr_vl: No module named 'acl'
+[2026-12-10 11:36:04 TP0] Ignore import error when loading sglang.srt.models.pixtral: No module named 'acl'
+[2026-12-10 11:36:04 TP0] Ignore import error when loading sglang.srt.models.unlimited_ocr: No module named 'acl'
+[2026-12-10 11:36:04 TP0] Ignore import error when loading sglang.srt.models.unlimited_ocr_v2: No module named 'acl'
+[2026-12-10 11:36:04 TP0] Ignore import error when loading sglang.srt.models.xing4_0: No module named 'acl'
+[2026-12-10 11:36:04 TP0] Load weight begin. avail mem=60.55 GB
+[2026-12-10 11:36:06 TP0] Multimodal attention backend not set. Use ascend_attn.
+[2026-12-10 11:36:06 TP0] Using ascend_attn as multimodal attention backend.
+[2026-12-10 11:36:06 TP0] Using ModelSlimW8A8Int8
+[2026-12-10 11:36:06 TP0] using attn output gate!
+Multi-thread loading shards:   0% Completed | 0/10 [00:00<?, ?it/s][2026-12-10 11:36:11 TP0] Parameter visual.blocks.1.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:36:11 TP0] Parameter visual.blocks.1.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:36:11 TP0] Parameter visual.blocks.11.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:36:11 TP0] Parameter visual.blocks.11.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:36:11 TP0] Parameter visual.blocks.13.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:36:11 TP0] Parameter visual.blocks.13.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:36:11 TP0] Parameter visual.blocks.16.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:36:11 TP0] Parameter visual.blocks.16.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:36:11 TP0] Parameter visual.blocks.17.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:36:11 TP0] Parameter visual.blocks.17.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:36:11 TP0] Parameter visual.blocks.18.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:36:11 TP0] Parameter visual.blocks.18.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:36:11 TP0] Parameter visual.blocks.19.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:36:11 TP0] Parameter visual.blocks.19.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:36:11 TP0] Parameter visual.blocks.21.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:36:11 TP0] Parameter visual.blocks.21.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:36:11 TP0] Parameter visual.blocks.23.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:36:11 TP0] Parameter visual.blocks.23.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:36:11 TP0] Parameter visual.blocks.26.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:36:11 TP0] Parameter visual.blocks.26.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:36:11 TP0] Parameter visual.blocks.4.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:36:11 TP0] Parameter visual.blocks.4.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:36:11 TP0] Parameter visual.blocks.5.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:36:11 TP0] Parameter visual.blocks.5.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:36:11 TP0] Parameter visual.blocks.7.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:36:11 TP0] Parameter visual.blocks.7.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:36:11 TP0] Parameter visual.blocks.9.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:36:11 TP0] Parameter visual.blocks.9.mlp.linear_fc1.weight_scale not found in params_dict
+Multi-thread loading shards:  10% Completed | 1/10 [00:03<00:35,  3.94s/it][2026-12-10 11:36:14 TP0] Parameter visual.blocks.1.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:36:14 TP0] Parameter visual.blocks.1.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:36:14 TP0] Parameter visual.blocks.10.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:36:14 TP0] Parameter visual.blocks.10.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:36:14 TP0] Parameter visual.blocks.12.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:36:14 TP0] Parameter visual.blocks.12.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:36:14 TP0] Parameter visual.blocks.13.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:36:14 TP0] Parameter visual.blocks.13.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:36:14 TP0] Parameter visual.blocks.15.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:36:14 TP0] Parameter visual.blocks.15.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:36:14 TP0] Parameter visual.blocks.18.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:36:14 TP0] Parameter visual.blocks.18.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:36:14 TP0] Parameter visual.blocks.2.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:36:14 TP0] Parameter visual.blocks.2.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:36:14 TP0] Parameter visual.blocks.20.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:36:14 TP0] Parameter visual.blocks.20.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:36:14 TP0] Parameter visual.blocks.22.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:36:14 TP0] Parameter visual.blocks.22.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:36:14 TP0] Parameter visual.blocks.23.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:36:14 TP0] Parameter visual.blocks.23.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:36:14 TP0] Parameter visual.blocks.25.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:36:14 TP0] Parameter visual.blocks.25.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:36:15 TP0] Parameter visual.blocks.25.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:36:15 TP0] Parameter visual.blocks.25.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:36:15 TP0] Parameter visual.blocks.5.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:36:15 TP0] Parameter visual.blocks.5.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:36:15 TP0] Parameter visual.blocks.8.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:36:15 TP0] Parameter visual.blocks.8.attn.qkv_proj.weight_scale not found in params_dict
+Multi-thread loading shards:  20% Completed | 2/10 [00:07<00:28,  3.53s/it]Multi-thread loading shards:  30% Completed | 3/10 [00:09<00:21,  3.02s/it][2026-12-10 11:36:20 TP0] Parameter visual.blocks.0.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:36:20 TP0] Parameter visual.blocks.0.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:36:20 TP0] Parameter visual.blocks.10.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:36:20 TP0] Parameter visual.blocks.10.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:36:20 TP0] Parameter visual.blocks.12.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:36:20 TP0] Parameter visual.blocks.12.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:36:20 TP0] Parameter visual.blocks.14.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:36:20 TP0] Parameter visual.blocks.14.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:36:20 TP0] Parameter visual.blocks.17.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:36:20 TP0] Parameter visual.blocks.17.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:36:21 TP0] Parameter visual.blocks.19.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:36:21 TP0] Parameter visual.blocks.19.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:36:21 TP0] Parameter visual.blocks.22.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:36:21 TP0] Parameter visual.blocks.22.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:36:21 TP0] Parameter visual.blocks.24.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:36:21 TP0] Parameter visual.blocks.24.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:36:21 TP0] Parameter visual.blocks.3.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:36:21 TP0] Parameter visual.blocks.3.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:36:21 TP0] Parameter visual.blocks.4.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:36:21 TP0] Parameter visual.blocks.4.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:36:21 TP0] Parameter visual.blocks.7.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:36:21 TP0] Parameter visual.blocks.7.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:36:21 TP0] Parameter visual.merger.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:36:21 TP0] Parameter visual.merger.linear_fc1.weight_scale not found in params_dict
+Multi-thread loading shards:  40% Completed | 4/10 [00:13<00:19,  3.29s/it]Multi-thread loading shards:  50% Completed | 5/10 [00:16<00:16,  3.38s/it][2026-12-10 11:36:27 TP0] Parameter visual.blocks.0.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:36:27 TP0] Parameter visual.blocks.0.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:36:27 TP0] Parameter visual.blocks.10.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:36:27 TP0] Parameter visual.blocks.10.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:36:27 TP0] Parameter visual.blocks.11.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:36:27 TP0] Parameter visual.blocks.11.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:36:27 TP0] Parameter visual.blocks.14.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:36:27 TP0] Parameter visual.blocks.14.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:36:27 TP0] Parameter visual.blocks.16.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:36:27 TP0] Parameter visual.blocks.16.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:36:27 TP0] Parameter visual.blocks.17.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:36:27 TP0] Parameter visual.blocks.17.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:36:27 TP0] Parameter visual.blocks.20.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:36:27 TP0] Parameter visual.blocks.20.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:36:27 TP0] Parameter visual.blocks.22.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:36:27 TP0] Parameter visual.blocks.22.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:36:27 TP0] Parameter visual.blocks.25.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:36:27 TP0] Parameter visual.blocks.25.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:36:27 TP0] Parameter visual.blocks.3.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:36:27 TP0] Parameter visual.blocks.3.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:36:27 TP0] Parameter visual.blocks.5.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:36:27 TP0] Parameter visual.blocks.5.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:36:27 TP0] Parameter visual.blocks.7.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:36:27 TP0] Parameter visual.blocks.7.mlp.linear_fc2.weight_scale not found in params_dict
+Multi-thread loading shards:  60% Completed | 6/10 [00:19<00:13,  3.26s/it][2026-12-10 11:36:31 TP0] Parameter visual.blocks.0.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:36:31 TP0] Parameter visual.blocks.0.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:36:31 TP0] Parameter visual.blocks.11.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:36:31 TP0] Parameter visual.blocks.11.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:36:31 TP0] Parameter visual.blocks.12.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:36:31 TP0] Parameter visual.blocks.12.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:36:31 TP0] Parameter visual.blocks.14.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:36:31 TP0] Parameter visual.blocks.14.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:36:31 TP0] Parameter visual.blocks.17.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:36:31 TP0] Parameter visual.blocks.17.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:36:31 TP0] Parameter visual.blocks.19.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:36:31 TP0] Parameter visual.blocks.19.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:36:31 TP0] Parameter visual.blocks.2.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:36:31 TP0] Parameter visual.blocks.2.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:36:31 TP0] Parameter visual.blocks.2.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:36:31 TP0] Parameter visual.blocks.2.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:36:31 TP0] Parameter visual.blocks.20.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:36:31 TP0] Parameter visual.blocks.20.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:36:31 TP0] Parameter visual.blocks.21.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:36:31 TP0] Parameter visual.blocks.21.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:36:31 TP0] Parameter visual.blocks.22.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:36:31 TP0] Parameter visual.blocks.22.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:36:31 TP0] Parameter visual.blocks.24.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:36:31 TP0] Parameter visual.blocks.24.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:36:31 TP0] Parameter visual.blocks.25.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:36:31 TP0] Parameter visual.blocks.25.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:36:31 TP0] Parameter visual.blocks.5.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:36:31 TP0] Parameter visual.blocks.5.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:36:31 TP0] Parameter visual.blocks.6.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:36:31 TP0] Parameter visual.blocks.6.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:36:31 TP0] Parameter visual.blocks.8.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:36:31 TP0] Parameter visual.blocks.8.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:36:31 TP0] Parameter visual.merger.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:36:31 TP0] Parameter visual.merger.linear_fc2.weight_scale not found in params_dict
+Multi-thread loading shards:  70% Completed | 7/10 [00:23<00:10,  3.54s/it][2026-12-10 11:36:35 TP0] Parameter visual.blocks.1.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:36:35 TP0] Parameter visual.blocks.1.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:36:35 TP0] Parameter visual.blocks.11.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:36:35 TP0] Parameter visual.blocks.11.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:36:35 TP0] Parameter visual.blocks.13.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:36:35 TP0] Parameter visual.blocks.13.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:36:35 TP0] Parameter visual.blocks.14.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:36:35 TP0] Parameter visual.blocks.14.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:36:35 TP0] Parameter visual.blocks.15.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:36:35 TP0] Parameter visual.blocks.15.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:36:35 TP0] Parameter visual.blocks.16.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:36:35 TP0] Parameter visual.blocks.16.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:36:35 TP0] Parameter visual.blocks.18.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:36:35 TP0] Parameter visual.blocks.18.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:36:35 TP0] Parameter visual.blocks.21.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:36:35 TP0] Parameter visual.blocks.21.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:36:35 TP0] Parameter visual.blocks.23.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:36:35 TP0] Parameter visual.blocks.23.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:36:35 TP0] Parameter visual.blocks.24.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:36:35 TP0] Parameter visual.blocks.24.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:36:35 TP0] Parameter visual.blocks.26.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:36:35 TP0] Parameter visual.blocks.26.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:36:35 TP0] Parameter visual.blocks.3.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:36:35 TP0] Parameter visual.blocks.3.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:36:35 TP0] Parameter visual.blocks.6.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:36:35 TP0] Parameter visual.blocks.6.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:36:35 TP0] Parameter visual.blocks.7.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:36:35 TP0] Parameter visual.blocks.7.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:36:35 TP0] Parameter visual.blocks.8.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:36:35 TP0] Parameter visual.blocks.8.mlp.linear_fc1.weight_scale not found in params_dict
+Multi-thread loading shards:  80% Completed | 8/10 [00:27<00:07,  3.68s/it][2026-12-10 11:36:40 TP0] Parameter visual.blocks.0.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:36:40 TP0] Parameter visual.blocks.0.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:36:40 TP0] Parameter visual.blocks.10.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:36:40 TP0] Parameter visual.blocks.10.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:36:40 TP0] Parameter visual.blocks.13.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:36:40 TP0] Parameter visual.blocks.13.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:36:40 TP0] Parameter visual.blocks.15.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:36:40 TP0] Parameter visual.blocks.15.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:36:40 TP0] Parameter visual.blocks.18.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:36:40 TP0] Parameter visual.blocks.18.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:36:40 TP0] Parameter visual.blocks.20.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:36:40 TP0] Parameter visual.blocks.20.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:36:40 TP0] Parameter visual.blocks.23.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:36:40 TP0] Parameter visual.blocks.23.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:36:40 TP0] Parameter visual.blocks.26.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:36:40 TP0] Parameter visual.blocks.26.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:36:40 TP0] Parameter visual.blocks.3.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:36:40 TP0] Parameter visual.blocks.3.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:36:40 TP0] Parameter visual.blocks.4.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:36:40 TP0] Parameter visual.blocks.4.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:36:40 TP0] Parameter visual.blocks.6.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:36:40 TP0] Parameter visual.blocks.6.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:36:40 TP0] Parameter visual.blocks.9.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:36:40 TP0] Parameter visual.blocks.9.attn.qkv_proj.weight_scale not found in params_dict
+Multi-thread loading shards:  90% Completed | 9/10 [00:32<00:03,  3.88s/it][2026-12-10 11:36:42 TP0] Parameter visual.blocks.1.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:36:42 TP0] Parameter visual.blocks.1.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:36:42 TP0] Parameter visual.blocks.12.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:36:42 TP0] Parameter visual.blocks.12.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:36:42 TP0] Parameter visual.blocks.15.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:36:42 TP0] Parameter visual.blocks.15.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:36:42 TP0] Parameter visual.blocks.16.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:36:42 TP0] Parameter visual.blocks.16.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:36:42 TP0] Parameter visual.blocks.19.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:36:42 TP0] Parameter visual.blocks.19.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:36:42 TP0] Parameter visual.blocks.2.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:36:42 TP0] Parameter visual.blocks.2.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:36:42 TP0] Parameter visual.blocks.21.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:36:42 TP0] Parameter visual.blocks.21.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:36:42 TP0] Parameter visual.blocks.24.mlp.linear_fc1.weight_offset not found in params_dict
+[2026-12-10 11:36:42 TP0] Parameter visual.blocks.24.mlp.linear_fc1.weight_scale not found in params_dict
+[2026-12-10 11:36:42 TP0] Parameter visual.blocks.26.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:36:42 TP0] Parameter visual.blocks.26.mlp.linear_fc2.weight_scale not found in params_dict
+[2026-12-10 11:36:42 TP0] Parameter visual.blocks.4.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:36:42 TP0] Parameter visual.blocks.4.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:36:42 TP0] Parameter visual.blocks.6.attn.qkv_proj.weight_offset not found in params_dict
+[2026-12-10 11:36:42 TP0] Parameter visual.blocks.6.attn.qkv_proj.weight_scale not found in params_dict
+[2026-12-10 11:36:42 TP0] Parameter visual.blocks.8.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:36:42 TP0] Parameter visual.blocks.8.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:36:42 TP0] Parameter visual.blocks.9.attn.proj.weight_offset not found in params_dict
+[2026-12-10 11:36:42 TP0] Parameter visual.blocks.9.attn.proj.weight_scale not found in params_dict
+[2026-12-10 11:36:42 TP0] Parameter visual.blocks.9.mlp.linear_fc2.weight_offset not found in params_dict
+[2026-12-10 11:36:42 TP0] Parameter visual.blocks.9.mlp.linear_fc2.weight_scale not found in params_dict
+Multi-thread loading shards: 100% Completed | 10/10 [00:34<00:00,  3.50s/it]Multi-thread loading shards: 100% Completed | 10/10 [00:34<00:00,  3.49s/it]
+[2026-12-10 11:36:43 TP0] Load weight end. elapsed=39.00 s, type=Qwen3_5ForConditionalGeneration, avail mem=31.55 GB, mem usage=29.00 GB.
+[2026-12-10 11:36:43 TP0] Reserving 0.10 GB of the KV budget for post-sizing multimodal allocations (feature-transport pools + embedding cache).
+[2026-12-10 11:36:43 TP0] max_running_requests is capped to 19 by the mamba state cache (max_mamba_cache_size=98, 5 state slots per request). To raise it: increase --mamba-full-memory-ratio or --max-mamba-cache-size, or halve the state size with --mamba-ssm-dtype bfloat16.
+[2026-12-10 11:36:44 TP0] Mamba Cache is allocated. max_mamba_cache_size: 98, conv_state size: 0.27GB, ssm_state size: 6.96GB 
+[2026-12-10 11:36:44 TP0] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 132096, K size: 4.04 GB, V size: 4.04 GB
+[2026-12-10 11:36:44 TP0] Memory pool end. avail mem=16.24 GB
+[2026-12-10 11:36:44 TP0] Linear attention kernel backend: decode=triton, prefill=triton, verify=triton
+[2026-12-10 11:36:44 TP0] Using hybrid linear attention backend for hybrid GDN models.
+[2026-12-10 11:36:44 TP0] GDN kernel dispatcher: decode=TritonGDNKernel, extend=TritonGDNKernel, verify=TritonGDNKernel packed_decode=False
+[2026-12-10 11:36:44 TP0] Disable prefill CUDA graph because cuda_graph_config resolved prefill.backend='disabled' (e.g. via --cuda-graph-backend-prefill=disabled or auto-disable rules).
+[2026-12-10 11:36:44 TP0] Capture target decode NPU graph begin. backend=full, num_tokens_per_req=1, avail mem=16.24 GB
+  0%|          | 0/1 [00:00<?, ?it/s]Capturing batches (bs=1 avail_mem=16.24 GB):   0%|          | 0/1 [00:00<?, ?it/s]Capturing batches (bs=1 avail_mem=16.24 GB): 100%|██████████| 1/1 [00:08<00:00,  8.50s/it]Capturing batches (bs=1 avail_mem=16.24 GB): 100%|██████████| 1/1 [00:08<00:00,  8.51s/it]
+[2026-12-10 11:36:54 TP0] Capture target decode NPU graph end. bs=[1], elapsed=9.61 s, mem usage=0.47 GB, avail mem=15.77 GB.
+[2026-12-10 11:36:55 TP0] Reset HybridReqToTokenPool
+max_total_num_tokens=132096
+Warmup ...
+HOSTCARD {"tag": "presync", "mode": "stepsync", "since_step_start_ms": 246.379, "explicit_wait_ms": 0.001, "init_forward_metadata_ms": 82.713}
+HOSTCARD {"tag": "step_ops", "issue_ms": 1514.879, "n_ops": 4057, "n_waits": 4284, "card_ms": 612.876, "by_operator_ms": [["npu_fusion_attention_v3", 16, 174.64], ["index", 101, 101.71], ["view", 1061, 56.57], ["npu_quant_matmul", 304, 29.38], ["where", 1, 26.81], ["npu_dynamic_quant", 304, 19.48], ["clone", 288, 17.45], ["index_put_", 51, 16.6], ["select", 261, 13.67], ["empty", 212, 11.5], ["empty_like", 176, 9.39], ["chunk_gated_delta_rule", 48, 9.32], ["npu_add_rms_norm", 128, 8.52], ["add", 4, 8.44], ["split_with_sizes", 144, 8.18], ["slice", 142, 7.68], ["triton:l2norm_fwd_kernel_opt", 96, 5.73], ["gt", 48, 4.95], ["copy_", 84, 4.88], ["_local_scalar_dense", 82, 4.45], ["sub", 7, 4.44], ["max", 2, 4.3], ["floor_divide", 4, 4.1], ["npu_swiglu", 64, 4.07], ["_to_copy", 43, 3.94], ["causal_conv1d", 48, 3.57], ["npu_scatter_nd_update_", 2, 3.56], ["permute", 65, 3.48], ["cat", 52, 3.21], ["clamp", 1, 3.12], ["triton:_layer_norm_fwd_1pass_kernel_npu", 48, 2.94], ["triton:fused_gdn_gating_kernel", 48, 2.86], ["_unsafe_view", 48, 2.61], ["new_empty", 48, 2.6], ["unsqueeze", 50, 2.5], ["ge", 1, 2.35], ["_npu_reshape_and_cache", 16, 2.22], ["matmul", 1, 2.15], ["alias", 32, 1.72], ["triu", 16, 1.41]], "waits": [["npu_fusion_attention_v3", [[1, 24, 64, 256], [1, 4, 64, 256], [1, 4, 64, 256]], 173.569], ["index", [[262400, 64]], 58.667], ["index", [[20, 64]], 33.36], ["where", [[1], [1], []], 26.813], ["add", [[1]], 6.432], ["max", [[1]], 4.127], ["index_put_", [[20, 2], [2]], 3.785], ["floor_divide", [[1]], 3.783], ["npu_scatter_nd_update_", [[48, 99, 3, 10240], [48, 2], [48, 3, 10240]], 3.477], ["clamp", [[1]], 3.116], ["index_put_", [[99, 48, 128, 128], [48, 128, 128]], 2.832], ["index_put_", [[20], []], 2.441], ["sub", [[1], [1]], 2.402], ["ge", [[1]], 2.347], ["matmul", [[1, 5120], [5120, 248320]], 2.149], ["gt", [[1]], 2.032], ["add", [[], []], 1.819], ["sub", [[1], [1]], 1.589], ["cumsum", [[1]], 1.071], ["stack", [], 0.99], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.671], ["_foreach_copy_", [], 0.623], ["argmax", [[1, 248320]], 0.521], ["_to_copy", [[1]], 0.482], ["index", [[99, 48, 128, 128]], 0.45], ["_to_copy", [[1, 248320]], 0.407], ["triu", [[2048, 2048]], 0.393], ["_foreach_copy_", [], 0.359], ["index", [[20, 2]], 0.303], ["_npu_reshape_and_cache", [[64, 4, 256], [64, 4, 256], [1033, 128, 4, 256]], 0.257], ["_npu_reshape_and_cache", [[64, 4, 256], [64, 4, 256], [1033, 128, 4, 256]], 0.247], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.224], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.217], ["causal_conv1d", [[64, 10240], [4, 10240], [99, 3, 10240]], 0.21], ["causal_conv1d", [[64, 10240], [4, 10240], [99, 3, 10240]], 0.208], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.204], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.201], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.2], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.196], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.193]]}
+HOSTCARD {"tag": "step", "step": "input_processing", "batch_size": null, "issue_ms": 1516.631, "wait_ms": 0.096, "total_ms": 1516.726, "counted": false}
+Prefill. latency: 1.51697 s, throughput:     42.19 token/s
+HOSTCARD {"tag": "count", "torch_npu_calls": 0, "torch_npu_by_operator": [], "triton_launches": 0, "triton_by_kernel": [], "npu_ops_seen_by_dispatch": 0, "dispatch_by_operator": [], "note": "one untimed step; the three counts overlap (a torch_npu function calls the operator of the same name through the dispatcher), so do not add them up; ordinary operators on device tensors (copies, concatenations, elementwise) are not counted", "batch_size": 1, "dispatch_mode": "ok"}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 50.272, "wait_ms": 0.108, "total_ms": 50.38, "counted": true}
+Decode 0. Batch size: 1, latency: 0.07236 s, throughput:     13.82 token/s
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 13.259, "wait_ms": 0.103, "total_ms": 13.362, "counted": false}
+Decode 1. Batch size: 1, latency: 0.03202 s, throughput:     31.23 token/s
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 12.773, "wait_ms": 0.093, "total_ms": 12.866, "counted": false}
+Decode 2. Batch size: 1, latency: 0.03131 s, throughput:     31.94 token/s
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 12.49, "wait_ms": 0.09, "total_ms": 12.581, "counted": false}
+Decode 3. Batch size: 1, latency: 0.03105 s, throughput:     32.21 token/s
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 12.566, "wait_ms": 0.09, "total_ms": 12.656, "counted": false}
+Decode 4. Batch size: 1, latency: 0.03104 s, throughput:     32.21 token/s
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 12.437, "wait_ms": 0.095, "total_ms": 12.532, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 12.382, "wait_ms": 0.098, "total_ms": 12.481, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 12.833, "wait_ms": 0.099, "total_ms": 12.932, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 12.951, "wait_ms": 0.109, "total_ms": 13.059, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 13.233, "wait_ms": 0.096, "total_ms": 13.329, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 12.786, "wait_ms": 0.094, "total_ms": 12.881, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 12.509, "wait_ms": 0.088, "total_ms": 12.597, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 12.491, "wait_ms": 0.092, "total_ms": 12.582, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 12.506, "wait_ms": 0.142, "total_ms": 12.648, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 13.216, "wait_ms": 0.095, "total_ms": 13.311, "counted": false}
+[2026-12-10 11:36:57 TP0] Reset HybridReqToTokenPool
+Decode.  median latency: 0.03120 s, median throughput:     32.05 token/s
+Total. latency:  2.027 s, throughput:     39.47 token/s
+Benchmark ...
+HOSTCARD {"tag": "presync", "mode": "stepsync", "since_step_start_ms": 22.935, "explicit_wait_ms": 0.001, "init_forward_metadata_ms": 1.999}
+HOSTCARD {"tag": "presync", "mode": "stepsync", "since_step_start_ms": 22.93, "explicit_wait_ms": 0.001, "init_forward_metadata_ms": 2.08}
+HOSTCARD {"tag": "step_ops", "issue_ms": 884.062, "n_ops": 4053, "n_waits": 4280, "card_ms": 332.812, "by_operator_ms": [["view", 1061, 65.38], ["chunk_gated_delta_rule", 48, 39.91], ["npu_quant_matmul", 304, 29.95], ["npu_dynamic_quant", 304, 22.68], ["clone", 288, 20.07], ["select", 261, 15.24], ["empty", 212, 13.12], ["empty_like", 176, 10.32], ["npu_add_rms_norm", 128, 9.73], ["split_with_sizes", 144, 9.21], ["slice", 142, 8.81], ["index_put_", 51, 7.75], ["index", 101, 7.08], ["triton:l2norm_fwd_kernel_opt", 96, 6.43], ["copy_", 84, 5.57], ["_local_scalar_dense", 82, 5.12], ["npu_swiglu", 64, 4.83], ["causal_conv1d", 48, 3.86], ["permute", 65, 3.83], ["cat", 52, 3.56], ["triton:_layer_norm_fwd_1pass_kernel_npu", 48, 3.3], ["gt", 48, 3.26], ["_to_copy", 43, 3.22], ["triton:fused_gdn_gating_kernel", 48, 3.21], ["new_empty", 48, 2.99], ["_unsafe_view", 48, 2.81], ["unsqueeze", 50, 2.78], ["matmul", 1, 2.09], ["alias", 32, 1.88], ["_npu_reshape_and_cache", 16, 1.75], ["ones", 18, 1.3], ["lift_fresh", 20, 1.24], ["zeros", 16, 1.18], ["npu_fusion_attention_v3", 16, 1.18], ["triton:split_qkv_rmsnorm_mrope_kernel", 16, 1.09], ["triton:_fused_sigmoid_mul_kernel", 16, 1.06], ["triu", 16, 1.05], ["squeeze", 16, 0.99], ["sub", 7, 0.46], ["add", 4, 0.27]], "waits": [["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 31.76], ["matmul", [[1, 5120], [5120, 248320]], 2.086], ["view", [[1033, 128, 4, 256]], 1.745], ["npu_quant_matmul", [[64, 6144], [6144, 5120], [5120]], 0.52], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.346], ["index_put_", [[99, 48, 128, 128], [48, 128, 128]], 0.262], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.234], ["npu_swiglu", [[64, 34816]], 0.226], ["npu_dynamic_quant", [[64, 17408]], 0.22], ["npu_dynamic_quant", [[64, 17408]], 0.219], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.216], ["_npu_reshape_and_cache", [[64, 4, 256], [64, 4, 256], [1033, 128, 4, 256]], 0.213], ["clone", [[64, 48, 128]], 0.199], ["npu_dynamic_quant", [[64, 5120]], 0.195], ["index_put_", [[99, 48, 128, 128], [48, 128, 128]], 0.186], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.185], ["slice", [[99, 3, 10240]], 0.185], ["sum", [[1]], 0.183], ["_to_copy", [[1]], 0.179], ["slice", [[99, 3, 10240]], 0.178], ["index_put_", [[99, 48, 128, 128], [48, 128, 128]], 0.177], ["causal_conv1d", [[64, 10240], [4, 10240], [99, 3, 10240]], 0.177], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.177], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.176], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.176], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.173], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.172], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.172], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.171], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.17], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.169], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.169], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.169], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.169], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.169], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.168], ["index_put_", [[99, 48, 128, 128], [48, 128, 128]], 0.168], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.168], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.168], ["chunk_gated_delta_rule", [[64, 16, 128], [64, 16, 128], [64, 48, 128]], 0.167]]}
+HOSTCARD {"tag": "step", "step": "input_processing", "batch_size": 1, "issue_ms": 885.885, "wait_ms": 0.097, "total_ms": 885.982, "counted": false}
+Prefill. latency: 0.88817 s, throughput:     72.06 token/s
+HOSTCARD {"tag": "count", "torch_npu_calls": 0, "torch_npu_by_operator": [], "triton_launches": 0, "triton_by_kernel": [], "npu_ops_seen_by_dispatch": 0, "dispatch_by_operator": [], "note": "one untimed step; the three counts overlap (a torch_npu function calls the operator of the same name through the dispatcher), so do not add them up; ordinary operators on device tensors (copies, concatenations, elementwise) are not counted", "batch_size": 1, "dispatch_mode": "ok"}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 14.218, "wait_ms": 0.099, "total_ms": 14.317, "counted": true}
+Decode 0. Batch size: 1, latency: 0.03836 s, throughput:     26.07 token/s
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 7.206, "wait_ms": 0.094, "total_ms": 7.3, "counted": false}
+Decode 1. Batch size: 1, latency: 0.03116 s, throughput:     32.10 token/s
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 7.123, "wait_ms": 0.095, "total_ms": 7.219, "counted": false}
+Decode 2. Batch size: 1, latency: 0.03111 s, throughput:     32.15 token/s
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 7.026, "wait_ms": 0.096, "total_ms": 7.121, "counted": false}
+Decode 3. Batch size: 1, latency: 0.03104 s, throughput:     32.22 token/s
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 7.009, "wait_ms": 0.106, "total_ms": 7.115, "counted": false}
+Decode 4. Batch size: 1, latency: 0.03105 s, throughput:     32.20 token/s
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 6.984, "wait_ms": 0.096, "total_ms": 7.08, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 7.029, "wait_ms": 0.095, "total_ms": 7.124, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 7.077, "wait_ms": 0.092, "total_ms": 7.17, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 7.011, "wait_ms": 0.097, "total_ms": 7.108, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 7.002, "wait_ms": 0.093, "total_ms": 7.095, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 7.011, "wait_ms": 0.096, "total_ms": 7.107, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 7.07, "wait_ms": 0.095, "total_ms": 7.165, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 6.993, "wait_ms": 0.096, "total_ms": 7.089, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 6.993, "wait_ms": 0.121, "total_ms": 7.114, "counted": false}
+HOSTCARD {"tag": "step", "batch_size": 1, "issue_ms": 7.428, "wait_ms": 0.11, "total_ms": 7.537, "counted": false}
+Decode.  median latency: 0.03104 s, median throughput:     32.22 token/s
+Total. latency:  1.382 s, throughput:     57.88 token/s
+HOSTCARD {"tag": "summary", "timed_decode_steps": 28, "issue_ms": 9.905, "wait_ms": 0.095, "step_ms": 10.0, "host_share_of_step": 0.99, "verdict": "host-bound: most of the step is the host issuing work", "output_token_ids": [[220], [144], [98], [144], [98], [144], [98], [144], [98], [144], [98], [144], [98], [144], [220], [144], [98], [144], [98], [144], [98], [144], [98], [144], [98], [144], [98], [144]], "note": "issue is an upper bound on host work when the launch queue is full; medians over steps except the counted one"}
+STEPSYNC src-v1-patched END 11:37:02 CPUSTAT-AFTER nr_throttled 19 throttled_time 55244656880 

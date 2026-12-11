@@ -1,0 +1,27 @@
+diff --git a/python/sglang/srt/layers/quantization/modelslim/modelslim.py b/python/sglang/srt/layers/quantization/modelslim/modelslim.py
+index 12f4be1c15..a8e7ffaa6d 100644
+--- a/python/sglang/srt/layers/quantization/modelslim/modelslim.py
++++ b/python/sglang/srt/layers/quantization/modelslim/modelslim.py
+@@ -584,7 +584,7 @@ class ModelSlimConfig(QuantizationConfig):
+         Raises:
+             ValueError: A nested mapping group other than "model" is present.
+         """
+-        from sglang.srt.layers.quantization.utils import _FALLBACK_FUSED_SHARDS
++        from sglang.srt.layers.quantization.utils import _DYNAMIC_FUSED_SHARDS
+ 
+         mapping = self.packed_modules_mapping
+ 
+@@ -600,9 +600,12 @@ class ModelSlimConfig(QuantizationConfig):
+         if isinstance(model_mapping, Mapping) and name in model_mapping:
+             return list(model_mapping[name])
+ 
++        # _DYNAMIC_FUSED_SHARDS has every rule in _FALLBACK_FUSED_SHARDS and also
++        # the split GatedDeltaNet projections (in_proj_qkvz, in_proj_ba), which a
++        # Qwen3.5-style checkpoint describes under their checkpoint names.
+         for candidates in (
+             mapping,
+-            _FALLBACK_FUSED_SHARDS,
++            _DYNAMIC_FUSED_SHARDS,
+             self._HARDCODED_PACKED_MODULES,
+         ):
+             if name not in candidates:

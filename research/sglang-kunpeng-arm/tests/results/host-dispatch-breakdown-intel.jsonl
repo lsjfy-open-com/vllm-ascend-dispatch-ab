@@ -1,0 +1,24 @@
+{"tag": "python", "arch": "x86_64", "item": "空函数调用", "us": 0.132}
+{"tag": "python", "arch": "x86_64", "item": "对象方法调用", "us": 0.06}
+{"tag": "python", "arch": "x86_64", "item": "字典取值", "us": 0.068}
+{"tag": "python", "arch": "x86_64", "item": "math.sin（内置 C 函数）", "us": 0.081}
+{"tag": "python", "arch": "x86_64", "item": "perf_counter_ns（内置 C 函数）", "us": 0.079}
+{"tag": "python", "arch": "x86_64", "item": "isinstance(张量, torch.Tensor)", "us": 0.089}
+{"tag": "python", "arch": "x86_64", "item": "张量的 .shape", "us": 0.139}
+{"tag": "python", "arch": "x86_64", "item": "张量的 .dim()", "us": 0.079}
+{"tag": "python", "arch": "x86_64", "item": "张量的 .device", "us": 0.112}
+{"tag": "torch", "arch": "x86_64", "item": "torch.get_num_threads()（pybind11，无张量参数）", "us": 0.058}
+{"tag": "torch", "arch": "x86_64", "item": "torch.empty(1)（CPU，分配内存）", "us": 0.72}
+{"tag": "torch", "arch": "x86_64", "item": "torch.empty(1, device='cpu')（带关键字参数）", "us": 1.029}
+{"tag": "torch", "arch": "x86_64", "item": "CPU 张量 + 1（出新的张量）", "us": 2.473}
+{"tag": "torch", "arch": "x86_64", "item": "CPU 张量 += 1（原地）", "us": 2.277}
+{"tag": "torch", "arch": "x86_64", "item": "torch.ops.aten.add(one, 1)（走 op 包装层）", "us": 1.878}
+{"tag": "torch", "arch": "x86_64", "item": "torch.ops.aten.add.default(one, 1)（提前取好重载）", "us": 1.889}
+{"tag": "torch", "arch": "x86_64", "item": "torch.add(one, 1)", "us": 1.09}
+{"tag": "torch", "arch": "x86_64", "item": "torch.mul(one, 2)", "us": 2.4035}
+{"tag": "torch", "arch": "x86_64", "item": "one.view(1)（只做视图）", "us": 0.946}
+{"tag": "torch", "arch": "x86_64", "item": "one.reshape(1)", "us": 0.975}
+{"tag": "torch", "arch": "x86_64", "item": "one.clone()", "us": 1.118}
+{"tag": "torch", "arch": "x86_64", "item": "torch.stack([one, one2])", "us": 1.612}
+{"tag": "torch", "arch": "x86_64", "item": "CPU 张量 + 1（推理模式下）", "us": 2.185}
+{"tag": "torch", "arch": "x86_64", "item": "torch.empty(1)（推理模式下）", "us": 0.698}

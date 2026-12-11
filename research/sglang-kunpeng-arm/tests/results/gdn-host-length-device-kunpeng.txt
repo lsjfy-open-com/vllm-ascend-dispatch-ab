@@ -1,0 +1,6 @@
+aarch64 3.11.15 (main, May 13 2026, 07:58:57) [GCC 12.3.1 (openEuler 12.3.1-99.oe2403sp2)] 2.10.0+cpu {4}
+boundary tensor device: npu
+candidate: host lengths
+1 906.605 56.52
+8 1008.36 57.305
+48 1511.68 64.93

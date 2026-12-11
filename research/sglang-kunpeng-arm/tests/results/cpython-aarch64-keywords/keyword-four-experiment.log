@@ -1,0 +1,4 @@
+bc975a48fd48dfea7096746acfd28feeb9709e70a0febf868fb01db188a0a03f  src/Python/ceval.c
+abef2ccfa0da2947fdbeee60317b628aa816df4d016ecaee6a38611b42ba0e85  aarch64-keyword-neon-four-cpython311.patch
+{"python": "3.11.15 (main, Dec 11 2026, 07:50:41) [GCC 12.3.1 (openEuler 12.3.1-99.oe2403sp2)]", "variant": "arm-keyword-four", "cases": {}}
+AARCH64_KEYWORD_FOUR_COMPLETE

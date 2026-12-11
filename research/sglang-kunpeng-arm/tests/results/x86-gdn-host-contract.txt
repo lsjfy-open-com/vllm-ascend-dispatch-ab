@@ -1,0 +1,33 @@
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+/data/sglang/venv/lib/python3.11/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/data/sglang/venv/lib/python3.11/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/data/sglang/venv/lib/python3.11/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+Traceback (most recent call last):
+  File "/tmp/gdn-contract.ogZU/tests/gdn_host_contract.py", line 30, in <module>
+    out,last,h=env['chunk_gdn'](SimpleNamespace(actual_seq_lengths=lengths),k,k,v,k,k,state,cu)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python/sglang/srt/hardware_backend/npu/attention/ascend_gdn_backend.py", line 359, in chunk_gdn
+    core_attn_out, last_recurrent_state = torch.ops.npu.chunk_gated_delta_rule(
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/gdn-contract.ogZU/tests/gdn_host_contract.py", line 13, in capture
+    assert h.dtype == state.dtype, (h.dtype, state.dtype)
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (torch.bfloat16, torch.float32)
+[ERROR] 2026-12-10-14:13:33 (PID:17755, Device:-1, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+baseline_exit=1
+[2026-12-10 14:11:39 PID14479] Triton kernel 'fused_gdn_gating_kernel' took 1.81 s to compile after serving started. Serving-time compilation can stall the engine; pre-compile it during engine init.
+[2026-12-10 14:11:39 PID14479] Prefill batch, #new-seq: 1, #new-token: 1, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: Fal
+[2026-12-10 14:11:39] INFO:     127.0.0.1:39128 - "GET /health HTTP/1.1" 200 OK
+bash: line 1: patch: command not found
+ http=200/data/sglang/venv/lib/python3.11/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/data/sglang/venv/lib/python3.11/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/data/sglang/venv/lib/python3.11/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+PASS: 8 CPU argument-contract cases
+{"text":" Paris.\nThe capital of Germany is Berlin.\nThe","output_ids":[11751,13,198,760,6511,314,9564,369,19241,13,198,760],"meta_info":{"id":"ca71d0b530bf43e89df1bd7443c7c81c","finish_reason":{"type":"length","length":12},"prompt_tokens":5,"weight_version":"default","num_retractions":0,"reasoning_tokens":0,"completion_tokens":12,"cached_tokens":0,"weight_versions":[{"version":"default","start":0,"end":12}],"cached_tokens_details":null,"dp_rank":null,"e2e_latency":0.41165549005381763,"response_sent_to_client_ts":1796912030.4036765}}

@@ -1,0 +1,5 @@
+GDNTAIL patched {"tag": "load", "tensors": 15, "failures": []}
+GDNTAIL patched {"tag": "entrance", "rows": 1, "card_calls": 3, "card_by_step": "add_rms_norm_dynamic_quant,quant_matmul,quant_matmul", "replay_us": 118.3}
+GDNTAIL patched {"tag": "equal", "rows": 1, "piece": "entrance + both input projections + residual", "equal": true, "max_abs_diff_by_output": [0.0, 0.0, 0.0]}
+GDNTAIL patched {"tag": "entrance", "rows": 64, "card_calls": 3, "card_by_step": "add_rms_norm_dynamic_quant,quant_matmul,quant_matmul", "replay_us": 120.6}
+GDNTAIL patched {"tag": "equal", "rows": 64, "piece": "entrance + both input projections + residual", "equal": true, "max_abs_diff_by_output": [0.0, 0.0, 0.0]}

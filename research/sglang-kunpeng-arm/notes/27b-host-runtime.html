@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SGLang 27B 主机运行时研究</title>
+<style>
+:root{color-scheme:light dark;--ink:#172337;--muted:#495970;--paper:#f4f6fa;--panel:#fff;--line:#d7dee9;--accent:#245c91}
+@media(prefers-color-scheme:dark){:root{--ink:#e4ebf5;--muted:#b1bfd2;--paper:#121a27;--panel:#192435;--line:#334259;--accent:#9acdf9}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Inter",system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:40px 24px 56px}
+h1,h2,h3{line-height:1.25;margin-bottom:.55em}h1{font-size:clamp(25px,4vw,40px)}h2{font-size:24px}h3{font-size:18px}
+a{color:var(--accent);text-underline-offset:.18em}nav{display:flex;flex-wrap:wrap;gap:.5em 1em}
+section{margin-top:32px}header{border-bottom:1px solid var(--line);padding-bottom:20px}
+.summary{background:var(--panel);border-left:4px solid var(--accent);padding:12px 20px}.quiet,caption{color:var(--muted)}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;background:var(--panel)}
+caption{text-align:left;padding-bottom:6px}td,th{border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:top}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}code{font-size:.92em}
+details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:650}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>SGLang 27B 主机运行时研究</h1>
+<p>Intel 与鲲鹏各一张昇腾卡 · 并发 1 与 4 · CPU 运行时</p>
+<nav aria-label="报告章节">
+<a href="#decision">当前结论</a><a href="#environment">环境与基线</a><a href="#candidates">优化路径</a><a href="#correctness">正确性</a><a href="#reproduction">复现与验收</a>
+</nav>
+</header>
+<section id="scope"><h2>研究目标与验收边界</h2><p>独立评估三条 CPU 运行时路径。CPython 区分通用 PGO/LTO 与鲲鹏指令调度的增量。量化精度转换研究与既有算子保持同样的数据类型、权重、布局和调用语义，修改主机参数准备与下发。GDN 评估 prefill 元数据的块数计算与跟踪行复用。三条路径独立对照，结合旧路径和社区实现、复杂度及 profiling 推导优化空间，再核对正确性与服务指标。不同实验的单项收益不能直接相加。</p><p>主判据为单卡等核下的稳态 TTFT、吞吐及逐提示输出。鲲鹏相对自身的提效需要超过 Intel，并缩小两端 TTFT 耗时比。单请求诊断 shape 用于归因，改动应适用于符合语义的任意尺寸，支持原路径回退。保留环境差异、启动命令、补丁、原始证据和失败结果。</p></section>
+<section id="decision">
+<h2>当前结论</h2>
+<div class="summary"><p>27B 的同客户端正反序对照中，两条路径在鲲鹏的 TTFT 降幅均高于 Intel，且两档并发的跨机耗时比均缩小。通用 PGO/LTO 给出最大的已复现收益。GDN 主机块数是独立的 SGLang 代码改动。W8A8 主机封装未通过整服务验收，GDN 跟踪行与鲲鹏解释器指令调度增量的收益未稳定复现。两端主要时间差在首 token。</p></div>
+<div class="scroll">
+<table>
+<caption>27B TTFT 降幅，正值表示更快。单并发 / 四并发均按各自正反序两对列出。以各项链接中的同机原版为准。</caption>
+<thead><tr><th>候选</th><th>Intel 并发 1 / 4</th><th>鲲鹏并发 1 / 4</th><th>验证与证据</th></tr></thead>
+<tbody>
+<tr><th scope="row">CPython PGO/LTO</th><td class="num">5.75%、4.55% / 2.84%、2.18%</td><td class="num">8.93%、10.67% / 3.75%、5.99%</td><td>四档均缩小差距，160 组跨机输出逐提示一致。<a href="../tests/results/kunpeng-27b-paired/cross-host-pgo-recheck.jsonl">结果</a></td></tr>
+<tr><th scope="row">GDN 主机长度算块数</th><td class="num">0.17%、0.66% / 0.75%、0.10%</td><td class="num">4.96%、2.08% / 3.08%、1.07%</td><td>四档均缩小差距，160 组跨机输出逐提示一致。<a href="../tests/results/intel-27b-gdn-count-recheck/cross-host-summary.jsonl">结果</a></td></tr>
+<tr><th scope="row">GDN 复用跟踪行</th><td class="num">1.38%、0.45% / 1.16%、0.61%</td><td class="num">0.48%、1.23% / 2.32%、−1.37%</td><td>两档缩小、两档扩大差距，160 组跨机输出逐提示一致。<a href="../tests/results/kunpeng-27b-gdn-track-paired/cross-host-summary.jsonl">结果</a></td></tr>
+<tr><th scope="row">W8A8 主机封装</th><td class="num">−2.22%、−2.93% / −1.55%、−1.22%</td><td class="num">−2.08%、−6.32% / 0.18%、−6.96%</td><td>整服务未提效，鲲鹏逐提示核对，Intel 旧客户端按批次核对。<a href="../tests/results/kunpeng-27b-paired/cross-host-w8a8-summary.jsonl">结果</a></td></tr>
+</tbody>
+</table>
+</div>
+<p>每档每轮预热两批，测八批。逐请求输出、TTFT、估算吞吐及首 token 后的平均间隔均可复查。历史 Intel 配对使用的采样客户端与这里不同，保留用于复现实验波动。<a href="../tests/results/intel-27b-paired-summary.jsonl">历史 Intel 配对</a></p>
+</section>
+<section id="environment">
+<h2>环境与基线</h2>
+<p>本轮双机运行时的 ASCEND_OPP_PATH 均指向 CANN 9.0.0，并采用 Python 3.11.15、torch 2.10.0+cpu、torch_npu 2.10.0 和 Triton Ascend 3.6.0.post2。更早 CANN 9.0.0 与 9.2.1 混用的记录保留为历史环境。Intel 为 910B2C、CPU 1–8，鲲鹏为 910B2，正式配对使用 CPU 145–152。两端各绑八个核且与卡同 NUMA 节点。容器 CPU 时间配额分别为 8 和 12 核，每轮保留限流记录。<a href="00-machine-quota.md">拓扑与口径</a></p>
+<p>正式配对以 v1.0.0 提交 <code>c7703591a5ac</code> 为基线。启动前发现鲲鹏暂存树含旧补丁，已恢复发布版并分别重建候选目录。两端 5407 个 Python 文件的 SHA-256 清单逐行相同。早期鲲鹏 4B 近远端实验两组均使用旧的同一构建，仍可用于该构建下的拓扑观察。<a href="../tests/results/27b-intel-source-sha256.txt">Intel 源码清单</a> · <a href="../tests/results/27b-kunpeng-source-sha256.txt">鲲鹏源码清单</a></p>
+<p>鲲鹏发布版源码已用同节点八核通过 4B 健康检查和实际生成。该冒烟关闭了 decode 图，用于校验环境。<a href="../tests/results/kunpeng-release-4b-smoke.jsonl">发请求记录</a></p>
+<p>两端 sgl_kernel_npu 的 230 个 Python 文件也逐项匹配。包中的本地二进制分别来自 x86_64 与 aarch64 发布包。权重以本次 Intel 运行目录的 SHA-256 为准，包含分片、量化描述、权重索引、模型配置和 tokenizer。<a href="../tests/results/27b-common-kernel-python-sha256.txt">共同算子包源码清单</a> · <a href="../tests/results/27b-intel-model-sha256.txt">本轮模型清单</a> · <a href="../tests/results/27b-kunpeng-model-sha256-progress.txt">鲲鹏中途校验</a> · <a href="../tests/results/27b-kunpeng-all-shards-sha256.txt">鲲鹏 10 个分片最终校验</a></p>
+<h3>首组双机同模型基线</h3><p>后续实验的可复用基线与采样口径已收入<a href="../../kunpeng-x86-inference/docs/baselines.html#sglang-27b">基线索引</a>。</p><div class="scroll"><table><caption>Intel 910B2C 与鲲鹏 910B2 各一张卡、八核，输入实测 62–63 token、输出 16 token，均为原版。每档首组实测。</caption><thead><tr><th>并发</th><th>TTFT Intel / 鲲鹏</th><th>鲲鹏 / Intel 耗时比</th><th>输出吞吐 Intel / 鲲鹏</th><th>首 token 后平均间隔 Intel / 鲲鹏</th></tr></thead><tbody><tr><th scope="row">1</th><td>90.72 / 270.50 ms</td><td>2.98</td><td>32.26 / 23.55 token/s</td><td>26.98 / 27.09 ms</td></tr><tr><th scope="row">4</th><td>205.10 / 547.34 ms</td><td>2.67</td><td>99.16 / 64.37 token/s</td><td>29.33 / 29.31 ms</td></tr></tbody></table></div><p>首组 40 条输出逐提示一致。独立 257-token trace 的 prefill step 范围为 Intel 134.16 ms、鲲鹏 345.96 ms。鲲鹏 trace 中 W8A8 两类算子事件合计 32.40 ms，跟踪 mask 的 nonzero 事件 11.95 ms。时间范围包含设备等待，阶段与算子时间有嵌套。<a href="../tests/results/27b-baseline-cross-host.json">首组对比数据</a> · <a href="../tests/results/kunpeng-27b-paired/1-base/ascend-cpu-trace.json.gz">鲲鹏 CPU trace</a> · <a href="../tests/results/kunpeng-27b-paired/1-base/worker-numa-pages.txt">NUMA 页分布</a></p>
+<details><summary>历史众核容量对照</summary><p>此前 vLLM-Ascend 按鲲鹏 2/4/8/12 核对 Xeon 1/2/4/6 核实验。鲲鹏单并发 TTFT 从 80.96 ms 降至 76.62 ms（8 核），12 核为 76.91 ms。四并发鲲鹏吞吐从 182.75 增至 189.17 token/s（8 核），12 核为 187.13 token/s。鲲鹏 4–12 核组，服务平均约占 1.12–1.14 核。放宽可用核数后的效果有限，说明原路径实际并行度才是该实验的约束。这是不同核预算的历史容量对照，本轮 SGLang 的目标判断使用相同核数。<a href="../../kunpeng-x86-inference/evidence/live-20261207/screen/fair-pairs.csv">历史原始数据</a> · <a href="../../kunpeng-x86-inference/docs/measurement.md">实验口径</a></p></details>
+<p>另采带设备时间线的同一 257-token Intel 原版请求。将 Ascend Hardware 的计算任务裁剪到 prefill step 时间边界并合并重叠区间，133.07 ms 的 step 内设备计算占 114.17 ms。余下区间可能包含拷贝、同步与调度等待。鲲鹏以同一口径测得 326.13 ms 的 step 内设备计算占 114.31 ms。两端 step 相差 193.06 ms，已标记的设备计算区间相差 0.14 ms。已标记 DMA 区间的并集在 Intel 和鲲鹏分别为 0.17 和 0.16 ms。明确的 CANN stream synchronize 区间落在设备计算之外的部分分别为 0.51 和 0.70 ms。这两类标记未解释大部分差额。按连续设备计算区间的间隙分桶，Intel 的 50–500 µs 空档共 61 个、累计 7.42 ms，鲲鹏共 1,225 个、累计 184.87 ms。Ascend flow 配对后的 Python enqueue→dequeue 延迟中位数为 6.92/9.29 µs（Intel/鲲鹏），CANN 发出到设备流标记为 522.57/12.76 µs。后者包含排队，并非拷贝耗时。结合更短的提交后排队和更多的设备计算间隙，优先查鲲鹏能否更早连续提交相互独立的主机准备与下发，不能用这些 trace 直接认定某一层是瓶颈。两端卡型不同，单条诊断 trace 不能用于 CPU 架构的因果归因。<a href="../tests/results/kunpeng-27b-cpu-device-summary.jsonl">鲲鹏设备摘要</a> · <a href="../tests/results/kunpeng-27b-cpu-device-trace.json.gz">鲲鹏 CPU 与设备 trace</a><a href="../tests/results/intel-27b-cpu-device-summary.jsonl">分阶段设备摘要</a> · <a href="../tests/results/intel-27b-cpu-device-trace.json.gz">Intel CPU 与设备 trace</a></p></section>
+<section id="candidates">
+<h2>优化路径与边界</h2><p>运行时路径从客户端请求进入 tokenizer 和调度器，随后在 CPU 准备 prefill 元数据及量化算子参数，提交给 CANN 驱动 NPU 执行。完成 prefill 后进入 decode 并流式返回 token。GDN 改动落在 SGLang Ascend 后端的元数据准备，W8A8 封装落在 PyTorch typed dispatcher 的主机调用，CPython 构建影响解释执行。三者均沿用已有的设备计算。图模式、启动编译和调度配置变化单独记录。</p><p><a href="../patches/gdn-prefill-chunk-rows.patch">GDN 块数补丁</a> · <a href="../patches/gdn-prefill-track-rows.patch">GDN 跟踪行实验补丁</a> · <a href="../patches/w8a8-native-dispatch-experiment.patch">W8A8 主机封装实验补丁</a> · <a href="../tests/build_cpython_pgo.sh">CPython 构建配方</a></p>
+<details open><summary>GDN prefill 元数据</summary><p>普通 prefill 由调度器提供本步长度。块数路径将设备边界转成索引再读取行数，替换为对主机长度逐项向上取整并求和，复杂度与本批序列数线性相关。跟踪行路径复用父级元数据已从主机 mask 得到的行索引，缺失时沿用设备 <code>nonzero</code>，避免重复扫描与等待。Intel trace 显示该事件从一次减为零，原包围耗时 5.77 ms。两项工作均处于 SGLang Ascend 主机后端。<a href="gdn-host-chunk-count.html">新旧路径、回退、补丁及 trace</a></p></details>
+<p>GDN 块数对照的两对实测中，鲲鹏单并发 TTFT 下降 4.96% 和 2.08%，四并发下降 3.08% 和 1.07%。Intel 四档分别下降 0.56%、0.84%、−0.26% 和 0.96%。鲲鹏两对均缩小两端耗时比，逆序四并发仅从 2.779 降至 2.776。鲲鹏 80 条输出逐提示一致，Intel 早期结果使用旧客户端按批次核对。Intel 同客户端正反序复测已收齐。Intel 单并发下降 0.17% 和 0.66%，四并发下降 0.75% 和 0.10%，均低于同序鲲鹏。四档耗时比均缩小，160 组跨机输出逐提示一致。双方客户端、原版和块数补丁的后端源码哈希均吻合。<a href="../tests/results/intel-27b-gdn-count-recheck/cross-host-summary.jsonl">同客户端结果</a><a href="../tests/results/intel-27b-gdn-count-recheck/matched-client-and-backend-sha256.txt">双机哈希</a>跟踪行修改已独立验收。两对均去掉设备 nonzero，鲲鹏单并发下降 0.48% 和 1.23%，四并发一对下降 2.32%、另一对回退 1.37%。两轮受益档位不同，未稳定缩小差距。160 组跨机输出逐提示一致。<a href="gdn-host-chunk-count.html#track-rows">跟踪行正反序结果</a><a href="../tests/results/kunpeng-27b-paired/cross-host-gdn-summary.jsonl">两端配对数据</a></p>
+<details><summary>全注意力的 block table 宽度</summary><p>Intel 的带栈 trace 将最长一次 prefill 标量等待定位到 Ascend attention 的 block table 切片。切片上界来自 NPU 上的 <code>seq_lens.max()</code>，隐式取整的包围耗时为 13.40 ms。普通 prefill 的调度器从同一长度列表生成 CPU 与 NPU 两份张量。实验补丁在有合格 CPU 镜像且无需投机、padding、TBO 的批次改用主机最大长度，其它批次走旧路径。补丁后同位置的 CPU 标量事件为 0.039 ms，诊断请求和另外七条请求逐条输出一致。两次带栈 trace 的时间只说明这一同步点已替换。首对交错中，单并发 TTFT 为 90.10/91.47 ms，四并发为 204.27/203.29 ms。40 条输出逐提示一致，测量期间两档限流计数均未增加。逆序对的单并发为 88.94/90.10 ms，四并发为 204.13/203.04 ms。80 条输出均一致。两种顺序下单并发慢约 1.3%–1.5%，四并发快约 0.5%。<a href="../patches/ascend-prefill-host-block-width.patch">候选补丁</a> · <a href="../tests/results/intel-27b-cpu-trace-with-stack.json.gz">原版带栈 trace</a> · <a href="../tests/results/intel-27b-host-width-cpu-trace.json.gz">补丁版带栈 trace</a> · <a href="../tests/results/intel-27b-host-width-output.jsonl">七条请求的输出</a></p></details>
+<details open><summary>W8A8 主机参数封装</summary><p>复用 PyTorch Dispatcher 的 typed handle，在单次 Python 到 C++ 调用内完成现有量化和矩阵乘的发起。5120×5120 NZ 单层、64 token 的同步前区间，鲲鹏改善 19.8%，Intel 改善 16.9%。Intel 服务 trace 中两类算子各保留 304 次，flatten 从 305 次降至 1 次，原事件总计约 0.10 ms。单层改善尚未转化成 Intel 服务收益，鲲鹏正序单并发慢 2.08%、四并发快 0.18%，逆序分别慢 6.32% 和 6.96%，逆序吞吐也下降。鲲鹏两对 80 条输出逐提示一致。该封装在这一负载下未达到整服务提效标准。<a href="../../kunpeng-x86-inference/docs/quant-precision.html#w8a8-native-real">详细口径与数据</a></p></details>
+<details open><summary>CPython 与鲲鹏微架构</summary><p>原版和同版本 PGO/LTO 使用共同的 Python 扩展与 NPU 依赖。PGO/LTO 是上游构建选项，鲲鹏的 <code>-mtune=tsv110</code> 档在相同训练配方基础上单独比较。训练配置、动态库和实际 worker 亲和均需核对。通用构建已通过本轮两对比较，tsv110 的独立增量已完成正反序验证。<a href="../tests/results/kunpeng-27b-paired/cross-host-pgo-recheck.jsonl">逐对跨机数据</a> <a href="../../kunpeng-x86-inference/docs/interpreter-pgo.html#sglang-paired-cpython">解释器实验</a></p><p><code>-mtune=tsv110</code> 相对通用 PGO/LTO 的两对中，单并发 TTFT 一对上升 8.44%，另一对下降 5.80%。四并发下降 1.04% 和 2.38%，估算吞吐一对微降、一对微升。两对 80 条输出逐提示一致，所有轮次均确认 worker libpython 与绑核。单并发改善未稳定复现，暂保留通用 PGO/LTO。<a href="../../kunpeng-x86-inference/docs/interpreter-pgo.html#sglang-tsv110">鲲鹏指令调度增量</a></p><p>CPython 3.11.15 关键字调用的栈缓冲区补丁已另做双机单卡八核 ABBA。鲲鹏单核转发探针改善 1.40%–1.70%，27B 的首 token 收益在正反序换向，未通过稳定提效验收。160 组跨机输出逐提示一致。<a href="../../kunpeng-x86-inference/docs/interpreter-pgo.html#vectorcall-field-ab">补丁、服务结果及原始 profiler</a></p><p>扩充 64、256、1,024 token × 并发 1、2、4、8 后，鲲鹏在 64/C2 的两对整批 E2E 分别省 19.56、15.24 ms。但 1,024/C4 两轮均回退。两端 2,880 条计时请求、24 份全矩阵诊断 trace、固定批次输出复核及 12 档完整表另行归档。<a href="../../kunpeng-x86-inference/docs/interpreter-pgo.html#vectorcall-full-matrix">矩阵结果</a></p></details>
+</section>
+<section id="correctness">
+<h2>正确性与已知波动</h2>
+<p>27B 的通用 PGO/LTO、GDN 块数、GDN 跟踪行分别完成两种运行顺序的逐提示跨机核验，每种改动各 160 组原版与候选输出一致。W8A8 的鲲鹏两对共 80 条逐提示一致，Intel 两对的输出集合按批次一致。实际异步调度可使并发数相同的请求组成不同批次，固定批次验证另记录实际形状。</p>
+<p>4B 近远端拓扑对照中，异步文本请求的同绑核重复也出现输出分歧。预分词请求使两端实际形成同形状四序列批次后，每档两轮、每轮 32 条的输出及 top-3 logprob 全部一致。该结果用于解释历史拓扑样本的验证边界。<a href="../tests/results/kunpeng-4b-fixed-ids/comparison.json">4B 固定批次数据</a></p>
+</section>
+<section id="reproduction">
+<h2>复现与验收</h2>
+<p>研究依据包括 OpenCode 的鲲鹏解释器归因、量化主机路径方案和社区补丁核对。本报告保留它们的测量边界，以本次双机、同权重、单卡实测独立验收。<a href="../../kunpeng-x86-inference/docs/isa-attribution-20261208.md">解释器归因</a> · <a href="../../kunpeng-x86-inference/docs/plan-lowlevel-20261208.md">量化主机路径方案</a> · <a href="00-community-overlap.md">社区改动核对</a></p>
+<ol>
+<li>校对权重清单、源码、软件版本和设备拓扑。从启动前绑定同数量物理核，保留 worker 的实际亲和矩阵和配额计数。</li>
+<li>在单卡上交错运行原版与候选，使用同一批请求和缓存准备。性能采样后采集独立 Ascend CPU trace，保存 TTFT、吞吐、输出 ID 和有分歧请求的首个候选 token。</li>
+<li>按同机原版/候选计算相对降幅。跨机比较原版和候选的鲲鹏/Intel 耗时比。仅在输出正确、鲲鹏相对收益更大且端到端差距缩小后判定通过。</li>
+</ol>
+<details><summary>各试次的运行顺序与原始目录</summary>
+<ul>
+<li>鲲鹏 27B 主试次顺序为原版、PGO、PGO、原版、GDN 块数、原版、W8A8、W8A8、原版、GDN 块数。每对取时间相邻的原版与候选。<a href="../tests/results/kunpeng-27b-paired/">鲲鹏主试次</a></li>
+<li>同客户端 Intel 复测中，解释器按原版、PGO、PGO、原版运行，GDN 块数按补丁、原版、原版、补丁运行。<a href="../tests/results/intel-27b-pgo-recheck/">解释器轮次</a> · <a href="../tests/results/intel-27b-gdn-count-recheck/">块数轮次</a></li>
+<li>两机的跟踪行试次按原版、复用、复用、原版运行。鲲鹏指令调度试次按通用 PGO/LTO、tsv110、tsv110、通用 PGO/LTO 运行。<a href="../tests/results/intel-27b-gdn-track-paired/">Intel 跟踪行</a> · <a href="../tests/results/kunpeng-27b-gdn-track-paired/">鲲鹏跟踪行</a> · <a href="../tests/results/kunpeng-27b-pgo-tsv110/">鲲鹏解释器调优</a></li>
+</ul>
+</details>
+<p><a href="../tests/run_27b_service_ab.sh">交错运行</a> · <a href="../tests/profile_27b_prefill.py">CPU profiling</a> · <a href="../tests/summarize_27b_service_ab.py">结果汇总</a> · <a href="../tests/analyze_prefill_trace.py">trace 阶段分析</a> · <a href="../tests/compare_27b_hosts.py">双机差距核算</a></p>
+</section>
+</main>
+</body>
+</html>

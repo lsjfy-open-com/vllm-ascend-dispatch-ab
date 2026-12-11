@@ -1,0 +1,50 @@
+Baseline retains scalar and vector variants
+    4be4:	937d7c00 	sbfiz	x0, x0, #3, #32
+    4be8:	8b000396 	add	x22, x28, x0
+/data/gdn-cpython-study/aarch64-exact-call.E95zqr/src/Python/ceval.c:4855
+    4bec:	7100037f 	cmp	w27, #0x0
+    4bf0:	5400020d 	b.le	4c30 <_PyEval_EvalFrameDefault+0x4c30>
+    4bf4:	91012081 	add	x1, x4, #0x48
+    4bf8:	7100077f 	cmp	w27, #0x1
+    4bfc:	540000c0 	b.eq	4c14 <_PyEval_EvalFrameDefault+0x4c14>  // b.none
+--
+    4c14:	d2800000 	mov	x0, #0x0                   	// #0
+    4c18:	937d7f63 	sbfiz	x3, x27, #3, #32
+/data/gdn-cpython-study/aarch64-exact-call.E95zqr/src/Python/ceval.c:4856 (discriminator 3)
+    4c1c:	f8606ac5 	ldr	x5, [x22, x0]
+    4c20:	f8206825 	str	x5, [x1, x0]
+/data/gdn-cpython-study/aarch64-exact-call.E95zqr/src/Python/ceval.c:4855 (discriminator 3)
+    4c24:	91002000 	add	x0, x0, #0x8
+    4c28:	eb03001f 	cmp	x0, x3
+    4c2c:	54ffff81 	b.ne	4c1c <_PyEval_EvalFrameDefault+0x4c1c>  // b.any
+/data/gdn-cpython-study/aarch64-exact-call.E95zqr/src/Python/ceval.c:4858
+    4c30:	b9404c40 	ldr	w0, [x2, #76]
+--
+    9370:	17ffdb88 	b	190 <_PyEval_EvalFrameDefault+0x190>
+_PyEval_EvalFrameDefault():
+/data/gdn-cpython-study/aarch64-exact-call.E95zqr/src/Python/ceval.c:4855
+    9374:	d2800000 	mov	x0, #0x0                   	// #0
+    9378:	53017f63 	lsr	w3, w27, #1
+    937c:	d37cec63 	lsl	x3, x3, #4
+/data/gdn-cpython-study/aarch64-exact-call.E95zqr/src/Python/ceval.c:4856 (discriminator 3)
+    9380:	3ce06ac0 	ldr	q0, [x22, x0]
+    9384:	3ca06820 	str	q0, [x1, x0]
+/data/gdn-cpython-study/aarch64-exact-call.E95zqr/src/Python/ceval.c:4855 (discriminator 3)
+    9388:	91004000 	add	x0, x0, #0x10
+    938c:	eb03001f 	cmp	x0, x3
+    9390:	54ffff81 	b.ne	9380 <_PyEval_EvalFrameDefault+0x9380>  // b.any
+    9394:	121f7b60 	and	w0, w27, #0xfffffffe
+    9398:	3605c4db 	tbz	w27, #0, 4c30 <_PyEval_EvalFrameDefault+0x4c30>
+/data/gdn-cpython-study/aarch64-exact-call.E95zqr/src/Python/ceval.c:4856 (discriminator 3)
+    939c:	2a0003e1 	mov	w1, w0
+    93a0:	8b20cc80 	add	x0, x4, w0, sxtw #3
+    93a4:	f8617ac1 	ldr	x1, [x22, x1, lsl #3]
+    93a8:	f9002401 	str	x1, [x0, #72]
+/data/gdn-cpython-study/aarch64-exact-call.E95zqr/src/Python/ceval.c:4855 (discriminator 3)
+    93ac:	17ffee21 	b	4c30 <_PyEval_EvalFrameDefault+0x4c30>
+Py_TYPE():
+/data/gdn-cpython-study/aarch64-exact-call.E95zqr/src/Include/object.h:133
+    93b0:	f940075b 	ldr	x27, [x26, #8]
+_PyEval_EvalFrameDefault():
+
+AArch64 candidate emits the paired 128-bit transfer

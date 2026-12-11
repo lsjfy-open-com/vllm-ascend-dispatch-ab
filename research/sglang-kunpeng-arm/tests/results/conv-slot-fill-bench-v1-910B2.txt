@@ -1,0 +1,12 @@
+CPUSTAT-BEFORE nr_throttled 17 throttled_time 49869144730 
+[W1210 10:33:34.133564420 NPUCachingAllocator.cpp:204] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+HOSTCARD {'tag': 'conv_fill_bench', 'shape': SHAPE, 'dtype': 'bfloat16', 'whole_GB': round(conv.numel() * 2 / 1e9, 2), 'one_slot_MB': round(slot_bytes / 1e6, 1)}
+HOSTCARD {'tag': 'conv_fill_bench', 'method': 'index_fill_ dim1, 1 slot (sglang today)', 'median_ms': 15.026, 'min_ms': 14.997, 'max_ms': 15.065}
+HOSTCARD {'tag': 'conv_fill_bench', 'method': 'index_fill_ dim1, 40 slots', 'median_ms': 10.386, 'min_ms': 10.335, 'max_ms': 10.424}
+HOSTCARD {'tag': 'conv_fill_bench', 'method': 'index_copy_ dim1, 1 slot', 'median_ms': 25.571, 'min_ms': 25.543, 'max_ms': 27.798}
+HOSTCARD {'tag': 'conv_fill_bench', 'method': 'slice then fill_, 1 slot', 'median_ms': 0.135, 'min_ms': 0.129, 'max_ms': 0.191}
+HOSTCARD {'tag': 'conv_fill_bench', 'method': 'narrow then zero_, 1 slot', 'median_ms': 0.242, 'min_ms': 0.238, 'max_ms': 0.278}
+HOSTCARD {'tag': 'conv_fill_bench', 'method': 'select then fill_, 1 slot', 'median_ms': 0.122, 'min_ms': 0.12, 'max_ms': 0.13}
+HOSTCARD {'tag': 'conv_fill_bench', 'method': 'masked_fill_', 'median_ms': 19.305, 'min_ms': 19.106, 'max_ms': 19.623}
+HOSTCARD {'tag': 'conv_fill_bench', 'method': 'whole tensor fill_ (reference)', 'median_ms': 5.055, 'min_ms': 5.051, 'max_ms': 5.075}
+CPUSTAT-AFTER nr_throttled 17 throttled_time 49869144730 

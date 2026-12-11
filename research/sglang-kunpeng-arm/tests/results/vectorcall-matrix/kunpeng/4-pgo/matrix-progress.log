@@ -1,0 +1,12 @@
+Measured 1024 tokens, concurrency 8
+Measured 1024 tokens, concurrency 4
+Measured 1024 tokens, concurrency 2
+Measured 1024 tokens, concurrency 1
+Measured 256 tokens, concurrency 8
+Measured 256 tokens, concurrency 4
+Measured 256 tokens, concurrency 2
+Measured 256 tokens, concurrency 1
+Measured 64 tokens, concurrency 8
+Measured 64 tokens, concurrency 4
+Measured 64 tokens, concurrency 2
+Measured 64 tokens, concurrency 1

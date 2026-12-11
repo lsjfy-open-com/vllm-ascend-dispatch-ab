@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>鲲鹏平台 SGLang 主机侧优化：汇报幻灯片（12-11）</title>
+<style>
+body{margin:0;background:#e9ebef;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#1b1b1b}
+.toolbar{max-width:1280px;margin:14px auto 0;color:#666;font-size:13px}
+.slide{width:1280px;height:720px;margin:12px auto;background:#fff;position:relative;overflow:hidden;box-shadow:0 1px 4px #0002;page-break-after:always}
+.bar{height:60px;background:#1f3a5f;color:#fff;display:flex;align-items:center;padding:0 24px;box-sizing:border-box}
+.bar h1{font-size:21px;margin:0;font-weight:700}
+.sub{margin:4px 24px 0;font-size:11.5px;color:#666;height:16px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 24px 0}
+.three>div{border-radius:8px;padding:6px 10px;height:74px;box-sizing:border-box}
+.three b{display:block;font-size:13px;margin-bottom:2px}
+.three p{margin:0;font-size:12.5px;line-height:1.42}
+.d{background:#ecf1fc}.d b{color:#2d6cdf}.g{background:#eef2f8}.g b{color:#1f3a5f}.y{background:#e9f6ee}.y b{color:#2e9e62}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin:8px 24px 0}
+.cols.wide{grid-template-columns:1fr}
+h3{font-size:14px;margin:6px 0 5px;color:#1f3a5f;display:flex;align-items:center;gap:7px}
+h3 i{font-style:normal;background:#1f3a5f;color:#fff;font-size:12px;width:21px;height:21px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+table{border-collapse:collapse;width:100%;font-size:12px;background:#fff}
+th,td{border:1px solid #e3e3e3;padding:2px 7px;text-align:center;white-space:nowrap}
+th{background:#eef2f8;font-weight:600}td:first-child{text-align:left}
+.flow{display:flex;align-items:stretch;margin:0 0 4px}
+.node{border:1px solid #9fb6dd;background:#fff;border-radius:6px;padding:4px 6px;text-align:center;font-size:12px;line-height:1.3;display:flex;flex-direction:column;justify-content:center;flex:1}
+.node small{font-size:10.5px;color:#666;font-weight:400}
+.node.card{border-color:#7cc39c;background:#f1faf5}
+.node.wait{border-color:#e0a55a;background:#fdf2e0;color:#7a4a08}
+.node.wait small{color:#a86a12;font-weight:600}
+.node.new{border-color:#7cc39c;background:#e9f6ee}
+.node.key{border-color:#e08a1e;background:#fdf2e0;font-weight:700}
+.ar{color:#8a97a8;padding:0 5px;display:flex;align-items:center;font-size:14px;flex:none}
+.note{font-size:11.5px;color:#444;margin:3px 0 0;line-height:1.4}
+.note.gray{color:#777}
+.path{display:flex;align-items:center;margin:3px 0}
+.path em{font-style:normal;font-size:12px;font-weight:700;width:38px;flex:none}
+.path .flow{margin:0;flex:1}
+.path .node{padding:3px 6px;font-size:11.5px}
+.up,.bad{font-weight:700}.up{color:#1c8a4a}.bad{color:#c23b3b}
+.tag{font-size:10px;padding:0 6px;border-radius:9px;white-space:nowrap;margin-left:5px;vertical-align:1px}
+.tag.v{background:#e3f5ea;color:#1c6b3a}.tag.e{background:#fbefd8;color:#7a5410}.tag.p{background:#f9e3e3;color:#942c2c}
+.result{position:absolute;left:24px;right:24px;bottom:24px;border-radius:8px;padding:7px 12px 7px 16px;font-size:12.5px;line-height:1.5}
+.result b.t{font-size:14px}
+.result p{margin:1px 0 0}
+.rg{background:#e9f6ee;border-left:6px solid #2e9e62}.rg b.t{color:#2e9e62}
+.rn{background:#eef2f8;border-left:6px solid #1f3a5f}.rn b.t{color:#1f3a5f}
+.rr{background:#fbeaea;border-left:6px solid #c23b3b}.rr b.t{color:#c23b3b}
+.ro{background:#fdf2e0;border-left:6px solid #e08a1e}.ro b.t{color:#a86a12}
+.foot{position:absolute;left:24px;right:24px;bottom:5px;font-size:9.5px;color:#888;border-top:1px solid #e3e3e3;padding-top:3px}
+.slide.has-result .foot{display:none}
+.result{bottom:14px}
+.result .ev{font-size:9.5px;color:#8a8a8a;border-top:1px solid #0001;margin-top:4px;padding-top:2px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cards>div{border-radius:8px;padding:4px 10px;font-size:12px;line-height:1.36;height:60px;box-sizing:border-box}
+.wrap th,.wrap td{white-space:normal}
+.tight th,.tight td{padding:1px 7px}
+.cards b{display:block;font-size:12.5px}
+.cards span{font-size:11px;color:#666}
+.callout{border-left:4px solid #e08a1e;background:#fdf2e0;border-radius:0 8px 8px 0;padding:7px 12px;font-size:12px;line-height:1.5;margin-top:8px}
+.callout.blue{border-color:#2d6cdf;background:#ecf1fc}
+.brow{display:flex;align-items:center;margin:5px 0;font-size:12px}
+.brow .n{width:44px;flex:none;font-weight:600}
+.bseg{height:20px;float:left}.bseg.c{background:#39a86b}.bseg.w{background:#f29b3a}
+.legend{font-size:11px;color:#555;margin:2px 0 4px 44px}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin:0 4px 0 14px;vertical-align:-1px}
+.legend i:first-child{margin-left:0}
+.routes{display:grid;grid-template-columns:76px 1fr;margin-bottom:8px}
+.routes .k{color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;border-radius:6px 0 0 6px}
+.routes .v{padding:5px 10px;border-radius:0 6px 6px 0;font-size:12.5px;line-height:1.4}
+.routes .v span{font-size:11px;color:#666}
+a{color:#2d6cdf}
+.tools{position:sticky;top:0;z-index:9;max-width:1280px;margin:0 auto;padding:9px 24px;background:#fff;border-bottom:1px solid #dde2e8;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:#555;box-sizing:border-box}
+.tools button{font:inherit;padding:5px 12px;border:1px solid #b9c3d0;border-radius:6px;background:#f6f8fb;color:#1b1b1b;cursor:pointer}
+.tools button:hover{background:#e9eef6}
+.tools button.on{background:#2d6cdf;border-color:#2d6cdf;color:#fff}
+.tools span{margin-left:6px}
+body.editing .slide [contenteditable]{outline:1px dashed #7aa5e8;outline-offset:2px;min-height:1em;cursor:text}
+body.editing .slide [contenteditable]:focus{outline:2px solid #2d6cdf;background:#fffbe6}
+@media print{.tools{display:none}body.editing .slide [contenteditable]{outline:none!important;background:transparent!important}}
+.arch{border:1px solid #b9c6d8;border-radius:8px;padding:6px 10px 8px;background:#fbfcfe}
+.arch .cap{font-size:11.5px;color:#555;margin:0 0 5px}
+.layer{display:grid;grid-template-columns:128px 1fr;gap:6px;align-items:stretch;margin-bottom:5px}
+.layer .lb{background:#1f3a5f;color:#fff;border-radius:6px;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25;text-align:center;padding:2px}
+.layer .lb small{font-weight:400;font-size:10px;opacity:.85}
+.layer .bx{display:flex;gap:6px;min-width:0}
+.chip{border:1px solid #c9d3e0;border-radius:6px;padding:3px 8px;font-size:11.5px;background:#fff;flex:1;text-align:center;line-height:1.3;min-width:0}
+.chip small{display:block;font-size:10px;color:#666}
+.chip.env{border-color:#e0a55a;background:#fdf2e0}
+.chip.base{border:1px dashed #9aa8ba;background:#f3f5f8}
+.chan{border:1px dashed #9aa8ba;border-radius:8px;background:#f3f5f8;padding:4px 8px;margin:2px 0 7px 134px;display:flex;gap:6px;align-items:center;font-size:11px;color:#444;white-space:nowrap}
+.chan .chip{padding:2px 6px;font-size:11px}
+.io{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#444;margin:0 0 6px 134px;line-height:1.35}
+.gpu{background:#e9f6ee;border:1px solid #7cc39c;border-radius:6px;padding:4px 8px;font-size:12px;font-weight:700;color:#1c6b3a;text-align:center}
+.mk{display:inline-block;font-size:10px;font-weight:700;color:#fff;background:#2d6cdf;border-radius:9px;padding:0 6px;margin-left:5px;vertical-align:1px}
+.mk.env{background:#e08a1e}
+.paths td{word-break:break-all}
+@page{size:1280px 720px;margin:0}
+@media print{body{background:#fff}.toolbar{display:none}.slide{margin:0;box-shadow:none}}
+</style></head><body>
+<div class="tools" id="tools">
+<button id="btnEdit" type="button">编辑</button><button id="btnSave" type="button">保存（下载新的 HTML）</button><button id="btnRestore" type="button" hidden>恢复上次的修改</button><button id="btnDiscard" type="button" hidden>丢弃暂存的修改</button><button id="btnPrint" type="button">打印 / 存为 PDF</button>
+<span id="tip">共 7 页，同一类方向的优化合在一页。</span>
+</div>
+<div id="deck">
+
+<!-- ================================================================ 1 -->
+<section class="slide">
+<div class="bar"><h1>鲲鹏平台 SGLang 推理服务处理输入阶段的主机与加速卡协同流程分析</h1></div>
+<p class="sub">模型 Qwen3.8-27B-w8a8，单卡；鲲鹏 920 + 昇腾 910B2 对 x86 + 昇腾 910B2C。数据来自 12-10 夜间至 12-11 凌晨的双机实验</p>
+<div class="three">
+<div class="d"><b>优化方向</b><p>针对鲲鹏 920 上 SGLang 首字延迟约为 x86 三倍的问题，从请求的完整流程里找出差距在哪一步、由什么造成。</p></div>
+<div class="g"><b>优化目标</b><p>说清楚差距的位置和成因，据此定出主机侧的优化方向，并给出每个方向最多能省多少时间。</p></div>
+<div class="y"><b>目标收益</b><p>处理输入一步里“加速卡等主机”的时间约 212 ms，是可优化的空间上限（按一条 257 词请求的一次记录推算）。</p></div>
+</div>
+<div class="cols">
+<div>
+<h3><i>1</i>流程分析：一个请求从进入到返回第一个字</h3>
+<div class="flow">
+<div class="node">收到请求</div><div class="ar">→</div><div class="node">切分成词</div><div class="ar">→</div><div class="node">调度</div><div class="ar">→</div>
+<div class="node key">处理输入<br><small style="color:#a86a12">差距在这一步</small></div><div class="ar">→</div><div class="node">取样</div><div class="ar">→</div><div class="node">转回文字</div><div class="ar">→</div><div class="node">返回首字</div>
+</div>
+<p class="note gray">处理输入这一步：27B 有 48 层，每一层都重复下面三件事</p>
+<div class="flow">
+<div class="node">主机：准备本层的控制数据</div><div class="ar">→</div><div class="node">主机：一条一条下发算子</div><div class="ar">→</div><div class="node card">卡：执行算子</div>
+</div>
+<p class="note">卡每做完一件活就要等主机发下一件。鲲鹏上这种 50～500 微秒的空档有 <b style="color:#a86a12">1225 个</b>，x86 上只有 <b>61 个</b>。<span class="tag v">已核实</span></p>
+<h3><i>2</i>基线对比：同一条 257 词请求，处理输入一步的时间花在哪</h3>
+<div class="brow"><div class="n">x86</div><div style="width:452px"><div class="bseg c" style="width:156px"></div><div class="bseg w" style="width:26px"></div></div><span style="margin-left:6px"><b>133.1 ms</b></span></div>
+<div class="brow"><div class="n">鲲鹏</div><div style="width:452px"><div class="bseg c" style="width:156px"></div><div class="bseg w" style="width:289px"></div></div><span style="margin-left:6px"><b>326.1 ms</b></span></div>
+<div class="legend"><i style="background:#39a86b"></i>卡在计算（两端几乎相同：114.2 / 114.3 ms）<i style="background:#f29b3a"></i>卡在等主机（18.9 / 211.8 ms）</div>
+<table>
+<tr><th>并发</th><th>x86 首字延迟</th><th>鲲鹏首字延迟</th><th>鲲鹏是 x86 的几倍</th><th>每出一个词的间隔（x86 / 鲲鹏）</th></tr>
+<tr><td>1 个请求</td><td>90.7 ms</td><td>270.5 ms</td><td>2.98 倍</td><td>27.0 / 27.1 ms</td></tr>
+<tr><td>4 个请求同时发</td><td>205.1 ms</td><td>547.3 ms</td><td>2.67 倍</td><td>29.3 / 29.3 ms</td></tr>
+</table>
+<p class="note" style="margin-top:6px"><b style="color:#1f3a5f">结论：</b>第一个字出来之后两端每个词的间隔一样，所以差距全在“处理输入”这一步。卡算的时间两端相同，<b>鲲鹏慢在主机把任务一条条交给卡的速度跟不上</b>，卡大部分时间在等。优化方向因此是让主机少等卡、少做事。</p>
+<p class="note gray">边界：这一步只记录了一条请求、各一次；两张卡型号不同，只能用来看时间的分布。<span class="tag e">推算</span></p>
+</div>
+<div>
+<h3><i>5</i>测试实验环境</h3>
+<table class="wrap">
+<tr><th style="width:120px">项目</th><th>内容</th></tr>
+<tr><td>处理器 / 加速卡</td><td style="text-align:left">鲲鹏 920 + 昇腾 910B2；x86 + 昇腾 910B2C。各用一张卡</td></tr>
+<tr><td>软件（两端相同）</td><td style="text-align:left">CANN 9.0.0、Python 3.11.15、torch 2.10.0、torch_npu 2.10.0、SGLang 1.0.0</td></tr>
+<tr><td>代码和权重</td><td style="text-align:left">两端 5407 个 Python 文件的校验清单逐行相同；Qwen3.8-27B-w8a8 权重校验值两端一致</td></tr>
+<tr><td>请求</td><td style="text-align:left">输入 62 个词（四并发 62～63 个），输出 16 个词，固定选概率最高的词</td></tr>
+<tr><td>怎么测</td><td style="text-align:left">每次启动先热身 2 批再计时：单并发 8 个请求，四并发 4 个同时发共 32 个，首字延迟取中位数</td></tr>
+<tr><td>绑核</td><td style="text-align:left">各 8 个核，都与加速卡在同一个内存节点：鲲鹏 145～152 号，x86 1～8 号</td></tr>
+<tr><td>启动期间被暂停</td><td style="text-align:left">鲲鹏有记录的 10 次启动、x86 复测的各轮都是 0 次（x86 最早一轮增加 4～11 次，数据没有采用）</td></tr>
+</table>
+<h3><i>6</i>怎么评判一项优化算不算贡献</h3>
+<table class="wrap">
+<tr><th style="width:150px">问题</th><th>口径</th></tr>
+<tr><td>什么算“改了代码”</td><td style="text-align:left;white-space:normal">改了框架代码（SGLang、vLLM），或改了更底层的代码（解释器、torch_npu、算子）。只改启动参数、环境变量、绑核方式、编译选项的不算</td></tr>
+<tr><td>性能门槛</td><td style="text-align:left;white-space:normal">同一台机器上，鲲鹏首字延迟降 4% 以上；多轮方向一致；x86 不变差；输出一致</td></tr>
+<tr><td>还要看</td><td style="text-align:left;white-space:normal">鲲鹏的降幅要比 x86 大，鲲鹏 ÷ x86 的倍数要缩小，否则只是“两边一起变快”</td></tr>
+</table>
+<div class="callout"><b>样本与波动：</b>每个配置启动 4 次。鲲鹏原版各次启动之间，单并发在 270.5～289.5 ms 之间（相差 7.0%），四并发相差 5.0%，所以 3% 以内的差别分不清真假。</div>
+</div>
+</div>
+<p class="foot">证据：research/sglang-kunpeng-arm/tests/results/27b-baseline-cross-host.json、kunpeng-27b-cpu-device-summary.jsonl、intel-27b-cpu-device-summary.jsonl；notes/report-20261211.html 第 1～3 节</p>
+</section>
+
+<!-- ================================================================ 2 架构科普 -->
+<section class="slide">
+<div class="bar"><h1>鲲鹏平台 SGLang 推理服务的软件分层与各项优化改动位置（全局架构）</h1></div>
+<p class="sub">科普页：一个请求从进入到加速卡算完，要经过哪几层软件；这一轮的每项改动落在哪一层（字母对应右侧表格）</p>
+<div class="three">
+<div class="d"><b>优化方向</b><p>先讲清楚一个请求要经过哪几层软件、主机和加速卡怎样配合，再看每项优化改在哪一层。</p></div>
+<div class="g"><b>优化目标</b><p>把这一轮的每项改动标到软件分层图上，分清哪些改的是 SGLang 代码，哪些只是运行环境。</p></div>
+<div class="y"><b>目标收益</b><p>改动集中在主机侧的“模型运行器”和“缓存池”；交任务的通道（torch_npu、CANN）和加速卡这一轮没有动。</p></div>
+</div>
+<div class="cols">
+<div>
+<h3><i>1</i>全局架构：请求经过的软件层（从上到下）</h3>
+<div class="arch">
+<p class="cap">主机侧：鲲鹏 920 或 x86 上运行的一个 Python 进程，也就是 SGLang 服务</p>
+<div class="layer"><div class="lb">① 接口与分词</div><div class="bx">
+<div class="chip">HTTP 服务<small>接收请求、把结果流式返回</small></div>
+<div class="chip">分词器<small>文字和词编号互转</small></div></div></div>
+<div class="layer"><div class="lb">② 调度器</div><div class="bx">
+<div class="chip">决定这一批处理哪些请求；手里有每条请求的词数、长度、行号<small>改动 A、B 用的就是这一层已有的数据</small></div></div></div>
+<div class="layer"><div class="lb">③ 模型运行器<small>逐层执行模型</small></div><div class="bx">
+<div class="chip">注意力后端：给每一层准备控制数据<span class="mk">A</span><span class="mk">B</span></div>
+<div class="chip">量化线性层：输入转 8 位，再做矩阵乘<span class="mk">C</span><span class="mk">D</span></div></div></div>
+<div class="layer"><div class="lb">④ 缓存池</div><div class="bx">
+<div class="chip">输入缓存和线性注意力状态缓存：分配、清空槽位<span class="mk">E</span></div></div></div>
+<div class="layer"><div class="lb">运行环境</div><div class="bx">
+<div class="chip env">Python 解释器：上面所有代码都由它执行<span class="mk env">F</span></div>
+<div class="chip env">进程绑在哪些处理器核上<span class="mk env">G</span></div></div></div>
+<div class="chan">这一轮没有改的通道：<div class="chip base" style="flex:1.5">torch_npu<small>PyTorch 的昇腾后端</small></div>→<div class="chip base">CANN<small>驱动和运行时</small></div>→<div class="chip base">加速卡的执行队列</div></div>
+<div class="io"><div><b>主机 → 卡：</b>一条一条下发任务。鲲鹏发一个量化层约 0.28 ms，是 x86 的约 8 倍</div><div><b>卡 → 主机：</b>需要结果时取数，主机要停下来等卡（A、B 两处；E 原来要等 15 ms）</div></div>
+<div class="gpu">加速卡：昇腾 910B2 / 910B2C，真正做计算的地方（这一轮没有改）</div>
+</div>
+<p class="note"><b style="color:#1f3a5f">怎么读：</b>卡实际计算的时间两端几乎一样（约 114 ms）。鲲鹏慢在上面这个 Python 进程里：处理输入一步 326 ms，x86 是 133 ms。所以改动都集中在 ③、④ 和解释器，蓝色字母是改了 SGLang 代码，橙色字母只是调整运行环境。<span class="tag e">各层职责为通俗概括</span></p>
+</div>
+<div>
+<h3><i>2</i>这一轮的改动分别在哪一层</h3>
+<table class="wrap paths" style="font-size:11px">
+<tr><th style="width:150px;text-align:left">改动</th><th style="width:88px">在哪一层</th><th style="text-align:left">改了哪个文件</th></tr>
+<tr><td>A 块数、行号在主机上算</td><td>③ 注意力后端</td><td style="text-align:left">hardware_backend/npu/attention/ascend_gdn_backend.py</td></tr>
+<tr><td>B 块表宽度用主机长度</td><td>③ 注意力后端</td><td style="text-align:left">hardware_backend/npu/attention/ascend_backend.py</td></tr>
+<tr><td>C 两次调用并成一次</td><td>③ 量化线性层</td><td style="text-align:left">hardware_backend/npu/quantization/linear_method_npu.py，另加一个 C++ 扩展</td></tr>
+<tr><td>D 归一化 / 激活与量化融合</td><td>③ 模型层</td><td style="text-align:left">layers/layer_boundary/residual/add_norm.py、layers/quantization/silu_int8_quant_fusion_npu.py、models/qwen3_5.py</td></tr>
+<tr><td>E 清空缓存槽换算子（补丁 0009）</td><td>④ 缓存池</td><td style="text-align:left">mem_cache/memory_pool.py（改调 torch_npu 自带的按位置写入算子）</td></tr>
+<tr><td>F 重编 Python 解释器</td><td>解释器</td><td style="text-align:left">源码不改，只打开自带的编译选项。不算改代码</td></tr>
+<tr><td>G 绑到加速卡旁边的核</td><td>操作系统</td><td style="text-align:left">只改启动时的绑核方式。不算改代码</td></tr>
+<tr><td>torch_npu、CANN、加速卡</td><td>通道和卡</td><td style="text-align:left">这一轮没有改</td></tr>
+</table>
+<p class="note gray">路径都相对于 SGLang 的 python/sglang/srt 目录。A～E 改的是 SGLang 代码；C 另外下沉到了 C++。</p>
+</div>
+</div>
+<p class="foot">证据：各补丁文件开头的路径（patches/ 目录下 gdn-prefill-host-length、gdn-prefill-track-rows、ascend-prefill-host-block-width、w8a8-native-dispatch-experiment、0001、0004、0009 七个补丁）；notes/report-20261211.html 第 3、9 节</p>
+</section>
+
+<!-- ================================================================ 3 -->
+<section class="slide has-result">
+<div class="bar"><h1>鲲鹏平台 SGLang 处理输入阶段主机开销的四类优化方向实测对比</h1></div>
+<p class="sub">同一类方向的优化合在一起看。表中变化一栏正数表示更快、负数表示更慢，都按各自的原版计算</p>
+<div class="three">
+<div class="d"><b>优化方向</b><p>把优化分成四类路径：处理输入的控制数据改由主机直接算；换掉卡上过慢的清空算子；减少量化层的调用次数；调整运行环境。</p></div>
+<div class="g"><b>优化目标</b><p>每条路径都要在鲲鹏上把首字延迟降 4% 以上、多轮方向一致、x86 不变差、输出一致，才算有效。</p></div>
+<div class="y"><b>目标收益</b><p>鲲鹏单并发首字延迟从 270.5 ms 降到约 260 ms 以下（降 4%），同时缩小与 x86 的倍数。</p></div>
+</div>
+<div class="cols wide" style="margin-top:4px">
+<h3><i>1</i>基线对比与各方向实测结果总表（原版基线：鲲鹏首字延迟 270.5 ms，x86 90.7 ms）</h3>
+<table class="tight" style="font-size:11.5px">
+<tr><th style="text-align:left">做了什么</th><th>改了代码吗</th><th>鲲鹏首字延迟变化</th><th>x86 变化</th><th>鲲鹏 ÷ x86 倍数</th><th>输出</th><th>判定</th></tr>
+<tr><td>线性注意力：块数在主机上算</td><td>是</td><td class="up">+1.1%～+5.0%（4 档都快）</td><td>+0.1%～+0.7%</td><td>4 档都缩小</td><td>一致</td><td>只有 1 档过 4%，未达标</td></tr>
+<tr><td>线性注意力：复用已算好的行号</td><td>是</td><td>−1.4%～+2.3%</td><td class="up">+0.4%～+1.4%</td><td>2 档反而变大</td><td>一致</td><td>时快时慢</td></tr>
+<tr><td>全注意力：块表宽度用主机长度</td><td>是</td><td>没测</td><td>−1.5%～+0.5%</td><td>—</td><td>一致</td><td>x86 上没有收益</td></tr>
+<tr><td>清空状态缓存槽换算子（补丁 0009）</td><td>是</td><td class="up">+4.5%（6 对全部下降）</td><td>没测</td><td>没测</td><td>93 个里 1 个不同</td><td><b>最接近达标，待补 x86</b></td></tr>
+<tr><td>8 位量化层：两次调用并成一次</td><td>是</td><td class="bad">−7.0%～+0.2%</td><td class="bad">−2.9%～−1.2%（数据不可靠）</td><td>3 档变大</td><td>一致</td><td>结果为负</td></tr>
+<tr><td>归一化 / 激活与量化融合</td><td>是</td><td>单层主机时间少 19%～22%；整步上限不到 1%</td><td>没测</td><td>没测</td><td>算子结果有舍入级差别</td><td>收益太小</td></tr>
+<tr><td>重编 Python 解释器</td><td>否</td><td class="up">+3.7%～+10.7%</td><td class="up">+2.2%～+5.7%</td><td>4 档都缩小</td><td>一致（跨机也一致）</td><td>稳定达标，属于部署措施</td></tr>
+<tr><td>绑到加速卡旁边的核</td><td>否</td><td>单算子 +11%～+14%；4B 服务 +2.8%～+11.3%</td><td>没测</td><td>—</td><td>—</td><td>属于部署措施</td></tr>
+<tr><td>解释器加鲲鹏专属编译参数</td><td>否</td><td>−8.4%～+5.8%</td><td>没测</td><td>—</td><td>一致</td><td>没有稳定收益</td></tr>
+</table>
+<p class="note gray">说明：补丁 0009 和融合算子来自 12-10 白天的鲲鹏单机实验（另一种软件环境，见第 5、6 页）；其余来自 12-10 夜间的双机实验。表里的“输出一致”只表示改动没有改变输出，没有和高精度参照答案比较。<span class="tag v">已核实</span></p>
+</div>
+<div class="cols wide" style="margin-top:2px">
+<h3><i>2</i>优化路径：四类方向分别作用在流程的哪一处</h3>
+<div class="cards">
+<div style="background:#ecf1fc"><b style="color:#2d6cdf">路径一　控制数据改由主机直接算</b><span>块数 / 行号 / 长度。主机准备控制数据时不再向卡取数。</span></div>
+<div style="background:#e9f6ee"><b style="color:#2e9e62">路径二　清空状态缓存槽换算子</b><span>补丁 0009。卡上 15 ms 的算子换成 0.11 ms 的算子。</span></div>
+<div style="background:#ecf1fc"><b style="color:#2d6cdf">路径三　减少量化层的调用次数</b><span>合并调用 / 融合算子。每个量化层少发一次或几次调用。</span></div>
+<div style="background:#fdf2e0"><b style="color:#a86a12">路径四　调整运行环境（不改代码）</b><span>重编解释器 / 绑到卡旁的核。主机自己执行得更快、离卡更近。</span></div>
+</div>
+<div class="flow" style="margin-top:8px">
+<div class="node">主机：准备控制数据<small>路径一：少向卡取数</small></div><div class="ar">→</div>
+<div class="node">主机：一条一条下发算子<small>路径二：换掉慢算子　路径三：少发调用　路径四：主机发得更快</small></div><div class="ar">→</div>
+<div class="node card">卡：执行算子<small>卡在等主机：鲲鹏 211.8 ms，x86 18.9 ms</small></div>
+</div>
+<div class="callout blue" style="margin-top:8px"><b>一句话：</b>真正改了代码的改动里，只有“清空状态缓存槽换算子”稳定过了 4% 的门槛（鲲鹏单机 6 对全部下降），还缺 x86 对照；其余要么幅度不够，要么不稳定，要么反而变慢。唯一稳定达标的“重编解释器”没有改代码，只能算部署措施。<span style="font-size:9.5px;color:#8a8a8a">　证据：notes/report-20261211.html 第 3、4、11、12 节；notes/00-progress-log.md 16:25</span></div>
+</div>
+</section>
+
+<!-- ================================================================ 4 -->
+<section class="slide has-result">
+<div class="bar"><h1>鲲鹏平台 SGLang 中注意力层控制数据（块数、行号、块表宽度）改由主机直接计算</h1></div>
+<p class="sub">包括三项同类改动：线性注意力层的“块数”和“行号”、全注意力层的“块表宽度”。双机实验，12-10 夜间至 12-11 凌晨</p>
+<div class="three">
+<div class="d"><b>优化方向</b><p>处理输入时，主机直接使用调度器手里已有的数据（每条请求的词数、行号、长度），不再为这些数去卡上生成表再取回。</p></div>
+<div class="g"><b>优化目标</b><p>去掉处理输入一步里“主机停下来向卡取数”的环节，模型计算本身完全不变。</p></div>
+<div class="y"><b>目标收益</b><p>去掉一次约 12 毫秒的等待，48 层的准备工作合计少 0.6～1.5 毫秒；目标是鲲鹏首字延迟降 4% 以上。</p></div>
+</div>
+<div class="cols">
+<div>
+<h3><i>1</i>流程分析：线性注意力层（48 层，每层重复）</h3>
+<div class="flow">
+<div class="node">调度器（主机）<small>已掌握每条请求的词数、行号、长度</small></div><div class="ar">→</div>
+<div class="node">注意力后端准备控制数据<small>原做法有三处要停下来等卡</small></div><div class="ar">→</div>
+<div class="node card">线性注意力主算子（卡）</div>
+</div>
+<div class="flow">
+<div class="node wait">块数：在卡上生成块表，再数有几行<small>主机停下来等卡</small></div><div class="ar" style="padding:0 3px">＋</div>
+<div class="node wait">行号：在卡上的标记表里找被标记的位置，约 12 ms<small>主机停下来等卡</small></div><div class="ar" style="padding:0 3px">＋</div>
+<div class="node wait">长度：全注意力层让卡算出最长长度再取回<small>主机停下来等卡</small></div>
+</div>
+<h3><i>2</i>基线对比：算一次“块数”的主机用时（微秒）</h3>
+<table>
+<tr><th style="width:250px">算法</th><th>x86</th><th>鲲鹏</th><th>鲲鹏是 x86 的几倍</th></tr>
+<tr><td>原做法（每次新建那张表）</td><td>31.2</td><td>156.8</td><td>5.0 倍</td></tr>
+<tr><td>改后（用主机上的词数直接算）</td><td>0.38</td><td>1.08</td><td>2.8 倍</td></tr>
+</table>
+<p class="note"><b style="color:#1f3a5f">优化空间：</b>服务记录里，鲲鹏处理输入一步“向卡要数”90 次共 18.8 ms，“找被标记的位置”1 次约 12.4 ms。但这一项本身能省的上限是 48 层合计 0.6～1.5 ms，不到首字延迟的 0.6%。<span class="tag e">推算</span></p>
+<h3><i>3</i>优化路径</h3>
+<div class="path"><em style="color:#a86a12">改前</em><div class="flow">
+<div class="node wait">主机：把请求信息放到卡上</div><div class="ar">→</div><div class="node wait">卡：生成块表</div><div class="ar">→</div><div class="node wait">主机：取回并数行数（每层一次）</div></div></div>
+<div class="path"><em style="color:#2e9e62">改后</em><div class="flow">
+<div class="node new">主机：每批算一次　块数 = 各请求 ⌈词数 ÷ 64⌉ 之和</div><div class="ar">→</div><div class="node new">48 层直接复用，不再向卡取数</div></div></div>
+<p class="note gray">只改 SGLang 的注意力后端文件；遇到解码、带填充等批次，或主机上的数据对不上时，自动回到原做法。</p>
+</div>
+<div>
+<h3><i>4</i>实测收益：首字延迟（原版 → 改后）</h3>
+<table style="font-size:11.5px">
+<tr><th style="text-align:left">轮次</th><th>鲲鹏</th><th>鲲鹏变化</th><th>x86</th><th>x86 变化</th><th>鲲鹏÷x86</th></tr>
+<tr><td>块数 · 单并发 · 正序</td><td>278.3 → 264.5 ms</td><td class="up">+4.96%</td><td>89.4 → 89.2 ms</td><td>+0.17%</td><td>3.11 → 2.96</td></tr>
+<tr><td>块数 · 四并发 · 正序</td><td>574.9 → 557.2 ms</td><td class="up">+3.08%</td><td>203.3 → 201.7 ms</td><td>+0.75%</td><td>2.83 → 2.76</td></tr>
+<tr><td>块数 · 单并发 · 逆序</td><td>280.9 → 275.1 ms</td><td class="up">+2.08%</td><td>90.6 → 90.0 ms</td><td>+0.66%</td><td>3.10 → 3.06</td></tr>
+<tr><td>块数 · 四并发 · 逆序</td><td>566.4 → 560.3 ms</td><td class="up">+1.07%</td><td>202.4 → 202.2 ms</td><td>+0.10%</td><td>2.80 → 2.77</td></tr>
+<tr><td>行号 · 单并发 · 正序</td><td>272.5 → 271.2 ms</td><td class="up">+0.48%</td><td>90.7 → 89.5 ms</td><td>+1.38%</td><td>3.00 → 3.03</td></tr>
+<tr><td>行号 · 四并发 · 正序</td><td>573.7 → 560.3 ms</td><td class="up">+2.32%</td><td>205.1 → 202.7 ms</td><td>+1.16%</td><td>2.80 → 2.76</td></tr>
+<tr><td>行号 · 单并发 · 逆序</td><td>289.4 → 285.9 ms</td><td class="up">+1.23%</td><td>90.3 → 89.9 ms</td><td>+0.45%</td><td>3.20 → 3.18</td></tr>
+<tr><td>行号 · 四并发 · 逆序</td><td>571.5 → 579.3 ms</td><td class="bad">−1.37%</td><td>204.7 → 203.4 ms</td><td>+0.61%</td><td>2.79 → 2.85</td></tr>
+</table>
+<h3><i>5</i>测试实验环境</h3>
+<table class="wrap" style="font-size:11.5px">
+<tr><th style="width:96px">项目</th><th>内容</th></tr>
+<tr><td>硬件 / 软件</td><td style="text-align:left">鲲鹏 920 + 910B2、x86 + 910B2C；CANN 9.0.0、Python 3.11.15、SGLang 1.0.0，两端相同</td></tr>
+<tr><td>模型 / 请求</td><td style="text-align:left">Qwen3.8-27B-w8a8；输入 62 个词，输出 16 个词，固定选概率最高的词</td></tr>
+<tr><td>怎么测</td><td style="text-align:left">每次启动先热身 2 批再计时：单并发 8 个请求，四并发 4 个同时发共 32 个；按“原版→改后”和“改后→原版”各跑一对</td></tr>
+<tr><td>绑核 / 暂停</td><td style="text-align:left">鲲鹏 145～152 号、x86 1～8 号，各 8 个核，与加速卡同一内存节点；启动期间被暂停 0 次</td></tr>
+</table>
+</div>
+</div>
+<div class="result rn"><b class="t">测的结果：三项都是有效的代码改动，输出一致，但性能都没有达到 4% 的门槛。</b>
+<p>• 块数：鲲鹏 4 档都变快（1.1%～5.0%），只有 1 档过了 4%；这一项每批只能省 0.6～1.5 毫秒，解释不了服务里几毫秒的变化，降幅里很可能有启动之间的波动。</p>
+<p>• 行号：鲲鹏 3 档变快、1 档变慢，不稳定。块表宽度：只在 x86 上测了（单并发 −1.5%、−1.3%，四并发 +0.5%、+0.5%），没有收益。</p>
+<p>• 两端、原版和改后的输出逐条一致。这三项还没有和社区已有的改动查重。<span class="tag p">待验证</span></p>
+<p class="ev">证据：notes/report-20261211.html 第 6～8 节；gdn-paired-kunpeng.txt、gdn-paired-intel.txt；kunpeng-27b-paired/、intel-27b-gdn-count-recheck/ 等原始记录</p>
+</div>
+</section>
+
+<!-- ================================================================ 5 -->
+<section class="slide has-result">
+<div class="bar"><h1>鲲鹏平台 SGLang 中线性注意力状态缓存槽清空算子替换优化</h1></div>
+<p class="sub">补丁 0009：把清空缓存槽的通用写法换成昇腾自带的按位置写入算子。鲲鹏单机实验，12-10 白天</p>
+<div class="three">
+<div class="d"><b>优化方向</b><p>处理输入前要清空线性注意力的状态缓存槽。原写法在昇腾上让卡算 15 毫秒，把它换成昇腾自带的按位置写入算子。</p></div>
+<div class="g"><b>优化目标</b><p>把这一步在卡上的时间从 15 毫秒降到 1 毫秒以内，清空的结果不变。</p></div>
+<div class="y"><b>目标收益</b><p>处理输入一步省约 14 毫秒（约 5%），首字延迟降 4% 以上；每出一个词的间隔不受影响。</p></div>
+</div>
+<div class="cols">
+<div>
+<h3><i>1</i>流程分析：清空缓存槽发生在处理输入之前</h3>
+<div class="flow">
+<div class="node">请求进入</div><div class="ar">→</div><div class="node">分配状态缓存槽</div><div class="ar">→</div><div class="node key">清空该槽</div><div class="ar">→</div><div class="node">48 层计算</div>
+</div>
+<div class="flow"><div class="node wait">主机停下来等清空做完：约 15 ms　<small>主机随后在“准备注意力控制数据”时要用这些槽，所以计时上这一等待出现在那里；它是处理输入一步里单独一处最长的主机等卡（另有每步第一次调用线性注意力主算子 27～32 ms，原因没有查清）</small></div></div>
+<h3><i>2</i>基线对比：同一个算子单独计时（27B，一次处理输入）</h3>
+<table>
+<tr><th style="width:230px">清空状态缓存槽的写法</th><th>鲲鹏</th><th>说明</th></tr>
+<tr><td>原写法 index_fill_</td><td>15.0 ms</td><td style="text-align:left">通用写法，按索引逐个填充</td></tr>
+<tr><td>新写法 npu_scatter_nd_update_</td><td>0.11 ms</td><td style="text-align:left">昇腾自带的按位置写入</td></tr>
+</table>
+<p class="note"><b style="color:#1f3a5f">优化空间：</b>鲲鹏上处理输入一步约 278 ms，这一处就占 15 ms（约 5%），是处理输入一步里单独一处最长的主机等卡。x86 上没有量这一项。</p>
+<h3><i>3</i>优化路径</h3>
+<div class="path"><em style="color:#a86a12">改前</em><div class="flow"><div class="node wait" style="max-width:420px">缓存.index_fill_(维度, 槽号, 0)　→　卡上 15.0 ms，主机等</div></div></div>
+<div class="path"><em style="color:#2e9e62">改后</em><div class="flow">
+<div class="node new">判断：是昇腾、一次清的槽不超过 16 个、缓存至少 2 维</div><div class="ar">→</div><div class="node new">构造位置下标</div><div class="ar">→</div><div class="node new">按位置写入 0　卡上 0.11 ms</div></div></div>
+<p class="note gray">不满足条件时走原写法；只改 SGLang 的 memory_pool.py 里的一个函数，主干同一处写法相同，可以平移；27B 上多占约 75 MB 卡上内存。<span class="tag e">推算</span></p>
+</div>
+<div>
+<h3><i>4</i>实测收益：原版 → 打补丁后</h3>
+<table style="font-size:11.5px">
+<tr><th style="text-align:left">测试</th><th>原版</th><th>打补丁后</th><th>变化</th><th>同向情况</th></tr>
+<tr><td>处理输入一步 · 6 对</td><td>277.6 ms</td><td>263.7 ms</td><td class="up">−5.0%</td><td>6 对里 5 对下降</td></tr>
+<tr><td>首字延迟 · 6 对</td><td>286.4 ms</td><td>273.5 ms</td><td class="up">−4.5%</td><td>6 对全部下降</td></tr>
+<tr><td>四并发首字延迟 · 2 对</td><td>592.1 / 617.4 ms</td><td>556.2 / 571.7 ms</td><td class="up">−6.1% / −7.4%</td><td>2 对全部下降</td></tr>
+</table>
+<p class="note gray">首字延迟 6 对明细（先原版：281.6 → 278.1、285.3 → 272.5、287.4 → 275.1 ms；先补丁：282.0 → 269.7、296.4 → 270.8、291.6 → 274.5 ms）。每出一个词的间隔约 26.7 ms，两边相同。</p>
+<h3><i>5</i>测试实验环境（只有鲲鹏机，没有 x86 对照）</h3>
+<table class="wrap" style="font-size:11.5px">
+<tr><th style="width:96px">项目</th><th>内容</th></tr>
+<tr><td>硬件 / 软件</td><td style="text-align:left">鲲鹏 920 + 昇腾 910B2；CANN 9.2.1、Python 3.12、torch_npu 2.10.0.post7、SGLang 1.0.0</td></tr>
+<tr><td>模型 / 请求</td><td style="text-align:left">Qwen3.8-27B-w8a8；输入 56～63 个词，输出 16 个词，固定选概率最高的词</td></tr>
+<tr><td>怎么测</td><td style="text-align:left">原版和补丁版交替各启动 6 次，每次先预热再量 8 次（四并发是 5 批，每批 4 个请求）</td></tr>
+<tr><td>绑核 / 暂停</td><td style="text-align:left">服务器和客户端都绑 1～8 号核（不是卡旁的 145～152 号）；各批实验启动前后暂停次数都没有增加（当时计数 19）</td></tr>
+<tr><td>正确性</td><td style="text-align:left">模型输出与 vLLM 参照一致（四句填空的候选词概率相差 0.009～0.033）</td></tr>
+</table>
+</div>
+</div>
+<div class="result rg"><b class="t">测的结果：性能上两条都达到，是目前最接近“算贡献”的代码改动；还缺 x86 对照。</b>
+<p>• 鲲鹏首字延迟降 4.5%，6 对全部下降；处理输入一步降 5.0%，6 对里 5 对下降；每出一个词的间隔不变。<span class="tag v">已核实</span></p>
+<p>• 输出：单并发 96 个、四并发 20 个请求与原版相同；之后重读时有 1 个请求不同（93 个补丁版请求里的 1 个），再测 56 个没有再出现，原因没有查清，“输出一致”只算部分满足。</p>
+<p>• 还没做：x86 上是否不变慢、四并发补到 6 对、在本轮双机环境里重跑；和社区改动查重只看了搜索摘要（没有搜到相同的改动）。<span class="tag p">待验证</span></p>
+<p class="ev">证据：notes/00-progress-log.md（12-10 19:04～22:50 各条）；tests/results/e2e-0009-*.txt、e2e-correct-v1.txt、diff-stable-v4.txt；patches/0009-npu-clear-mamba-slots-by-position.patch</p>
+</div>
+</section>
+
+<!-- ================================================================ 6 -->
+<section class="slide has-result">
+<div class="bar"><h1>鲲鹏平台 SGLang 中 8 位动态量化精度转换与矩阵乘的算子调用合并优化</h1></div>
+<p class="sub">包括两项同类改动：把“输入量化 + 8 位矩阵乘”两次调用并成一次；把“归一化 / 激活”与“量化”融合成一个算子</p>
+<div class="three">
+<div class="d"><b>优化方向</b><p>减少每个 8 位量化线性层在主机上的调用次数：两次调用并成一次 C++ 调用，或把相邻的两步融合成一个算子。</p></div>
+<div class="g"><b>优化目标</b><p>每层少发一次或几次调用，省掉相应的 Python 调用和参数检查，计算结果保持不变。</p></div>
+<div class="y"><b>目标收益</b><p>单个量化层的主机用时降约 20%；放到 27B 上，处理输入一步最多省约 1.9 毫秒，不到这一步的 1%。</p></div>
+</div>
+<div class="cols">
+<div>
+<h3><i>1</i>流程分析：一个量化线性层一次调用，主机要做的事</h3>
+<div class="flow">
+<div class="node">Python 调用</div><div class="ar">→</div><div class="node wait">参数检查</div><div class="ar">→</div><div class="node card">输入量化为 8 位</div><div class="ar">→</div><div class="node wait">参数检查</div><div class="ar">→</div><div class="node card">8 位矩阵乘</div>
+</div>
+<div class="flow"><div class="node wait">每一步都要经过 PyTorch 的检查　<small>鲲鹏上这一个量化层的主机用时是 272.6 微秒，x86 上是 34.0 微秒</small></div></div>
+<h3><i>2</i>基线对比：同一个量化层（5120 × 5120），主机发出调用的用时</h3>
+<table>
+<tr><th style="width:130px">输入的词数</th><th>鲲鹏：两次调用</th><th>x86：两次调用</th><th>鲲鹏是 x86 的几倍</th></tr>
+<tr><td>1 个词</td><td>272.6 微秒</td><td>34.0 微秒</td><td>8.0 倍</td></tr>
+<tr><td>256 个词</td><td>281.3 微秒</td><td>33.4 微秒</td><td>8.4 倍</td></tr>
+</table>
+<p class="note"><b style="color:#1f3a5f">优化空间：</b>鲲鹏上发出一次调用的主机用时是 x86 的约 8 倍。但一个量化层的主机用时总共只有约 0.28 毫秒，27B 全部量化层的调用合计约 39 毫秒，所以减少调用次数的收益上限有限。</p>
+<h3><i>3</i>优化路径</h3>
+<div class="path"><em style="color:#2e9e62">A 合并</em><div class="flow">
+<div class="node">原：Python 调用 2 次</div><div class="ar">→</div><div class="node new">改：Python 调用 1 次</div><div class="ar">→</div><div class="node new">C++ 扩展里连续发“量化 + 矩阵乘”</div></div></div>
+<div class="path"><em style="color:#2e9e62">B 融合</em><div class="flow">
+<div class="node new">归一化 + 量化 → 一个算子</div><div class="node new">激活 + 再量化 → 一个算子</div></div></div>
+<p class="note gray">A 改了 SGLang 的量化线性层，并新增一个 C++ 扩展（扩展源码没有回传到本地）。B 同样的融合在 vLLM-Ascend 里已经有（#6274 已合并）。</p>
+</div>
+<div>
+<h3><i>4</i>实测收益</h3>
+<p class="note" style="margin-bottom:3px"><b style="color:#c23b3b">A 合并调用：单独测一层快了，放进整个服务反而慢了</b></p>
+<table style="font-size:11.5px">
+<tr><th style="text-align:left">轮次</th><th>鲲鹏</th><th>鲲鹏变化</th><th>x86</th><th>x86 变化</th></tr>
+<tr><td>单并发 · 正序</td><td>278.3 → 284.1 ms</td><td class="bad">−2.08%</td><td>89.6 → 91.6 ms</td><td class="bad">−2.22%</td></tr>
+<tr><td>四并发 · 正序</td><td>574.9 → 573.9 ms</td><td class="up">+0.18%</td><td>202.6 → 205.8 ms</td><td class="bad">−1.55%</td></tr>
+<tr><td>单并发 · 逆序</td><td>280.9 → 298.7 ms</td><td class="bad">−6.32%</td><td>89.5 → 92.2 ms</td><td class="bad">−2.93%</td></tr>
+<tr><td>四并发 · 逆序</td><td>566.4 → 605.8 ms</td><td class="bad">−6.96%</td><td>203.8 → 206.3 ms</td><td class="bad">−1.22%</td></tr>
+</table>
+<table style="font-size:11.5px;margin-top:6px">
+<tr><th style="text-align:left">单层主机用时</th><th>鲲鹏：两次调用 → 一次调用</th><th>x86：两次调用 → 一次调用</th></tr>
+<tr><td>1 个词</td><td class="up">272.6 → 216.1 微秒（−20.7%）</td><td class="up">34.0 → 28.2 微秒（−17.0%）</td></tr>
+<tr><td>256 个词</td><td class="up">281.3 → 225.5 微秒（−19.8%）</td><td class="up">33.4 → 28.6 微秒（−14.5%）</td></tr>
+</table>
+<table class="wrap" style="font-size:11.5px;margin-top:6px">
+<tr><th style="text-align:left">B 融合算子（算子级测试）</th><th>主机用时</th><th>与原来两次调用相比</th></tr>
+<tr><td>归一化 + 量化（补丁 0001）</td><td class="up">约 72 → 56 微秒（−22%）</td><td>不逐项相同（舍入差别），更接近精确结果</td></tr>
+<tr><td>激活 + 再量化（补丁 0004）</td><td class="up">少约 13～14 微秒（−19%～−20%）</td><td>8 位结果 98.5%～99% 逐项相同</td></tr>
+</table>
+<h3><i>5</i>测试实验环境</h3>
+<p class="note"><b>A：</b>双机实验，环境与第 4 页相同（x86 只有最早一轮的数据，被暂停过，不可靠）。<b>B：</b>鲲鹏单机 910B2，torch_npu 2.10.0.post7，绑 1～8 号核；只核对算子的数值和用时，没有跑整个服务。</p>
+</div>
+</div>
+<div class="result rr"><b class="t">测的结果：合并调用放进整个服务后反而变慢，不采用；融合算子可用，但收益不到 1%。</b>
+<p>• A：单独测一层，鲲鹏主机用时降约 20%，x86 降约 17%，结果与原做法逐个数字相同；放进整个服务后，鲲鹏 4 档里 3 档变慢，最慢一档慢 7.0%，输出一致。</p>
+<p>• 为什么单独快、整体慢，还没有查清：服务记录里改后这两类算子的主机用时没有变短（各只有一次记录）。<span class="tag e">推算</span></p>
+<p>• B：两个融合算子在 27B 的形状上都能用，每次调用少用约 20% 的主机时间，但放到整个处理输入一步里上限只有约 1.9 毫秒，达不到 4% 的门槛。同样的融合在 vLLM-Ascend 里已有（#6274 已合并），建议只留作实验工具。</p>
+<p class="ev">证据：notes/report-20261211.html 第 9 节；quant-fastcall-nz-kunpeng.jsonl、quant-fastcall-nz-intel.jsonl；notes/00-progress-log.md 16:25（融合算子的真卡核对）</p>
+</div>
+</section>
+
+<!-- ================================================================ 7 -->
+<section class="slide has-result">
+<div class="bar"><h1>鲲鹏平台 SGLang 运行环境的解释器重编译与进程绑核调优</h1></div>
+<p class="sub">包括两项同类做法：重新编译 Python 解释器（打开自带的优化选项）、把服务进程绑到加速卡旁边的处理器核</p>
+<div class="three">
+<div class="d"><b>优化方向</b><p>不改任何代码，只调整运行环境：重新编译 Python 解释器并打开它自带的优化选项，把服务进程绑到离加速卡近的核上。</p></div>
+<div class="g"><b>优化目标</b><p>降低解释器执行 SGLang 代码的开销，以及主机把任务提交给加速卡的延迟。</p></div>
+<div class="y"><b>目标收益</b><p>鲲鹏首字延迟降 4% 以上，并且降幅大于 x86，缩小两种架构的差距。</p></div>
+</div>
+<div class="cols">
+<div>
+<h3><i>1</i>流程分析：这两项分别作用在哪里</h3>
+<div class="flow">
+<div class="node" style="flex:1.9">主机：Python 解释器执行 SGLang 代码<small>← 重新编译解释器</small></div><div class="ar">→</div>
+<div class="node" style="flex:1.3">主机：把任务提交给加速卡<small>← 绑到加速卡旁边的核</small></div><div class="ar">→</div><div class="node card" style="flex:0.8">卡：执行</div>
+</div>
+<p class="note">处理输入一步里，主机逐条下发算子的几百毫秒大部分花在 Python 代码和提交任务上，所以这两项虽然不改代码，也能直接缩短这一步。</p>
+<h3><i>2</i>基线对比：两种架构的差距和优化空间</h3>
+<table>
+<tr><th style="width:260px">同一个 257 词请求的处理输入一步</th><th>x86</th><th>鲲鹏</th><th>倍数</th></tr>
+<tr><td>这一步总时长</td><td>133.1 ms</td><td>326.1 ms</td><td>2.45 倍</td></tr>
+<tr><td>主机提交一条任务到进入卡的执行队列（中位数）</td><td>6.92 微秒</td><td>9.29 微秒</td><td>1.34 倍</td></tr>
+</table>
+<p class="note"><b style="color:#1f3a5f">优化空间：</b>主机提交任务只慢 2.4 微秒，解释不了 193 ms 的差距，大头在主机执行 Python 代码的时间。重编解释器后的记录里，发往卡的调用次数和种类没有变，快出来的是主机自己的执行时间（各只有一次记录）。<span class="tag e">推算</span></p>
+<h3><i>3</i>优化路径</h3>
+<div class="path"><em style="color:#2e9e62">重编</em><div class="flow">
+<div class="node new">解释器源码 3.11.15</div><div class="ar">→</div><div class="node new">打开自带选项：按运行数据优化、跨文件合并（源码不改）</div><div class="ar">→</div><div class="node new">装到独立目录</div></div></div>
+<div class="path"><em style="color:#2e9e62">绑核</em><div class="flow">
+<div class="node wait">原：绑在远离加速卡的核</div><div class="ar">→</div><div class="node new">改：绑到与加速卡同一内存节点的 8 个核</div></div></div>
+<p class="note gray">另试过给解释器加鲲鹏专属的编译参数（-mtune=tsv110）：相对通用重编，单并发一次慢 8.4%、一次快 5.8%，没有稳定收益。</p>
+</div>
+<div>
+<h3><i>4</i>实测收益：重新编译解释器（原版 → 改后）</h3>
+<table style="font-size:11.5px">
+<tr><th style="text-align:left">轮次</th><th>鲲鹏</th><th>鲲鹏变化</th><th>x86</th><th>x86 变化</th><th>鲲鹏÷x86</th></tr>
+<tr><td>单并发 · 正序</td><td>270.5 → 246.3 ms</td><td class="up">+8.93%</td><td>89.4 → 84.2 ms</td><td>+5.75%</td><td>3.03 → 2.93</td></tr>
+<tr><td>四并发 · 正序</td><td>547.3 → 526.8 ms</td><td class="up">+3.75%</td><td>203.3 → 197.5 ms</td><td>+2.84%</td><td>2.69 → 2.67</td></tr>
+<tr><td>单并发 · 逆序</td><td>289.5 → 258.6 ms</td><td class="up">+10.67%</td><td>88.2 → 84.2 ms</td><td>+4.55%</td><td>3.28 → 3.07</td></tr>
+<tr><td>四并发 · 逆序</td><td>571.1 → 536.9 ms</td><td class="up">+5.99%</td><td>202.0 → 197.6 ms</td><td>+2.18%</td><td>2.83 → 2.72</td></tr>
+</table>
+<p class="note" style="margin:8px 0 3px"><b>绑到加速卡旁边的核（鲲鹏）</b></p>
+<table style="font-size:11.5px">
+<tr><th style="text-align:left">测试</th><th>远离卡的核</th><th>卡旁的核</th><th>变化</th></tr>
+<tr><td>单个量化层发出调用（1 个词）</td><td>288 微秒</td><td>246 微秒</td><td class="up">快 14.4%</td></tr>
+<tr><td>单个量化层发出调用（256 个词）</td><td>295 微秒</td><td>262 微秒</td><td class="up">快 11.0%</td></tr>
+<tr><td>4B 小模型首字延迟 · 单并发（两对）</td><td>142.5 / 139.3 ms</td><td>126.3 / 134.9 ms</td><td class="up">快 11.3% / 3.2%</td></tr>
+<tr><td>4B 小模型首字延迟 · 四并发（两对）</td><td>284.3 / 282.3 ms</td><td>276.3 / 262.0 ms</td><td class="up">快 2.8% / 7.2%</td></tr>
+</table>
+<h3><i>5</i>测试实验环境</h3>
+<p class="note">重编解释器：双机实验，硬件、软件、请求、测法与第 4 页相同，输出两端一致、跨机也一致。绑核：只在鲲鹏上测，4B 小模型那组两次重复之间自身相差 5%～7%，百分比只能当参考。</p>
+</div>
+</div>
+<div class="result ro"><b class="t">测的结果：重编解释器是这一轮唯一稳定达标的手段，但没有改代码，不算贡献，建议作为部署措施。</b>
+<p>• 重编解释器：鲲鹏 4 档降 3.7%～10.7%，x86 降 2.2%～5.7%；每一档鲲鹏都降得更多，鲲鹏 ÷ x86 的倍数 4 档都缩小。<span class="tag v">已核实</span></p>
+<p>• 绑核：单个算子快 11%～14%，4B 小模型的首字延迟两组都快了。本轮 27B 实验在鲲鹏上已经绑在卡旁的核，所以前面的基线里已经包含了这一项的好处。</p>
+<p>• 鲲鹏专属编译参数没有稳定收益，不必再试。</p>
+<p class="ev">证据：notes/report-20261211.html 第 5 节、第 10 节；tests/build_cpython_pgo.sh；kunpeng-numa-dispatch/、kunpeng-4b-locality/summary.jsonl</p>
+</div>
+</section>
+</div>
+<script>
+(function () {
+  // Editable text blocks. Enter inserts a line break instead of a new block, so the layout survives.
+  var SEL = '.bar h1,.sub,.three b,.three p,.cols h3,td,th,.node,.note,.callout,.cards>div,.result b.t,.result>p:not(.ev),.brow .n,.path em,.k,.chip,.layer .lb,.arch .cap,.gpu,.io';
+  var KEY = 'ppt-20261211-edit';
+  var deck = document.getElementById('deck'), tools = document.getElementById('tools'), tip = document.getElementById('tip');
+  var ORIGINAL = deck.innerHTML, editing = false, timer = null;
+  var btnEdit = document.getElementById('btnEdit'), btnSave = document.getElementById('btnSave'), btnRestore = document.getElementById('btnRestore'), btnDiscard = document.getElementById('btnDiscard'), btnPrint = document.getElementById('btnPrint');
+  function saved() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+  function setEdit(on) {
+    editing = on;
+    document.body.classList.toggle('editing', on);
+    deck.querySelectorAll(SEL).forEach(function (e) { if (on) e.setAttribute('contenteditable', 'true'); else e.removeAttribute('contenteditable'); });
+    btnEdit.textContent = on ? '结束编辑' : '编辑';
+    btnEdit.classList.toggle('on', on);
+    if (on) tip.textContent = '直接点击文字修改；回车换行，粘贴只保留文字。修改会自动暂存在本浏览器，改完点「保存」下载新的 HTML。';
+  }
+  function download(html) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
+    a.download = 'ppt-20261211.html';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  }
+  function save() {
+    var was = editing;
+    setEdit(false);
+    download('<!doctype html>\n' + document.documentElement.outerHTML);
+    if (was) setEdit(true);
+    tip.textContent = '已下载 ppt-20261211.html，用它替换原来的文件即可。';
+  }
+  function refreshRestore() {
+    var s = saved(), has = !!s;
+    btnRestore.hidden = !has; btnDiscard.hidden = !has;
+    if (has && !editing) tip.textContent = '本浏览器里有一份 ' + s.time + ' 暂存的修改，没有下载过。';
+  }
+  btnEdit.onclick = function () { setEdit(!editing); };
+  btnSave.onclick = save;
+  btnPrint.onclick = function () { window.print(); };
+  btnRestore.onclick = function () { var s = saved(); if (!s) return; deck.innerHTML = s.html; if (editing) setEdit(true); tip.textContent = '已恢复 ' + s.time + ' 的修改。'; };
+  btnDiscard.onclick = function () { localStorage.removeItem(KEY); deck.innerHTML = ORIGINAL; if (editing) setEdit(true); tip.textContent = '已丢弃暂存的修改，回到打开时的内容。'; };
+  document.addEventListener('keydown', function (e) {
+    if ((e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); save(); return; }
+    if (!editing || !e.target.closest || !e.target.closest('[contenteditable]')) return;
+    if (e.key === 'Enter') { e.preventDefault(); document.execCommand('insertLineBreak'); }
+  });
+  document.addEventListener('paste', function (e) {
+    if (!editing || !e.target.closest || !e.target.closest('[contenteditable]')) return;
+    e.preventDefault();
+    document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text/plain'));
+  });
+  deck.addEventListener('input', function () {
+    if (!editing) return;
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      localStorage.setItem(KEY, JSON.stringify({ time: new Date().toLocaleString('zh-CN'), html: deck.innerHTML }));
+      refreshRestore();
+    }, 400);
+  });
+  refreshRestore();
+  window.__ppt = { setEdit: setEdit, save: save, refreshRestore: refreshRestore, isEditing: function () { return editing; } };
+})();
+</script>
+</body></html>

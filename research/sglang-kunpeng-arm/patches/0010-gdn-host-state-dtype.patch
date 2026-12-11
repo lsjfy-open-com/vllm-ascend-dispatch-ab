@@ -1,0 +1,12 @@
+--- a/python/sglang/srt/hardware_backend/npu/attention/ascend_gdn_backend.py
++++ b/python/sglang/srt/hardware_backend/npu/attention/ascend_gdn_backend.py
+@@ -353,7 +353,8 @@
+             else None
+         )
+         h = k.new_empty(
+-            len(chunk_indices), v.shape[-2], v.shape[-1], k.shape[-1]
++            len(chunk_indices), v.shape[-2], v.shape[-1], k.shape[-1],
++            dtype=initial_state.dtype,
+         )  # [NT, NH, DV, Dk]
+ 
+         core_attn_out, last_recurrent_state = torch.ops.npu.chunk_gated_delta_rule(

@@ -1,0 +1,13 @@
+1-8.log
+      2 #new-seq: 1, #new-token: 1, #cached-token: 0
+      2 #new-seq: 1, #new-token: 62, #cached-token: 0
+     14 #new-seq: 1, #new-token: 63, #cached-token: 0
+      1 #new-seq: 1, #new-token: 80, #cached-token: 0
+     16 #new-seq: 3, #new-token: 189, #cached-token: 0
+145-152.log
+      2 #new-seq: 1, #new-token: 1, #cached-token: 0
+      2 #new-seq: 1, #new-token: 62, #cached-token: 0
+     11 #new-seq: 1, #new-token: 63, #cached-token: 0
+      1 #new-seq: 1, #new-token: 80, #cached-token: 0
+      6 #new-seq: 2, #new-token: 126, #cached-token: 0
+     13 #new-seq: 3, #new-token: 189, #cached-token: 0

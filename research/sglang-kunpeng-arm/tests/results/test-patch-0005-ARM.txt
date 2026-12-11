@@ -1,0 +1,17 @@
+exit=0
+TREE without patch 0005
+QUANT METHODS quantized={'gate_up_proj': 'ModelSlimLinearMethod', 'down_proj': 'ModelSlimLinearMethod'} unquantized={'gate_up_proj': 'UnquantizedLinearMethod', 'down_proj': 'UnquantizedLinearMethod'}
+DETECT modelslim_int8='' unquantized=''
+FAIL  a ModelSlim-wrapped INT8 dynamic-quantized projection is recognised (patch 0001 needs this)  ''
+PASS  an unquantized projection is not recognised  ''
+TREE with patch 0005
+QUANT METHODS quantized={'gate_up_proj': 'ModelSlimLinearMethod', 'down_proj': 'ModelSlimLinearMethod'} unquantized={'gate_up_proj': 'UnquantizedLinearMethod', 'down_proj': 'UnquantizedLinearMethod'}
+DETECT modelslim_int8='npu_int8_dynamic' unquantized=''
+PASS  a ModelSlim-wrapped INT8 dynamic-quantized projection is recognised (patch 0001 needs this)  'npu_int8_dynamic'
+PASS  an unquantized projection is not recognised  ''
+PASS  rows=1: plain read sends 5 calls  ['add_rms_norm', 'dynamic_quant', 'quant_matmul', 'dynamic_quant', 'quant_matmul']
+PASS  rows=1: fused read sends 3 calls  ['add_rms_norm_dynamic_quant', 'quant_matmul', 'quant_matmul']
+FAIL  rows=1: both projections' outputs and the residual are the same  max abs difference 1.250000
+    raise RuntimeError(f"mock card: replay step {_pos} is {kind} {name}, recorded was {entry[0]} {entry[1]}")
+RuntimeError: mock card: replay step 1 is card npu_add_rms_norm, recorded was card npu_add_rms_norm_dynamic_quant
+SUMMARY crashed

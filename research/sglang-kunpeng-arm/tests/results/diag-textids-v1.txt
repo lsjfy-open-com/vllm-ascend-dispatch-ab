@@ -1,0 +1,74 @@
+##### 4B
+DIAG BEGIN 14:14:45 tag=4b-textids-v1 extra_args=[]
+SERVER BEGIN 14:14:45 CPUSTAT-BEFORE nr_throttled 23 throttled_time 68423254820 
+SERVER CMD PYTHONPATH=/data/kp1207/sglang/kernel-dist/site-plus:/data/kp1207/sglang/src-v1/python /data/kp1207/sglang/venv/bin/python -m sglang.launch_server --model-path /mnt/moark-models/Qwen3.5-4B --device npu --port 30000
+SERVER HEALTH OK after 80s
+SERVERPID 400112
+SERVER END 14:16:08 CPUSTAT-AFTER nr_throttled 23 throttled_time 68423254820 
+[2026-12-10 14:16:04] The server is fired up and ready to roll!
+[2026-12-10 14:16:07 PID400184] Prefill batch, #new-seq: 1, #new-token: 1, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: Fa
+[2026-12-10 14:16:08] INFO:     127.0.0.1:41420 - "GET /health HTTP/1.1" 200 OK
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+== 文字方式和词编号方式的对比 4b-textids-v1
+  客户端自己切分: 56 个词 (不加特殊符号时 56 个); 开头 [760, 3177, 314, 41368, 5143, 22294], 结尾 [314, 279, 32469, 13]
+  [文字, 不流式] 状态码 200
+      输入的词: 56 个, 和客户端切分相同
+      服务器切分后再翻回文字: 'The city of Kunming sits on a high plateau in south-west China. Because of its mild weather it is often called the City of Eternal Spring. Lakes, old '
+      生成的词编号: [198, 760, 3177, 369, 279, 6511, 314, 783, 220093, 36544, 11, 864, 369, 279, 1379, 17531, 314, 5440, 579, 220, 17, 18, 38597, 13]
+      生成的词编号由客户端翻成文字: "\nThe city is the capital of Yunnan Province, which is the most southern of China's 23 provinces."
+      服务器返回的文字: "\nThe city is the capital of Yunnan Province, which is the most southern of China's 23 provinces."
+  [文字, 流式] 状态码 200
+      服务器返回的文字: '\n\nThe\nThe city\nThe city is\nThe city is the\nThe city is the capital\nThe city is the capital of\nThe city is the capital of Y\nThe city is the capital of Yunnan\nThe city is the capital of Yunnan Province\n'
+      最后一条记录里的完整文字: "\nThe city is the capital of Yunnan Province, which is the most southern of China's 23 provinces."
+      生成的词编号: []
+  [词编号, 不流式] 状态码 200
+      输入的词: 56 个, 和客户端切分相同
+      服务器切分后再翻回文字: 'The city of Kunming sits on a high plateau in south-west China. Because of its mild weather it is often called the City of Eternal Spring. Lakes, old '
+      生成的词编号: [198, 760, 3177, 369, 279, 6511, 314, 783, 220093, 36544, 11, 864, 369, 279, 1379, 17531, 314, 5440, 579, 220, 17, 18, 38597, 13]
+      生成的词编号由客户端翻成文字: "\nThe city is the capital of Yunnan Province, which is the most southern of China's 23 provinces."
+      服务器返回的文字: "\nThe city is the capital of Yunnan Province, which is the most southern of China's 23 provinces."
+  [标准补全接口 /v1/completions] 状态码 200, 文字: "\nThe city is the capital of Yunnan Province, which is the most southern of China's 23 provinces."
+  [对话接口 /v1/chat/completions] 状态码 200, 回答: 'Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Target: Introduce the city of Kunming.\n    *   Constraint: Use exactly one sentence.\n\n2.  **Identify Key Information about' ; 思考过程: 'None'
+DIAG END 14:16:42 leftover=0
+##### 27B
+DIAG BEGIN 14:16:42 tag=27b-textids-v1 extra_args=[]
+SERVER BEGIN 14:16:42 CPUSTAT-BEFORE nr_throttled 23 throttled_time 68423254820 
+SERVER CMD PYTHONPATH=/data/kp1207/sglang/kernel-dist/site-plus:/data/kp1207/sglang/src-v1/python /data/kp1207/sglang/venv/bin/python -m sglang.launch_server --model-path /data/models/Qwen3.8-27B-w8a8 --device npu --port 30000
+SERVER HEALTH OK after 90s
+SERVERPID 400640
+SERVER END 14:18:15 CPUSTAT-AFTER nr_throttled 23 throttled_time 68423254820 
+[2026-12-10 14:18:11] The server is fired up and ready to roll!
+[2026-12-10 14:18:14 PID400798] Prefill batch, #new-seq: 1, #new-token: 1, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: Fa
+[2026-12-10 14:18:15] INFO:     127.0.0.1:56356 - "GET /health HTTP/1.1" 200 OK
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+== 文字方式和词编号方式的对比 27b-textids-v1
+  客户端自己切分: 56 个词 (不加特殊符号时 56 个); 开头 [760, 3177, 314, 41368, 5143, 22294], 结尾 [314, 279, 32469, 13]
+  [文字, 不流式] 状态码 200
+      输入的词: 56 个, 和客户端切分相同
+      服务器切分后再翻回文字: 'The city of Kunming sits on a high plateau in south-west China. Because of its mild weather it is often called the City of Eternal Spring. Lakes, old '
+      生成的词编号: [271, 42, 354, 5143, 369, 1048, 264, 27853, 310, 783, 220093, 36544, 11, 1332, 1599, 2086, 20891, 5038, 3756, 13, 8509, 11388, 4410, 7478]
+      生成的词编号由客户端翻成文字: '\n\nKunming is also a gateway to Yunnan Province, where many different ethnic groups live. Local markets sell fresh'
+      服务器返回的文字: '\n\nKunming is also a gateway to Yunnan Province, where many different ethnic groups live. Local markets sell fresh'
+  [文字, 流式] 状态码 200
+      服务器返回的文字: '\n\n\n\nK\n\nKun\n\nKunming\n\nKunming is\n\nKunming is also\n\nKunming is also a\n\nKunming is also a gateway\n\nKunming is also a gateway to\n\nKunming is also a gateway to Y\n\nKunming is also a gateway to Yunnan\n\nKunmi'
+      最后一条记录里的完整文字: '\n\nKunming is also a gateway to Yunnan Province, where many different ethnic groups live. Local markets sell fresh'
+      生成的词编号: []
+  [词编号, 不流式] 状态码 200
+      输入的词: 56 个, 和客户端切分相同
+      服务器切分后再翻回文字: 'The city of Kunming sits on a high plateau in south-west China. Because of its mild weather it is often called the City of Eternal Spring. Lakes, old '
+      生成的词编号: [271, 42, 354, 5143, 369, 1048, 264, 27853, 310, 783, 220093, 36544, 11, 1332, 1599, 2086, 20891, 5038, 3756, 13, 8509, 11388, 4410, 7478]
+      生成的词编号由客户端翻成文字: '\n\nKunming is also a gateway to Yunnan Province, where many different ethnic groups live. Local markets sell fresh'
+      服务器返回的文字: '\n\nKunming is also a gateway to Yunnan Province, where many different ethnic groups live. Local markets sell fresh'
+  [标准补全接口 /v1/completions] 状态码 200, 文字: '\n\nKunming is also a gateway to Yunnan Province, where many different ethnic groups live. Local markets sell fresh'
+  [对话接口 /v1/chat/completions] 状态码 200, 回答: 'We need to answer user\'s request: "Use one sentence to introduce the city of Kunming." Simple. Need final one sentence. Ensure one sentence. Maybe: "Kunming, the capital of Yunnan Province in southwes' ; 思考过程: 'None'
+DIAG END 14:18:53 leftover=0

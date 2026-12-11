@@ -1,0 +1,13 @@
+diff --git a/python/sglang/srt/models/qwen3_5.py b/python/sglang/srt/models/qwen3_5.py
+index 805c87fbfd..7b017815fd 100644
+--- a/python/sglang/srt/models/qwen3_5.py
++++ b/python/sglang/srt/models/qwen3_5.py
+@@ -1480,7 +1480,7 @@ class Qwen3_5AttentionDecoderLayer(nn.Module):
+             # Ascend: fuse each input norm with the quantization of the
+             # projection that reads it, when that projection quantizes itself.
+             self.attn_quant_format = _npu_int8_dynamic_quant_format(
+-                self.self_attn.qkv_proj
++                self.qkv_proj
+             )
+             self.ffn_quant_format = _npu_int8_dynamic_quant_format(
+                 getattr(self.mlp, "gate_up_proj", None)

@@ -1,0 +1,14 @@
+install
+  Machine:                           AArch64
+24505288 bytes
+000000000016d074 000000000000d814 T _PyEval_EvalFrameDefault
+0000000000185260 0000000000000710 T _PyObject_GenericGetAttrWithDict
+000000000015edf4 00000000000006d8 T _PyObject_MakeTpCall
+-Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall
+install-tsv110
+  Machine:                           AArch64
+24545224 bytes
+000000000016dae0 000000000000da40 T _PyEval_EvalFrameDefault
+00000000001859f0 0000000000000710 T _PyObject_GenericGetAttrWithDict
+000000000015f180 00000000000006dc T _PyObject_MakeTpCall
+-DNDEBUG -g -fwrapv -O3 -Wall -mtune=tsv110

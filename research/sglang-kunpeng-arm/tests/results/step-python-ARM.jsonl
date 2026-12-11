@@ -1,0 +1,17 @@
+{"tag": "env", "torch": "2.10.0+cpu"}
+{"tag": "step_python", "bs": 1, "item": "batch_copy (snapshot per step)", "us_median": 24.54, "us_min": 24.14}
+{"tag": "step_python", "bs": 1, "item": "filter_batch (nothing finished)", "us_median": 1.54, "us_min": 1.45}
+{"tag": "step_python", "bs": 1, "item": "per-request counter += 1", "us_median": 0.67, "us_min": 0.62}
+{"tag": "step_python", "bs": 1, "item": "seq_lens + 1 (cpu tensor)", "us_median": 6.49, "us_min": 6.3}
+{"tag": "step_python", "bs": 8, "item": "batch_copy (snapshot per step)", "us_median": 24.63, "us_min": 24.26}
+{"tag": "step_python", "bs": 8, "item": "filter_batch (nothing finished)", "us_median": 3.96, "us_min": 3.79}
+{"tag": "step_python", "bs": 8, "item": "per-request counter += 1", "us_median": 2.17, "us_min": 1.82}
+{"tag": "step_python", "bs": 8, "item": "seq_lens + 1 (cpu tensor)", "us_median": 6.18, "us_min": 6.02}
+{"tag": "step_python", "bs": 32, "item": "batch_copy (snapshot per step)", "us_median": 24.66, "us_min": 24.31}
+{"tag": "step_python", "bs": 32, "item": "filter_batch (nothing finished)", "us_median": 11.73, "us_min": 11.46}
+{"tag": "step_python", "bs": 32, "item": "per-request counter += 1", "us_median": 7.24, "us_min": 5.88}
+{"tag": "step_python", "bs": 32, "item": "seq_lens + 1 (cpu tensor)", "us_median": 6.49, "us_min": 6.3}
+{"tag": "step_python", "bs": 128, "item": "batch_copy (snapshot per step)", "us_median": 24.94, "us_min": 24.65}
+{"tag": "step_python", "bs": 128, "item": "filter_batch (nothing finished)", "us_median": 43.6, "us_min": 43.02}
+{"tag": "step_python", "bs": 128, "item": "per-request counter += 1", "us_median": 28.48, "us_min": 22.28}
+{"tag": "step_python", "bs": 128, "item": "seq_lens + 1 (cpu tensor)", "us_median": 6.27, "us_min": 6.09}

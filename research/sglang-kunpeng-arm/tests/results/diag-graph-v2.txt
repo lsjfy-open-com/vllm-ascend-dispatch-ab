@@ -1,0 +1,172 @@
+##### A: 4B 默认设置
+DIAG BEGIN 14:01:21 tag=4b-graph-v2 extra_args=[]
+SERVER BEGIN 14:01:21 CPUSTAT-BEFORE nr_throttled 23 throttled_time 68423254820 
+SERVER CMD PYTHONPATH=/data/kp1207/sglang/kernel-dist/site-plus:/data/kp1207/sglang/src-v1/python /data/kp1207/sglang/venv/bin/python -m sglang.launch_server --model-path /mnt/moark-models/Qwen3.5-4B --device npu --port 30000
+SERVER HEALTH OK after 80s
+SERVERPID 397163
+SERVER END 14:02:43 CPUSTAT-AFTER nr_throttled 23 throttled_time 68423254820 
+[2026-12-10 14:02:39] The server is fired up and ready to roll!
+[2026-12-10 14:02:42 PID397236] Prefill batch, #new-seq: 1, #new-token: 1, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: Fa
+[2026-12-10 14:02:43] INFO:     127.0.0.1:38878 - "GET /health HTTP/1.1" 200 OK
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+== 诊断 4b-graph-v2
+  (接口返回的原始样例) input_token_logprobs[:3] = [[None, 760, None], [-9.009442329406738, 6511, None], [-0.6522285342216492, 314, None], [-3.9880552291870117, 9338, None], [-0.5673373341560364, 369, None], [-0.6115782260894775, 11751, None]] ; output_token_logprobs[:2] = [[-0.40861061215400696, 13, None]]
+  [1 处理输入] The capital of France is                                   接着的词的概率: 'ĠParis'=0.542
+  [1 处理输入] Two plus two equals                                        接着的词的概率: 'Ġfour'=0.383
+  [1 处理输入] The largest planet in the solar system is                  接着的词的概率: 'ĠJupiter'=0.390
+  [1 处理输入] Water boils at a temperature of 100 degrees                接着的词的概率: 'ĠCelsius'=0.823
+  [1 处理输入] The city of Kunming sits on a high plateau in south-west C 接着的词的概率: 'ĠEternal'=0.753 'ĠSpring'=0.986 '.'=0.857
+  [2 处理输入] 同一段续写（23 个词）的总对数概率: 接在相关文字后面 -30.8, 接在无关文字后面 -102.5, 单独出现 -92.7
+                相关文字最后一句: ...ountains offer walking trails with wide views of the valley.
+                续写开头: ' Eternal Spring. Lakes, old temples and flower mar'
+  [3 处理输入] 每个词的平均对数概率: 通顺的文字 -2.71 (56 词), 同一批词打乱顺序 -7.66
+  [4 逐词生成] 贪心生成的 32 个词: "\nThe city is the capital of Yunnan Province, which is the most southern of China's 23 provinces.\nYunnan is a land of ethnic"
+                每个词的概率: 0.340 0.211 0.258 0.305 0.095 0.426 0.972 0.591 0.996 0.493 0.436 0.229 0.420 0.136 0.219 0.234 0.521 0.665 0.741 0.399 0.931 0.948 0.676 0.645 0.161 0.195 0.974 0.449 0.178 0.132 0.698 0.286
+  [4 逐词生成] 对话格式提问「一句话介绍昆明」: 'Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Target: Introduce the city of Kunming.\n    *   Constraint'
+                每个词的概率: 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 0.824 1.000 0.465 1.000 0.999 1.000 1.000 1.000 1.000 0.995 1.000 1.000 1.000 1.000 1.000
+  [5 取样] 贪心选的词是 '\n' (对数概率 -1.079)
+                强制换成 '\n'                         对数概率 -1.079
+                强制换成 '\n\n'                       对数概率 -1.704
+                强制换成 ' The'                       对数概率 -2.391
+                强制换成 ' It'                        对数概率 -4.141
+                强制换成 ' In'                        对数概率 -4.141
+                强制换成 ' This'                      对数概率 -4.704
+                强制换成 ' K'                         对数概率 -6.954
+                强制换成 ' Because'                   对数概率 -7.016
+  [5 取样] 结论: 取样的词在这 17 个候选里概率最高
+  总结: 处理输入一步 看起来正常（填空答案概率高、通顺文字远比打乱后可能、续写受上下文影响）；逐词生成一步 正常（生成通顺，32 个词里概率低于 0.14 的有 2 个）；取样 在这组候选里没有发现问题
+DIAG END 14:03:22 leftover=0
+##### B: 4B 关掉逐词生成的图回放
+DIAG BEGIN 14:03:22 tag=4b-nograph-v2 extra_args=[--disable-decode-cuda-graph]
+SERVER BEGIN 14:03:22 CPUSTAT-BEFORE nr_throttled 23 throttled_time 68423254820 
+SERVER CMD PYTHONPATH=/data/kp1207/sglang/kernel-dist/site-plus:/data/kp1207/sglang/src-v1/python /data/kp1207/sglang/venv/bin/python -m sglang.launch_server --model-path /mnt/moark-models/Qwen3.5-4B --device npu --port 30000
+SERVER HEALTH OK after 70s
+SERVERPID 397600
+SERVER END 14:04:33 CPUSTAT-AFTER nr_throttled 23 throttled_time 68423254820 
+[2026-12-10 14:04:31] The server is fired up and ready to roll!
+[2026-12-10 14:04:32 PID397755] Prefill batch, #new-seq: 1, #new-token: 1, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: Fa
+[2026-12-10 14:04:33] INFO:     127.0.0.1:41312 - "GET /health HTTP/1.1" 200 OK
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+== 诊断 4b-nograph-v2
+  (接口返回的原始样例) input_token_logprobs[:3] = [[None, 760, None], [-9.009442329406738, 6511, None], [-0.6522285342216492, 314, None], [-3.9880552291870117, 9338, None], [-0.5673373341560364, 369, None], [-0.6115782260894775, 11751, None]] ; output_token_logprobs[:2] = [[-0.40861061215400696, 13, None]]
+  [1 处理输入] The capital of France is                                   接着的词的概率: 'ĠParis'=0.542
+  [1 处理输入] Two plus two equals                                        接着的词的概率: 'Ġfour'=0.383
+  [1 处理输入] The largest planet in the solar system is                  接着的词的概率: 'ĠJupiter'=0.390
+  [1 处理输入] Water boils at a temperature of 100 degrees                接着的词的概率: 'ĠCelsius'=0.823
+  [1 处理输入] The city of Kunming sits on a high plateau in south-west C 接着的词的概率: 'ĠEternal'=0.753 'ĠSpring'=0.986 '.'=0.857
+  [2 处理输入] 同一段续写（23 个词）的总对数概率: 接在相关文字后面 -30.8, 接在无关文字后面 -102.5, 单独出现 -92.7
+                相关文字最后一句: ...ountains offer walking trails with wide views of the valley.
+                续写开头: ' Eternal Spring. Lakes, old temples and flower mar'
+  [3 处理输入] 每个词的平均对数概率: 通顺的文字 -2.71 (56 词), 同一批词打乱顺序 -7.66
+  [4 逐词生成] 贪心生成的 32 个词: "\nThe city is the capital of Yunnan Province, which is the most southern of China's 23 provinces. Yunnan is a land of ethnic diversity"
+                每个词的概率: 0.340 0.211 0.257 0.317 0.094 0.426 0.975 0.617 0.996 0.493 0.437 0.229 0.418 0.139 0.240 0.233 0.521 0.609 0.741 0.387 0.931 0.941 0.675 0.644 0.164 0.998 0.435 0.165 0.148 0.682 0.327 0.589
+  [4 逐词生成] 对话格式提问「一句话介绍昆明」: 'Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Target: Introduce the city of Kunming.\n    *   Constraint'
+                每个词的概率: 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 0.824 1.000 0.465 1.000 0.999 1.000 1.000 1.000 1.000 0.995 1.000 1.000 1.000 1.000 1.000
+  [5 取样] 贪心选的词是 '\n' (对数概率 -1.079)
+                强制换成 '\n'                         对数概率 -1.079
+                强制换成 '\n\n'                       对数概率 -1.704
+                强制换成 ' The'                       对数概率 -2.391
+                强制换成 ' It'                        对数概率 -4.141
+                强制换成 ' In'                        对数概率 -4.141
+                强制换成 ' This'                      对数概率 -4.704
+                强制换成 ' K'                         对数概率 -6.954
+                强制换成 ' Because'                   对数概率 -7.016
+  [5 取样] 结论: 取样的词在这 17 个候选里概率最高
+  总结: 处理输入一步 看起来正常（填空答案概率高、通顺文字远比打乱后可能、续写受上下文影响）；逐词生成一步 正常（生成通顺，32 个词里概率低于 0.14 的有 1 个）；取样 在这组候选里没有发现问题
+DIAG END 14:05:14 leftover=0
+##### C: 27B 默认设置
+DIAG BEGIN 14:05:14 tag=27b-graph-v2 extra_args=[]
+SERVER BEGIN 14:05:14 CPUSTAT-BEFORE nr_throttled 23 throttled_time 68423254820 
+SERVER CMD PYTHONPATH=/data/kp1207/sglang/kernel-dist/site-plus:/data/kp1207/sglang/src-v1/python /data/kp1207/sglang/venv/bin/python -m sglang.launch_server --model-path /data/models/Qwen3.8-27B-w8a8 --device npu --port 30000
+SERVER HEALTH OK after 85s
+SERVERPID 398366
+SERVER END 14:06:41 CPUSTAT-AFTER nr_throttled 23 throttled_time 68423254820 
+[2026-12-10 14:06:38] The server is fired up and ready to roll!
+[2026-12-10 14:06:40 PID398437] Prefill batch, #new-seq: 1, #new-token: 1, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: Fa
+[2026-12-10 14:06:41] INFO:     127.0.0.1:55702 - "GET /health HTTP/1.1" 200 OK
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+== 诊断 27b-graph-v2
+  (接口返回的原始样例) input_token_logprobs[:3] = [[None, 760, None], [-8.775632858276367, 6511, None], [-0.46064046025276184, 314, None], [-3.6810452938079834, 9338, None], [-0.5283574461936951, 369, None], [-0.47105637192726135, 11751, None]] ; output_token_logprobs[:2] = [[-0.334259033203125, 13, None]]
+  [1 处理输入] The capital of France is                                   接着的词的概率: 'ĠParis'=0.624
+  [1 处理输入] Two plus two equals                                        接着的词的概率: 'Ġfour'=0.446
+  [1 处理输入] The largest planet in the solar system is                  接着的词的概率: 'ĠJupiter'=0.150
+  [1 处理输入] Water boils at a temperature of 100 degrees                接着的词的概率: 'ĠCelsius'=0.828
+  [1 处理输入] The city of Kunming sits on a high plateau in south-west C 接着的词的概率: 'ĠEternal'=0.771 'ĠSpring'=0.993 '.'=0.804
+  [2 处理输入] 同一段续写（23 个词）的总对数概率: 接在相关文字后面 -34.1, 接在无关文字后面 -99.5, 单独出现 -82.5
+                相关文字最后一句: ...ountains offer walking trails with wide views of the valley.
+                续写开头: ' Eternal Spring. Lakes, old temples and flower mar'
+  [3 处理输入] 每个词的平均对数概率: 通顺的文字 -2.12 (56 词), 同一批词打乱顺序 -7.40
+  [4 逐词生成] 贪心生成的 32 个词: '\n\nKunming is also a gateway to Yunnan Province, where many different ethnic groups live. Local markets sell fresh produce, dried mushrooms and spices, and'
+                每个词的概率: 0.437 0.156 0.992 0.999 0.429 0.284 0.503 0.197 0.905 0.602 1.000 0.381 0.565 0.294 0.387 0.478 0.575 0.916 0.599 0.299 0.215 0.756 0.740 0.298 0.299 0.754 0.207 0.408 0.833 0.223 0.733 0.524
+  [4 逐词生成] 对话格式提问「一句话介绍昆明」: "The user is asking for a one-sentence introduction to Kunming. I need to provide a concise and informative description that captures the city's key characteristics. Kun"
+                每个词的概率: 0.596 1.000 0.458 0.996 0.901 0.996 0.911 0.998 1.000 0.981 0.766 0.776 1.000 0.828 0.439 0.431 1.000 0.608 0.876 0.883 0.479 0.585 0.449 0.556 0.845 0.836 0.431 1.000 0.683 0.890 0.988 0.484
+  [5 取样] 贪心选的词是 '\n\n' (对数概率 -0.828)
+                强制换成 '\n\n'                       对数概率 -0.828
+                强制换成 '\n'                         对数概率 -1.765
+                强制换成 ' The'                       对数概率 -2.578
+                强制换成 ' In'                        对数概率 -3.640
+                强制换成 ' It'                        对数概率 -4.828
+                强制换成 ' This'                      对数概率 -4.953
+                强制换成 ' K'                         对数概率 -6.578
+                强制换成 ' Spring'                    对数概率 -6.953
+  [5 取样] 结论: 取样的词在这 17 个候选里概率最高
+  总结: 处理输入一步 可疑；逐词生成一步 正常（生成通顺，32 个词里概率低于 0.14 的有 0 个）；取样 在这组候选里没有发现问题
+DIAG END 14:07:22 leftover=0
+##### D: 27B 关掉逐词生成的图回放
+DIAG BEGIN 14:07:22 tag=27b-nograph-v2 extra_args=[--disable-decode-cuda-graph]
+SERVER BEGIN 14:07:22 CPUSTAT-BEFORE nr_throttled 23 throttled_time 68423254820 
+SERVER CMD PYTHONPATH=/data/kp1207/sglang/kernel-dist/site-plus:/data/kp1207/sglang/src-v1/python /data/kp1207/sglang/venv/bin/python -m sglang.launch_server --model-path /data/models/Qwen3.8-27B-w8a8 --device npu --port 30000
+SERVER HEALTH OK after 80s
+SERVERPID 398742
+SERVER END 14:08:43 CPUSTAT-AFTER nr_throttled 23 throttled_time 68423254820 
+[2026-12-10 14:08:42] The server is fired up and ready to roll!
+[2026-12-10 14:08:43 PID398814] Prefill batch, #new-seq: 1, #new-token: 1, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: Fa
+[2026-12-10 14:08:43] INFO:     127.0.0.1:49204 - "GET /health HTTP/1.1" 200 OK
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+== 诊断 27b-nograph-v2
+  (接口返回的原始样例) input_token_logprobs[:3] = [[None, 760, None], [-8.775632858276367, 6511, None], [-0.46064046025276184, 314, None], [-3.6810452938079834, 9338, None], [-0.5283574461936951, 369, None], [-0.47105637192726135, 11751, None]] ; output_token_logprobs[:2] = [[-0.334259033203125, 13, None]]
+  [1 处理输入] The capital of France is                                   接着的词的概率: 'ĠParis'=0.624
+  [1 处理输入] Two plus two equals                                        接着的词的概率: 'Ġfour'=0.446
+  [1 处理输入] The largest planet in the solar system is                  接着的词的概率: 'ĠJupiter'=0.150
+  [1 处理输入] Water boils at a temperature of 100 degrees                接着的词的概率: 'ĠCelsius'=0.828
+  [1 处理输入] The city of Kunming sits on a high plateau in south-west C 接着的词的概率: 'ĠEternal'=0.771 'ĠSpring'=0.993 '.'=0.804
+  [2 处理输入] 同一段续写（23 个词）的总对数概率: 接在相关文字后面 -34.1, 接在无关文字后面 -99.5, 单独出现 -82.5
+                相关文字最后一句: ...ountains offer walking trails with wide views of the valley.
+                续写开头: ' Eternal Spring. Lakes, old temples and flower mar'
+  [3 处理输入] 每个词的平均对数概率: 通顺的文字 -2.12 (56 词), 同一批词打乱顺序 -7.40
+  [4 逐词生成] 贪心生成的 32 个词: '\n\nKunming is also a gateway to Yunnan Province, where many different ethnic groups live. Local markets sell fresh produce, dried mushrooms and spices, and'
+                每个词的概率: 0.437 0.156 0.992 0.999 0.429 0.284 0.503 0.197 0.905 0.602 1.000 0.381 0.565 0.294 0.387 0.478 0.575 0.916 0.599 0.299 0.215 0.756 0.740 0.298 0.299 0.754 0.207 0.408 0.833 0.223 0.733 0.524
+  [4 逐词生成] 对话格式提问「一句话介绍昆明」: "The user is asking for a one-sentence introduction to Kunming. I need to provide a concise and informative description that captures the city's key characteristics. Kun"
+                每个词的概率: 0.596 1.000 0.458 0.996 0.901 0.996 0.911 0.998 1.000 0.981 0.766 0.776 1.000 0.828 0.439 0.431 1.000 0.608 0.876 0.883 0.479 0.585 0.449 0.556 0.845 0.836 0.431 1.000 0.677 0.901 0.987 0.464
+  [5 取样] 贪心选的词是 '\n\n' (对数概率 -0.828)
+                强制换成 '\n\n'                       对数概率 -0.828
+                强制换成 '\n'                         对数概率 -1.765
+                强制换成 ' The'                       对数概率 -2.578
+                强制换成 ' In'                        对数概率 -3.640
+                强制换成 ' It'                        对数概率 -4.828
+                强制换成 ' This'                      对数概率 -4.953
+                强制换成 ' K'                         对数概率 -6.578
+                强制换成 ' Spring'                    对数概率 -6.953
+  [5 取样] 结论: 取样的词在这 17 个候选里概率最高
+  总结: 处理输入一步 可疑；逐词生成一步 正常（生成通顺，32 个词里概率低于 0.14 的有 0 个）；取样 在这组候选里没有发现问题
+DIAG END 14:09:35 leftover=0

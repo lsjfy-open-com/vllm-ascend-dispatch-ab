@@ -1,0 +1,27 @@
+{"tag": "ipc", "item": "send + receive, tiny message", "us_min": 47.5, "us_median": 47.7}
+{"tag": "ipc", "item": "serialization + deserialization only, tiny message (17 bytes)", "us_min": 0.9, "us_median": 0.9}
+{"tag": "ipc", "item": "pickle + unpickle only, tiny message (37 bytes)", "us_min": 2.5, "us_median": 2.5}
+{"tag": "ipc", "item": "send + receive, streaming output, batch 1", "us_min": 47.4, "us_median": 56.2}
+{"tag": "ipc", "item": "serialization + deserialization only, streaming output, batch 1 (231 bytes)", "us_min": 4.1, "us_median": 4.2}
+{"tag": "ipc", "item": "pickle + unpickle only, streaming output, batch 1 (267 bytes)", "us_min": 9.3, "us_median": 9.4}
+{"tag": "ipc", "item": "send + receive, streaming output, batch 32", "us_min": 103.0, "us_median": 103.2}
+{"tag": "ipc", "item": "serialization + deserialization only, streaming output, batch 32 (4249 bytes)", "us_min": 44.0, "us_median": 44.0}
+{"tag": "ipc", "item": "pickle + unpickle only, streaming output, batch 32 (2560 bytes)", "us_min": 64.6, "us_median": 64.7}
+{"tag": "ipc", "item": "send + receive, new request, 64 input tokens", "us_min": 45.5, "us_median": 53.9}
+{"tag": "ipc", "item": "serialization + deserialization only, new request, 64 input tokens (128 bytes)", "us_min": 2.9, "us_median": 2.9}
+{"tag": "ipc", "item": "pickle + unpickle only, new request, 64 input tokens (218 bytes)", "us_min": 6.2, "us_median": 6.2}
+Exception in thread Thread-1 (receive):
+Traceback (most recent call last):
+  File "/usr/local/python3.12.16/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "/usr/local/python3.12.16/lib/python3.12/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "/data/kp1207/sglang/tests/bench_ipc.py", line 84, in receive
+    msgpack_decode(receiver.recv())
+                   ^^^^^^^^^^^^^^^
+  File "zmq/backend/cython/_zmq.py", line 1218, in zmq.backend.cython._zmq.Socket.recv
+  File "zmq/backend/cython/_zmq.py", line 1253, in zmq.backend.cython._zmq.Socket.recv
+  File "zmq/backend/cython/_zmq.py", line 1413, in zmq.backend.cython._zmq._recv_copy
+  File "zmq/backend/cython/_zmq.py", line 1408, in zmq.backend.cython._zmq._recv_copy
+  File "zmq/backend/cython/_zmq.py", line 188, in zmq.backend.cython._zmq._check_rc
+zmq.error.ContextTerminated: Context was terminated

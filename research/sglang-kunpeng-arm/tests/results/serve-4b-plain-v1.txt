@@ -1,0 +1,23 @@
+SERVER BEGIN 13:20:54 CPUSTAT-BEFORE nr_throttled 23 throttled_time 68423254820 
+SERVER CMD PYTHONPATH=/data/kp1207/sglang/kernel-dist/site-plus:/data/kp1207/sglang/src-v1/python /data/kp1207/sglang/venv/bin/python -m sglang.launch_server --model-path /mnt/moark-models/Qwen3.5-4B --device npu --port 30000
+/data/kp1207/sglang/tests/serve-any.sh: line 21: 389989 Killed                  PYTHONPATH=$B/kernel-dist/site-plus:$SRC taskset -c 1-8 $B/venv/bin/python -m sglang.launch_server --model-path "$2" --device npu --port $PORT --host 127.0.0.1 > $B/tests/serve-$TAG.log 2>&1
+SERVER EXITED after 105s
+SERVERPID 389989
+SERVER END 13:22:43 CPUSTAT-AFTER nr_throttled 23 throttled_time 68423254820 
+269-    return profiled_func(self, *args, **kwargs)
+270-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+271-  File "/data/kp1207/sglang/src-v1/python/sglang/srt/utils/nvtx_utils.py", line 109, in wrapper
+272-    return func(*args, **kwargs)
+273-           ^^^^^^^^^^^^^^^^^^^^^
+274-  File "/data/kp1207/sglang/src-v1/python/sglang/srt/managers/scheduler.py", line 5436, in run_batch
+275-    batch_result = self.model_worker.forward_batch_generation(
+276-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+277-  File "/data/kp1207/sglang/src-v1/python/sglang/srt/managers/tp_worker.py", line 689, in forward_batch_generation
+278-    out = self.model_runner.forward(
+279-          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+280-  File "/data/kp1207/sglang/src-v1/python/sglang/srt/model_executor/model_runner.py", line 1972, in forward
+281-    output = self._forward_raw(forward_batch, pp_proxy_tensors)
+282-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+[2026-12-10 13:22:38] No live scheduler processes found; skipping py-spy and CUDA coredump.
+[2026-12-10 13:22:38] kill_process_tree called: parent_pid=389989, include_parent=True, pid=389989

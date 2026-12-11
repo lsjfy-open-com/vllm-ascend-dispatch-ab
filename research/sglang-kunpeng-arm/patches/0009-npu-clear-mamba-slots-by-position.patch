@@ -1,0 +1,72 @@
+From a065f01a0c10728c874971c5cf68be080b0bacdc Mon Sep 17 00:00:00 2001
+From: kp-exp <kp-exp@local>
+Date: Thu, 10 Dec 2026 18:58:51 +0800
+Subject: [PATCH] NPU: clear mamba state slots by position instead of
+ index_fill_
+
+On 910B2, index_fill_ took 15.0 ms to clear one slot of the 7.4 GB convolution-state
+cache of Qwen3.8-27B-w8a8 (about the time of clearing the whole cache), and the host
+waits for it at the start of every input-processing step. npu_scatter_nd_update_ on the
+(layer, slot) positions takes 0.11 ms for the same slot.
+---
+ python/sglang/srt/mem_cache/memory_pool.py | 35 ++++++++++++++++++++--
+ 1 file changed, 33 insertions(+), 2 deletions(-)
+
+diff --git a/python/sglang/srt/mem_cache/memory_pool.py b/python/sglang/srt/mem_cache/memory_pool.py
+index f325a52a85..6c1f9c49a2 100644
+--- a/python/sglang/srt/mem_cache/memory_pool.py
++++ b/python/sglang/srt/mem_cache/memory_pool.py
+@@ -1191,6 +1191,37 @@ class MambaPool:
+             (time.perf_counter() - started) * 1000,
+         )
+ 
++    def _clear_slot_rows(self, cache: torch.Tensor, idx64: torch.Tensor) -> None:
++        """Zero cache[:, slot] for every slot in idx64 (a 1-D tensor on the card).
++
++        torch's index_fill_ is slow on the NPU for a large cache: on 910B2, clearing one slot of the 7.4 GB
++        convolution-state cache of Qwen3.8-27B-w8a8 took 15.0 ms, about the time of clearing the whole cache, so
++        its cost follows the cache size and not the number of slots written. The Ascend operator that writes the
++        listed (layer, slot) positions took 0.11 ms for the same slot, and the index stays on the card (no host
++        wait for a value). Above _NPU_CLEAR_MAX_SLOTS slots, or elsewhere, index_fill_ is used as before.
++        """
++        n = idx64.shape[0]
++        if not (_is_npu and 0 < n <= self._NPU_CLEAR_MAX_SLOTS and cache.dim() >= 2):
++            cache.index_fill_(1, idx64, 0)
++            return
++        import torch_npu
++
++        rows = self.__dict__.setdefault("_npu_zero_rows", {})
++        layers = cache.shape[0]
++        key = (layers, tuple(cache.shape[2:]), cache.dtype, cache.device)
++        if key not in rows:
++            rows[key] = (
++                torch.zeros((layers,) + tuple(cache.shape[2:]), dtype=cache.dtype, device=cache.device),
++                torch.arange(layers, device=cache.device, dtype=idx64.dtype),
++            )
++        zeros, layer_ids = rows[key]
++        for i in range(n):
++            # One row per layer: (layer, slot) positions of the slots to clear.
++            pairs = torch.stack([layer_ids, idx64[i].expand(layers)], dim=1)
++            torch_npu.npu_scatter_nd_update_(cache, pairs, zeros)
++
++    _NPU_CLEAR_MAX_SLOTS = 16
++
+     def clear_slots(self, indices: torch.Tensor):
+         """Zero out mamba state at the given pool indices. Must run on forward stream."""
+         for sibling in self._slot_siblings:
+@@ -1202,10 +1233,10 @@ class MambaPool:
+             fused_clear_conv_slots(self._conv_slot_desc, idx64)
+         else:
+             for conv in self.mamba_cache.conv:
+-                conv.index_fill_(1, idx64, 0)
++                self._clear_slot_rows(conv, idx64)
+         temporal = self.mamba_cache.temporal
+         if temporal.numel() > 0:
+-            temporal.index_fill_(1, idx64, 0)
++            self._clear_slot_rows(temporal, idx64)
+ 
+     def _copy_temporal_slots(
+         self, *, src_indices: torch.Tensor, dst_indices: torch.Tensor
+-- 
+2.39.2 (Apple Git-143)
+

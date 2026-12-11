@@ -1,0 +1,28 @@
+--- a/python/sglang/srt/hardware_backend/npu/attention/ascend_backend.py
++++ b/python/sglang/srt/hardware_backend/npu/attention/ascend_backend.py
+@@ -1,5 +1,6 @@
+ from __future__ import annotations
+ 
++import os
+ from dataclasses import dataclass
+ from typing import TYPE_CHECKING, List, Optional
+ 
+@@ -695,6 +696,18 @@
+             ):
+                 seq_lens_max = forward_batch.seq_lens.max()
+                 seq_lens_max += self.speculative_step_id + 1
++            elif (
++                os.getenv("SGLANG_EXPERIMENT_HOST_BLOCK_TABLE_WIDTH") == "1"
++                and forward_batch.forward_mode == ForwardMode.EXTEND
++                and forward_batch.spec_info is None
++                and forward_batch.tbo_parent_token_range is None
++                and not getattr(forward_batch, "num_padding", 0)
++                and forward_batch.seq_lens_cpu.device.type == "cpu"
++                and forward_batch.seq_lens_cpu.numel() == forward_batch.batch_size
++                and forward_batch.batch_size > 0
++            ):
++                # The ordinary prefill scheduler publishes the same lengths on CPU.
++                seq_lens_max = forward_batch.seq_lens_cpu.max().item()
+             else:
+                 seq_lens_max = forward_batch.seq_lens.max()
+             self.forward_metadata.block_tables = (

@@ -1,0 +1,18 @@
+checking file python/sglang/srt/hardware_backend/npu/allocator_npu.py
+patching file python/sglang/srt/hardware_backend/npu/allocator_npu.py
+{"bs": 1, "case": "no page needed", "pages_needed": 0, "tensor_calls": 2, "calls": ["add", "_to_copy"], "same_as_reference": true}
+{"bs": 1, "case": "some need a page", "pages_needed": 1, "tensor_calls": 15, "calls": ["remainder", "eq", "_to_copy", "cumsum", "sub", "clamp", "add", "rsub", "mul", "index", "mul", "mul", "add", "_to_copy", "slice"], "same_as_reference": true}
+{"bs": 1, "case": "all need a page", "pages_needed": 1, "tensor_calls": 15, "calls": ["remainder", "eq", "_to_copy", "cumsum", "sub", "clamp", "add", "rsub", "mul", "index", "mul", "mul", "add", "_to_copy", "slice"], "same_as_reference": true}
+{"bs": 8, "case": "no page needed", "pages_needed": 0, "tensor_calls": 2, "calls": ["add", "_to_copy"], "same_as_reference": true}
+{"bs": 8, "case": "some need a page", "pages_needed": 2, "tensor_calls": 15, "calls": ["remainder", "eq", "_to_copy", "cumsum", "sub", "clamp", "add", "rsub", "mul", "index", "mul", "mul", "add", "_to_copy", "slice"], "same_as_reference": true}
+{"bs": 8, "case": "all need a page", "pages_needed": 8, "tensor_calls": 15, "calls": ["remainder", "eq", "_to_copy", "cumsum", "sub", "clamp", "add", "rsub", "mul", "index", "mul", "mul", "add", "_to_copy", "slice"], "same_as_reference": true}
+{"bs": 32, "case": "no page needed", "pages_needed": 0, "tensor_calls": 2, "calls": ["add", "_to_copy"], "same_as_reference": true}
+{"bs": 32, "case": "some need a page", "pages_needed": 8, "tensor_calls": 15, "calls": ["remainder", "eq", "_to_copy", "cumsum", "sub", "clamp", "add", "rsub", "mul", "index", "mul", "mul", "add", "_to_copy", "slice"], "same_as_reference": true}
+{"bs": 32, "case": "all need a page", "pages_needed": 32, "tensor_calls": 15, "calls": ["remainder", "eq", "_to_copy", "cumsum", "sub", "clamp", "add", "rsub", "mul", "index", "mul", "mul", "add", "_to_copy", "slice"], "same_as_reference": true}
+{"bs": 128, "case": "no page needed", "pages_needed": 1, "tensor_calls": 15, "calls": ["remainder", "eq", "_to_copy", "cumsum", "sub", "clamp", "add", "rsub", "mul", "index", "mul", "mul", "add", "_to_copy", "slice"], "same_as_reference": true}
+{"bs": 128, "case": "some need a page", "pages_needed": 33, "tensor_calls": 15, "calls": ["remainder", "eq", "_to_copy", "cumsum", "sub", "clamp", "add", "rsub", "mul", "index", "mul", "mul", "add", "_to_copy", "slice"], "same_as_reference": true}
+{"bs": 128, "case": "all need a page", "pages_needed": 128, "tensor_calls": 15, "calls": ["remainder", "eq", "_to_copy", "cumsum", "sub", "clamp", "add", "rsub", "mul", "index", "mul", "mul", "add", "_to_copy", "slice"], "same_as_reference": true}
+{"bs": 257, "case": "no page needed", "pages_needed": 2, "tensor_calls": 15, "calls": ["remainder", "eq", "_to_copy", "cumsum", "sub", "clamp", "add", "rsub", "mul", "index", "mul", "mul", "add", "_to_copy", "slice"], "same_as_reference": true}
+{"bs": 257, "case": "some need a page", "pages_needed": 67, "tensor_calls": 15, "calls": ["remainder", "eq", "_to_copy", "cumsum", "sub", "clamp", "add", "rsub", "mul", "index", "mul", "mul", "add", "_to_copy", "slice"], "same_as_reference": true}
+{"bs": 257, "case": "all need a page", "pages_needed": 257, "tensor_calls": 15, "calls": ["remainder", "eq", "_to_copy", "cumsum", "sub", "clamp", "add", "rsub", "mul", "index", "mul", "mul", "add", "_to_copy", "slice"], "same_as_reference": true}
+{"tag": "summary", "total": 15, "passed": 15}

@@ -1,0 +1,5 @@
+nr_periods 56850
+nr_throttled 14
+throttled_time 51235574090
+nr_bursts 0
+burst_time 0

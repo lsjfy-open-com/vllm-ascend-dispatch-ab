@@ -1,0 +1,5 @@
+CONFIG_ARGS=	 '--prefix=/data/gdn-cpython-study/vectorcall.V0l4NI/install' '--enable-shared' '--enable-optimizations' '--with-lto' 'LDFLAGS=-Wl,-rpath,/data/gdn-cpython-study/vectorcall.V0l4NI/install/lib'
+PROFILE_TASK=	-m test --pgo --timeout=$(TESTTIMEOUT)
+gcc (GCC) 12.3.1 (openEuler 12.3.1-99.oe2403sp2)
+b65001a88ca1947493cdf34bc26f83bce9833296bd4120a56a9dc099d442dd64  /data/gdn-cpython-study/vectorcall.V0l4NI/src/Objects/call.c
+4

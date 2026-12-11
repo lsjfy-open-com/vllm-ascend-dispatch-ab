@@ -1,0 +1,92 @@
+PID 66902
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f8cd0835000-7f8cd092b000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 66937
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f59884a6000-7f598859c000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 66938
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7fd9b69a1000-7fd9b6a97000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 66939
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7fd5c75b5000-7fd5c76ab000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 67207
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f3619b1d000-7f3619c13000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 67271
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f9042b99000-7f9042c8f000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 67272
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f9042b99000-7f9042c8f000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 67273
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f9042b99000-7f9042c8f000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 67274
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f9042b99000-7f9042c8f000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 67275
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f9042b99000-7f9042c8f000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 67276
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f9042b99000-7f9042c8f000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 67277
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f9042b99000-7f9042c8f000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 67278
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f9042b99000-7f9042c8f000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 67279
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f9042b99000-7f9042c8f000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 67280
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f9042b99000-7f9042c8f000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 67281
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f9042b99000-7f9042c8f000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 67282
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f9042b99000-7f9042c8f000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 67283
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f9042b99000-7f9042c8f000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 67284
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f9042b99000-7f9042c8f000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 67285
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f9042b99000-7f9042c8f000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 67286
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f9042b99000-7f9042c8f000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 67287
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f9042b99000-7f9042c8f000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 67288
+Cpus_allowed_list:	1-8
+Mems_allowed_list:	0-1
+7f9042b99000-7f9042c8f000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0

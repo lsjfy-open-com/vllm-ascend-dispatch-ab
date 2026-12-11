@@ -1,0 +1,17 @@
+Using random seed: 2416653502
+0:00:00 load avg: 12.53 Run 6 tests sequentially
+0:00:00 load avg: 12.53 [1/6] test_call
+0:00:00 load avg: 12.53 [2/6] test_extcall
+0:00:00 load avg: 12.53 [3/6] test_descr
+0:00:00 load avg: 12.57 [4/6] test_functools
+0:00:00 load avg: 12.57 [5/6] test_frame
+0:00:00 load avg: 12.57 [6/6] test_sys_settrace
+
+== Tests result: SUCCESS ==
+
+All 6 tests OK.
+
+Total duration: 1.1 sec
+Total tests: run=889 skipped=4
+Total test files: run=6/6
+Result: SUCCESS

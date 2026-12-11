@@ -1,0 +1,12 @@
+x86_64 3.11.15 (main, May 13 2026, 07:58:37) [GCC 12.3.1 (openEuler 12.3.1-99.oe2403sp2)] 2.10.0+cpu {4}
+boundary tensor device: npu
+candidate: host lengths
+1 total 132.51 9.785
+1 before_sync 120.503 1.665
+1 sync 12.059 8.116
+8 total 161.317 10.066
+8 before_sync 149.238 1.808
+8 sync 12.128 8.096
+48 total 317.004 11.747
+48 before_sync 304.887 3.518
+48 sync 12.374 8.248

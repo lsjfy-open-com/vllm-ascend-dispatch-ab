@@ -1,0 +1,5 @@
+exit=0
+GDNLOAD {"tag": "method", "layer": "in_proj_qkvz", "method": "UnquantizedLinearMethod", "kernel": "NoneType", "shapes": {"weight": [16384, 5120, "torch.bfloat16"]}}
+GDNLOAD {"tag": "method", "layer": "in_proj_ba", "method": "UnquantizedLinearMethod", "kernel": "NoneType", "shapes": {"weight": [96, 5120, "torch.bfloat16"]}}
+GDNLOAD {"tag": "method", "layer": "out_proj", "method": "ModelSlimLinearMethod", "kernel": "NPUW8A8Int8DynamicLinearMethod", "shapes": {"weight": [5120, 6144, "torch.int8"], "weight_scale": [5120, 1, "torch.bfloat16"], "weight_offset": [5120, 1, "torch.bfloat16"]}}
+GDNLOAD {"tag": "crashed"}

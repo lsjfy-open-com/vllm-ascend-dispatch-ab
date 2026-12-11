@@ -1,0 +1,33 @@
+--- a/python/sglang/srt/hardware_backend/npu/attention/ascend_gdn_backend.py
++++ b/python/sglang/srt/hardware_backend/npu/attention/ascend_gdn_backend.py
+@@ -1,3 +1,4 @@
++import os
+ from typing import Optional, Tuple, Union
+ 
+ import torch
+@@ -21,6 +22,8 @@
+ 
+ fused_gdn_gating = fused_gdn_gating_npu
+ 
++_REUSE_TRACK_ROWS = os.getenv("SGLANG_EXPERIMENT_GDN_TRACK_ROWS") == "1"
++
+ 
+ class AscendGDNAttnBackend(AscendMambaAttnBackendBase):
+     def __init__(self, model_runner: ModelRunner):
+@@ -41,11 +44,12 @@
+ 
+     def _prepare_mamba_track_metadata(self, forward_batch: ForwardBatch):
+         if self.forward_metadata.has_mamba_track_mask:
+-            mamba_track_mask_indices = forward_batch.mamba_track_mask.nonzero(
+-                as_tuple=True
+-            )[0]
++            # Eager prefill metadata already selects these rows from the host mask.
++            rows = self.forward_metadata.mamba_track_mask_indices
++            if not _REUSE_TRACK_ROWS or rows is None:
++                rows = forward_batch.mamba_track_mask.nonzero(as_tuple=True)[0]
+             self.forward_metadata.conv_states_mask_indices = (
+-                forward_batch.mamba_track_indices[mamba_track_mask_indices]
++                forward_batch.mamba_track_indices[rows]
+             )
+ 
+     def prepare_gdn_inputs(

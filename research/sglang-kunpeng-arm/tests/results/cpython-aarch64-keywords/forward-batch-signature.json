@@ -1,0 +1,614 @@
+{
+  "source": "research/sglang-kunpeng-arm/repos/sglang-v1/python/sglang/srt/model_executor/forward_batch_info.py",
+  "sha256": "a08d53ed8f4e6c47ff68030eeb955f7638ae00df6fd4f3a613fd6370f3f14972",
+  "fields": [
+    {
+      "name": "forward_mode",
+      "required": true
+    },
+    {
+      "name": "batch_size",
+      "required": true
+    },
+    {
+      "name": "input_ids",
+      "required": true
+    },
+    {
+      "name": "req_pool_indices",
+      "required": true
+    },
+    {
+      "name": "seq_lens",
+      "required": true
+    },
+    {
+      "name": "out_cache_loc",
+      "required": true
+    },
+    {
+      "name": "seq_lens_sum",
+      "required": true
+    },
+    {
+      "name": "origin_out_cache_loc",
+      "required": false
+    },
+    {
+      "name": "orig_seq_lens",
+      "required": false
+    },
+    {
+      "name": "iteration_ids",
+      "required": false
+    },
+    {
+      "name": "iteration_cols",
+      "required": false
+    },
+    {
+      "name": "out_cache_loc_virtual",
+      "required": false
+    },
+    {
+      "name": "out_cache_loc_dsv4",
+      "required": false
+    },
+    {
+      "name": "out_cache_loc_is_physical",
+      "required": false
+    },
+    {
+      "name": "mamba_track_indices",
+      "required": false
+    },
+    {
+      "name": "mamba_track_mask",
+      "required": false
+    },
+    {
+      "name": "mamba_track_seqlens",
+      "required": false
+    },
+    {
+      "name": "mamba_prefill_track_mask_cpu",
+      "required": false
+    },
+    {
+      "name": "mamba_track_seqlens_cpu",
+      "required": false
+    },
+    {
+      "name": "mamba_cow_src_indices",
+      "required": false
+    },
+    {
+      "name": "mamba_cow_dst_indices",
+      "required": false
+    },
+    {
+      "name": "mamba_clear_indices",
+      "required": false
+    },
+    {
+      "name": "input_embeds",
+      "required": false
+    },
+    {
+      "name": "dllm_input_preparation_state",
+      "required": false
+    },
+    {
+      "name": "replace_embeds",
+      "required": false
+    },
+    {
+      "name": "replace_positions",
+      "required": false
+    },
+    {
+      "name": "token_type_ids",
+      "required": false
+    },
+    {
+      "name": "encoder_lens",
+      "required": false
+    },
+    {
+      "name": "encoder_out_cache_loc",
+      "required": false
+    },
+    {
+      "name": "return_logprob",
+      "required": false
+    },
+    {
+      "name": "is_prefill_only",
+      "required": false
+    },
+    {
+      "name": "beam",
+      "required": false
+    },
+    {
+      "name": "spec_algorithm",
+      "required": false
+    },
+    {
+      "name": "dimensions",
+      "required": false
+    },
+    {
+      "name": "return_pooled_hidden_states",
+      "required": false
+    },
+    {
+      "name": "is_extend_in_batch",
+      "required": false
+    },
+    {
+      "name": "dp_spec_prefill_coordination_applied",
+      "required": false
+    },
+    {
+      "name": "can_run_decode_cuda_graph",
+      "required": false
+    },
+    {
+      "name": "can_run_dp_draft_cuda_graph",
+      "required": false
+    },
+    {
+      "name": "can_run_dp_prefill_cuda_graph",
+      "required": false
+    },
+    {
+      "name": "dp_prefill_cuda_graph_max_prefix_len",
+      "required": false
+    },
+    {
+      "name": "global_forward_mode",
+      "required": false
+    },
+    {
+      "name": "residual_stream",
+      "required": false
+    },
+    {
+      "name": "tbo_split_seq_index",
+      "required": false
+    },
+    {
+      "name": "input_ids_from_graph",
+      "required": false
+    },
+    {
+      "name": "seq_lens_cpu",
+      "required": false
+    },
+    {
+      "name": "req_pool_indices_cpu",
+      "required": false
+    },
+    {
+      "name": "top_logprobs_nums",
+      "required": false
+    },
+    {
+      "name": "token_ids_logprobs",
+      "required": false
+    },
+    {
+      "name": "mm_inputs",
+      "required": false
+    },
+    {
+      "name": "mm_token_modalities",
+      "required": false
+    },
+    {
+      "name": "multi_gate_indices",
+      "required": false
+    },
+    {
+      "name": "encoder_cached",
+      "required": false
+    },
+    {
+      "name": "encoder_lens_cpu",
+      "required": false
+    },
+    {
+      "name": "multi_item_delimiter_indices",
+      "required": false
+    },
+    {
+      "name": "token_indices_to_pool",
+      "required": false
+    },
+    {
+      "name": "decision_layouts",
+      "required": false
+    },
+    {
+      "name": "sampling_info",
+      "required": false
+    },
+    {
+      "name": "spec_info",
+      "required": false
+    },
+    {
+      "name": "ragged_verify_layout",
+      "required": false
+    },
+    {
+      "name": "contains_last_prefill_chunk",
+      "required": false
+    },
+    {
+      "name": "extend_is_final_cpu",
+      "required": false
+    },
+    {
+      "name": "lora_ids",
+      "required": false
+    },
+    {
+      "name": "rids",
+      "required": false
+    },
+    {
+      "name": "attention_kv_len_lower_bound",
+      "required": false
+    },
+    {
+      "name": "watermark_prompt_tail_ids",
+      "required": false
+    },
+    {
+      "name": "watermark_context_hash_history",
+      "required": false
+    },
+    {
+      "name": "capture_hidden_mode",
+      "required": false
+    },
+    {
+      "name": "defer_logits_to_eager",
+      "required": false
+    },
+    {
+      "name": "full_prefill_cuda_graph_capture",
+      "required": false
+    },
+    {
+      "name": "return_hidden_states_before_norm",
+      "required": false
+    },
+    {
+      "name": "reuse_dsa_topk_indices",
+      "required": false
+    },
+    {
+      "name": "minimax_m3_precached_sparse_layers",
+      "required": false
+    },
+    {
+      "name": "positions",
+      "required": false
+    },
+    {
+      "name": "dllm_prompt_mask",
+      "required": false
+    },
+    {
+      "name": "extend_num_tokens",
+      "required": false
+    },
+    {
+      "name": "extend_seq_lens",
+      "required": false
+    },
+    {
+      "name": "extend_prefix_lens",
+      "required": false
+    },
+    {
+      "name": "extend_start_loc",
+      "required": false
+    },
+    {
+      "name": "extend_prefix_lens_cpu",
+      "required": false
+    },
+    {
+      "name": "extend_seq_lens_cpu",
+      "required": false
+    },
+    {
+      "name": "extend_logprob_start_lens_cpu",
+      "required": false
+    },
+    {
+      "name": "extend_input_logprob_token_ids_gpu",
+      "required": false
+    },
+    {
+      "name": "original_global_num_tokens_cpu",
+      "required": false
+    },
+    {
+      "name": "_original_batch_size",
+      "required": false
+    },
+    {
+      "name": "_original_forward_mode",
+      "required": false
+    },
+    {
+      "name": "_original_num_tokens",
+      "required": false
+    },
+    {
+      "name": "global_num_tokens_cpu",
+      "required": false
+    },
+    {
+      "name": "global_num_tokens_gpu",
+      "required": false
+    },
+    {
+      "name": "global_num_tokens_for_logprob_cpu",
+      "required": false
+    },
+    {
+      "name": "global_num_tokens_for_logprob_gpu",
+      "required": false
+    },
+    {
+      "name": "global_num_token_non_padded",
+      "required": false
+    },
+    {
+      "name": "global_num_token_non_padded_cpu",
+      "required": false
+    },
+    {
+      "name": "num_token_non_padded",
+      "required": false
+    },
+    {
+      "name": "attn_tp_sequence_sharded",
+      "required": false
+    },
+    {
+      "name": "_attn_output",
+      "required": false
+    },
+    {
+      "name": "aux_hidden_states_buffer",
+      "required": false
+    },
+    {
+      "name": "max_seq_len_override",
+      "required": false
+    },
+    {
+      "name": "max_seq_len_host",
+      "required": false
+    },
+    {
+      "name": "next_token_logits_buffer",
+      "required": false
+    },
+    {
+      "name": "temperature",
+      "required": false
+    },
+    {
+      "name": "top_p",
+      "required": false
+    },
+    {
+      "name": "mm_input_embeds",
+      "required": false
+    },
+    {
+      "name": "draft_step_fold",
+      "required": false
+    },
+    {
+      "name": "cross_attention_custom_mask",
+      "required": false
+    },
+    {
+      "name": "llada_image_conditioning_text_lens_cpu",
+      "required": false
+    },
+    {
+      "name": "dp_padding_mode",
+      "required": false
+    },
+    {
+      "name": "dp_local_start_pos",
+      "required": false
+    },
+    {
+      "name": "dp_local_num_tokens",
+      "required": false
+    },
+    {
+      "name": "global_dp_buffer_len",
+      "required": false
+    },
+    {
+      "name": "global_num_tokens_padded_cpu",
+      "required": false
+    },
+    {
+      "name": "global_late_layer_num_tokens_cpu",
+      "required": false
+    },
+    {
+      "name": "global_late_layer_tail_graph_compatible",
+      "required": false
+    },
+    {
+      "name": "mrope_positions",
+      "required": false
+    },
+    {
+      "name": "tbo_parent_token_range",
+      "required": false
+    },
+    {
+      "name": "tbo_parent_dp_offset",
+      "required": false
+    },
+    {
+      "name": "tbo_padded_len",
+      "required": false
+    },
+    {
+      "name": "tbo_children",
+      "required": false
+    },
+    {
+      "name": "attn_cp_metadata",
+      "required": false
+    },
+    {
+      "name": "cp_positions",
+      "required": false
+    },
+    {
+      "name": "cp_input_ids",
+      "required": false
+    },
+    {
+      "name": "attn_dcp_metadata",
+      "required": false
+    },
+    {
+      "name": "dcp_kv_mask",
+      "required": false
+    },
+    {
+      "name": "ngram_embedding_info",
+      "required": false
+    },
+    {
+      "name": "encoder_swa_replay",
+      "required": false
+    },
+    {
+      "name": "encoder_swa_row_floor",
+      "required": false
+    },
+    {
+      "name": "encoder_swa_compress_rows",
+      "required": false
+    },
+    {
+      "name": "engram_history",
+      "required": false
+    },
+    {
+      "name": "engram_staged_rows",
+      "required": false
+    },
+    {
+      "name": "rids_int",
+      "required": false
+    },
+    {
+      "name": "bootstrap_room_ids_int",
+      "required": false
+    },
+    {
+      "name": "req_all_ids_flat",
+      "required": false
+    },
+    {
+      "name": "req_all_ids_lens",
+      "required": false
+    },
+    {
+      "name": "forward_metadata_ready",
+      "required": false
+    },
+    {
+      "name": "forward_metadata_planned_bs",
+      "required": false
+    },
+    {
+      "name": "forward_metadata_planned_num_tokens",
+      "required": false
+    },
+    {
+      "name": "forward_metadata_replan_equivalent",
+      "required": false
+    }
+  ],
+  "keywords": [
+    "forward_mode",
+    "batch_size",
+    "input_ids",
+    "req_pool_indices",
+    "seq_lens",
+    "out_cache_loc",
+    "seq_lens_sum",
+    "seq_lens_cpu",
+    "max_seq_len_host",
+    "req_pool_indices_cpu",
+    "orig_seq_lens",
+    "out_cache_loc_dsv4",
+    "engram_history",
+    "engram_staged_rows",
+    "mamba_track_indices",
+    "mamba_track_mask",
+    "mamba_track_seqlens",
+    "mamba_prefill_track_mask_cpu",
+    "mamba_track_seqlens_cpu",
+    "mamba_cow_src_indices",
+    "mamba_cow_dst_indices",
+    "mamba_clear_indices",
+    "encoder_lens",
+    "encoder_out_cache_loc",
+    "input_embeds",
+    "cp_positions",
+    "cp_input_ids",
+    "replace_embeds",
+    "replace_positions",
+    "return_logprob",
+    "is_extend_in_batch",
+    "can_run_decode_cuda_graph",
+    "can_run_dp_draft_cuda_graph",
+    "can_run_dp_prefill_cuda_graph",
+    "dp_prefill_cuda_graph_max_prefix_len",
+    "global_forward_mode",
+    "is_prefill_only",
+    "beam",
+    "contains_last_prefill_chunk",
+    "extend_is_final_cpu",
+    "spec_algorithm",
+    "capture_hidden_mode",
+    "return_hidden_states_before_norm",
+    "tbo_split_seq_index",
+    "input_ids_from_graph",
+    "top_logprobs_nums",
+    "token_ids_logprobs",
+    "mm_inputs",
+    "encoder_cached",
+    "encoder_lens_cpu",
+    "lora_ids",
+    "rids",
+    "attention_kv_len_lower_bound",
+    "watermark_prompt_tail_ids",
+    "watermark_context_hash_history",
+    "sampling_info",
+    "spec_info",
+    "ragged_verify_layout"
+  ]
+}

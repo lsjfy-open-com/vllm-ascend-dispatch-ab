@@ -1,0 +1,14 @@
+aarch64
+0x00000000481fd010
+1200000
+100000
+pid 5446's current affinity list: 148
+9bc1b137d87eb2569a3a2252f81c89785b5fdea2e8756406e1d70f2878f6d6d7  build/python-base
+c08fa227889a1c609ef0b9ed7081b96495f05e8c7a6aaba6a2f417ba3c8189a5  build/python-arm-pair
+ea600ec551de0e48c7175145c58943f514ca9033d4e20d8b59501044bf6e32ec  build/python-arm-neon-count
+68ef97334e79007679bc8025bbd4cbc66ca3ae74b5b9e96ff1e91e37c95437e5  build/python-arm-indexed
+9ba3c52920273430bfb5f0b99db60a7ffa3b0920555f54c95e05b2f1d55cf2a7  build/python-arm-aligned
+hardware cycles: Operation not permitted (1)
+hardware instructions: Operation not permitted (1)
+hardware branch misses: Operation not permitted (1)
+software task clock: Operation not permitted (1)

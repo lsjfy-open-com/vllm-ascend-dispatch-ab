@@ -1,0 +1,69 @@
+PID 44847
+Cpus_allowed_list:	1-8
+7fd7df4ce000-7fd7df5c4000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 44881
+Cpus_allowed_list:	1-8
+7f5fe2317000-7f5fe240d000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 44882
+Cpus_allowed_list:	1-8
+7f173b0af000-7f173b1a5000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 44883
+Cpus_allowed_list:	1-8
+7f405acfb000-7f405adf1000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 45155
+Cpus_allowed_list:	1-8
+7f09f7454000-7f09f754a000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 45219
+Cpus_allowed_list:	1-8
+7f4c4e80b000-7f4c4e901000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 45220
+Cpus_allowed_list:	1-8
+7f4c4e80b000-7f4c4e901000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 45221
+Cpus_allowed_list:	1-8
+7f4c4e80b000-7f4c4e901000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 45222
+Cpus_allowed_list:	1-8
+7f4c4e80b000-7f4c4e901000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 45223
+Cpus_allowed_list:	1-8
+7f4c4e80b000-7f4c4e901000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 45224
+Cpus_allowed_list:	1-8
+7f4c4e80b000-7f4c4e901000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 45225
+Cpus_allowed_list:	1-8
+7f4c4e80b000-7f4c4e901000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 45226
+Cpus_allowed_list:	1-8
+7f4c4e80b000-7f4c4e901000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 45227
+Cpus_allowed_list:	1-8
+7f4c4e80b000-7f4c4e901000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 45228
+Cpus_allowed_list:	1-8
+7f4c4e80b000-7f4c4e901000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 45229
+Cpus_allowed_list:	1-8
+7f4c4e80b000-7f4c4e901000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 45230
+Cpus_allowed_list:	1-8
+7f4c4e80b000-7f4c4e901000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 45231
+Cpus_allowed_list:	1-8
+7f4c4e80b000-7f4c4e901000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 45232
+Cpus_allowed_list:	1-8
+7f4c4e80b000-7f4c4e901000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 45233
+Cpus_allowed_list:	1-8
+7f4c4e80b000-7f4c4e901000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 45234
+Cpus_allowed_list:	1-8
+7f4c4e80b000-7f4c4e901000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 45235
+Cpus_allowed_list:	1-8
+7f4c4e80b000-7f4c4e901000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 45236
+Cpus_allowed_list:	1-8
+7f4c4e80b000-7f4c4e901000 r--p 00000000 00:30 7518517139                 /usr/local/python3.11.15/lib/libpython3.11.so.1.0

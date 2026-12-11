@@ -1,0 +1,18 @@
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+aarch64
+Traceback (most recent call last):
+  File "/tmp/tmp.mHSeoAgg7j/tests/gdn_host_contract.py", line 30, in <module>
+    out,last,h=env['chunk_gdn'](SimpleNamespace(actual_seq_lengths=lengths),k,k,v,k,k,state,cu)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python/sglang/srt/hardware_backend/npu/attention/ascend_gdn_backend.py", line 359, in chunk_gdn
+    core_attn_out, last_recurrent_state = torch.ops.npu.chunk_gated_delta_rule(
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmp.mHSeoAgg7j/tests/gdn_host_contract.py", line 13, in capture
+    assert h.dtype == state.dtype, (h.dtype, state.dtype)
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (torch.bfloat16, torch.float32)
+[ERROR] 2026-12-10-14:27:42 (PID:710, Device:-1, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+baseline_exit=1
+PASS: 8 CPU argument-contract cases

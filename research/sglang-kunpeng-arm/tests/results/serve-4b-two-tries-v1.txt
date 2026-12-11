@@ -1,0 +1,35 @@
+##### 第二次: 只加 16 位循环状态
+SERVER BEGIN 13:24:08 CPUSTAT-BEFORE nr_throttled 23 throttled_time 68423254820 
+SERVER CMD PYTHONPATH=/data/kp1207/sglang/kernel-dist/site-plus:/data/kp1207/sglang/src-v1/python /data/kp1207/sglang/venv/bin/python -m sglang.launch_server --model-path /mnt/moark-models/Qwen3.5-4B --device npu --port 30000
+/data/kp1207/sglang/tests/serve-any.sh: line 22: 391533 Killed                  PYTHONPATH=$B/kernel-dist/site-plus:$SRC taskset -c 1-8 $B/venv/bin/python ${KP_LAUNCHER:--m sglang.launch_server} --model-path "$2" --device npu --port $PORT --host 127.0.0.1 > $B/tests/serve-$TAG.log 2>&1
+SERVER EXITED after 95s
+SERVERPID 391533
+SERVER END 13:25:47 CPUSTAT-AFTER nr_throttled 23 throttled_time 68423254820 
+272-    return profiled_func(self, *args, **kwargs)
+273-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+274-  File "/data/kp1207/sglang/src-v1/python/sglang/srt/utils/nvtx_utils.py", line 109, in wrapper
+275-    return func(*args, **kwargs)
+276-           ^^^^^^^^^^^^^^^^^^^^^
+277-  File "/data/kp1207/sglang/src-v1/python/sglang/srt/managers/scheduler.py", line 5436, in run_batch
+278-    batch_result = self.model_worker.forward_batch_generation(
+279-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+280-  File "/data/kp1207/sglang/src-v1/python/sglang/srt/managers/tp_worker.py", line 771, in forward_batch_generation
+281-    batch_result.next_token_ids = self.model_runner.sample(
+282-                                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+283-  File "/data/kp1207/sglang/src-v1/python/sglang/srt/model_executor/model_runner.py", line 2301, in sample
+284-    next_token_ids = self.sampler(
+285-                     ^^^^^^^^^^^^^
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+[2026-12-10 13:25:42] No live scheduler processes found; skipping py-spy and CUDA coredump.
+[2026-12-10 13:25:42] kill_process_tree called: parent_pid=391533, include_parent=True, pid=391533
+##### 第三次: 16 位循环状态 + 取样换实现
+SERVER BEGIN 13:26:02 CPUSTAT-BEFORE nr_throttled 23 throttled_time 68423254820 
+SERVER CMD PYTHONPATH=/data/kp1207/sglang/kernel-dist/site-plus:/data/kp1207/sglang/src-v1/python /data/kp1207/sglang/venv/bin/python -m sglang.launch_server --model-path /mnt/moark-models/Qwen3.5-4B --device npu --port 30000
+SERVER HEALTH OK after 75s
+SERVERPID 392644
+SERVER END 13:27:18 CPUSTAT-AFTER nr_throttled 23 throttled_time 68423254820 
+[2026-12-10 13:27:15] The server is fired up and ready to roll!
+[2026-12-10 13:27:17 PID392715] Prefill batch, #new-seq: 1, #new-token: 1, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: Fa
+[2026-12-10 13:27:18] INFO:     127.0.0.1:42922 - "GET /health HTTP/1.1" 200 OK
+HOSTCARD {"tag": "e2e", "warmup": 1, "measured_batches": 2, "requests_at_once": 1, "measured": 2, "first_token_median_ms": 175.2, "first_token_min_ms": 170.57, "first_token_max_ms": 179.83, "per_request": [{"first_token_ms": 170.57, "total_ms": 302.97, "prompt_tokens": 62, "completion_tokens": 16, "output_sha1_8": "f1fadd76", "output": "\n\n\n\nPass\n\nPassage\n\nPassage number\n\nPassage number \n\nPassage number 3\n\nPassage nu"}, {"first_token_ms": 179.83, "total_ms": 312.72, "prompt_tokens": 62, "completion_tokens": 16, "output_sha1_8": "10914ec6", "output": "\n\n\n\nPass\n\nPassage\n\nPassage number\n\nPassage number \n\nPassage number 4\n\nPassage nu"}]}
+剩余进程 2

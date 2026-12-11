@@ -1,0 +1,17 @@
+Using random seed: 3583142431
+0:00:00 load avg: 13.40 Run 6 tests sequentially
+0:00:00 load avg: 13.40 [1/6] test_call
+0:00:00 load avg: 13.40 [2/6] test_extcall
+0:00:00 load avg: 13.40 [3/6] test_keyword
+0:00:00 load avg: 13.40 [4/6] test_inspect.test_inspect
+0:00:00 load avg: 13.40 [5/6] test_positional_only_arg
+0:00:00 load avg: 13.40 [6/6] test_keywordonlyarg
+
+== Tests result: SUCCESS ==
+
+All 6 tests OK.
+
+Total duration: 1.0 sec
+Total tests: run=488
+Total test files: run=6/6
+Result: SUCCESS

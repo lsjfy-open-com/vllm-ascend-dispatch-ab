@@ -1,0 +1,4 @@
+{"tag": "env"}
+{"tag": "linear_python_chain", "variant": "current (import + isinstance + 2 forwards)", "us_median": 0.91}
+{"tag": "linear_python_chain", "variant": "2 forwards only", "us_median": 0.36}
+{"tag": "linear_python_chain", "variant": "function-local import only", "us_median": 0.68}

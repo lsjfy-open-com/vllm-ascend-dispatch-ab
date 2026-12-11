@@ -1,0 +1,12 @@
+PID 49515
+Cpus_allowed_list:	1-8
+3fffb6e20000-3fffb7229000 r-xp 00000000 fd:00 278981                     /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 49753
+Cpus_allowed_list:	1-8
+3fff7fc50000-3fff80059000 r-xp 00000000 fd:00 278981                     /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 49754
+Cpus_allowed_list:	1-8
+3fffb9780000-3fffb9b89000 r-xp 00000000 fd:00 278981                     /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 49755
+Cpus_allowed_list:	1-8
+3fffa7c00000-3fffa8009000 r-xp 00000000 fd:00 278981                     /usr/local/python3.11.15/lib/libpython3.11.so.1.0

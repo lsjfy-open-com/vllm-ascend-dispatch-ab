@@ -1,0 +1,31 @@
+diff --git a/python/sglang/srt/hardware_backend/npu/allocator_npu.py b/python/sglang/srt/hardware_backend/npu/allocator_npu.py
+index 145409803e..7a4dfb007c 100644
+--- a/python/sglang/srt/hardware_backend/npu/allocator_npu.py
++++ b/python/sglang/srt/hardware_backend/npu/allocator_npu.py
+@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING
+ 
+ import torch
+ 
++from sglang.srt.mem_cache.utils import get_num_new_pages
+ from sglang.srt.mem_cache.allocator import (
+     PagedTokenToKVPoolAllocator,
+     alloc_extend_naive,
+@@ -48,11 +49,13 @@ class NPUPagedTokenToKVPoolAllocator(PagedTokenToKVPoolAllocator):
+             )
+ 
+         if num_new_pages is None:
+-            num_new_pages_tensor = (
+-                (seq_lens + self.roundup) // self.page_size
+-                - (prefix_lens + self.roundup) // self.page_size
+-            ).sum()
+-            num_new_pages_item = num_new_pages_tensor.item()
++            # Count on the CPU copies of the lengths. The device form of the same count has to copy its
++            # result back, which makes the host wait for everything already queued on the device.
++            num_new_pages_item = get_num_new_pages(
++                seq_lens=seq_lens_cpu,
++                page_size=self.page_size,
++                prefix_lens=prefix_lens_cpu,
++            )
+         else:
+             num_new_pages_item = num_new_pages
+         if num_new_pages_item > len(self.free_pages):

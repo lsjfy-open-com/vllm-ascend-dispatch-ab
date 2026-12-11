@@ -1,0 +1,14 @@
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+{"tag": "tokenize", "item": "environment", "runs": 1, "us_min": 0, "us_median": 0}
+{"tag": "tokenize", "item": "tokenizer", "fast": true, "class": "Qwen3_5Tokenizer"}
+{"tag": "tokenize", "item": "prompt token counts", "counts": [25, 20, 20]}
+{"tag": "tokenize", "item": "encode one prompt of 25 tokens", "runs": 2000, "us_min": 94.1, "us_median": 94.2}
+{"tag": "tokenize", "item": "encode one prompt of 20 tokens", "runs": 2000, "us_min": 104.2, "us_median": 104.9}
+{"tag": "tokenize", "item": "encode one prompt of 20 tokens", "runs": 2000, "us_min": 100.9, "us_median": 101.8}
+{"tag": "tokenize", "item": "encode a batch of 3 prompts (library batch call)", "runs": 1000, "us_min": 279.0, "us_median": 279.8}
+{"tag": "tokenize", "item": "detokenize one streaming step, batch 1, window of 2 tokens (read and suffix halves)", "runs": 1000, "us_min": 29.8, "us_median": 29.9}
+{"tag": "tokenize", "item": "detokenize one streaming step, batch 4, window of 2 tokens (read and suffix halves)", "runs": 1000, "us_min": 70.6, "us_median": 70.7}
+{"tag": "tokenize", "item": "detokenize one streaming step, batch 32, window of 2 tokens (read and suffix halves)", "runs": 1000, "us_min": 429.3, "us_median": 429.7}
+{"tag": "tokenize", "item": "decode a whole 80-token answer at once (non-streaming request)", "runs": 2000, "us_min": 23.1, "us_median": 23.2}

@@ -1,0 +1,51 @@
+--- a/python/sglang/srt/hardware_backend/npu/quantization/linear_method_npu.py
++++ b/python/sglang/srt/hardware_backend/npu/quantization/linear_method_npu.py
+@@ -1,4 +1,6 @@
+ import logging
++import os
++from functools import cache
+ from typing import TYPE_CHECKING, List, Optional, Tuple
+ 
+ import torch
+@@ -102,9 +104,21 @@
+         )
+ 
+ 
++@cache
++def _load_w8a8_native_dispatch():
++    if os.getenv("SGLANG_EXPERIMENT_W8A8_NATIVE_DISPATCH") != "1":
++        return None
++    import torch_npu  # Registers the NPU schemas before typed handle lookup.
++    import fastcall_real
++
++    fastcall_real.init_handles()
++    return fastcall_real.dynamic_quant_matmul
++
++
+ class NPUW8A8Int8DynamicLinearMethod(_NPULinearMethodBase):
+     def process_weights_after_loading(self, layer: torch.nn.Module):
+         prepare_w8a8_int8_linear_weights(layer)
++        self._native_dispatch = _load_w8a8_native_dispatch()
+ 
+     def apply(
+         self,
+@@ -112,6 +126,19 @@
+         x: torch.Tensor,
+         bias: Optional[torch.Tensor] = None,
+     ) -> torch.Tensor:
++
++        native_dispatch = getattr(self, "_native_dispatch", None)
++        if (
++            native_dispatch is not None
++            and isinstance(x, torch.Tensor)
++            and x.device.type == "npu"
++            and x.ndim == 2
++            and x.dtype == torch.bfloat16
++            and bias is None
++        ):
++            return native_dispatch(
++                x, layer.weight, layer.weight_scale, None, torch.int8, x.dtype
++            )
+ 
+         if isinstance(x, tuple):
+             """dynamic_scale is calculated in malprolog kernel"""

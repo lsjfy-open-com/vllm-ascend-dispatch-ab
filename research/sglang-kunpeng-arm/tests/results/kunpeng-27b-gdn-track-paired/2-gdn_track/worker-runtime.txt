@@ -1,0 +1,92 @@
+PID 87528
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff9c460000-3fff9c869000 r-xp 00000000 fd:00 278981                     /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 87758
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffac030000-3fffac439000 r-xp 00000000 fd:00 278981                     /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 87759
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffab1f0000-3fffab5f9000 r-xp 00000000 fd:00 278981                     /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 87760
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffb4cc0000-3fffb50c9000 r-xp 00000000 fd:00 278981                     /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 88243
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fff96380000-3fff96789000 r-xp 00000000 fd:00 278981                     /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 88323
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffa9c10000-3fffaa019000 r-xp 00000000 fd:00 278981                     /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 88324
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffa9c10000-3fffaa019000 r-xp 00000000 fd:00 278981                     /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 88325
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffa9c10000-3fffaa019000 r-xp 00000000 fd:00 278981                     /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 88326
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffa9c10000-3fffaa019000 r-xp 00000000 fd:00 278981                     /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 88327
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffa9c10000-3fffaa019000 r-xp 00000000 fd:00 278981                     /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 88328
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffa9c10000-3fffaa019000 r-xp 00000000 fd:00 278981                     /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 88329
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffa9c10000-3fffaa019000 r-xp 00000000 fd:00 278981                     /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 88330
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffa9c10000-3fffaa019000 r-xp 00000000 fd:00 278981                     /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 88331
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffa9c10000-3fffaa019000 r-xp 00000000 fd:00 278981                     /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 88332
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffa9c10000-3fffaa019000 r-xp 00000000 fd:00 278981                     /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 88333
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffa9c10000-3fffaa019000 r-xp 00000000 fd:00 278981                     /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 88334
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffa9c10000-3fffaa019000 r-xp 00000000 fd:00 278981                     /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 88335
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffa9c10000-3fffaa019000 r-xp 00000000 fd:00 278981                     /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 88336
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffa9c10000-3fffaa019000 r-xp 00000000 fd:00 278981                     /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 88337
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffa9c10000-3fffaa019000 r-xp 00000000 fd:00 278981                     /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 88338
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffa9c10000-3fffaa019000 r-xp 00000000 fd:00 278981                     /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 88339
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffa9c10000-3fffaa019000 r-xp 00000000 fd:00 278981                     /usr/local/python3.11.15/lib/libpython3.11.so.1.0
+PID 88340
+Cpus_allowed_list:	145-152
+Mems_allowed_list:	0-7
+3fffa9c10000-3fffaa019000 r-xp 00000000 fd:00 278981                     /usr/local/python3.11.15/lib/libpython3.11.so.1.0

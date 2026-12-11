@@ -1,0 +1,2 @@
+{"case": "same dtype (bf16 weight)", "tensor_calls": 0, "returns_same_object": true, "us_median": 3.23}
+{"case": "other dtype (fp32 weight)", "tensor_calls": 1, "returns_same_object": false, "us_median": 12.05}

@@ -1,0 +1,3 @@
+d4a16c524af4eb8a64afd3abb1f75a1d4b1c8361c726c4bdc21f830549cf2776  src/Python/ceval.c
+cf3cf2918600573aa7ba9bfea575fb8f5782ce41373521cc9dd35b13e5cb36d5  aarch64-keyword-neon-scan-cpython311.patch
+AARCH64_KEYWORD_NEON_COMPLETE

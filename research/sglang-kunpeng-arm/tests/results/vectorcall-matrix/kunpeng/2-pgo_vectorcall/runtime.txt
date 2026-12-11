@@ -1,0 +1,3 @@
+/data/gdn-cpython-study/vectorcall.X7xmpZ/install/bin/python3.11
+/data/gdn-study/src-v1/python
+145-152

@@ -1,0 +1,73 @@
+--- a/python/sglang/srt/hardware_backend/npu/attention/ascend_gdn_backend.py
++++ b/python/sglang/srt/hardware_backend/npu/attention/ascend_gdn_backend.py
+@@ -1,3 +1,4 @@
++import os
+ from typing import Optional, Tuple, Union
+ 
+ import torch
+@@ -21,6 +22,9 @@
+ 
+ fused_gdn_gating = fused_gdn_gating_npu
+ 
++_HOST_CHUNK_COUNT = os.getenv("SGLANG_EXPERIMENT_GDN_HOST_CHUNK_COUNT", "off")
++_CHUNK_SIZE = 64
++
+ 
+ class AscendGDNAttnBackend(AscendMambaAttnBackendBase):
+     def __init__(self, model_runner: ModelRunner):
+@@ -54,6 +58,7 @@
+         forward_mode: ForwardMode,
+         spec_info: Optional[Union[EagleDraftInput, EagleVerifyInput]],
+     ):
++        self._gdn_chunk_rows = None
+         cache_indices = self.forward_metadata.mamba_cache_indices
+         self.num_accept_tokens = torch.ones(
+             [bs], dtype=torch.int32, device=cache_indices.device
+@@ -104,6 +109,27 @@
+         )
+         self._prepare_mamba_track_metadata(forward_batch)
+         self.graph_mode = False
++
++        lengths = forward_batch.extend_seq_lens_cpu
++        if (
++            _HOST_CHUNK_COUNT in ("shadow", "on")
++            and forward_batch.forward_mode == ForwardMode.EXTEND
++            and forward_batch.spec_info is None
++            and forward_batch.tbo_parent_token_range is None
++            and not getattr(forward_batch, "num_padding", 0)
++            and lengths
++            and len(lengths) == forward_batch.batch_size
++            and sum(lengths) == forward_batch.extend_num_tokens
++        ):
++            rows = sum((length + _CHUNK_SIZE - 1) // _CHUNK_SIZE for length in lengths)
++            if _HOST_CHUNK_COUNT == "shadow":
++                offsets = self.forward_metadata.query_start_loc.tolist()
++                observed = [end - start for start, end in zip(offsets, offsets[1:])]
++                if observed != list(lengths):
++                    raise RuntimeError(f"GDN extend lengths differ: {observed} vs {lengths}")
++                print(f"GDN_HOST_CHUNK_SHADOW_OK batch={len(lengths)} rows={rows}", flush=True)
++            else:
++                self._gdn_chunk_rows = rows
+ 
+     def _get_conv_weights_t(self, layer: RadixLinearAttention) -> torch.Tensor:
+         w = getattr(layer, "_conv_weights_t", None)
+@@ -346,15 +372,10 @@
+         g = g.to(torch.float32)  # [T, Nv]
+         scale = k.shape[-1] ** -0.5
+ 
+-        chunk_size = 64
+-        chunk_indices = (
+-            prepare_chunk_indices(cu_seqlens, chunk_size)
+-            if cu_seqlens is not None
+-            else None
+-        )
+-        h = k.new_empty(
+-            len(chunk_indices), v.shape[-2], v.shape[-1], k.shape[-1]
+-        )  # [NT, NH, DV, Dk]
++        rows = self._gdn_chunk_rows
++        if rows is None:
++            rows = len(prepare_chunk_indices(cu_seqlens, _CHUNK_SIZE))
++        h = k.new_empty(rows, v.shape[-2], v.shape[-1], k.shape[-1])
+ 
+         core_attn_out, last_recurrent_state = torch.ops.npu.chunk_gated_delta_rule(
+             q,

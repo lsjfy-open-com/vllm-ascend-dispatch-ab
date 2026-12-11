@@ -1,0 +1,4 @@
+{"run": "1-base", "concurrency": 1, "requests": 8, "output_matches_by_prompt": true}
+{"run": "1-base", "concurrency": 4, "requests": 32, "output_matches_by_prompt": true}
+{"run": "2-gdn_track", "concurrency": 1, "requests": 8, "output_matches_by_prompt": true}
+{"run": "2-gdn_track", "concurrency": 4, "requests": 32, "output_matches_by_prompt": true}

@@ -1,0 +1,59 @@
+[2026-12-11 03:23:06 PID57672] Prefill batch, #new-seq: 1, #new-token: 122, #cached-token: 0, full token usage: 0.00, mamba usage: 0.03, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 22.89
+[2026-12-11 03:23:07 PID57672] Prefill batch, #new-seq: 1, #new-token: 1, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 0.70
+[2026-12-11 03:23:08 PID57672] Prefill batch, #new-seq: 1, #new-token: 1, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 1.00
+[2026-12-11 03:23:10] INFO:     127.0.0.1:60328 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-12-11 03:23:10 PID57672] Prefill batch, #new-seq: 4, #new-token: 256, #cached-token: 0, full token usage: 0.00, mamba usage: 0.12, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 105.56
+[2026-12-11 03:23:11] INFO:     127.0.0.1:60340 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-12-11 03:23:11 PID57672] Prefill batch, #new-seq: 4, #new-token: 256, #cached-token: 0, full token usage: 0.00, mamba usage: 0.12, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 334.29
+[2026-12-11 03:23:12] INFO:     127.0.0.1:60352 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-12-11 03:23:12 PID57672] Prefill batch, #new-seq: 4, #new-token: 256, #cached-token: 0, full token usage: 0.00, mamba usage: 0.12, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 343.20
+[2026-12-11 03:23:12] INFO:     127.0.0.1:60380 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-12-11 03:23:13 PID57672] Prefill batch, #new-seq: 4, #new-token: 256, #cached-token: 0, full token usage: 0.00, mamba usage: 0.12, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 346.56
+[2026-12-11 03:23:13] INFO:     127.0.0.1:60592 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-12-11 03:23:14 PID57672] Prefill batch, #new-seq: 8, #new-token: 512, #cached-token: 0, full token usage: 0.01, mamba usage: 0.25, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 610.29
+[2026-12-11 03:23:14] INFO:     127.0.0.1:60608 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-12-11 03:23:14 PID57672] Prefill batch, #new-seq: 8, #new-token: 512, #cached-token: 0, full token usage: 0.01, mamba usage: 0.25, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 613.83
+[2026-12-11 03:23:15] INFO:     127.0.0.1:60626 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-12-11 03:23:15 PID57672] Prefill batch, #new-seq: 8, #new-token: 512, #cached-token: 0, full token usage: 0.01, mamba usage: 0.25, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 614.07
+[2026-12-11 03:23:16] INFO:     127.0.0.1:60632 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-12-11 03:23:16 PID57672] Prefill batch, #new-seq: 8, #new-token: 512, #cached-token: 0, full token usage: 0.01, mamba usage: 0.25, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 615.96
+[2026-12-11 03:23:16] INFO:     127.0.0.1:60654 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-12-11 03:23:17 PID57672] Prefill batch, #new-seq: 8, #new-token: 512, #cached-token: 0, full token usage: 0.01, mamba usage: 0.25, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 616.79
+[2026-12-11 03:23:17] INFO:     127.0.0.1:60670 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-12-11 03:23:18 PID57672] Prefill batch, #new-seq: 8, #new-token: 512, #cached-token: 0, full token usage: 0.01, mamba usage: 0.25, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 615.09
+[2026-12-11 03:23:18] INFO:     127.0.0.1:60694 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-12-11 03:23:19 PID57672] Prefill batch, #new-seq: 4, #new-token: 1024, #cached-token: 0, full token usage: 0.01, mamba usage: 0.12, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 1155.75
+[2026-12-11 03:23:19] INFO:     127.0.0.1:60708 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-12-11 03:23:19 PID57672] Prefill batch, #new-seq: 4, #new-token: 1024, #cached-token: 0, full token usage: 0.01, mamba usage: 0.12, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 1305.82
+[2026-12-11 03:23:20] INFO:     127.0.0.1:60734 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-12-11 03:23:20 PID57672] Prefill batch, #new-seq: 4, #new-token: 1024, #cached-token: 0, full token usage: 0.01, mamba usage: 0.12, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 1297.46
+[2026-12-11 03:23:21] INFO:     127.0.0.1:60758 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-12-11 03:23:21 PID57672] Prefill batch, #new-seq: 4, #new-token: 1024, #cached-token: 0, full token usage: 0.01, mamba usage: 0.12, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 1309.44
+[2026-12-11 03:23:21] INFO:     127.0.0.1:60762 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-12-11 03:23:22 PID57672] Prefill batch, #new-seq: 4, #new-token: 1024, #cached-token: 0, full token usage: 0.01, mamba usage: 0.12, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 1304.78
+[2026-12-11 03:23:22] INFO:     127.0.0.1:60774 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-12-11 03:23:22 PID57672] Prefill batch, #new-seq: 4, #new-token: 1024, #cached-token: 0, full token usage: 0.01, mamba usage: 0.12, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 1306.98
+[2026-12-11 03:23:23] INFO:     127.0.0.1:53432 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-12-11 03:23:23 PID57672] Prefill batch, #new-seq: 4, #new-token: 1024, #cached-token: 0, full token usage: 0.01, mamba usage: 0.12, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 1295.15
+[2026-12-11 03:23:24] INFO:     127.0.0.1:53440 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-12-11 03:23:24 PID57672] Prefill batch, #new-seq: 4, #new-token: 1024, #cached-token: 0, full token usage: 0.01, mamba usage: 0.12, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 1282.35
+[2026-12-11 03:23:25] INFO:     127.0.0.1:53462 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-12-11 03:23:25 PID57672] Prefill batch, #new-seq: 4, #new-token: 1024, #cached-token: 0, full token usage: 0.01, mamba usage: 0.12, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 1260.31
+[2026-12-11 03:23:25] INFO:     127.0.0.1:53480 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-12-11 03:23:26 PID57672] Prefill batch, #new-seq: 4, #new-token: 1024, #cached-token: 0, full token usage: 0.01, mamba usage: 0.12, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 1271.71
+[2026-12-11 03:23:26] INFO:     127.0.0.1:53506 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-12-11 03:23:27 PID57672] Prefill batch, #new-seq: 8, #new-token: 2048, #cached-token: 0, full token usage: 0.02, mamba usage: 0.25, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 2005.47
+[2026-12-11 03:23:27] INFO:     127.0.0.1:53526 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-12-11 03:23:28 PID57672] Prefill batch, #new-seq: 8, #new-token: 2048, #cached-token: 0, full token usage: 0.02, mamba usage: 0.25, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 1982.87
+[2026-12-11 03:23:28] INFO:     127.0.0.1:53538 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-12-11 03:23:29 PID57672] Prefill batch, #new-seq: 8, #new-token: 2048, #cached-token: 0, full token usage: 0.02, mamba usage: 0.25, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 1984.80
+[2026-12-11 03:23:29] INFO:     127.0.0.1:53558 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-12-11 03:23:30 PID57672] Prefill batch, #new-seq: 8, #new-token: 2048, #cached-token: 0, full token usage: 0.02, mamba usage: 0.25, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 1984.03
+[2026-12-11 03:23:30] INFO:     127.0.0.1:53584 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-12-11 03:23:31 PID57672] Prefill batch, #new-seq: 8, #new-token: 2048, #cached-token: 0, full token usage: 0.02, mamba usage: 0.25, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 1985.36
+[2026-12-11 03:23:31] INFO:     127.0.0.1:53612 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-12-11 03:23:32 PID57672] Prefill batch, #new-seq: 8, #new-token: 2048, #cached-token: 0, full token usage: 0.02, mamba usage: 0.25, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 2001.92
+[2026-12-11 03:23:32] INFO:     127.0.0.1:53630 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-12-11 03:23:33 PID57672] Prefill batch, #new-seq: 8, #new-token: 2048, #cached-token: 0, full token usage: 0.02, mamba usage: 0.25, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 1991.72
+[2026-12-11 03:23:33] INFO:     127.0.0.1:40534 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-12-11 03:23:34 PID57672] Prefill batch, #new-seq: 8, #new-token: 2048, #cached-token: 0, full token usage: 0.02, mamba usage: 0.25, #running-req: 0, #queue-req: 0, #pending-token: 0, npu graph: False, input throughput (token/s): 1998.75

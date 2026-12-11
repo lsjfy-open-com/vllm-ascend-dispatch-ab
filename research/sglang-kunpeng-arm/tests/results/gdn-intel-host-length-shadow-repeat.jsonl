@@ -1,0 +1,7 @@
+{"case": "prefix_prime", "prompt_tokens": 513, "cached_tokens": 512, "output_ids": [220, 220, 16, 15]}
+{"case": "prefix_reuse", "prompt_tokens": 577, "cached_tokens": 512, "output_ids": [198, 27, 91, 1152]}
+{"case": "long_extend", "prompt_tokens": 3001, "cached_tokens": 2944, "output_ids": [9707, 11, 9707, 11]}
+{"case": "concurrent_31", "prompt_tokens": 31, "cached_tokens": 0, "output_ids": [9707, 9707, 9707, 9707]}
+{"case": "concurrent_63", "prompt_tokens": 63, "cached_tokens": 0, "output_ids": [9707, 9707, 9707, 9707]}
+{"case": "concurrent_64", "prompt_tokens": 64, "cached_tokens": 0, "output_ids": [9707, 9707, 9707, 9707]}
+{"case": "concurrent_129", "prompt_tokens": 129, "cached_tokens": 128, "output_ids": [9707, 9707, 9707, 9707]}

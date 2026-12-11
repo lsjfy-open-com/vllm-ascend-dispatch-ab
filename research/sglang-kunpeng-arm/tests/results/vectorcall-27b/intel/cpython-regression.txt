@@ -1,0 +1,15 @@
+Using random seed: 761346520
+0:00:00 load avg: 16.08 Run 4 tests sequentially
+0:00:00 load avg: 16.08 [1/4] test_call
+0:00:00 load avg: 16.08 [2/4] test_extcall
+0:00:00 load avg: 16.08 [3/4] test_functools
+0:00:00 load avg: 16.08 [4/4] test_descr
+
+== Tests result: SUCCESS ==
+
+All 4 tests OK.
+
+Total duration: 371 ms
+Total tests: run=571 skipped=3
+Total test files: run=4/4
+Result: SUCCESS

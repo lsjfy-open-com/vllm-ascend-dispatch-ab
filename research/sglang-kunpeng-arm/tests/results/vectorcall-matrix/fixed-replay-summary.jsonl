@@ -1,0 +1,2 @@
+{"host": "intel", "waves": 12, "compared": 144, "fixed_batch_shapes_match": true, "output_exact": 144, "top3_exact": 144, "baseline_repeat_exact": 72, "patch_repeat_exact": 72}
+{"host": "kunpeng", "waves": 14, "compared": 168, "fixed_batch_shapes_match": true, "output_exact": 168, "top3_exact": 168, "baseline_repeat_exact": 84, "patch_repeat_exact": 84}
